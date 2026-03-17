@@ -1,0 +1,85 @@
+import { Feather } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import React from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { Button } from '@/components/ds/Button';
+import { Header } from '@/components/ds/Header';
+import Colors from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius, shadow } from '@/constants/spacing';
+
+export default function HipaaConsentScreen() {
+  return (
+    <View style={styles.container}>
+      <Header title="HIPAA Authorization" />
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+        <View style={styles.iconRow}>
+          <View style={styles.iconBg}>
+            <Feather name="shield" size={28} color={Colors.teal[800]} />
+          </View>
+        </View>
+
+        <Text style={styles.title}>Data Collection Authorization</Text>
+        <Text style={styles.subtitle}>
+          To provide personalized benefits recommendations, we need your authorization to use your health survey responses.
+        </Text>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.cardTitle}>What we'll use your data for:</Text>
+          {[
+            'Personalized benefit recommendations',
+            'AI-powered wellness insights',
+            'Custom health goal suggestions',
+            'Tailored insurance plan matching',
+          ].map((item, i) => (
+            <View key={i} style={styles.bulletRow}>
+              <Feather name="check" size={16} color={Colors.green[600]} />
+              <Text style={styles.bulletText}>{item}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.cardTitle}>Your rights:</Text>
+          {[
+            'Revoke authorization at any time',
+            'Request data deletion',
+            'Access your stored information',
+            'Data encrypted at rest and in transit',
+          ].map((item, i) => (
+            <View key={i} style={styles.bulletRow}>
+              <Feather name="lock" size={16} color={Colors.teal[700]} />
+              <Text style={styles.bulletText}>{item}</Text>
+            </View>
+          ))}
+        </View>
+      </ScrollView>
+
+      <View style={styles.footer}>
+        <Button title="Authorize & Continue" onPress={() => router.push('/benefits-hub')} iconRight="arrow-right" />
+        <Button title="Skip — don't personalize" onPress={() => router.push('/benefits-hub')} variant="ghost" />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  scroll: { flex: 1 },
+  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: space['2xl'], gap: space['2xl'] },
+  iconRow: { alignItems: 'center' },
+  iconBg: { width: 64, height: 64, borderRadius: 32, backgroundColor: Colors.teal[100], alignItems: 'center', justifyContent: 'center' },
+  title: { fontFamily: fontFamily.bold, fontSize: 24, lineHeight: 32, color: Colors.textDefault, textAlign: 'center' },
+  subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary, textAlign: 'center' },
+  infoCard: {
+    backgroundColor: Colors.cream[50],
+    borderRadius: radius.base,
+    padding: space['3xl'],
+    gap: space.lg,
+  },
+  cardTitle: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.textDefault, marginBottom: space.xs },
+  bulletRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
+  bulletText: { flex: 1, fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 20, color: Colors.textSecondary },
+  footer: { paddingHorizontal: space['4xl'], paddingBottom: space['5xl'], gap: space.md },
+});

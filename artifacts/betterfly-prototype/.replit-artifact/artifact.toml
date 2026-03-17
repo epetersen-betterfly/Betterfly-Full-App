@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "Betterfly Onboarding Prototype"
+version = "1.0.0"
+id = "artifacts/betterfly-prototype"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+localPort = 24207
+name = "expo"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/betterfly-prototype run dev"
+
+[services.env]
+PORT = "24207"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/betterfly-prototype", "run", "build"]
+run = ["pnpm", "--filter", "@workspace/betterfly-prototype", "run", "serve"]
