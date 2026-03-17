@@ -1,0 +1,88 @@
+Build a Flutter iOS prototype that implements a user flow from Miro 
+and uses a design system documented in a GitHub Storybook repo.
+
+## Step 1 — Read the Miro Flow
+
+Use the Miro MCP integration to fetch the user flow board.
+
+Extract all screens, steps, and transitions in order
+Identify screen names, user actions, navigation triggers, 
+  and any annotations or edge cases noted on the board
+
+If the board has multiple flows, ask the user which one to implement
+
+
+## Step 2 — Read the Design System
+
+Clone or fetch the GitHub repo: [REPO_URL]
+
+Read the Storybook stories to extract:
+Component names and variants
+Props and usage patterns
+Color tokens, typography scales, spacing values
+Any documented interaction states (hover, active, disabled, error)
+
+Map each web component in Storybook to its Flutter equivalent widget
+
+
+## Step 3 — Build the Flutter Prototype
+
+### Project setup
+
+Flutter project targeting iOS
+Run `flutter create prototype && cd prototype`
+Set minimum iOS deployment target to 14.0 in `ios/Podfile`
+Add any required dependencies to `pubspec.yaml`
+  (e.g., go_router for navigation, google_fonts if DS uses custom typography)
+
+### File structure
+lib/
+  main.dart              — app entry point
+  theme/
+    colors.dart          — DS color tokens
+    typography.dart      — DS text styles
+    spacing.dart         — DS spacing constants
+    theme.dart           — ThemeData composed from tokens
+  widgets/               — Flutter implementations of DS components
+  screens/               — one file per screen from the Miro flow
+  data/
+    mock_data.dart       — static mock content, no backend needed
+
+### Implementation rules
+
+Translate every DS token (color, type, spacing) into Flutter 
+  ThemeData or constants — no hardcoded hex values in screens
+
+Each Storybook component must have a corresponding widget 
+  in /widgets that mirrors the documented props and variants
+
+Navigation must follow the exact flow and transitions from Miro
+All screens must render on an iPhone 14 Pro viewport (390×844pt)
+Use go_router for named routes — one route per screen
+Prototype must be fully tappable with no dead ends; 
+  use placeholder screens for any out-of-scope branches
+
+### Fidelity expectations
+
+Typography, color, and spacing must match the DS exactly
+Interactive states (tap, disabled, error) must be implemented 
+  where documented in Storybook
+
+No placeholder grey boxes — every screen must use real DS widgets 
+  with mock content
+
+## Constraints
+
+Do not use any UI packages not present in the DS (no Flutter Material 
+  widgets visible if the DS has custom equivalents)
+
+Do not invent components — if a screen requires something not in 
+  the DS, flag it as a comment: // DS GAP: [description]
+
+All mock data lives in mock_data.dart — no API calls
+
+
+## Output
+A running Flutter prototype that can be built with `flutter run` 
+targeting an iOS simulator, implementing the full user flow from 
+Miro using the GitHub design system end-to-end.
