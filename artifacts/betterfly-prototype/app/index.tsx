@@ -77,14 +77,6 @@ export default function WelcomeScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
-          style={({ pressed }) => [styles.outlineBtn, pressed && styles.btnPressed]}
-          onPress={() => router.push('/signup')}
-          accessibilityRole="button"
-          accessibilityLabel="I already have an account"
-        >
-          <Text style={styles.outlineBtnText}>I already have an account</Text>
-        </Pressable>
-        <Pressable
           style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
           onPress={() => router.push('/signup')}
           accessibilityRole="button"
@@ -142,18 +134,6 @@ const styles = StyleSheet.create({
   footer: {
     paddingHorizontal: 30,
     gap: 12,
-  },
-  outlineBtn: {
-    height: componentHeight.md,
-    borderRadius: radius.xxl,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.19)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  outlineBtnText: {
-    ...textStyles.labelLg,
-    color: '#FFFFFF',
   },
   solidBtn: {
     height: componentHeight.md,

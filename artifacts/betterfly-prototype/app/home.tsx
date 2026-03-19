@@ -307,6 +307,14 @@ export default function HomeScreen() {
           </View>
         </View>
 
+        <Pressable
+          style={styles.restartBtn}
+          onPress={() => router.replace('/')}
+        >
+          <Feather name="rotate-ccw" size={16} color={Colors.textSecondary as string} />
+          <Text style={styles.restartText}>Restart Onboarding</Text>
+        </Pressable>
+
         <View style={{ height: 120 }} />
       </ScrollView>
 
@@ -714,5 +722,18 @@ const navStyles = StyleSheet.create({
   },
   buddyEmoji: {
     fontSize: 22,
+  },
+  restartBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space.md,
+    paddingVertical: space['3xl'],
+    marginTop: space['2xl'],
+  },
+  restartText: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
+    color: Colors.textSecondary as string,
   },
 });
