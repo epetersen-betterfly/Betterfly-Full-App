@@ -22,10 +22,10 @@ export function Card({ children, onPress, variant = 'default', padding = 'md', s
   const baseStyle: ViewStyle = {
     borderRadius: radius.base,
     padding: paddingMap[padding],
-    ...(variant === 'default' && { backgroundColor: '#FFFFFF', ...shadow.small }),
-    ...(variant === 'outlined' && { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: Colors.neutral[300] }),
-    ...(variant === 'elevated' && { backgroundColor: '#FFFFFF', ...shadow.medium }),
-    ...(variant === 'filled' && { backgroundColor: Colors.cream[50] }),
+    ...(variant === 'default' && { backgroundColor: Colors.surfaceRaised as string, ...shadow.small }),
+    ...(variant === 'outlined' && { backgroundColor: Colors.surfaceRaised as string, borderWidth: 1, borderColor: Colors.borderDefault as string }),
+    ...(variant === 'elevated' && { backgroundColor: Colors.surfaceRaised as string, ...shadow.medium }),
+    ...(variant === 'filled' && { backgroundColor: Colors.surfaceTertiarySubtle as string }),
   };
 
   if (onPress) {

@@ -37,7 +37,7 @@ export default function AccountCreatedScreen() {
             onPress={() => setAgreed(!agreed)}
           >
             <View style={[styles.checkbox, agreed && styles.checkboxChecked]}>
-              {agreed && <Feather name="check" size={14} color="#FFFFFF" />}
+              {agreed && <Feather name="check" size={14} color={Colors.iconInverse as string} />}
             </View>
             <Text style={styles.checkText}>
               I agree to the{' '}
@@ -62,7 +62,7 @@ export default function AccountCreatedScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF', paddingHorizontal: space['4xl'] },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string, paddingHorizontal: space['4xl'] },
   body: { flex: 1, gap: space['5xl'] },
   top: { alignItems: 'center', gap: space['2xl'] },
   avatarCircle: {

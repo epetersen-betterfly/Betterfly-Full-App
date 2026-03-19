@@ -94,13 +94,18 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 
 ### `artifacts/betterfly-prototype` (`@workspace/betterfly-prototype`)
 
-Expo React Native mobile prototype for Betterfly's US Market New User Onboarding & Insurance Enrollment flow. Uses the Aura design system (green/teal/lime/cream palette, Inter font).
+Expo React Native mobile prototype for Betterfly's US Market New User Onboarding & Insurance Enrollment flow. Uses the real Aura design system sourced from gobetterfly/aura_ds GitHub repo.
 
 - **Screens**: 18 screens covering 9 stages: Welcome, Signup, Identity Verification, Account Created, Health Survey Intro, Health Questions, HIPAA Consent, Benefits Hub, Benefit Detail, Enrollment (Coverage, Dependents, Beneficiaries, Knockout Questions, Confirm, Complete), Marketplace, Plan Detail, Activation, Home, Missions
-- **Design System**: components/ds/ (Button, Card, Input, ProgressBar, Badge, Header)
-- **Constants**: colors.ts (Aura DS tokens), typography.ts, spacing.ts
+- **Design System**: components/ds/ (Button, Card, Input, ProgressBar, Badge, Header) — all use Aura DS semantic tokens
+- **Constants**:
+  - `colors.ts` — Full Aura DS color palette (10 base scales + 99 semantic tokens). Key: `surfaceDefault=#F7F5EB` (warm cream, not white), `surfaceRaised=#FFFFFF`, `interactivePrimaryDefault=#042914` (green950), `interactiveSecondaryDefault=#5FFFF3` (teal400)
+  - `typography.ts` — Aura DS semantic text styles: Display (Alumni Sans 800), Heading/Label/Paragraph (Inter). 25 semantic tokens matching the real DS spec.
+  - `spacing.ts` — 4px DU grid, border radii (xs=6 to full=100), component heights (sm=36, md=48, lg=56), icon sizes, component padding
+- **Fonts**: Inter (400/500/600/700) + Alumni Sans (800 ExtraBold) — loaded in _layout.tsx
 - **Mock Data**: data/mock_data.ts
 - **Navigation**: Stack-based (no tabs), file-based routing via Expo Router
+- **Aura DS Source**: gobetterfly/aura_ds (Flutter package) — design tokens extracted from `ds/lib/foundation/colors.dart`, `typography.dart`, `spacing.dart` and `docs/specs/semantic-*.md`
 
 ### `scripts` (`@workspace/scripts`)
 

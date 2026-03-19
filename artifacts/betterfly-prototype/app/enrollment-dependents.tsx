@@ -66,7 +66,7 @@ export default function EnrollmentDependentsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   progressArea: { paddingHorizontal: space['4xl'], paddingTop: space.md, gap: space.md },
   stepText: { fontFamily: fontFamily.medium, fontSize: fontSize.xs, color: Colors.textSecondary },
   body: { flex: 1, justifyContent: 'space-between', paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },

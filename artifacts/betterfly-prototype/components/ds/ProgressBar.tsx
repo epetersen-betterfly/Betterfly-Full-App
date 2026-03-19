@@ -15,8 +15,8 @@ export function ProgressBar({ progress, height = 8, variant = 'default' }: Progr
   const clampedProgress = Math.max(0, Math.min(1, progress));
 
   const gradientColors: [string, string] = variant === 'accent'
-    ? [Colors.lime[400], Colors.green[500]]
-    : [Colors.green[400], Colors.teal[600]];
+    ? [Colors.statusInfoDefault as string, Colors.statusSuccessDefault as string]
+    : [Colors.statusSuccessDefault as string, Colors.interactiveSecondaryDefault as string];
 
   return (
     <View style={[styles.track, { height, borderRadius: height / 2 }]}>
@@ -40,7 +40,7 @@ export function ProgressBar({ progress, height = 8, variant = 'default' }: Progr
 const styles = StyleSheet.create({
   track: {
     width: '100%',
-    backgroundColor: Colors.neutral[200],
+    backgroundColor: Colors.surfaceDisabled as string,
     overflow: 'hidden',
   },
   fill: {

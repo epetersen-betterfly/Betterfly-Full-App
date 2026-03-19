@@ -65,7 +65,7 @@ export default function HipaaConsentScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: space['2xl'], gap: space['2xl'] },
   iconRow: { alignItems: 'center' },

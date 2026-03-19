@@ -20,7 +20,7 @@ export default function BenefitsHubScreen() {
 
   return (
     <View style={styles.container}>
-      <LinearGradient colors={[Colors.green[50], '#FFFFFF']} locations={[0, 0.3]} style={[styles.header, { paddingTop: topPad + space['2xl'] }]}>
+      <LinearGradient colors={[Colors.green[50], Colors.surfaceDefault as string]} locations={[0, 0.3]} style={[styles.header, { paddingTop: topPad + space['2xl'] }]}>
         <Text style={styles.step}>Step 3 of 3</Text>
         <Text style={styles.title}>Your Benefits</Text>
         <Text style={styles.subtitle}>Review your employer benefits and explore voluntary options</Text>
@@ -81,7 +81,7 @@ export default function BenefitsHubScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   header: { paddingHorizontal: space['4xl'], paddingBottom: space['4xl'], gap: space.md },
   step: { fontFamily: fontFamily.medium, fontSize: fontSize.sm, color: Colors.green[600] },
   title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault },

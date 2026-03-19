@@ -57,7 +57,7 @@ export default function MarketplaceScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['2xl'], gap: space['2xl'], paddingBottom: space['5xl'] },
   title: { fontFamily: fontFamily.bold, fontSize: 24, color: Colors.textDefault },
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   chip: { paddingHorizontal: space['2xl'], paddingVertical: space.md, borderRadius: radius.full, backgroundColor: Colors.neutral[100] },
   chipActive: { backgroundColor: Colors.green[950] },
   chipText: { fontFamily: fontFamily.medium, fontSize: fontSize.sm, color: Colors.textSecondary },
-  chipTextActive: { color: '#FFFFFF' },
+  chipTextActive: { color: Colors.interactivePrimaryOnDefault as string },
   productRow: { flexDirection: 'row', gap: space['2xl'], marginBottom: space['2xl'] },
   productIcon: { width: 48, height: 48, borderRadius: 24, backgroundColor: Colors.teal[50], alignItems: 'center', justifyContent: 'center' },
   productInfo: { flex: 1, gap: 4 },

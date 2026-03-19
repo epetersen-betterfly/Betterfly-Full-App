@@ -13,11 +13,11 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, { bg: string; text: string }> = {
-  success: { bg: Colors.emerald[100], text: Colors.emerald[800] },
-  warning: { bg: Colors.amber[100], text: Colors.amber[800] },
-  error: { bg: Colors.red[100], text: Colors.red[700] },
-  info: { bg: Colors.teal[100], text: Colors.teal[900] },
-  neutral: { bg: Colors.neutral[200], text: Colors.neutral[700] },
+  success: { bg: Colors.statusSuccessSurface as string, text: Colors.statusSuccessStrong as string },
+  warning: { bg: Colors.statusWarningSurface as string, text: Colors.statusWarningStrong as string },
+  error: { bg: Colors.statusErrorSurface as string, text: Colors.statusErrorStrong as string },
+  info: { bg: Colors.statusInfoSurface as string, text: Colors.statusInfoStrong as string },
+  neutral: { bg: Colors.surfaceDisabled as string, text: Colors.textSecondary as string },
 };
 
 export function Badge({ label, variant = 'neutral' }: BadgeProps) {

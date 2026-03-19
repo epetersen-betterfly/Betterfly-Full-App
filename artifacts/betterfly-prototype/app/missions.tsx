@@ -77,7 +77,7 @@ export default function MissionsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['2xl'], gap: space['2xl'], paddingBottom: space['5xl'] },
   rewardCard: { flexDirection: 'row', alignItems: 'center', gap: space['3xl'], padding: space['3xl'], borderRadius: radius.base },

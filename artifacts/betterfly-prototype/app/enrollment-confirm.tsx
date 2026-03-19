@@ -71,7 +71,7 @@ export default function EnrollmentConfirmScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   progressArea: { paddingHorizontal: space['4xl'], paddingTop: space.md, gap: space.md },
   stepText: { fontFamily: fontFamily.medium, fontSize: fontSize.xs, color: Colors.textSecondary },
   scroll: { flex: 1 },

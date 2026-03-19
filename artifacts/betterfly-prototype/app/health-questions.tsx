@@ -78,7 +78,7 @@ export default function HealthQuestionsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   progressArea: { paddingHorizontal: space['4xl'], paddingTop: space.md, gap: space.md },
   counter: { fontFamily: fontFamily.medium, fontSize: fontSize.xs, color: Colors.textSecondary, textAlign: 'right' },
   body: { flex: 1, justifyContent: 'space-between', paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: Colors.neutral[300],
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.surfaceDefault as string,
   },
   optionSelected: {
     borderColor: Colors.green[600],

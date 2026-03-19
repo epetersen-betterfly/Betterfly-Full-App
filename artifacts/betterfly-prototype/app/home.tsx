@@ -111,17 +111,17 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   heroSection: { paddingHorizontal: space['4xl'], paddingBottom: space['4xl'], borderBottomLeftRadius: radius.xxl, borderBottomRightRadius: radius.xxl },
   heroHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: space['4xl'] },
   greeting: { fontFamily: fontFamily.regular, fontSize: fontSize.base, color: Colors.alpha.white60 },
-  heroName: { fontFamily: fontFamily.bold, fontSize: 28, color: '#FFFFFF' },
+  heroName: { fontFamily: fontFamily.bold, fontSize: 28, color: Colors.textInverse as string },
   profileBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: Colors.alpha.white20, alignItems: 'center', justifyContent: 'center' },
-  profileInitials: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: '#FFFFFF' },
+  profileInitials: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.textInverse as string },
   statsRow: { flexDirection: 'row', backgroundColor: Colors.alpha.white10, borderRadius: radius.base, padding: space['3xl'] },
   statCard: { flex: 1, alignItems: 'center', gap: 4 },
   statDivider: { width: 1, backgroundColor: Colors.alpha.white20, marginHorizontal: space.md },
-  statValue: { fontFamily: fontFamily.bold, fontSize: 22, color: '#FFFFFF' },
+  statValue: { fontFamily: fontFamily.bold, fontSize: 22, color: Colors.textInverse as string },
   statLabel: { fontFamily: fontFamily.regular, fontSize: fontSize.xs, color: Colors.alpha.white60 },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], gap: space['2xl'] },

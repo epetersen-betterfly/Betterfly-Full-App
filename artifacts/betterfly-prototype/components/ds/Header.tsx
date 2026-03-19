@@ -34,7 +34,7 @@ export function Header({ title, showBack = true, rightAction, transparent = fals
       <View style={styles.row}>
         {showBack ? (
           <Pressable onPress={handleBack} style={styles.iconButton} hitSlop={8}>
-            <Feather name="arrow-left" size={24} color={Colors.textDefault} />
+            <Feather name="arrow-left" size={24} color={Colors.iconPrimary as string} />
           </Pressable>
         ) : (
           <View style={styles.iconButton} />
@@ -42,7 +42,7 @@ export function Header({ title, showBack = true, rightAction, transparent = fals
         {title && <Text style={styles.title} numberOfLines={1}>{title}</Text>}
         {rightAction ? (
           <Pressable onPress={rightAction.onPress} style={styles.iconButton} hitSlop={8}>
-            <Feather name={rightAction.icon} size={24} color={Colors.textDefault} />
+            <Feather name={rightAction.icon} size={24} color={Colors.iconPrimary as string} />
           </Pressable>
         ) : (
           <View style={styles.iconButton} />
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   solid: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.surfaceRaised as string,
   },
   row: {
     flexDirection: 'row',
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
-    color: Colors.textDefault,
+    color: Colors.textPrimary as string,
     textAlign: 'center',
     marginHorizontal: space.md,
   },

@@ -18,7 +18,7 @@ export default function WelcomeScreen() {
 
   return (
     <LinearGradient
-      colors={[Colors.green[50], '#FFFFFF', Colors.teal[50]]}
+      colors={[Colors.green[50], Colors.surfaceDefault as string, Colors.teal[50]]}
       locations={[0, 0.5, 1]}
       style={[styles.container, { paddingTop: topPad + space['6xl'], paddingBottom: bottomPad + space['4xl'] }]}
     >
@@ -28,7 +28,7 @@ export default function WelcomeScreen() {
             colors={[Colors.green[500], Colors.teal[600]]}
             style={styles.logoCircle}
           >
-            <Feather name="heart" size={40} color="#FFFFFF" />
+            <Feather name="heart" size={40} color={Colors.iconInverse as string} />
           </LinearGradient>
         </View>
 

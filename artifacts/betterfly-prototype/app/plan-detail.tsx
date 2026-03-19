@@ -52,7 +52,7 @@ export default function PlanDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], gap: space['3xl'], paddingBottom: space['4xl'] },
   hero: { alignItems: 'center', gap: space.lg, paddingTop: space['4xl'] },

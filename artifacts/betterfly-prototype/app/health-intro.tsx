@@ -62,7 +62,7 @@ export default function HealthIntroScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF', paddingHorizontal: space['4xl'] },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string, paddingHorizontal: space['4xl'] },
   body: { flex: 1, gap: space['5xl'] },
   top: { alignItems: 'center', gap: space['2xl'] },
   iconBg: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', marginBottom: space.md },

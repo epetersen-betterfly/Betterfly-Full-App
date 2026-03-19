@@ -51,32 +51,32 @@ export function Button({
     switch (variant) {
       case 'primary':
         return {
-          bg: isDisabled ? Colors.neutral[300] : pressed ? Colors.green[800] : Colors.green[950],
-          text: '#FFFFFF',
+          bg: isDisabled ? Colors.interactivePrimaryDisabled : pressed ? Colors.green[800] : Colors.interactivePrimaryDefault,
+          text: Colors.interactivePrimaryOnDefault,
           border: 'transparent',
         };
       case 'secondary':
         return {
-          bg: isDisabled ? Colors.neutral[100] : pressed ? Colors.sand[300] : Colors.sand[200],
-          text: isDisabled ? Colors.neutral[500] : Colors.green[950],
+          bg: isDisabled ? Colors.surfaceDisabled : pressed ? Colors.sand[300] : Colors.surfaceSecondary,
+          text: isDisabled ? Colors.textDisabled : Colors.textPrimary,
           border: 'transparent',
         };
       case 'outline':
         return {
           bg: pressed ? Colors.neutral[50] : 'transparent',
-          text: isDisabled ? Colors.neutral[400] : Colors.green[950],
-          border: isDisabled ? Colors.neutral[300] : Colors.neutral[400],
+          text: isDisabled ? Colors.interactivePrimaryDisabled : Colors.textPrimary,
+          border: isDisabled ? Colors.borderDisabled : Colors.borderDefault,
         };
       case 'ghost':
         return {
           bg: pressed ? Colors.alpha.black5 : 'transparent',
-          text: isDisabled ? Colors.neutral[400] : Colors.green[950],
+          text: isDisabled ? Colors.interactivePrimaryDisabled : Colors.textPrimary,
           border: 'transparent',
         };
       case 'danger':
         return {
-          bg: isDisabled ? Colors.neutral[300] : pressed ? Colors.red[700] : Colors.red[600],
-          text: '#FFFFFF',
+          bg: isDisabled ? Colors.interactivePrimaryDisabled : pressed ? Colors.red[700] : Colors.interactiveDangerDefault,
+          text: Colors.interactivePrimaryOnDefault,
           border: 'transparent',
         };
     }

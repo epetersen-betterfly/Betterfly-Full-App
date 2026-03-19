@@ -17,13 +17,13 @@ export default function EnrollmentCompleteScreen() {
 
   return (
     <LinearGradient
-      colors={[Colors.green[50], '#FFFFFF']}
+      colors={[Colors.green[50], Colors.surfaceDefault as string]}
       style={[styles.container, { paddingTop: topPad + space['6xl'] }]}
     >
       <View style={styles.body}>
         <View style={styles.center}>
           <View style={styles.successCircle}>
-            <Feather name="check" size={48} color="#FFFFFF" />
+            <Feather name="check" size={48} color={Colors.iconInverse as string} />
           </View>
           <Text style={styles.title}>Enrollment Submitted!</Text>
           <Text style={styles.subtitle}>

@@ -36,13 +36,13 @@ export function Input({ label, error, icon, disabled, ...props }: InputProps) {
           <Feather
             name={icon}
             size={18}
-            color={disabled ? Colors.neutral[400] : Colors.neutral[600]}
+            color={disabled ? (Colors.iconDisabled as string) : (Colors.iconTertiary as string)}
             style={{ marginRight: space.md }}
           />
         )}
         <TextInput
-          style={[styles.input, disabled && { color: Colors.neutral[400] }]}
-          placeholderTextColor={Colors.neutral[500]}
+          style={[styles.input, disabled && { color: Colors.textDisabled as string }]}
+          placeholderTextColor={Colors.textDisabled as string}
           editable={!disabled}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -51,7 +51,7 @@ export function Input({ label, error, icon, disabled, ...props }: InputProps) {
       </View>
       {error && (
         <View style={styles.errorRow}>
-          <Feather name="alert-circle" size={14} color={Colors.red[500]} />
+          <Feather name="alert-circle" size={14} color={Colors.statusErrorDefault as string} />
           <Text style={styles.errorText}>{error}</Text>
         </View>
       )}
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     paddingHorizontal: space['2xl'],
     height: 48,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.surfaceRaised as string,
   },
   input: {
     flex: 1,
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     color: Colors.textDefault,
   },
   disabled: {
-    backgroundColor: Colors.neutral[50],
+    backgroundColor: Colors.surfaceDisabled as string,
     borderColor: Colors.borderDisabled,
   },
   errorRow: {
@@ -97,6 +97,6 @@ const styles = StyleSheet.create({
   errorText: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.xs,
-    color: Colors.red[500],
+    color: Colors.statusErrorDefault as string,
   },
 });
