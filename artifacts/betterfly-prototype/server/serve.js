@@ -1,20 +1,9 @@
-/**
- * Standalone production server for Expo static builds.
- *
- * Serves the output of build.js (static-build/) with two special routes:
- * - GET / or /manifest with expo-platform header → platform manifest JSON
- * - GET / without expo-platform → landing page HTML
- * Everything else falls through to static file serving from ./static-build/.
- *
- * Zero external dependencies — uses only Node.js built-ins (http, fs, path).
- */
-
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
 const STATIC_ROOT = path.resolve(__dirname, "..", "static-build");
-const TEMPLATE_PATH = path.resolve(__dirname, "templates", "landing-page.html");
+const WEB_BUILD_ROOT = path.resolve(__dirname, "..", "web-build");
 const basePath = (process.env.BASE_PATH || "/").replace(/\/+$/, "");
 
 const MIME_TYPES = {
@@ -34,16 +23,6 @@ const MIME_TYPES = {
   ".otf": "font/otf",
   ".map": "application/json",
 };
-
-function getAppName() {
-  try {
-    const appJsonPath = path.resolve(__dirname, "..", "app.json");
-    const appJson = JSON.parse(fs.readFileSync(appJsonPath, "utf-8"));
-    return appJson.expo?.name || "App Landing Page";
-  } catch {
-    return "App Landing Page";
-  }
-}
 
 function serveManifest(platform, res) {
   const manifestPath = path.join(STATIC_ROOT, platform, "manifest.json");
@@ -65,20 +44,41 @@ function serveManifest(platform, res) {
   res.end(manifest);
 }
 
-function serveLandingPage(req, res, landingPageTemplate, appName) {
-  const forwardedProto = req.headers["x-forwarded-proto"];
-  const protocol = forwardedProto || "https";
-  const host = req.headers["x-forwarded-host"] || req.headers["host"];
-  const baseUrl = `${protocol}://${host}`;
-  const expsUrl = `${host}`;
+function serveWebFile(pathname, res) {
+  let filePath;
 
-  const html = landingPageTemplate
-    .replace(/BASE_URL_PLACEHOLDER/g, baseUrl)
-    .replace(/EXPS_URL_PLACEHOLDER/g, expsUrl)
-    .replace(/APP_NAME_PLACEHOLDER/g, appName);
+  if (pathname === "/" || pathname === "") {
+    filePath = path.join(WEB_BUILD_ROOT, "index.html");
+  } else {
+    const safePath = path.normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, "");
+    filePath = path.join(WEB_BUILD_ROOT, safePath);
+  }
 
-  res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-  res.end(html);
+  if (!filePath.startsWith(WEB_BUILD_ROOT)) {
+    res.writeHead(403);
+    res.end("Forbidden");
+    return;
+  }
+
+  if (fs.existsSync(filePath) && !fs.statSync(filePath).isDirectory()) {
+    const ext = path.extname(filePath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || "application/octet-stream";
+    const content = fs.readFileSync(filePath);
+    res.writeHead(200, { "content-type": contentType });
+    res.end(content);
+    return;
+  }
+
+  const indexHtml = path.join(WEB_BUILD_ROOT, "index.html");
+  if (fs.existsSync(indexHtml)) {
+    const content = fs.readFileSync(indexHtml);
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end(content);
+    return;
+  }
+
+  res.writeHead(404);
+  res.end("Not Found");
 }
 
 function serveStaticFile(urlPath, res) {
@@ -104,8 +104,12 @@ function serveStaticFile(urlPath, res) {
   res.end(content);
 }
 
-const landingPageTemplate = fs.readFileSync(TEMPLATE_PATH, "utf-8");
-const appName = getAppName();
+const hasWebBuild = fs.existsSync(path.join(WEB_BUILD_ROOT, "index.html"));
+if (hasWebBuild) {
+  console.log("Web build found — browser visitors will see the web app");
+} else {
+  console.log("No web build found — browser visitors will get 404");
+}
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url || "/", `http://${req.headers.host}`);
@@ -115,21 +119,26 @@ const server = http.createServer((req, res) => {
     pathname = pathname.slice(basePath.length) || "/";
   }
 
-  if (pathname === "/" || pathname === "/manifest") {
-    const platform = req.headers["expo-platform"];
-    if (platform === "ios" || platform === "android") {
+  const platform = req.headers["expo-platform"];
+  if (platform === "ios" || platform === "android") {
+    if (pathname === "/" || pathname === "/manifest") {
       return serveManifest(platform, res);
-    }
-
-    if (pathname === "/") {
-      return serveLandingPage(req, res, landingPageTemplate, appName);
     }
   }
 
-  serveStaticFile(pathname, res);
+  if (pathname.match(/^\/\d+-\d+\//)) {
+    return serveStaticFile(pathname, res);
+  }
+
+  if (hasWebBuild) {
+    return serveWebFile(pathname, res);
+  }
+
+  res.writeHead(404);
+  res.end("Not Found");
 });
 
 const port = parseInt(process.env.PORT || "3000", 10);
 server.listen(port, "0.0.0.0", () => {
-  console.log(`Serving static Expo build on port ${port}`);
+  console.log(`Serving on port ${port}`);
 });

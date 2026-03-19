@@ -505,8 +505,48 @@ function updateManifests(manifests, timestamp, baseUrl, assetsByHash) {
   console.log("Manifests updated");
 }
 
+async function exportWeb(domain) {
+  console.log("Exporting web build...");
+
+  const webDist = path.join(projectRoot, "web-build");
+  if (fs.existsSync(webDist)) {
+    fs.rmSync(webDist, { recursive: true });
+  }
+
+  const env = {
+    ...process.env,
+    EXPO_PUBLIC_DOMAIN: domain,
+    NODE_ENV: "production",
+  };
+
+  return new Promise((resolve, reject) => {
+    const proc = spawn(
+      "pnpm",
+      ["exec", "expo", "export", "--platform", "web", "--output-dir", "web-build"],
+      {
+        stdio: ["ignore", "pipe", "pipe"],
+        cwd: projectRoot,
+        env,
+      }
+    );
+
+    let stderr = "";
+    if (proc.stdout) proc.stdout.on("data", (d) => console.log(`[WebExport] ${d.toString().trim()}`));
+    if (proc.stderr) proc.stderr.on("data", (d) => { stderr += d.toString(); console.error(`[WebExport] ${d.toString().trim()}`); });
+
+    proc.on("close", (code) => {
+      if (code === 0) {
+        console.log("Web export complete");
+        resolve();
+      } else {
+        reject(new Error(`Web export failed (code ${code}): ${stderr}`));
+      }
+    });
+  });
+}
+
 async function main() {
-  console.log("Building static Expo Go deployment...");
+  console.log("Building static Expo deployment (web + mobile)...");
 
   setupSignalHandlers();
 
@@ -517,6 +557,8 @@ async function main() {
 
   prepareDirectories(timestamp);
   clearMetroCache();
+
+  await exportWeb(domain);
 
   await startMetro(domain, expoPublicReplId);
 
