@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const STATIC_ROOT = path.resolve(__dirname, "..", "static-build");
-const WEB_BUILD_ROOT = path.resolve(__dirname, "..", "web-build");
+const WEB_BUILD_ROOT = path.resolve(__dirname, "..", "dist");
 const basePath = (process.env.BASE_PATH || "/").replace(/\/+$/, "");
 
 const MIME_TYPES = {
