@@ -55,7 +55,7 @@ export default function HealthIntroScreen() {
 
       <View style={styles.footer}>
         <Button title="Start Survey" onPress={() => router.push('/health-questions')} iconRight="arrow-right" />
-        <Button title="Skip for now" onPress={() => router.push('/marketplace')} variant="ghost" />
+        <Button title="Skip for now" onPress={() => router.push('/coverage-summary')} variant="ghost" />
       </View>
     </View>
   );

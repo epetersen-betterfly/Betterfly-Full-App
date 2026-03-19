@@ -39,6 +39,7 @@ function RootLayoutNav() {
       <Stack.Screen name="health-intro" options={{ animation: "fade" }} />
       <Stack.Screen name="health-questions" />
       <Stack.Screen name="hipaa-consent" />
+      <Stack.Screen name="coverage-summary" options={{ animation: "fade" }} />
       <Stack.Screen name="benefit-detail" options={{ presentation: "modal" }} />
       <Stack.Screen name="enrollment-coverage" />
       <Stack.Screen name="enrollment-dependents" />
