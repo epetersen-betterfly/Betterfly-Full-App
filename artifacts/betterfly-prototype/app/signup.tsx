@@ -19,7 +19,7 @@ export default function SignupScreen() {
       return;
     }
     setError('');
-    router.push('/account-created');
+    router.push('/verify');
   };
 
   return (
@@ -28,6 +28,7 @@ export default function SignupScreen() {
       <View style={styles.body}>
         <View style={styles.top}>
           <Text style={styles.step}>Step 1 of 2</Text>
+
           <Text style={styles.title}>Enter your company email</Text>
           <Text style={styles.subtitle}>
             We'll use this to verify your identity and connect you with your employer's benefits.

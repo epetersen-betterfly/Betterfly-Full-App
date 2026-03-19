@@ -34,11 +34,11 @@ function RootLayoutNav() {
     >
       <Stack.Screen name="index" />
       <Stack.Screen name="signup" />
+      <Stack.Screen name="verify" />
       <Stack.Screen name="account-created" options={{ animation: "fade" }} />
       <Stack.Screen name="health-intro" options={{ animation: "fade" }} />
       <Stack.Screen name="health-questions" />
       <Stack.Screen name="hipaa-consent" />
-      <Stack.Screen name="benefits-hub" options={{ animation: "fade" }} />
       <Stack.Screen name="benefit-detail" options={{ presentation: "modal" }} />
       <Stack.Screen name="enrollment-coverage" />
       <Stack.Screen name="enrollment-dependents" />

@@ -57,8 +57,8 @@ export default function HipaaConsentScreen() {
       </ScrollView>
 
       <View style={styles.footer}>
-        <Button title="Authorize & Continue" onPress={() => router.push('/benefits-hub')} iconRight="arrow-right" />
-        <Button title="Skip — don't personalize" onPress={() => router.push('/benefits-hub')} variant="ghost" />
+        <Button title="Authorize & Continue" onPress={() => router.push('/marketplace')} iconRight="arrow-right" />
+        <Button title="Skip — don't personalize" onPress={() => router.push('/marketplace')} variant="ghost" />
       </View>
     </View>
   );

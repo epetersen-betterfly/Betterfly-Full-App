@@ -26,7 +26,7 @@ export default function EnrollmentQuestionsScreen() {
     if (isEligible) {
       router.push('/enrollment-confirm');
     } else {
-      router.push('/benefits-hub');
+      router.push('/marketplace');
     }
   };
 

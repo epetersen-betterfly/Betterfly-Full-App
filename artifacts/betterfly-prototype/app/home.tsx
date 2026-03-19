@@ -283,7 +283,7 @@ export default function HomeScreen() {
           <View style={styles.offersSection}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Limited Insurance Offers</Text>
-              <Pressable onPress={() => router.push('/benefits-hub')}>
+              <Pressable onPress={() => router.push('/marketplace')}>
                 <Feather name="chevron-right" size={iconSize.smMd} color={Colors.textSecondary as string} />
               </Pressable>
             </View>
