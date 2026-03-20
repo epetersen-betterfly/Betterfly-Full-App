@@ -27,7 +27,7 @@ export default function SignupScreen() {
       <Header title="Sign Up" />
       <View style={styles.body}>
         <View style={styles.top}>
-          <Text style={styles.step}>Step 1 of 2</Text>
+          <Text style={styles.step}>Step 1 of 4</Text>
 
           <Text style={styles.title}>Enter your company email</Text>
           <Text style={styles.subtitle}>

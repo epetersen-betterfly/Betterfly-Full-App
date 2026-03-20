@@ -35,7 +35,9 @@ function RootLayoutNav() {
       <Stack.Screen name="index" />
       <Stack.Screen name="signup" />
       <Stack.Screen name="verify" />
-      <Stack.Screen name="account-created" options={{ animation: "fade" }} />
+      <Stack.Screen name="confirm-details" />
+      <Stack.Screen name="accept-terms" />
+      <Stack.Screen name="enable-notifications" options={{ animation: "fade" }} />
       <Stack.Screen name="health-intro" options={{ animation: "fade" }} />
       <Stack.Screen name="health-questions" />
       <Stack.Screen name="hipaa-consent" />

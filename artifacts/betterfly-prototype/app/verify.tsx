@@ -61,7 +61,7 @@ export default function VerifyScreen() {
         {!verifying && (
           <Button
             title={verified ? 'Continue' : 'Try Again'}
-            onPress={() => verified ? router.push('/account-created') : router.back()}
+            onPress={() => verified ? router.push('/confirm-details') : router.back()}
             iconRight={verified ? 'arrow-right' : undefined}
           />
         )}
