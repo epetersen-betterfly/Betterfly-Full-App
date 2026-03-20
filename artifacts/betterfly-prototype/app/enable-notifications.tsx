@@ -16,11 +16,11 @@ export default function EnableNotificationsScreen() {
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const handleEnable = () => {
-    router.push('/coverage-summary');
+    router.push('/protection-info');
   };
 
   const handleSkip = () => {
-    router.push('/coverage-summary');
+    router.push('/protection-info');
   };
 
   return (

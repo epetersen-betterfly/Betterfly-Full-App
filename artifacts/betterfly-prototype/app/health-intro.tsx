@@ -31,7 +31,7 @@ export default function HealthIntroScreen() {
           >
             <Feather name="clipboard" size={32} color={Colors.green[700]} />
           </LinearGradient>
-          <Text style={styles.step}>Step 2 of 2</Text>
+          <Text style={styles.step}>Step 3 of 4</Text>
           <Text style={styles.title}>Health Survey</Text>
           <Text style={styles.subtitle}>
             Answer a few questions so we can personalize your benefits and wellness recommendations.

@@ -38,6 +38,11 @@ function RootLayoutNav() {
       <Stack.Screen name="confirm-details" />
       <Stack.Screen name="accept-terms" />
       <Stack.Screen name="enable-notifications" options={{ animation: "fade" }} />
+      <Stack.Screen name="protection-info" options={{ animation: "fade" }} />
+      <Stack.Screen name="review-insurance" />
+      <Stack.Screen name="change-request" />
+      <Stack.Screen name="insurance-addons" />
+      <Stack.Screen name="select-premium" />
       <Stack.Screen name="health-intro" options={{ animation: "fade" }} />
       <Stack.Screen name="health-questions" />
       <Stack.Screen name="hipaa-consent" />
