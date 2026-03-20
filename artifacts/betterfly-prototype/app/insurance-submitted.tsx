@@ -49,7 +49,7 @@ export default function InsuranceSubmittedScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button title="Continue to Health Data" onPress={() => router.push('/health-intro')} iconRight="arrow-right" />
+        <Button title="Continue" onPress={() => router.push('/prevention-info')} iconRight="arrow-right" />
       </View>
     </LinearGradient>
   );
