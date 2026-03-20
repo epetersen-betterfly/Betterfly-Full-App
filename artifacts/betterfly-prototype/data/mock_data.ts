@@ -10,31 +10,52 @@ export const userProfile = {
   company: 'Acme Corp',
 };
 
-export const healthQuestions = [
+export type HealthQuestion = {
+  id: string;
+  question: string;
+  options: string[];
+  multiSelect?: boolean;
+  icons?: string[];
+};
+
+export const healthQuestions: HealthQuestion[] = [
   {
     id: '1',
-    question: 'How would you rate your overall health?',
-    options: ['Excellent', 'Very Good', 'Good', 'Fair', 'Poor'],
+    question: 'Have you had a general medical checkup in the last 12 months?',
+    options: ['Yes', 'No', 'Not sure'],
   },
   {
     id: '2',
-    question: 'Do you exercise regularly (3+ times per week)?',
-    options: ['Yes', 'Sometimes', 'No'],
+    question: 'How would you describe your physical activity level?',
+    options: ['Very active', 'Moderately active', 'Not very active'],
   },
   {
     id: '3',
-    question: 'How many hours of sleep do you get on average?',
-    options: ['Less than 5', '5-6 hours', '7-8 hours', 'More than 8'],
+    question: 'How would you rate your sleep quality?',
+    options: ['Excellent', 'Very good', 'Good', 'Fair', 'Poor'],
   },
   {
     id: '4',
-    question: 'Do you smoke or use tobacco products?',
-    options: ['No, never', 'Formerly', 'Yes, occasionally', 'Yes, daily'],
+    question: 'Do you smoke?',
+    options: ['Yes', 'Occasionally', 'I used to', 'Never'],
   },
   {
     id: '5',
-    question: 'How would you describe your stress levels?',
-    options: ['Very Low', 'Low', 'Moderate', 'High', 'Very High'],
+    question: 'What types of rewards interest you?',
+    options: ['Gift cards', 'Wellness products', 'Experiences', 'Giving back', 'Surprise me'],
+    multiSelect: true,
+  },
+  {
+    id: '6',
+    question: 'What matters most to you right now?',
+    options: ['Move more', 'Feel better', 'Sleep better', 'Less stress', 'More energy'],
+    multiSelect: true,
+  },
+  {
+    id: '7',
+    question: 'What wearable device do you have?',
+    options: ['Apple Watch', 'Oura', 'Garmin', 'None'],
+    icons: ['watch', 'circle', 'activity', 'x'],
   },
 ];
 

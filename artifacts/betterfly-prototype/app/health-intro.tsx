@@ -18,7 +18,7 @@ export default function HealthIntroScreen() {
   const features = [
     { icon: 'shield' as const, title: 'Personalized benefits', desc: 'Tailored recommendations based on your health profile' },
     { icon: 'lock' as const, title: 'HIPAA protected', desc: 'Your data is encrypted and compliant with federal regulations' },
-    { icon: 'zap' as const, title: 'Quick & easy', desc: 'Just 5 simple questions, takes about 2 minutes' },
+    { icon: 'zap' as const, title: 'Quick & easy', desc: 'Just 7 simple questions, takes about 3 minutes' },
   ];
 
   return (
@@ -55,7 +55,7 @@ export default function HealthIntroScreen() {
 
       <View style={styles.footer}>
         <Button title="Start Survey" onPress={() => router.push('/health-questions')} iconRight="arrow-right" />
-        <Button title="Skip for now" onPress={() => router.push('/coverage-summary')} variant="ghost" />
+        <Button title="Skip for now" onPress={() => router.push('/wearables-sync')} variant="ghost" />
       </View>
     </View>
   );
