@@ -24,9 +24,9 @@ export default function EnrollmentQuestionsScreen() {
 
   const handleNext = () => {
     if (isEligible) {
-      router.push('/enrollment-confirm');
+      router.push('/insurance-submitted');
     } else {
-      router.push('/marketplace');
+      router.push('/non-eligible');
     }
   };
 

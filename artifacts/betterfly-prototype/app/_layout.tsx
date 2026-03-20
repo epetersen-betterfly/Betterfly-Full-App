@@ -43,6 +43,9 @@ function RootLayoutNav() {
       <Stack.Screen name="change-request" />
       <Stack.Screen name="insurance-addons" />
       <Stack.Screen name="select-premium" />
+      <Stack.Screen name="add-dependents" options={{ animation: "fade" }} />
+      <Stack.Screen name="non-eligible" options={{ animation: "fade" }} />
+      <Stack.Screen name="insurance-submitted" options={{ animation: "fade" }} />
       <Stack.Screen name="health-intro" options={{ animation: "fade" }} />
       <Stack.Screen name="health-questions" />
       <Stack.Screen name="hipaa-consent" />
