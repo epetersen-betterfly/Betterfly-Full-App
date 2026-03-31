@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
-import { Header } from '@/components/ds/Header';
 import { Input } from '@/components/ds/Input';
 import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
@@ -13,6 +13,9 @@ import { space } from '@/constants/spacing';
 export default function SignupScreen() {
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
+  const insets = useSafeAreaInsets();
+  const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 67 : insets.top;
 
   const handleContinue = () => {
     if (!email.includes('@')) {
@@ -25,8 +28,7 @@ export default function SignupScreen() {
 
   return (
     <View style={styles.container}>
-      <Header title="Sign Up" />
-      <View style={styles.progressArea}><ProgressBar progress={0.17} /></View>
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.17} /></View>
       <View style={styles.body}>
         <View style={styles.top}>
           <Text style={styles.title}>Enter your company email</Text>
@@ -54,8 +56,8 @@ export default function SignupScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
-  progressArea: { paddingHorizontal: space['4xl'], paddingTop: space.md },
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  progressArea: { paddingHorizontal: space['4xl'] },
   body: { flex: 1, justifyContent: 'space-between', paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
   top: { gap: space['2xl'], paddingTop: space['5xl'] },
   bottom: {},
