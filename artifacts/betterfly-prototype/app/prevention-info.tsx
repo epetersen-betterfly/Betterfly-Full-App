@@ -92,10 +92,11 @@ const styles = StyleSheet.create({
     color: Colors.neutral[200],
   },
   buddyImage: {
-    width: 450,
-    height: 540,
+    width: 550,
+    height: 660,
     alignSelf: 'flex-end',
-    marginRight: -30,
+    marginRight: -80,
+    marginBottom: -120,
   },
   glowEllipse: {
     position: 'absolute',
