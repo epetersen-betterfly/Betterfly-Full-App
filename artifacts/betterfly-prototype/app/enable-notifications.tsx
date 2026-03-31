@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
-import { Image, Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
@@ -32,13 +32,7 @@ export default function EnableNotificationsScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      <View style={[styles.heroArea, { paddingTop: topPad + space['4xl'] }]}>
-        <Image
-          source={require('@/assets/images/buddy-value-prop.png')}
-          resizeMode="contain"
-          style={styles.heroImage}
-        />
-      </View>
+      <View style={[styles.heroArea, { paddingTop: topPad + space['4xl'] }]} />
 
       <View style={[styles.contentArea, { paddingBottom: bottomPad + space.lg }]}>
         <View style={styles.textBlock}>
@@ -78,11 +72,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  heroImage: {
-    width: '80%',
-    height: '100%',
-    maxHeight: 400,
   },
   contentArea: {
     paddingHorizontal: space['4xl'],
