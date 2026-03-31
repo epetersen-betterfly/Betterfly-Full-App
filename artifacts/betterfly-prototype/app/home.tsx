@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, LinearGradient as SvgLinearGradient, Stop } from 'react-native-svg';
 
@@ -188,9 +188,9 @@ function BottomNavBar({ selectedIndex, onSelect }: { selectedIndex: number; onSe
 
   const items = [
     { icon: 'home' as const, label: 'Home' },
-    { icon: 'user' as const, label: 'You' },
+    { icon: 'shield' as const, label: 'Benefits' },
     { icon: 'users' as const, label: 'Community' },
-    { icon: 'shopping-bag' as const, label: 'Marketplace' },
+    { icon: 'shopping-cart' as const, label: 'Shop' },
   ];
 
   return (
@@ -208,11 +208,11 @@ function BottomNavBar({ selectedIndex, onSelect }: { selectedIndex: number; onSe
             </Text>
           </Pressable>
         ))}
-        <View style={navStyles.buddyBtn}>
-          <LinearGradient colors={[Colors.lime[400], Colors.green[500]]} style={navStyles.buddyGradient}>
-            <Text style={navStyles.buddyEmoji}>🤖</Text>
-          </LinearGradient>
-        </View>
+        <Pressable style={navStyles.buddyBtn}>
+          <View style={navStyles.buddyGradient}>
+            <Image source={require('@/assets/images/buddy-mascot.png')} resizeMode="contain" style={navStyles.buddyImage} />
+          </View>
+        </Pressable>
       </View>
     </View>
   );
@@ -719,9 +719,12 @@ const navStyles = StyleSheet.create({
     borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: Colors.green[950],
+    overflow: 'hidden',
   },
-  buddyEmoji: {
-    fontSize: 22,
+  buddyImage: {
+    width: 32,
+    height: 32,
   },
   restartBtn: {
     flexDirection: 'row',
