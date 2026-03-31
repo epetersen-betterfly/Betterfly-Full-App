@@ -5,6 +5,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/ds/Button';
 import { Header } from '@/components/ds/Header';
+import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -24,6 +25,7 @@ export default function VerifyScreen() {
   return (
     <View style={styles.container}>
       <Header title="Verify Identity" />
+      <View style={styles.progressArea}><ProgressBar progress={0.4} /></View>
       <View style={styles.body}>
         <View style={styles.center}>
           {verifying ? (
@@ -72,6 +74,7 @@ export default function VerifyScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
+  progressArea: { paddingHorizontal: space['4xl'], paddingTop: space.md },
   body: { flex: 1, justifyContent: 'space-between', paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: space['2xl'] },
   iconCircle: {

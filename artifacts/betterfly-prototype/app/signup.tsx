@@ -5,6 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/ds/Button';
 import { Header } from '@/components/ds/Header';
 import { Input } from '@/components/ds/Input';
+import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space } from '@/constants/spacing';
@@ -25,6 +26,7 @@ export default function SignupScreen() {
   return (
     <View style={styles.container}>
       <Header title="Sign Up" />
+      <View style={styles.progressArea}><ProgressBar progress={0.2} /></View>
       <View style={styles.body}>
         <View style={styles.top}>
           <Text style={styles.step}>Step 1 of 4</Text>
@@ -55,6 +57,7 @@ export default function SignupScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
+  progressArea: { paddingHorizontal: space['4xl'], paddingTop: space.md },
   body: { flex: 1, justifyContent: 'space-between', paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
   top: { gap: space['2xl'], paddingTop: space['5xl'] },
   bottom: {},

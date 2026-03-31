@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
 import { Header } from '@/components/ds/Header';
+import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -22,6 +23,7 @@ export default function AcceptTermsScreen() {
   return (
     <View style={styles.container}>
       <Header title="Terms & Privacy" />
+      <View style={styles.progressArea}><ProgressBar progress={1.0} /></View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.top}>
           <Text style={styles.title}>Accept Terms</Text>
@@ -73,6 +75,7 @@ export default function AcceptTermsScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
+  progressArea: { paddingHorizontal: space['4xl'], paddingTop: space.md },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: 120 },
   top: { gap: space['2xl'], marginBottom: space['5xl'] },
