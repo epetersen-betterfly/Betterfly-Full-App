@@ -28,7 +28,7 @@ export default function DataAuthorizationScreen() {
   return (
     <View style={[styles.container, { paddingTop: topPad + space.md }]}>
       <View style={styles.progressWrapper}>
-        <ProgressBar progress={0.84} height={4} />
+        <ProgressBar progress={0.78} height={4} />
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.iconRow}>

@@ -27,7 +27,7 @@ export default function DailyHabitsInfoScreen() {
   return (
     <View style={[styles.container, { paddingTop: topPad + space.md }]}>
       <View style={styles.progressWrapper}>
-        <ProgressBar progress={0.72} height={4} />
+        <ProgressBar progress={0.70} height={4} />
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.top}>

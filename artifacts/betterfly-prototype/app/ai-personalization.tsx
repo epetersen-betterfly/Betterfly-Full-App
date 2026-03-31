@@ -43,7 +43,7 @@ export default function AIPersonalizationScreen() {
   return (
     <View style={[styles.container, { paddingTop: topPad + space.md }]}>
       <View style={styles.progressWrapper}>
-        <ProgressBar progress={0.88} height={4} />
+        <ProgressBar progress={0.82} height={4} />
       </View>
       <View style={styles.body}>
         <View style={styles.center}>

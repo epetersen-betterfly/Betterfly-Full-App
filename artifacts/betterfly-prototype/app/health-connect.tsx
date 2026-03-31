@@ -25,7 +25,7 @@ export default function HealthConnectScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '100%' }]} />
+          <View style={[styles.progressFill, { width: '28%' }]} />
         </View>
       </View>
 

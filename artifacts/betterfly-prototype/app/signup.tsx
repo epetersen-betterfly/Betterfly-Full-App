@@ -28,7 +28,7 @@ export default function SignupScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.14} /></View>
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.04} /></View>
       <View style={styles.body}>
         <View style={styles.top}>
           <Text style={styles.title}>Enter your company email</Text>

@@ -31,7 +31,7 @@ export default function SelectPremiumScreen() {
   return (
     <View style={[styles.container, { paddingTop: topPad + space.md }]}>
       <View style={styles.progressWrapper}>
-        <ProgressBar progress={0.27} height={4} />
+        <ProgressBar progress={0.44} height={4} />
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.top}>

@@ -5,6 +5,7 @@ import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
+import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -18,7 +19,10 @@ export default function BuddyCoachScreen() {
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   return (
-    <View style={[styles.container, { paddingTop: topPad + space['5xl'] }]}>
+    <View style={[styles.container, { paddingTop: topPad + space.md }]}>
+      <View style={styles.progressWrapper}>
+        <ProgressBar progress={0.74} height={4} />
+      </View>
       <View style={styles.body}>
         <View style={styles.center}>
           <View style={styles.mascotContainer}>
@@ -55,8 +59,9 @@ export default function BuddyCoachScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string, paddingHorizontal: space['4xl'] },
-  body: { flex: 1 },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
+  progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space['3xl'] },
+  body: { flex: 1, paddingHorizontal: space['4xl'] },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: space['2xl'] },
   mascotContainer: {
     width: 120,
@@ -73,5 +78,5 @@ const styles = StyleSheet.create({
   featureList: { gap: space['2xl'], marginTop: space['2xl'], alignSelf: 'stretch' },
   featureRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   featureText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 22, color: Colors.textSecondary as string },
-  footer: {},
+  footer: { paddingHorizontal: space['4xl'] },
 });

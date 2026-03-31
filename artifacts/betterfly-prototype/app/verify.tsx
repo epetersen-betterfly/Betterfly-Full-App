@@ -27,7 +27,7 @@ export default function VerifyScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.29} /></View>
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.08} /></View>
       <View style={styles.body}>
         <View style={styles.center}>
           {verifying ? (

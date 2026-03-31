@@ -22,7 +22,7 @@ export default function EnrollmentBeneficiariesScreen() {
     <View style={styles.container}>
       <Header title="Enrollment" />
       <View style={styles.progressArea}>
-        <ProgressBar progress={0.6} variant="accent" />
+        <ProgressBar progress={0.54} height={4} />
         <Text style={styles.stepText}>Step 3 of 5 · Beneficiaries</Text>
       </View>
       <View style={styles.body}>

@@ -22,7 +22,9 @@ export default function HealthQuestionsScreen() {
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const question = healthQuestions[currentIndex];
-  const progress = (currentIndex + 1) / healthQuestions.length;
+  const baseProgress = 0.90;
+  const questionProgress = ((currentIndex + 1) / healthQuestions.length) * 0.06;
+  const progress = baseProgress + questionProgress;
   const isMulti = question.multiSelect === true;
 
   const selectedSingle = singleAnswers[question.id];
@@ -51,11 +53,12 @@ export default function HealthQuestionsScreen() {
     }
   };
 
+  const topPad = isWeb ? 67 : insets.top;
+
   return (
-    <View style={styles.container}>
-      <Header title="Health Survey" />
+    <View style={[styles.container, { paddingTop: topPad + space.md }]}>
       <View style={styles.progressArea}>
-        <ProgressBar progress={progress} />
+        <ProgressBar progress={progress} height={4} />
         <Text style={styles.counter}>
           Question {currentIndex + 1} of {healthQuestions.length}
         </Text>

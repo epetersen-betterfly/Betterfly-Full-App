@@ -62,7 +62,7 @@ export default function InsuranceAddonsScreen() {
   return (
     <View style={[styles.container, { paddingTop: topPad + space.md }]}>
       <View style={styles.progressWrapper}>
-        <ProgressBar progress={0.20} height={4} />
+        <ProgressBar progress={0.40} height={4} />
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.top}>
