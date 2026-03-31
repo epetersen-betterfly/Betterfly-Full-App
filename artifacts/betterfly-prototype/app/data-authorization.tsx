@@ -5,7 +5,7 @@ import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
-import { Header } from '@/components/ds/Header';
+import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -23,9 +23,13 @@ export default function DataAuthorizationScreen() {
     router.push('/health-intro');
   };
 
+  const topPad = isWeb ? 67 : insets.top;
+
   return (
-    <View style={styles.container}>
-      <Header title="Data Collection" />
+    <View style={[styles.container, { paddingTop: topPad + space.md }]}>
+      <View style={styles.progressWrapper}>
+        <ProgressBar progress={0.84} height={4} />
+      </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.iconRow}>
           <View style={styles.iconBg}>
@@ -71,6 +75,7 @@ export default function DataAuthorizationScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
+  progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space.lg },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: 160 },
   iconRow: { alignItems: 'center', marginBottom: space['3xl'] },

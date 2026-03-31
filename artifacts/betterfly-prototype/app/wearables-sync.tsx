@@ -5,6 +5,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
+import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -31,7 +32,10 @@ export default function WearablesSyncScreen() {
   };
 
   return (
-    <View style={[styles.container, { paddingTop: topPad + space['4xl'] }]}>
+    <View style={[styles.container, { paddingTop: topPad + space.md }]}>
+      <View style={styles.progressWrapper}>
+        <ProgressBar progress={0.98} height={4} />
+      </View>
       <View style={styles.body}>
         <View style={styles.top}>
           <View style={styles.iconCircle}>
@@ -82,8 +86,9 @@ export default function WearablesSyncScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string, paddingHorizontal: space['4xl'] },
-  body: { flex: 1, gap: space['4xl'] },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
+  progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space.lg },
+  body: { flex: 1, gap: space['4xl'], paddingHorizontal: space['4xl'] },
   top: { alignItems: 'center', gap: space['2xl'] },
   iconCircle: {
     width: 80,
@@ -122,5 +127,5 @@ const styles = StyleSheet.create({
   deviceName: { flex: 1, fontFamily: fontFamily.medium, fontSize: fontSize.base, color: Colors.textDefault as string },
   deviceNameConnected: { color: Colors.green[800] },
   connectText: { fontFamily: fontFamily.medium, fontSize: fontSize.sm, color: Colors.teal[800] },
-  footer: {},
+  footer: { paddingHorizontal: space['4xl'] },
 });

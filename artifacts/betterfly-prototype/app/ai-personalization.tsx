@@ -5,6 +5,7 @@ import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-nativ
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
+import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space } from '@/constants/spacing';
@@ -40,7 +41,10 @@ export default function AIPersonalizationScreen() {
   }, []);
 
   return (
-    <View style={[styles.container, { paddingTop: topPad + space['7xl'] }]}>
+    <View style={[styles.container, { paddingTop: topPad + space.md }]}>
+      <View style={styles.progressWrapper}>
+        <ProgressBar progress={0.88} height={4} />
+      </View>
       <View style={styles.body}>
         <View style={styles.center}>
           <View style={styles.iconCircle}>
@@ -85,8 +89,9 @@ export default function AIPersonalizationScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string, paddingHorizontal: space['4xl'] },
-  body: { flex: 1 },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
+  progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space['3xl'] },
+  body: { flex: 1, paddingHorizontal: space['4xl'] },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: space['2xl'] },
   iconCircle: {
     width: 96,
@@ -104,5 +109,5 @@ const styles = StyleSheet.create({
   pendingDot: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: Colors.neutral[300] },
   stepText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.neutral[400] },
   stepTextActive: { color: Colors.textDefault as string, fontFamily: fontFamily.medium },
-  footer: {},
+  footer: { paddingHorizontal: space['4xl'] },
 });

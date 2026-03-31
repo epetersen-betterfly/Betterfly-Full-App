@@ -6,6 +6,7 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
+import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -23,7 +24,10 @@ export default function ProtectionInfoScreen() {
   ];
 
   return (
-    <View style={[styles.container, { paddingTop: topPad + space['5xl'] }]}>
+    <View style={[styles.container, { paddingTop: topPad + space.md }]}>
+      <View style={styles.progressWrapper}>
+        <ProgressBar progress={0.05} height={4} />
+      </View>
       <View style={styles.body}>
         <View style={styles.top}>
           <LinearGradient
@@ -61,8 +65,9 @@ export default function ProtectionInfoScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string, paddingHorizontal: space['4xl'] },
-  body: { flex: 1, gap: space['5xl'] },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
+  progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space['3xl'] },
+  body: { flex: 1, gap: space['5xl'], paddingHorizontal: space['4xl'] },
   top: { alignItems: 'center', gap: space['2xl'] },
   iconBg: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', marginBottom: space.md },
   title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },

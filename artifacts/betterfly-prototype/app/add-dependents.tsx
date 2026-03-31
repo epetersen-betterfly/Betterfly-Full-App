@@ -5,7 +5,7 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
-import { Header } from '@/components/ds/Header';
+import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -15,9 +15,13 @@ export default function AddDependentsScreen() {
   const isWeb = Platform.OS === 'web';
   const bottomPad = isWeb ? 34 : insets.bottom;
 
+  const topPad = isWeb ? 67 : insets.top;
+
   return (
-    <View style={styles.container}>
-      <Header title="Dependents" />
+    <View style={[styles.container, { paddingTop: topPad + space.md }]}>
+      <View style={styles.progressWrapper}>
+        <ProgressBar progress={0.35} height={4} />
+      </View>
       <View style={styles.body}>
         <View style={styles.center}>
           <View style={styles.iconCircle}>
@@ -40,6 +44,7 @@ export default function AddDependentsScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
+  progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space.lg },
   body: { flex: 1, paddingHorizontal: space['4xl'] },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: space['2xl'] },
   iconCircle: {
