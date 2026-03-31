@@ -93,7 +93,7 @@ export default function ConfirmDetailsScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Button
           title="Confirm & Continue"
-          onPress={() => router.push('/accept-terms')}
+          onPress={() => router.push('/confirm-dob')}
           iconRight="arrow-right"
         />
       </View>
