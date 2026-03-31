@@ -73,7 +73,6 @@ export default function ReviewInsuranceScreen() {
   const financialCards: CoverageCard[] = [
     { title: 'Life Insurance', value: '$75k Payout', highlight: true },
     { title: 'Critical Illness', value: 'As low as $8/month' },
-    { title: 'AD&D', value: '$75k Payout' },
   ];
 
   return (
