@@ -133,6 +133,19 @@ export default function ConfirmDobScreen() {
         </View>
       </View>
 
+      <View style={styles.speechRow}>
+        <View style={styles.buddyCircle}>
+          <Image
+            source={require('@/assets/images/buddy-nav.png')}
+            resizeMode="cover"
+            style={styles.buddyImg}
+          />
+        </View>
+        <View style={styles.speechBubble}>
+          <Text style={styles.speechText}>Let's activate your insurance!</Text>
+        </View>
+      </View>
+
       <View style={styles.body}>
         <Text style={styles.title}>Confirm your{'\n'}date of birth</Text>
         <Text style={styles.subtitle}>
@@ -171,12 +184,6 @@ export default function ConfirmDobScreen() {
             </View>
           </View>
         </View>
-
-        <View style={styles.selectedDateContainer}>
-          <Text style={styles.selectedDateText}>
-            {MONTHS[monthIndex]} {DAYS[dayIndex]}, {YEARS[yearIndex]}
-          </Text>
-        </View>
       </View>
 
       <Image
@@ -213,7 +220,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: {
     paddingHorizontal: space['4xl'],
-    marginBottom: space.xl,
+    marginBottom: space['2xl'],
   },
   progressBar: {
     height: 4,
@@ -225,6 +232,35 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.lime[400],
     borderRadius: 2,
   },
+  speechRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: space['4xl'],
+    gap: space.lg,
+    marginBottom: space['3xl'],
+  },
+  buddyCircle: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    overflow: 'hidden',
+    backgroundColor: Colors.green[900],
+  },
+  buddyImg: {
+    width: 36,
+    height: 36,
+  },
+  speechBubble: {
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderRadius: 20,
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space.lg,
+  },
+  speechText: {
+    fontFamily: fontFamily.medium,
+    fontSize: 14,
+    color: Colors.neutral[200],
+  },
   body: {
     flex: 1,
     paddingHorizontal: space['4xl'],
@@ -234,15 +270,13 @@ const styles = StyleSheet.create({
     fontSize: 56,
     lineHeight: 62,
     color: '#FFFFFF',
-    textAlign: 'center',
-    marginBottom: space.lg,
+    marginBottom: space['2xl'],
   },
   subtitle: {
     fontFamily: fontFamily.regular,
     fontSize: 16,
     lineHeight: 24,
     color: Colors.neutral[400],
-    textAlign: 'center',
     marginBottom: space['5xl'],
   },
   pickerWrapper: {
@@ -266,15 +300,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: PICKER_HEIGHT,
     gap: space.lg,
-  },
-  selectedDateContainer: {
-    marginTop: space['3xl'],
-    alignItems: 'center',
-  },
-  selectedDateText: {
-    fontFamily: fontFamily.medium,
-    fontSize: 16,
-    color: Colors.lime[400],
   },
   glowEllipse: {
     position: 'absolute',
