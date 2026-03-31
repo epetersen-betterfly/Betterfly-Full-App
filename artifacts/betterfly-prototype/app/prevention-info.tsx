@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     paddingHorizontal: space['3xl'],
     paddingVertical: space['2xl'],
-    marginBottom: -100,
+    marginBottom: -160,
     alignSelf: 'flex-start',
     zIndex: 2,
   },
