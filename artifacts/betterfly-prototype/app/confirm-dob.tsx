@@ -104,7 +104,7 @@ export default function ConfirmDobScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '67%' }]} />
+          <View style={[styles.progressFill, { width: '71%' }]} />
         </View>
       </View>
 

@@ -65,7 +65,7 @@ export default function ConfirmDetailsScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.5} /></View>
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.43} /></View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.top}>
           <Text style={styles.title}>Confirm your personal details</Text>
@@ -94,7 +94,7 @@ export default function ConfirmDetailsScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Button
           title="Confirm & Continue"
-          onPress={() => router.push('/confirm-dob')}
+          onPress={() => router.push('/buddy-intro')}
          
         />
       </View>

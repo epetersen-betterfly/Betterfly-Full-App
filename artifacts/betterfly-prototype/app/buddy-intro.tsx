@@ -1,0 +1,47 @@
+import { router } from 'expo-router';
+import React from 'react';
+import { Image, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import Colors from '@/constants/colors';
+import { space } from '@/constants/spacing';
+
+export default function BuddyIntroScreen() {
+  const insets = useSafeAreaInsets();
+  const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 67 : insets.top;
+
+  return (
+    <Pressable style={styles.container} onPress={() => router.push('/confirm-dob')}>
+      <Image
+        source={require('@/assets/images/buddy-value-prop.png')}
+        style={StyleSheet.absoluteFill}
+        resizeMode="cover"
+      />
+
+      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
+        <View style={styles.progressBar}>
+          <View style={[styles.progressFill, { width: '57%' }]} />
+        </View>
+      </View>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#042914' },
+  topBar: {
+    paddingHorizontal: space['4xl'],
+  },
+  progressBar: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: Colors.lime[400],
+  },
+});
