@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: Colors.neutral[400],
     textAlign: 'center',
-    marginBottom: space['2xl'],
+    marginBottom: space['5xl'],
   },
   pickerWrapper: {
     position: 'relative',
