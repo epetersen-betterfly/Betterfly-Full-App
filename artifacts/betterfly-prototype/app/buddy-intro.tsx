@@ -38,6 +38,8 @@ export default function BuddyIntroScreen() {
 
       <Text style={styles.title}>Let's Activate your Insurance</Text>
 
+      <View style={{ height: space['3xl'] }} />
+
       <View style={[styles.bottomArea, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/confirm-dob')}>
           <Text style={styles.buttonText}>Let's go!</Text>
