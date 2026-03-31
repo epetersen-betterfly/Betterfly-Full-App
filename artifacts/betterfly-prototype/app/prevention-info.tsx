@@ -82,8 +82,9 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     paddingHorizontal: space['3xl'],
     paddingVertical: space['2xl'],
-    marginBottom: space.xs,
+    marginBottom: -40,
     alignSelf: 'flex-start',
+    zIndex: 2,
   },
   speechText: {
     fontFamily: fontFamily.medium,
