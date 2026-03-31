@@ -247,7 +247,6 @@ const styles = StyleSheet.create({
     color: Colors.neutral[200],
   },
   body: {
-    flex: 1,
     paddingHorizontal: space['4xl'],
   },
   title: {
