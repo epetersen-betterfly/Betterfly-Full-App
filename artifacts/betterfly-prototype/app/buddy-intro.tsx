@@ -1,7 +1,6 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -14,10 +13,10 @@ export default function BuddyIntroScreen() {
 
   return (
     <Pressable style={styles.container} onPress={() => router.push('/confirm-dob')}>
-      <LinearGradient
-        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
-        locations={[0, 0.3, 0.7, 1]}
+      <Image
+        source={require('@/assets/images/buddy-hero.png')}
         style={StyleSheet.absoluteFill}
+        resizeMode="cover"
       />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
