@@ -48,19 +48,6 @@ export default function ProtectionInfoScreen() {
           </Text>
         </View>
 
-        <View style={styles.features}>
-          {features.map((f, i) => (
-            <View key={i} style={styles.featureRow}>
-              <View style={styles.featureIcon}>
-                <Feather name={f.icon} size={20} color={Colors.green[600]} />
-              </View>
-              <View style={styles.featureText}>
-                <Text style={styles.featureTitle}>{f.title}</Text>
-                <Text style={styles.featureDesc}>{f.desc}</Text>
-              </View>
-            </View>
-          ))}
-        </View>
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
