@@ -200,12 +200,14 @@ function BottomNavBar({ selectedIndex, onSelect }: { selectedIndex: number; onSe
           const isActive = selectedIndex === i;
           return (
             <Pressable key={item.label} style={[navStyles.item, isActive && navStyles.itemActive]} onPress={() => onSelect(i)}>
+              {isActive && <View style={navStyles.glassOverlay} />}
               <Feather
                 name={item.icon}
                 size={iconSize.md}
                 color={isActive ? (Colors.textInverse as string) : Colors.neutral[500]}
+                style={{ zIndex: 1 }}
               />
-              <Text style={[navStyles.label, isActive && navStyles.labelActive]}>
+              <Text style={[navStyles.label, isActive && navStyles.labelActive, { zIndex: 1 }]}>
                 {item.label}
               </Text>
             </Pressable>
@@ -709,7 +711,26 @@ const navStyles = StyleSheet.create({
     borderRadius: radius.xl,
   },
   itemActive: {
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    overflow: 'hidden',
+  },
+  glassOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    borderRadius: radius.xl,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.18)',
+    ...Platform.select({
+      web: {
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        background: 'linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 100%)',
+      },
+    }),
   },
   label: {
     ...textStyles.labelNavItem,
