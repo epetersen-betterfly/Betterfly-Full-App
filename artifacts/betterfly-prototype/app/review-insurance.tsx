@@ -28,13 +28,15 @@ function CoverageCardItem({ title, value, highlight }: CoverageCard) {
 
 const cardStyles = StyleSheet.create({
   card: {
-    width: 155,
-    height: 130,
+    width: '100%',
+    height: 80,
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.12)',
     backgroundColor: 'rgba(255,255,255,0.06)',
     padding: space['2xl'],
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
   },
   cardHighlight: {
@@ -108,12 +110,12 @@ export default function ReviewInsuranceScreen() {
         </Text>
 
         <View style={styles.sectionBlock}>
-          <Text style={styles.sectionTitle}>Financial + Lifestyle</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cardsRow}>
+          <Text style={styles.sectionTitle}>Insurance</Text>
+          <View style={styles.cardsStack}>
             {financialCards.map((c, i) => (
               <CoverageCardItem key={i} {...c} />
             ))}
-          </ScrollView>
+          </View>
         </View>
       </ScrollView>
 
@@ -202,6 +204,10 @@ const styles = StyleSheet.create({
     marginBottom: space['2xl'],
   },
   cardsRow: {
+    paddingHorizontal: space['4xl'],
+    gap: space.lg,
+  },
+  cardsStack: {
     paddingHorizontal: space['4xl'],
     gap: space.lg,
   },
