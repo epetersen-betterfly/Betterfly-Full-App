@@ -127,7 +127,7 @@ export default function ConfirmDobScreen() {
           />
         </View>
         <View style={styles.speechBubble}>
-          <Text style={styles.speechText}>Let's Activate your Insurance</Text>
+          <Text style={styles.speechText}>Let's activate your insurance</Text>
         </View>
       </View>
 
