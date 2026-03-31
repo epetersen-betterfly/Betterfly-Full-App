@@ -247,6 +247,7 @@ const styles = StyleSheet.create({
     fontSize: 40,
     lineHeight: 46,
     color: '#FFFFFF',
+    textAlign: 'center',
     marginBottom: space['2xl'],
   },
   subtitle: {
@@ -254,6 +255,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     color: Colors.neutral[400],
+    textAlign: 'center',
     marginBottom: space['5xl'],
   },
   pickerSection: {
@@ -284,8 +286,9 @@ const styles = StyleSheet.create({
   glowEllipse: {
     position: 'absolute',
     bottom: 0,
-    left: -40,
-    right: -40,
+    left: 0,
+    right: 0,
+    width: '100%',
     height: 300,
     opacity: 0.6,
   },
