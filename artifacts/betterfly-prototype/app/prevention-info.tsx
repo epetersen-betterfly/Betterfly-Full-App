@@ -24,7 +24,7 @@ export default function PreventionInfoScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '66%' }]} />
+          <View style={[styles.progressFill, { width: '77%' }]} />
         </View>
       </View>
 
@@ -49,7 +49,7 @@ export default function PreventionInfoScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/daily-habits-info')}>
+        <Pressable style={styles.button} onPress={() => router.push('/data-authorization')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>

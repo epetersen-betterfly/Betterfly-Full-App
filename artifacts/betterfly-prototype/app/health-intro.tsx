@@ -25,7 +25,7 @@ export default function HealthIntroScreen() {
   return (
     <View style={[styles.container, { paddingTop: topPad + space.md }]}>
       <View style={styles.progressWrapper}>
-        <ProgressBar progress={0.86} height={4} />
+        <ProgressBar progress={0.90} height={4} />
       </View>
       <View style={styles.body}>
         <View style={styles.top}>

@@ -18,7 +18,7 @@ export default function EnrollmentCoverageScreen() {
     <View style={styles.container}>
       <Header title="Enrollment" />
       <View style={styles.progressArea}>
-        <ProgressBar progress={0.58} height={4} />
+        <ProgressBar progress={0.68} height={4} />
         <Text style={styles.stepText}>Step 1 of 5 · Coverage Selection</Text>
       </View>
       <View style={styles.body}>

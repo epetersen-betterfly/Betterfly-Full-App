@@ -53,8 +53,8 @@ export default function HealthQuestionsScreen() {
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const question = healthQuestions[currentIndex];
-  const baseProgress = 0.90;
-  const questionProgress = ((currentIndex + 1) / healthQuestions.length) * 0.06;
+  const baseProgress = 0.91;
+  const questionProgress = ((currentIndex + 1) / healthQuestions.length) * 0.05;
   const progress = baseProgress + questionProgress;
   const isMulti = question.multiSelect === true;
 

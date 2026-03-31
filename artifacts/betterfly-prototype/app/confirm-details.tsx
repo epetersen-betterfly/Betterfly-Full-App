@@ -65,7 +65,7 @@ export default function ConfirmDetailsScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.12} /></View>
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.14} /></View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.top}>
           <Text style={styles.title}>Confirm your personal details</Text>

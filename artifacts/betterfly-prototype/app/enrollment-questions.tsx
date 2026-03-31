@@ -34,7 +34,7 @@ export default function EnrollmentQuestionsScreen() {
     <View style={styles.container}>
       <Header title="Enrollment" />
       <View style={styles.progressArea}>
-        <ProgressBar progress={0.56} height={4} />
+        <ProgressBar progress={0.64} height={4} />
         <Text style={styles.stepText}>Step 4 of 5 · Underwriting Questions</Text>
       </View>
       <View style={styles.body}>

@@ -20,7 +20,7 @@ export default function AddDependentsScreen() {
   return (
     <View style={[styles.container, { paddingTop: topPad + space.md }]}>
       <View style={styles.progressWrapper}>
-        <ProgressBar progress={0.48} height={4} />
+        <ProgressBar progress={0.55} height={4} />
       </View>
       <View style={styles.body}>
         <View style={styles.center}>
