@@ -1,14 +1,11 @@
-import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/ds/Button';
-import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
-import { fontFamily, fontSize } from '@/constants/typography';
+import { fontFamily } from '@/constants/typography';
 import { space } from '@/constants/spacing';
 
 export default function PreventionInfoScreen() {
@@ -17,66 +14,122 @@ export default function PreventionInfoScreen() {
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
-  const features = [
-    { icon: 'heart' as const, title: 'Preventive Health', desc: 'Regular screenings and check-ups to catch issues early' },
-    { icon: 'trending-up' as const, title: 'Wellness Rewards', desc: 'Earn BetterFlies by completing healthy activities' },
-    { icon: 'shield' as const, title: 'Coverage Growth', desc: 'Your healthy habits can increase your insurance coverage' },
-  ];
-
   return (
-    <View style={[styles.container, { paddingTop: topPad + space.md }]}>
-      <View style={styles.progressWrapper}>
-        <ProgressBar progress={0.66} height={4} />
+    <View style={styles.container}>
+      <LinearGradient
+        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
+        locations={[0, 0.3, 0.7, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
+        <View style={styles.progressBar}>
+          <View style={[styles.progressFill, { width: '66%' }]} />
+        </View>
       </View>
+
       <View style={styles.body}>
-        <View style={styles.top}>
-          <LinearGradient
-            colors={[Colors.teal[100], Colors.green[100]]}
-            style={styles.iconBg}
-          >
-            <Feather name="heart" size={32} color={Colors.green[700]} />
-          </LinearGradient>
-          <Text style={styles.title}>Prevention is Key</Text>
-          <Text style={styles.subtitle}>
-            Betterfly rewards you for taking care of your health. The healthier you are, the more your benefits grow.
+        <View style={styles.speechBubble}>
+          <Text style={styles.speechText}>
+            Ok, your insurance is all set up!{'\n'}We just have a few questions before{'\n'}we can send you on your way!
           </Text>
         </View>
 
-        <View style={styles.features}>
-          {features.map((f, i) => (
-            <View key={i} style={styles.featureRow}>
-              <View style={styles.featureIcon}>
-                <Feather name={f.icon} size={20} color={Colors.green[600]} />
-              </View>
-              <View style={styles.featureText}>
-                <Text style={styles.featureTitle}>{f.title}</Text>
-                <Text style={styles.featureDesc}>{f.desc}</Text>
-              </View>
-            </View>
-          ))}
+        <View style={styles.buddyContainer}>
+          <View style={styles.buddyGlow} />
+          <Image
+            source={require('@/assets/images/buddy-hero.png')}
+            resizeMode="contain"
+            style={styles.buddyImage}
+          />
         </View>
       </View>
 
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+      />
+
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button title="Continue" onPress={() => router.push('/daily-habits-info')} />
+        <Pressable style={styles.button} onPress={() => router.push('/daily-habits-info')}>
+          <Text style={styles.buttonText}>Next</Text>
+        </Pressable>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
-  progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space['3xl'] },
-  body: { flex: 1, gap: space['5xl'], paddingHorizontal: space['4xl'] },
-  top: { alignItems: 'center', gap: space['2xl'] },
-  iconBg: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', marginBottom: space.md },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
-  subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', maxWidth: 320 },
-  features: { gap: space['3xl'] },
-  featureRow: { flexDirection: 'row', gap: space['2xl'] },
-  featureIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: Colors.green[50] as string, alignItems: 'center', justifyContent: 'center' },
-  featureText: { flex: 1, gap: space.xs },
-  featureTitle: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.textDefault as string },
-  featureDesc: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 20, color: Colors.textSecondary as string },
-  footer: { paddingHorizontal: space['4xl'] },
+  container: { flex: 1, backgroundColor: '#042914' },
+  topBar: { paddingHorizontal: space['4xl'] },
+  progressBar: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: Colors.lime[400],
+  },
+  body: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: space['4xl'],
+  },
+  speechBubble: {
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderRadius: 20,
+    paddingHorizontal: space['3xl'],
+    paddingVertical: space['2xl'],
+    marginBottom: space['4xl'],
+    alignSelf: 'flex-start',
+  },
+  speechText: {
+    fontFamily: fontFamily.medium,
+    fontSize: 16,
+    lineHeight: 24,
+    color: Colors.neutral[200],
+  },
+  buddyContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-end',
+    marginRight: -20,
+  },
+  buddyGlow: {
+    position: 'absolute',
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    backgroundColor: 'rgba(16,80,40,0.6)',
+  },
+  buddyImage: {
+    width: 260,
+    height: 300,
+  },
+  glowEllipse: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: 300,
+    opacity: 0.6,
+  },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
+  button: {
+    backgroundColor: Colors.green[950],
+    borderRadius: 28,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 16,
+    color: '#FFFFFF',
+  },
 });
