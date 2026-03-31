@@ -244,8 +244,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 40,
-    lineHeight: 46,
+    fontSize: 56,
+    lineHeight: 62,
     color: '#FFFFFF',
     textAlign: 'center',
     marginBottom: space['2xl'],
