@@ -158,6 +158,12 @@ export default function ConfirmDobScreen() {
         </View>
       </View>
 
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+      />
+
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Button title="Next" onPress={() => router.push('/accept-terms')} />
       </View>
@@ -275,7 +281,16 @@ const styles = StyleSheet.create({
   pickerColNarrow: {
     flex: 1,
   },
+  glowEllipse: {
+    position: 'absolute',
+    bottom: 0,
+    left: -40,
+    right: -40,
+    height: 300,
+    opacity: 0.6,
+  },
   footer: {
     paddingHorizontal: space['4xl'],
+    zIndex: 2,
   },
 });
