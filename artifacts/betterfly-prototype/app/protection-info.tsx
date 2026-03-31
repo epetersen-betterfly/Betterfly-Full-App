@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   illustrationContainer: { width: 333, height: 333, alignItems: 'center', justifyContent: 'center', marginBottom: -60 },
   butterfliesOverlay: { position: 'absolute', width: 333, height: 333 },
   shieldImage: { width: 333, height: 333 },
-  title: { fontFamily: fontFamily.display, fontSize: 56, lineHeight: 60, color: Colors.textDefault as string, textAlign: 'center' },
+  title: { fontFamily: fontFamily.display, fontSize: 56, lineHeight: 60, color: Colors.textDefault as string, textAlign: 'center', paddingHorizontal: space['4xl'] },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', maxWidth: 320 },
   features: { gap: space['3xl'] },
   featureRow: { flexDirection: 'row', gap: space['2xl'] },
