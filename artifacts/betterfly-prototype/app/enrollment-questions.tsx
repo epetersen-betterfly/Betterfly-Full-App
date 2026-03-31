@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/ds/Button';
-import { Header } from '@/components/ds/Header';
 import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
@@ -32,10 +31,8 @@ export default function EnrollmentQuestionsScreen() {
 
   return (
     <View style={styles.container}>
-      <Header title="Enrollment" />
       <View style={styles.progressArea}>
         <ProgressBar progress={0.64} height={4} />
-        <Text style={styles.stepText}>Step 4 of 5 · Underwriting Questions</Text>
       </View>
       <View style={styles.body}>
         <View style={styles.content}>
