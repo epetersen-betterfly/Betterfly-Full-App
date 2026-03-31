@@ -27,7 +27,6 @@ export default function EnrollmentDependentsScreen() {
       <Header title="Enrollment" />
       <View style={styles.progressArea}>
         <ProgressBar progress={0.59} height={4} />
-        <Text style={styles.stepText}>Step 2 of 5 · Dependents</Text>
       </View>
       <View style={styles.body}>
         <View style={styles.content}>
