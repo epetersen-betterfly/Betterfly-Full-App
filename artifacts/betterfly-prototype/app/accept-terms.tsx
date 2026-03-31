@@ -5,7 +5,6 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-n
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
-import { Header } from '@/components/ds/Header';
 import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
@@ -16,14 +15,14 @@ export default function AcceptTermsScreen() {
   const [privacyAgreed, setPrivacyAgreed] = useState(false);
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const allAgreed = agreed && privacyAgreed;
 
   return (
     <View style={styles.container}>
-      <Header title="Terms & Privacy" />
-      <View style={styles.progressArea}><ProgressBar progress={0.83} /></View>
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.83} /></View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.top}>
           <Text style={styles.title}>Accept Terms</Text>
