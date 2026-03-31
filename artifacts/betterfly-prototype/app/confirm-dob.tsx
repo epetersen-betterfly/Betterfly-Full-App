@@ -97,7 +97,7 @@ export default function ConfirmDobScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#0a2e1a', '#0d3d1f', '#042914', '#021a0d']}
+        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
         locations={[0, 0.3, 0.7, 1]}
         style={StyleSheet.absoluteFill}
       />
