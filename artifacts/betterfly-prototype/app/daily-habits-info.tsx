@@ -54,7 +54,7 @@ export default function DailyHabitsInfoScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button title="Continue" onPress={() => router.push('/buddy-coach')} iconRight="arrow-right" />
+        <Button title="Continue" onPress={() => router.push('/buddy-coach')} />
       </View>
     </View>
   );

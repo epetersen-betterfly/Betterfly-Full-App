@@ -96,7 +96,7 @@ export default function ConfirmDetailsScreen() {
         <Button
           title="Confirm & Continue"
           onPress={() => router.push('/confirm-dob')}
-          iconRight="arrow-right"
+         
         />
       </View>
     </View>

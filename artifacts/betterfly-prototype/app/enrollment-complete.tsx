@@ -48,7 +48,7 @@ export default function EnrollmentCompleteScreen() {
       </View>
 
       <View style={styles.footer}>
-        <Button title="Go to Home" onPress={() => router.push('/home')} iconRight="arrow-right" />
+        <Button title="Go to Home" onPress={() => router.push('/home')} />
         <Button title="View Benefits" onPress={() => router.push('/marketplace')} variant="outline" />
       </View>
     </LinearGradient>

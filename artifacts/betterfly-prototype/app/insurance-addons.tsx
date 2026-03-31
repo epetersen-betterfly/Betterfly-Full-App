@@ -109,7 +109,7 @@ export default function InsuranceAddonsScreen() {
         <Button
           title={selected.length > 0 ? 'Select Coverage' : 'Skip for now'}
           onPress={handleNext}
-          iconRight="arrow-right"
+         
           variant={selected.length > 0 ? 'primary' : 'ghost'}
         />
       </View>

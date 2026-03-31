@@ -54,7 +54,7 @@ export default function ProtectionInfoScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button title="Review My Coverage" onPress={() => router.push('/review-insurance')} iconRight="arrow-right" />
+        <Button title="Review My Coverage" onPress={() => router.push('/review-insurance')} />
       </View>
     </View>
   );

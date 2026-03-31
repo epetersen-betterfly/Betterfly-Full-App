@@ -38,7 +38,7 @@ export default function EnrollmentBeneficiariesScreen() {
             </View>
           </Card>
         </View>
-        <Button title="Next" onPress={() => router.push('/enrollment-questions')} iconRight="arrow-right" />
+        <Button title="Next" onPress={() => router.push('/enrollment-questions')} />
       </View>
     </View>
   );

@@ -57,7 +57,7 @@ export default function EnrollmentDependentsScreen() {
           </Pressable>
         </View>
         <View style={styles.buttons}>
-          <Button title="Next" onPress={() => router.push('/enrollment-beneficiaries')} iconRight="arrow-right" />
+          <Button title="Next" onPress={() => router.push('/enrollment-beneficiaries')} />
           <Button title="Skip — no dependents" onPress={() => router.push('/enrollment-beneficiaries')} variant="ghost" />
         </View>
       </View>

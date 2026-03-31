@@ -77,7 +77,7 @@ export default function AIPersonalizationScreen() {
 
       {complete && (
         <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-          <Button title="Continue to Health Survey" onPress={() => router.push('/health-intro')} iconRight="arrow-right" />
+          <Button title="Continue to Health Survey" onPress={() => router.push('/health-intro')} />
         </View>
       )}
     </View>

@@ -73,7 +73,7 @@ export default function WearablesSyncScreen() {
         <Button
           title={connected.length > 0 ? 'Continue' : 'Skip for now'}
           onPress={() => router.push('/home')}
-          iconRight="arrow-right"
+         
           variant={connected.length > 0 ? 'primary' : 'ghost'}
         />
       </View>

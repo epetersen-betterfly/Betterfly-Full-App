@@ -37,7 +37,7 @@ export default function NonEligibleScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button title="Continue" onPress={() => router.push('/prevention-info')} iconRight="arrow-right" />
+        <Button title="Continue" onPress={() => router.push('/prevention-info')} />
       </View>
     </View>
   );

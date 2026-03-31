@@ -61,7 +61,7 @@ export default function EnrollmentQuestionsScreen() {
             </View>
           ))}
         </View>
-        <Button title="Submit" onPress={handleNext} disabled={!allAnswered} iconRight="arrow-right" />
+        <Button title="Submit" onPress={handleNext} disabled={!allAnswered} />
       </View>
     </View>
   );

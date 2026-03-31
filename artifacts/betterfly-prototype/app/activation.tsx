@@ -55,7 +55,7 @@ export default function ActivationScreen() {
       </View>
 
       <View style={styles.footer}>
-        <Button title="Go to Home" onPress={() => router.push('/home')} iconRight="arrow-right" />
+        <Button title="Go to Home" onPress={() => router.push('/home')} />
       </View>
     </View>
   );

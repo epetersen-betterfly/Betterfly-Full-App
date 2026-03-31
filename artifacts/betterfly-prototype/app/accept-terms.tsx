@@ -66,7 +66,7 @@ export default function AcceptTermsScreen() {
           title="Accept & Continue"
           onPress={() => router.push('/health-connect')}
           disabled={!allAgreed}
-          iconRight="arrow-right"
+         
         />
       </View>
     </View>

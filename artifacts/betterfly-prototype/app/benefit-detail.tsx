@@ -71,7 +71,7 @@ export default function BenefitDetailScreen() {
           <Button
             title="Enroll Now"
             onPress={() => router.push('/enrollment-coverage')}
-            iconRight="arrow-right"
+           
           />
         </View>
       )}

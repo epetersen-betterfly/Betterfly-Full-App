@@ -46,7 +46,7 @@ export default function EnrollmentCoverageScreen() {
             })}
           </View>
         </View>
-        <Button title="Next" onPress={() => router.push('/enrollment-dependents')} disabled={!selected} iconRight="arrow-right" />
+        <Button title="Next" onPress={() => router.push('/enrollment-dependents')} disabled={!selected} />
       </View>
     </View>
   );

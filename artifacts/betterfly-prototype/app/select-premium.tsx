@@ -87,7 +87,7 @@ export default function SelectPremiumScreen() {
         <Button
           title="Confirm Selection"
           onPress={() => router.push('/add-dependents')}
-          iconRight="arrow-right"
+         
         />
       </View>
     </View>

@@ -82,7 +82,7 @@ export default function ReviewInsuranceScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button title="Looks correct" onPress={handleConfirm} iconRight="arrow-right" />
+        <Button title="Looks correct" onPress={handleConfirm} />
         <Button title="Something's not right" onPress={handleReport} variant="ghost" />
       </View>
     </View>

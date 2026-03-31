@@ -107,7 +107,7 @@ export default function HealthQuestionsScreen() {
           title={currentIndex < healthQuestions.length - 1 ? 'Next' : 'Complete Survey'}
           onPress={handleNext}
           disabled={!hasAnswer}
-          iconRight="arrow-right"
+         
         />
       </View>
     </View>
