@@ -181,16 +181,24 @@ function MissionCard({ title, subtitle, icon, reward, progress, isCompleted }: {
   );
 }
 
+function NavAvatar() {
+  return (
+    <View style={navStyles.avatarCircle}>
+      <Feather name="user" size={16} color={Colors.neutral[300]} />
+    </View>
+  );
+}
+
 function BottomNavBar({ selectedIndex, onSelect }: { selectedIndex: number; onSelect: (i: number) => void }) {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const bottomPad = isWeb ? 20 : Math.max(insets.bottom, 8);
 
   const items = [
-    { icon: 'home' as const, label: 'Home' },
-    { icon: 'shield' as const, label: 'Benefits' },
-    { icon: 'users' as const, label: 'Community' },
-    { icon: 'shopping-cart' as const, label: 'Shop' },
+    { icon: 'home' as const, label: 'Home', type: 'icon' as const },
+    { icon: 'user' as const, label: 'You', type: 'avatar' as const },
+    { icon: 'users' as const, label: 'Community', type: 'icon' as const },
+    { icon: 'heart' as const, label: 'Marketplace', type: 'icon' as const },
   ];
 
   return (
@@ -201,12 +209,18 @@ function BottomNavBar({ selectedIndex, onSelect }: { selectedIndex: number; onSe
           return (
             <Pressable key={item.label} style={[navStyles.item, isActive && navStyles.itemActive]} onPress={() => onSelect(i)}>
               {isActive && <View style={navStyles.glassOverlay} />}
-              <Feather
-                name={item.icon}
-                size={iconSize.md}
-                color={isActive ? (Colors.textInverse as string) : Colors.neutral[500]}
-                style={{ zIndex: 1 }}
-              />
+              {item.type === 'avatar' ? (
+                <View style={{ zIndex: 1 }}>
+                  <NavAvatar />
+                </View>
+              ) : (
+                <Feather
+                  name={item.icon}
+                  size={isActive ? 22 : iconSize.md}
+                  color={isActive ? (Colors.textInverse as string) : Colors.neutral[500]}
+                  style={{ zIndex: 1 }}
+                />
+              )}
               <Text style={[navStyles.label, isActive && navStyles.labelActive, { zIndex: 1 }]}>
                 {item.label}
               </Text>
@@ -214,8 +228,10 @@ function BottomNavBar({ selectedIndex, onSelect }: { selectedIndex: number; onSe
           );
         })}
         <Pressable style={navStyles.buddyBtn}>
-          <View style={navStyles.buddyGradient}>
-            <Image source={require('@/assets/images/buddy-nav.png')} resizeMode="cover" style={navStyles.buddyImage} />
+          <View style={navStyles.buddyOuter}>
+            <View style={navStyles.buddyGradient}>
+              <Image source={require('@/assets/images/buddy-nav.png')} resizeMode="cover" style={navStyles.buddyImage} />
+            </View>
           </View>
         </Pressable>
       </View>
@@ -693,26 +709,32 @@ const navStyles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    paddingHorizontal: space['2xl'],
+    paddingHorizontal: space.lg,
   },
   bar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.surfaceInverse as string,
-    borderRadius: radius.xxl,
-    paddingVertical: space.lg,
-    paddingHorizontal: space['3xl'],
+    backgroundColor: Colors.green[950],
+    borderRadius: 28,
+    paddingVertical: space.md,
+    paddingLeft: space.md,
+    paddingRight: space.md,
+    height: 68,
   },
   item: {
     flex: 1,
     alignItems: 'center',
-    gap: space.xs,
-    paddingVertical: space.md,
-    borderRadius: radius.xl,
+    justifyContent: 'center',
+    gap: 3,
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+    borderRadius: 20,
   },
   itemActive: {
     backgroundColor: 'rgba(255, 255, 255, 0.12)',
     overflow: 'hidden',
+    paddingVertical: 10,
+    paddingHorizontal: 8,
   },
   glassOverlay: {
     position: 'absolute',
@@ -720,37 +742,62 @@ const navStyles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    borderRadius: radius.xl,
+    borderRadius: 20,
     backgroundColor: 'rgba(255, 255, 255, 0.08)',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.18)',
+    borderColor: 'rgba(255, 255, 255, 0.15)',
     ...Platform.select({
       web: {
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        background: 'linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 100%)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+        background: 'linear-gradient(145deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.05) 100%)',
       },
     }),
   },
   label: {
-    ...textStyles.labelNavItem,
+    fontFamily: fontFamily.medium,
+    fontSize: 11,
     color: Colors.neutral[500],
   },
   labelActive: {
     color: Colors.textInverse as string,
+    fontFamily: fontFamily.semibold,
+  },
+  avatarCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: Colors.green[800],
+    borderWidth: 1.5,
+    borderColor: Colors.green[600],
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
   },
   buddyBtn: {
-    marginLeft: space.sm,
+    marginLeft: 4,
+  },
+  buddyOuter: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: Colors.green[900],
+    borderWidth: 2,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    marginTop: -6,
   },
   buddyGradient: {
-    width: 58,
-    height: 58,
-    borderRadius: 29,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
     overflow: 'hidden',
   },
   buddyImage: {
-    width: 58,
-    height: 58,
+    width: 60,
+    height: 60,
   },
   restartBtn: {
     flexDirection: 'row',
