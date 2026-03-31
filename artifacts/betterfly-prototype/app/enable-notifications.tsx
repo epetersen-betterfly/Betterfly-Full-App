@@ -1,13 +1,14 @@
 import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space, radius } from '@/constants/spacing';
+import { space } from '@/constants/spacing';
 
 export default function EnableNotificationsScreen() {
   const insets = useSafeAreaInsets();
@@ -24,12 +25,23 @@ export default function EnableNotificationsScreen() {
   };
 
   return (
-    <View style={[styles.container, { paddingTop: topPad + space['7xl'] }]}>
-      <View style={styles.body}>
-        <View style={styles.center}>
-          <View style={styles.iconCircle}>
-            <Feather name="bell" size={48} color={Colors.green[600]} />
-          </View>
+    <View style={styles.container}>
+      <LinearGradient
+        colors={['#0a2e1a', '#0d3d1f', '#042914', '#021a0d']}
+        locations={[0, 0.3, 0.7, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={[styles.heroArea, { paddingTop: topPad + space['4xl'] }]}>
+        <Image
+          source={require('@/assets/images/buddy-value-prop.png')}
+          resizeMode="contain"
+          style={styles.heroImage}
+        />
+      </View>
+
+      <View style={[styles.contentArea, { paddingBottom: bottomPad + space.lg }]}>
+        <View style={styles.textBlock}>
           <Text style={styles.title}>Enable Push Notifications</Text>
           <Text style={styles.subtitle}>
             Stay on top of your missions, rewards, and benefit updates. We'll only send you things that matter.
@@ -37,47 +49,69 @@ export default function EnableNotificationsScreen() {
 
           <View style={styles.benefitsList}>
             <View style={styles.benefitRow}>
-              <View style={styles.benefitDot} />
+              <Feather name="check-circle" size={16} color={Colors.lime[400]} />
               <Text style={styles.benefitText}>Daily mission reminders</Text>
             </View>
             <View style={styles.benefitRow}>
-              <View style={styles.benefitDot} />
+              <Feather name="check-circle" size={16} color={Colors.lime[400]} />
               <Text style={styles.benefitText}>Reward milestones & payouts</Text>
             </View>
             <View style={styles.benefitRow}>
-              <View style={styles.benefitDot} />
+              <Feather name="check-circle" size={16} color={Colors.lime[400]} />
               <Text style={styles.benefitText}>Benefit enrollment deadlines</Text>
             </View>
           </View>
         </View>
-      </View>
 
-      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button title="Enable Notifications" onPress={handleEnable} iconRight="bell" />
-        <Button title="Maybe later" onPress={handleSkip} variant="ghost" />
+        <View style={styles.footer}>
+          <Button title="Enable Notifications" onPress={handleEnable} iconRight="bell" />
+          <Button title="Maybe later" onPress={handleSkip} variant="ghost" />
+        </View>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string, paddingHorizontal: space['4xl'] },
-  body: { flex: 1 },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: space['2xl'] },
-  iconCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: Colors.green[50],
+  container: { flex: 1, backgroundColor: '#042914' },
+  heroArea: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: space['2xl'],
   },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
-  subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', maxWidth: 300 },
-  benefitsList: { gap: space.lg, marginTop: space['2xl'], alignSelf: 'stretch', paddingHorizontal: space['4xl'] },
+  heroImage: {
+    width: '80%',
+    height: '100%',
+    maxHeight: 400,
+  },
+  contentArea: {
+    paddingHorizontal: space['4xl'],
+  },
+  textBlock: {
+    gap: space['2xl'],
+    marginBottom: space['4xl'],
+  },
+  title: {
+    fontFamily: fontFamily.bold,
+    fontSize: 28,
+    lineHeight: 36,
+    color: Colors.textInverse as string,
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: 24,
+    color: Colors.neutral[400],
+    textAlign: 'center',
+  },
+  benefitsList: { gap: space.lg, paddingHorizontal: space['2xl'] },
   benefitRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
-  benefitDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: Colors.green[400] },
-  benefitText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 22, color: Colors.textSecondary as string },
+  benefitText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 22,
+    color: Colors.neutral[300],
+  },
   footer: { gap: space.lg },
 });
