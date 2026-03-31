@@ -70,8 +70,11 @@ export default function ReviewInsuranceScreen() {
     { title: 'Preventive Care', value: '$0 copay' },
   ];
 
-  const financialCards: CoverageCard[] = [
+  const insuranceCards: CoverageCard[] = [
     { title: 'Life Insurance', value: '$75k Payout', highlight: true },
+  ];
+
+  const addonCards: CoverageCard[] = [
     { title: 'Critical Illness', value: 'As low as $8/month' },
   ];
 
@@ -111,7 +114,16 @@ export default function ReviewInsuranceScreen() {
         <View style={styles.sectionBlock}>
           <Text style={styles.sectionTitle}>Insurance</Text>
           <View style={styles.cardsStack}>
-            {financialCards.map((c, i) => (
+            {insuranceCards.map((c, i) => (
+              <CoverageCardItem key={i} {...c} />
+            ))}
+          </View>
+        </View>
+
+        <View style={styles.sectionBlock}>
+          <Text style={styles.sectionTitle}>Add-ons</Text>
+          <View style={styles.cardsStack}>
+            {addonCards.map((c, i) => (
               <CoverageCardItem key={i} {...c} />
             ))}
           </View>
