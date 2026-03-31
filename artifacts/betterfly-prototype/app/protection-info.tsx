@@ -78,5 +78,5 @@ const styles = StyleSheet.create({
   featureText: { flex: 1, gap: space.xs },
   featureTitle: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.textDefault as string },
   featureDesc: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 20, color: Colors.textSecondary as string },
-  footer: { gap: space.md },
+  footer: { paddingHorizontal: space['4xl'], gap: space.md },
 });
