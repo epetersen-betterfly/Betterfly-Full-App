@@ -5,7 +5,6 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-n
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
-import { Header } from '@/components/ds/Header';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -45,6 +44,7 @@ const rowStyles = StyleSheet.create({
 export default function ReviewInsuranceScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const handleConfirm = () => {
@@ -56,8 +56,7 @@ export default function ReviewInsuranceScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <Header title="Review Coverage" />
+    <View style={[styles.container, { paddingTop: topPad }]}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.top}>
           <Text style={styles.title}>Review your insurance coverage</Text>
