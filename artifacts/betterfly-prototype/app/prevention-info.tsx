@@ -92,8 +92,8 @@ const styles = StyleSheet.create({
     color: Colors.neutral[200],
   },
   buddyImage: {
-    width: 550,
-    height: 660,
+    width: 715,
+    height: 858,
     alignSelf: 'flex-end',
     marginRight: -140,
     marginBottom: -180,
