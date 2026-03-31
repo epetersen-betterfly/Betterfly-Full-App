@@ -2,7 +2,7 @@ import { Feather, FontAwesome } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
@@ -36,10 +36,11 @@ export default function HealthConnectScreen() {
             <View style={styles.glassOverlay} />
             <FontAwesome name="heart" size={26} color="#FF2D55" />
           </View>
-          <View style={styles.appIconBetterfly}>
-            <View style={styles.glassOverlayGreen} />
-            <Text style={styles.bfLogo}>B</Text>
-          </View>
+          <Image
+            source={require('@/assets/images/btf-icon.png')}
+            style={styles.appIconBetterfly}
+            resizeMode="cover"
+          />
         </View>
 
         <Text style={styles.title}>Connect to{'\n'}Apple Health</Text>
@@ -107,34 +108,11 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 16,
-    backgroundColor: 'rgba(22,90,50,0.75)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
-    ...Platform.select({
-      web: {
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-      },
-      default: {},
-    }),
   },
   glassOverlay: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: 'rgba(255,255,255,0.15)',
     borderRadius: 16,
-  },
-  glassOverlayGreen: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderRadius: 16,
-  },
-  bfLogo: {
-    fontFamily: fontFamily.bold,
-    fontSize: 30,
-    color: Colors.lime[400],
   },
   title: {
     fontFamily: fontFamily.display,
