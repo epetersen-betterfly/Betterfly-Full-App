@@ -35,14 +35,11 @@ export default function PreventionInfoScreen() {
           </Text>
         </View>
 
-        <View style={styles.buddyContainer}>
-          <View style={styles.buddyGlow} />
-          <Image
-            source={require('@/assets/images/buddy-hero.png')}
-            resizeMode="contain"
-            style={styles.buddyImage}
-          />
-        </View>
+        <Image
+          source={require('@/assets/images/buddy-waving.png')}
+          resizeMode="contain"
+          style={styles.buddyImage}
+        />
       </View>
 
       <Image
@@ -94,22 +91,11 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: Colors.neutral[200],
   },
-  buddyContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'flex-end',
-    marginRight: -20,
-  },
-  buddyGlow: {
-    position: 'absolute',
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    backgroundColor: 'rgba(16,80,40,0.6)',
-  },
   buddyImage: {
-    width: 260,
-    height: 300,
+    width: 300,
+    height: 360,
+    alignSelf: 'flex-end',
+    marginRight: -30,
   },
   glowEllipse: {
     position: 'absolute',
