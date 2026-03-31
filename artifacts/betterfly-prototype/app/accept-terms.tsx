@@ -23,7 +23,7 @@ export default function AcceptTermsScreen() {
   return (
     <View style={styles.container}>
       <Header title="Terms & Privacy" />
-      <View style={styles.progressArea}><ProgressBar progress={1.0} /></View>
+      <View style={styles.progressArea}><ProgressBar progress={0.83} /></View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.top}>
           <Text style={styles.title}>Accept Terms</Text>
@@ -64,7 +64,7 @@ export default function AcceptTermsScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Button
           title="Accept & Continue"
-          onPress={() => router.push('/enable-notifications')}
+          onPress={() => router.push('/health-connect')}
           disabled={!allAgreed}
           iconRight="arrow-right"
         />

@@ -25,7 +25,7 @@ export default function VerifyScreen() {
   return (
     <View style={styles.container}>
       <Header title="Verify Identity" />
-      <View style={styles.progressArea}><ProgressBar progress={0.4} /></View>
+      <View style={styles.progressArea}><ProgressBar progress={0.33} /></View>
       <View style={styles.body}>
         <View style={styles.center}>
           {verifying ? (
