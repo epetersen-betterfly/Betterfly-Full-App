@@ -74,11 +74,11 @@ const styles = StyleSheet.create({
   },
   body: { flex: 1, paddingHorizontal: space['4xl'] },
   top: { alignItems: 'center', gap: space.lg },
-  illustrationContainer: { width: 333, height: 333, alignItems: 'center', justifyContent: 'center', marginBottom: -90 },
+  illustrationContainer: { width: 333, height: 333, alignItems: 'center', justifyContent: 'center', marginBottom: -50 },
   butterfliesOverlay: { position: 'absolute', width: 333, height: 333 },
   shieldImage: { width: 333, height: 333 },
   title: { fontFamily: fontFamily.display, fontSize: 56, lineHeight: 60, color: '#FFFFFF', textAlign: 'center', paddingHorizontal: space['4xl'] },
-  subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.neutral[300], textAlign: 'center', maxWidth: 320 },
+  subtitle: { fontFamily: fontFamily.regular, fontSize: 16, lineHeight: 24, color: Colors.neutral[300], textAlign: 'center', maxWidth: 320 },
   footer: { paddingHorizontal: space['4xl'] },
   button: {
     backgroundColor: Colors.neutral[100],
