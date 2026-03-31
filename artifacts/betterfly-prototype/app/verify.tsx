@@ -1,10 +1,10 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
-import { Header } from '@/components/ds/Header';
 import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
@@ -13,6 +13,9 @@ import { space, radius } from '@/constants/spacing';
 export default function VerifyScreen() {
   const [verifying, setVerifying] = useState(true);
   const [verified, setVerified] = useState(false);
+  const insets = useSafeAreaInsets();
+  const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 67 : insets.top;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -24,8 +27,7 @@ export default function VerifyScreen() {
 
   return (
     <View style={styles.container}>
-      <Header title="Verify Identity" />
-      <View style={styles.progressArea}><ProgressBar progress={0.33} /></View>
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.33} /></View>
       <View style={styles.body}>
         <View style={styles.center}>
           {verifying ? (
