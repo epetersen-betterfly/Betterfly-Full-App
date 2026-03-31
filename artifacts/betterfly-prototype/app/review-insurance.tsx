@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
     gap: space.lg,
     marginTop: space['3xl'],
-    marginBottom: space['2xl'],
+    marginBottom: space['4xl'],
   },
   buddyCircle: {
     width: 36,
