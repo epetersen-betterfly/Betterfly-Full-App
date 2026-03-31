@@ -1,4 +1,3 @@
-import { Feather, FontAwesome } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
@@ -32,10 +31,11 @@ export default function HealthConnectScreen() {
 
       <View style={styles.heroArea}>
         <View style={styles.iconsRow}>
-          <View style={styles.appIcon}>
-            <View style={styles.glassOverlay} />
-            <FontAwesome name="heart" size={26} color="#FF2D55" />
-          </View>
+          <Image
+            source={require('@/assets/images/apple-health-icon.png')}
+            style={styles.appIcon}
+            resizeMode="cover"
+          />
           <Image
             source={require('@/assets/images/btf-icon.png')}
             style={styles.appIconBetterfly}
@@ -92,26 +92,10 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.85)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    ...Platform.select({
-      web: {
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-      },
-      default: {},
-    }),
   },
   appIconBetterfly: {
     width: 64,
     height: 64,
-    borderRadius: 16,
-  },
-  glassOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(255,255,255,0.15)',
     borderRadius: 16,
   },
   title: {
