@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
     gap: space.lg,
-    marginBottom: space['3xl'],
+    marginBottom: space['5xl'],
   },
   buddyCircle: {
     width: 36,
@@ -270,6 +270,7 @@ const styles = StyleSheet.create({
     fontSize: 56,
     lineHeight: 62,
     color: '#FFFFFF',
+    textAlign: 'center',
     marginBottom: space['2xl'],
   },
   subtitle: {
@@ -277,6 +278,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     color: Colors.neutral[400],
+    textAlign: 'center',
     marginBottom: space['5xl'],
   },
   pickerWrapper: {
