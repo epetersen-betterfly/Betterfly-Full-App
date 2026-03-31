@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space['3xl'] },
   body: { flex: 1, gap: space['5xl'], paddingHorizontal: space['4xl'] },
   top: { alignItems: 'center', gap: space.lg },
-  illustrationContainer: { width: 333, height: 333, alignItems: 'center', justifyContent: 'center', marginBottom: -space['3xl'] },
+  illustrationContainer: { width: 333, height: 333, alignItems: 'center', justifyContent: 'center', marginBottom: -60 },
   butterfliesOverlay: { position: 'absolute', width: 333, height: 333 },
   shieldImage: { width: 333, height: 333 },
   title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
