@@ -29,8 +29,6 @@ export default function SignupScreen() {
       <View style={styles.progressArea}><ProgressBar progress={0.17} /></View>
       <View style={styles.body}>
         <View style={styles.top}>
-          <Text style={styles.step}>Step 1 of 6</Text>
-
           <Text style={styles.title}>Enter your company email</Text>
           <Text style={styles.subtitle}>
             We'll use this to verify your identity and connect you with your employer's benefits.
@@ -48,7 +46,7 @@ export default function SignupScreen() {
           />
         </View>
         <View style={styles.bottom}>
-          <Button title="Continue" onPress={handleContinue} iconRight="arrow-right" />
+          <Button title="Continue" onPress={handleContinue} />
         </View>
       </View>
     </View>
@@ -61,7 +59,6 @@ const styles = StyleSheet.create({
   body: { flex: 1, justifyContent: 'space-between', paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
   top: { gap: space['2xl'], paddingTop: space['5xl'] },
   bottom: {},
-  step: { fontFamily: fontFamily.medium, fontSize: fontSize.sm, color: Colors.green[600] },
   title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary },
 });
