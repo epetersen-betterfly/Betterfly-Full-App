@@ -49,6 +49,12 @@ export default function ProtectionInfoScreen() {
         </View>
       </View>
 
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+      />
+
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/review-insurance')}>
           <Text style={styles.buttonText}>Review My Coverage</Text>
@@ -79,7 +85,16 @@ const styles = StyleSheet.create({
   shieldImage: { width: 333, height: 333 },
   title: { fontFamily: fontFamily.display, fontSize: 56, lineHeight: 60, color: '#FFFFFF', textAlign: 'center', paddingHorizontal: space['4xl'] },
   subtitle: { fontFamily: fontFamily.regular, fontSize: 16, lineHeight: 24, color: Colors.neutral[300], textAlign: 'center', maxWidth: 320 },
-  footer: { paddingHorizontal: space['4xl'] },
+  glowEllipse: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: 300,
+    opacity: 0.6,
+  },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
   button: {
     backgroundColor: Colors.green[950],
     borderRadius: 28,
