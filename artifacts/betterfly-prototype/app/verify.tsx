@@ -66,7 +66,6 @@ export default function VerifyScreen() {
           <Button
             title={verified ? 'Continue' : 'Try Again'}
             onPress={() => verified ? router.push('/confirm-details') : router.back()}
-            iconRight={verified ? 'arrow-right' : undefined}
           />
         )}
       </View>
