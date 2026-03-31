@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
@@ -30,12 +30,11 @@ export default function ProtectionInfoScreen() {
       </View>
       <View style={styles.body}>
         <View style={styles.top}>
-          <LinearGradient
-            colors={[Colors.teal[100], Colors.green[100]]}
-            style={styles.iconBg}
-          >
-            <Feather name="shield" size={32} color={Colors.green[700]} />
-          </LinearGradient>
+          <Image
+            source={require('@/assets/images/protection-shield.png')}
+            style={styles.shieldImage}
+            resizeMode="contain"
+          />
           <Text style={styles.title}>Your Protection Plan</Text>
           <Text style={styles.subtitle}>
             Your employer provides insurance coverage as part of your benefits. Let's review what's included and explore options to increase your protection.
@@ -69,7 +68,7 @@ const styles = StyleSheet.create({
   progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space['3xl'] },
   body: { flex: 1, gap: space['5xl'], paddingHorizontal: space['4xl'] },
   top: { alignItems: 'center', gap: space['2xl'] },
-  iconBg: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', marginBottom: space.md },
+  shieldImage: { width: 160, height: 160, marginBottom: space.md },
   title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', maxWidth: 320 },
   features: { gap: space['3xl'] },
