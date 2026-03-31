@@ -30,11 +30,18 @@ export default function ProtectionInfoScreen() {
       </View>
       <View style={styles.body}>
         <View style={styles.top}>
-          <Image
-            source={require('@/assets/images/protection-shield.png')}
-            style={styles.shieldImage}
-            resizeMode="contain"
-          />
+          <View style={styles.illustrationContainer}>
+            <Image
+              source={require('@/assets/images/butterflies-overlay.png')}
+              style={styles.butterfliesOverlay}
+              resizeMode="contain"
+            />
+            <Image
+              source={require('@/assets/images/protection-shield.png')}
+              style={styles.shieldImage}
+              resizeMode="contain"
+            />
+          </View>
           <Text style={styles.title}>Your Protection Plan</Text>
           <Text style={styles.subtitle}>
             Your employer provides insurance coverage as part of your benefits. Let's review what's included and explore options to increase your protection.
@@ -68,7 +75,9 @@ const styles = StyleSheet.create({
   progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space['3xl'] },
   body: { flex: 1, gap: space['5xl'], paddingHorizontal: space['4xl'] },
   top: { alignItems: 'center', gap: space['2xl'] },
-  shieldImage: { width: 208, height: 208, marginBottom: space.md },
+  illustrationContainer: { width: 333, height: 333, alignItems: 'center', justifyContent: 'center', marginBottom: space.md },
+  butterfliesOverlay: { position: 'absolute', width: 333, height: 333 },
+  shieldImage: { width: 333, height: 333 },
   title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', maxWidth: 320 },
   features: { gap: space['3xl'] },
