@@ -5,7 +5,6 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
-import { Header } from '@/components/ds/Header';
 import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
@@ -55,6 +54,7 @@ const fieldStyles = StyleSheet.create({
 export default function ConfirmDetailsScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const [editing, setEditing] = useState(false);
@@ -65,8 +65,7 @@ export default function ConfirmDetailsScreen() {
 
   return (
     <View style={styles.container}>
-      <Header title="Confirm Details" />
-      <View style={styles.progressArea}><ProgressBar progress={0.5} /></View>
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.5} /></View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.top}>
           <Text style={styles.title}>Confirm your personal details</Text>
