@@ -22,23 +22,21 @@ export default function BuddyIntroScreen() {
         style={StyleSheet.absoluteFill}
       />
 
+      <Image
+        source={require('@/assets/images/buddy-hero.png')}
+        style={styles.heroImage}
+        resizeMode="cover"
+      />
+
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBar}>
           <View style={[styles.progressFill, { width: '57%' }]} />
         </View>
       </View>
 
-      <View style={styles.heroArea}>
-        <Image
-          source={require('@/assets/images/buddy-hero.png')}
-          style={styles.heroImage}
-          resizeMode="contain"
-        />
-      </View>
+      <View style={{ flex: 1 }} />
 
       <Text style={styles.title}>Let's Activate your Insurance</Text>
-
-      <View style={{ flex: 1 }} />
 
       <View style={[styles.bottomArea, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/confirm-dob')}>
@@ -65,13 +63,9 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     backgroundColor: Colors.lime[400],
   },
-  heroArea: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 2,
-  },
   heroImage: {
-    width: '85%',
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
     height: '100%',
   },
   title: {
