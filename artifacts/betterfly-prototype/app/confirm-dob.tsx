@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Image, Platform, NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, NativeScrollEvent, NativeSyntheticEvent, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
@@ -37,6 +37,7 @@ function WheelColumn({
 }) {
   const scrollRef = useRef<ScrollView>(null);
   const isInitialMount = useRef(true);
+  const isScrolling = useRef(false);
 
   useEffect(() => {
     if (isInitialMount.current) {
@@ -47,6 +48,12 @@ function WheelColumn({
     }
   }, [selectedIndex]);
 
+  const scrollToIndex = useCallback((index: number) => {
+    const clamped = Math.max(0, Math.min(index, items.length - 1));
+    onSelect(clamped);
+    scrollRef.current?.scrollTo({ y: clamped * ITEM_HEIGHT, animated: true });
+  }, [items.length, onSelect]);
+
   const handleScrollEnd = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
       const offsetY = e.nativeEvent.contentOffset.y;
@@ -54,9 +61,16 @@ function WheelColumn({
       const clamped = Math.max(0, Math.min(index, items.length - 1));
       onSelect(clamped);
       scrollRef.current?.scrollTo({ y: clamped * ITEM_HEIGHT, animated: true });
+      isScrolling.current = false;
     },
     [items.length, onSelect],
   );
+
+  const handleTap = useCallback((index: number) => {
+    if (!isScrolling.current) {
+      scrollToIndex(index);
+    }
+  }, [scrollToIndex]);
 
   const textAlign = align === 'left' ? 'left' : align === 'right' ? 'right' : 'center';
 
@@ -68,6 +82,7 @@ function WheelColumn({
       decelerationRate="fast"
       onMomentumScrollEnd={handleScrollEnd}
       onScrollEndDrag={handleScrollEnd}
+      onScrollBeginDrag={() => { isScrolling.current = true; }}
       style={{ height: PICKER_HEIGHT }}
       contentContainerStyle={{ paddingVertical: PADDING_TOP }}
     >
@@ -77,7 +92,7 @@ function WheelColumn({
         const opacity = isSelected ? 1 : distance === 1 ? 0.5 : distance === 2 ? 0.2 : 0.08;
 
         return (
-          <View key={`${item}-${i}`} style={wheelStyles.item}>
+          <Pressable key={`${item}-${i}`} onPress={() => handleTap(i)} style={wheelStyles.item}>
             <Text
               style={[
                 wheelStyles.itemText,
@@ -87,7 +102,7 @@ function WheelColumn({
             >
               {renderItem(item)}
             </Text>
-          </View>
+          </Pressable>
         );
       })}
     </ScrollView>
@@ -156,6 +171,12 @@ export default function ConfirmDobScreen() {
             </View>
           </View>
         </View>
+
+        <View style={styles.selectedDateContainer}>
+          <Text style={styles.selectedDateText}>
+            {MONTHS[monthIndex]} {DAYS[dayIndex]}, {YEARS[yearIndex]}
+          </Text>
+        </View>
       </View>
 
       <Image
@@ -204,35 +225,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.lime[400],
     borderRadius: 2,
   },
-  speechRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: space['4xl'],
-    gap: space.lg,
-    marginBottom: space['2xl'],
-  },
-  buddyCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    overflow: 'hidden',
-    backgroundColor: Colors.green[900],
-  },
-  buddyImg: {
-    width: 36,
-    height: 36,
-  },
-  speechBubble: {
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    borderRadius: 20,
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space.lg,
-  },
-  speechText: {
-    fontFamily: fontFamily.medium,
-    fontSize: 14,
-    color: Colors.neutral[200],
-  },
   body: {
     flex: 1,
     paddingHorizontal: space['4xl'],
@@ -274,6 +266,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: PICKER_HEIGHT,
     gap: space.lg,
+  },
+  selectedDateContainer: {
+    marginTop: space['3xl'],
+    alignItems: 'center',
+  },
+  selectedDateText: {
+    fontFamily: fontFamily.medium,
+    fontSize: 16,
+    color: Colors.lime[400],
   },
   glowEllipse: {
     position: 'absolute',
