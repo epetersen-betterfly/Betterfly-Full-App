@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Image, Platform, NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,23 +17,35 @@ const MONTHS = [
 const DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
 const YEARS = Array.from({ length: 80 }, (_, i) => 2006 - i);
 
-const ITEM_HEIGHT = 50;
+const ITEM_HEIGHT = 44;
 const VISIBLE_ITEMS = 5;
 const PICKER_HEIGHT = ITEM_HEIGHT * VISIBLE_ITEMS;
+const PADDING_TOP = ITEM_HEIGHT * 2;
 
-function WheelPicker({
+function WheelColumn({
   items,
   selectedIndex,
   onSelect,
   renderItem,
+  align = 'center',
 }: {
   items: any[];
   selectedIndex: number;
   onSelect: (index: number) => void;
-  renderItem: (item: any, index: number) => string;
+  renderItem: (item: any) => string;
+  align?: 'left' | 'center' | 'right';
 }) {
   const scrollRef = useRef<ScrollView>(null);
-  const paddedItems = ['', '', ...items, '', ''];
+  const isInitialMount = useRef(true);
+
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      setTimeout(() => {
+        scrollRef.current?.scrollTo({ y: selectedIndex * ITEM_HEIGHT, animated: false });
+      }, 50);
+    }
+  }, [selectedIndex]);
 
   const handleScrollEnd = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -46,41 +58,39 @@ function WheelPicker({
     [items.length, onSelect],
   );
 
-  return (
-    <View style={pickerStyles.container}>
-      <ScrollView
-        ref={scrollRef}
-        showsVerticalScrollIndicator={false}
-        snapToInterval={ITEM_HEIGHT}
-        decelerationRate="fast"
-        onMomentumScrollEnd={handleScrollEnd}
-        onScrollEndDrag={handleScrollEnd}
-        contentContainerStyle={{ paddingVertical: 0 }}
-        contentOffset={{ x: 0, y: selectedIndex * ITEM_HEIGHT }}
-      >
-        {paddedItems.map((item, i) => {
-          const realIndex = i - 2;
-          const distance = Math.abs(realIndex - selectedIndex);
-          const isSelected = distance === 0;
-          const opacity = isSelected ? 1 : distance === 1 ? 0.4 : 0.15;
-          const scale = isSelected ? 1 : distance === 1 ? 0.85 : 0.7;
+  const textAlign = align === 'left' ? 'left' : align === 'right' ? 'right' : 'center';
 
-          return (
-            <View key={`${item}-${i}`} style={[pickerStyles.item, { opacity }]}>
-              <Text
-                style={[
-                  pickerStyles.itemText,
-                  isSelected && pickerStyles.itemTextSelected,
-                  { transform: [{ scale }] },
-                ]}
-              >
-                {item === '' ? '' : renderItem(item, realIndex)}
-              </Text>
-            </View>
-          );
-        })}
-      </ScrollView>
-    </View>
+  return (
+    <ScrollView
+      ref={scrollRef}
+      showsVerticalScrollIndicator={false}
+      snapToInterval={ITEM_HEIGHT}
+      decelerationRate="fast"
+      onMomentumScrollEnd={handleScrollEnd}
+      onScrollEndDrag={handleScrollEnd}
+      style={{ height: PICKER_HEIGHT }}
+      contentContainerStyle={{ paddingVertical: PADDING_TOP }}
+    >
+      {items.map((item, i) => {
+        const distance = Math.abs(i - selectedIndex);
+        const isSelected = distance === 0;
+        const opacity = isSelected ? 1 : distance === 1 ? 0.5 : distance === 2 ? 0.2 : 0.08;
+
+        return (
+          <View key={`${item}-${i}`} style={wheelStyles.item}>
+            <Text
+              style={[
+                wheelStyles.itemText,
+                isSelected && wheelStyles.itemTextSelected,
+                { opacity, textAlign },
+              ]}
+            >
+              {renderItem(item)}
+            </Text>
+          </View>
+        );
+      })}
+    </ScrollView>
   );
 }
 
@@ -127,31 +137,34 @@ export default function ConfirmDobScreen() {
           Activating your insurance requires that we confirm this is correct.
         </Text>
 
-        <View style={styles.pickerSection}>
+        <View style={styles.pickerWrapper}>
           <View style={styles.selectionHighlight} />
           <View style={styles.pickerRow}>
-            <View style={styles.pickerCol}>
-              <WheelPicker
+            <View style={{ flex: 2 }}>
+              <WheelColumn
                 items={MONTHS}
                 selectedIndex={monthIndex}
                 onSelect={setMonthIndex}
                 renderItem={(item) => item}
+                align="left"
               />
             </View>
-            <View style={styles.pickerColNarrow}>
-              <WheelPicker
+            <View style={{ flex: 1 }}>
+              <WheelColumn
                 items={DAYS}
                 selectedIndex={dayIndex}
                 onSelect={setDayIndex}
                 renderItem={(item) => String(item)}
+                align="center"
               />
             </View>
-            <View style={styles.pickerColNarrow}>
-              <WheelPicker
+            <View style={{ flex: 1 }}>
+              <WheelColumn
                 items={YEARS}
                 selectedIndex={yearIndex}
                 onSelect={setYearIndex}
                 renderItem={(item) => String(item)}
+                align="right"
               />
             </View>
           </View>
@@ -171,24 +184,19 @@ export default function ConfirmDobScreen() {
   );
 }
 
-const pickerStyles = StyleSheet.create({
-  container: {
-    height: PICKER_HEIGHT,
-    overflow: 'hidden',
-  },
+const wheelStyles = StyleSheet.create({
   item: {
     height: ITEM_HEIGHT,
     justifyContent: 'center',
-    alignItems: 'center',
   },
   itemText: {
-    fontFamily: fontFamily.medium,
+    fontFamily: fontFamily.regular,
     fontSize: 20,
-    color: Colors.neutral[400],
+    color: '#FFFFFF',
   },
   itemTextSelected: {
-    fontFamily: fontFamily.bold,
-    fontSize: 24,
+    fontFamily: fontFamily.semibold,
+    fontSize: 22,
     color: '#FFFFFF',
   },
 });
@@ -197,7 +205,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: {
     paddingHorizontal: space['4xl'],
-    marginBottom: space['2xl'],
+    marginBottom: space.xl,
   },
   progressBar: {
     height: 4,
@@ -214,7 +222,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
     gap: space.lg,
-    marginBottom: space['4xl'],
+    marginBottom: space['2xl'],
   },
   buddyCircle: {
     width: 36,
@@ -248,7 +256,7 @@ const styles = StyleSheet.create({
     lineHeight: 62,
     color: '#FFFFFF',
     textAlign: 'center',
-    marginBottom: space['2xl'],
+    marginBottom: space.lg,
   },
   subtitle: {
     fontFamily: fontFamily.regular,
@@ -256,32 +264,29 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: Colors.neutral[400],
     textAlign: 'center',
-    marginBottom: space['5xl'],
+    marginBottom: space['2xl'],
   },
-  pickerSection: {
-    flex: 1,
-    justifyContent: 'center',
+  pickerWrapper: {
+    position: 'relative',
+    overflow: 'hidden',
+    height: PICKER_HEIGHT,
   },
   selectionHighlight: {
     position: 'absolute',
     left: 0,
     right: 0,
-    top: '50%',
-    marginTop: -(ITEM_HEIGHT / 2),
+    top: PADDING_TOP,
     height: ITEM_HEIGHT,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
+    borderColor: 'rgba(255,255,255,0.15)',
+    zIndex: 1,
+    pointerEvents: 'none',
   },
   pickerRow: {
     flexDirection: 'row',
     height: PICKER_HEIGHT,
-  },
-  pickerCol: {
-    flex: 2,
-  },
-  pickerColNarrow: {
-    flex: 1,
+    gap: space.lg,
   },
   glowEllipse: {
     position: 'absolute',
