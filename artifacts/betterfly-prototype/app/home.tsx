@@ -210,7 +210,7 @@ function BottomNavBar({ selectedIndex, onSelect }: { selectedIndex: number; onSe
         ))}
         <Pressable style={navStyles.buddyBtn}>
           <View style={navStyles.buddyGradient}>
-            <Image source={require('@/assets/images/buddy-mascot.png')} resizeMode="contain" style={navStyles.buddyImage} />
+            <Image source={require('@/assets/images/buddy-nav.png')} resizeMode="cover" style={navStyles.buddyImage} />
           </View>
         </Pressable>
       </View>
@@ -717,14 +717,11 @@ const navStyles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: Colors.green[950],
     overflow: 'hidden',
   },
   buddyImage: {
-    width: 32,
-    height: 32,
+    width: 48,
+    height: 48,
   },
   restartBtn: {
     flexDirection: 'row',
