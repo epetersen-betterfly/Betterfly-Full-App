@@ -104,17 +104,8 @@ export default function ReviewInsuranceScreen() {
 
         <Text style={styles.title}>Your Coverage</Text>
         <Text style={styles.subtitle}>
-          Here's a summary of your current insurance. You'll be able to earn additional coverage by earning 🦋 Betterflies or purchasing add ons.
+          Here's a summary of your current insurance.
         </Text>
-
-        <View style={styles.sectionBlock}>
-          <Text style={styles.sectionTitle}>Healthcare</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cardsRow}>
-            {healthcareCards.map((c, i) => (
-              <CoverageCardItem key={i} {...c} />
-            ))}
-          </ScrollView>
-        </View>
 
         <View style={styles.sectionBlock}>
           <Text style={styles.sectionTitle}>Financial + Lifestyle</Text>
