@@ -711,17 +711,17 @@ const navStyles = StyleSheet.create({
     color: Colors.textInverse as string,
   },
   buddyBtn: {
-    marginLeft: space.md,
+    marginLeft: space.sm,
   },
   buddyGradient: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
     overflow: 'hidden',
   },
   buddyImage: {
-    width: 48,
-    height: 48,
+    width: 20,
+    height: 20,
   },
   restartBtn: {
     flexDirection: 'row',
