@@ -118,19 +118,6 @@ export default function ConfirmDobScreen() {
         </View>
       </View>
 
-      <View style={styles.speechRow}>
-        <View style={styles.buddyCircle}>
-          <Image
-            source={require('@/assets/images/buddy-nav.png')}
-            resizeMode="cover"
-            style={styles.buddyImg}
-          />
-        </View>
-        <View style={styles.speechBubble}>
-          <Text style={styles.speechText}>Let's activate your insurance</Text>
-        </View>
-      </View>
-
       <View style={styles.body}>
         <Text style={styles.title}>Confirm your{'\n'}date of birth</Text>
         <Text style={styles.subtitle}>
