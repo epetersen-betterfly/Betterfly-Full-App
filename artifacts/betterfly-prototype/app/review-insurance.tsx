@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: 160 },
   top: { gap: space['2xl'], marginBottom: space['5xl'] },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string },
+  title: { fontFamily: fontFamily.bold, fontSize: 56, lineHeight: 62, color: Colors.textDefault as string },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string },
   card: {
     backgroundColor: Colors.cream[50],
