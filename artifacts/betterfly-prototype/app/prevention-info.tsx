@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
-    paddingBottom: 80,
+    paddingBottom: 20,
   },
   speechBubble: {
     backgroundColor: 'rgba(255,255,255,0.12)',
