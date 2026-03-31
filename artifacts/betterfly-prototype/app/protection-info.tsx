@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space['3xl'] },
   body: { flex: 1, gap: space['5xl'], paddingHorizontal: space['4xl'] },
   top: { alignItems: 'center', gap: space['2xl'] },
-  shieldImage: { width: 160, height: 160, marginBottom: space.md },
+  shieldImage: { width: 208, height: 208, marginBottom: space.md },
   title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', maxWidth: 320 },
   features: { gap: space['3xl'] },
