@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     paddingHorizontal: space['3xl'],
     paddingVertical: space['2xl'],
-    marginBottom: space['4xl'],
+    marginBottom: space.lg,
     alignSelf: 'flex-start',
   },
   speechText: {
@@ -95,8 +95,8 @@ const styles = StyleSheet.create({
     width: 550,
     height: 660,
     alignSelf: 'flex-end',
-    marginRight: -80,
-    marginBottom: -120,
+    marginRight: -140,
+    marginBottom: -180,
   },
   glowEllipse: {
     position: 'absolute',
