@@ -35,6 +35,7 @@ export default function SignupScreen() {
           <Text style={styles.subtitle}>
             We'll use this to verify your identity and connect you with your employer's benefits.
           </Text>
+          <View style={{ height: space['2xl'] }} />
           <Input
             label="Company Email"
             placeholder="you@company.com"
