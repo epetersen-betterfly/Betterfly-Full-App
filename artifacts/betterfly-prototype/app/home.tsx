@@ -714,14 +714,14 @@ const navStyles = StyleSheet.create({
     marginLeft: space.sm,
   },
   buddyGradient: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
+    width: 58,
+    height: 58,
+    borderRadius: 29,
     overflow: 'hidden',
   },
   buddyImage: {
-    width: 20,
-    height: 20,
+    width: 58,
+    height: 58,
   },
   restartBtn: {
     flexDirection: 'row',
