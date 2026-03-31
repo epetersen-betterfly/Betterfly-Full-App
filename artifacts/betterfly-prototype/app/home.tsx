@@ -196,18 +196,21 @@ function BottomNavBar({ selectedIndex, onSelect }: { selectedIndex: number; onSe
   return (
     <View style={[navStyles.container, { paddingBottom: bottomPad }]}>
       <View style={navStyles.bar}>
-        {items.map((item, i) => (
-          <Pressable key={item.label} style={navStyles.item} onPress={() => onSelect(i)}>
-            <Feather
-              name={item.icon}
-              size={iconSize.md}
-              color={selectedIndex === i ? (Colors.textInverse as string) : Colors.neutral[500]}
-            />
-            <Text style={[navStyles.label, selectedIndex === i && navStyles.labelActive]}>
-              {item.label}
-            </Text>
-          </Pressable>
-        ))}
+        {items.map((item, i) => {
+          const isActive = selectedIndex === i;
+          return (
+            <Pressable key={item.label} style={[navStyles.item, isActive && navStyles.itemActive]} onPress={() => onSelect(i)}>
+              <Feather
+                name={item.icon}
+                size={iconSize.md}
+                color={isActive ? (Colors.textInverse as string) : Colors.neutral[500]}
+              />
+              <Text style={[navStyles.label, isActive && navStyles.labelActive]}>
+                {item.label}
+              </Text>
+            </Pressable>
+          );
+        })}
         <Pressable style={navStyles.buddyBtn}>
           <View style={navStyles.buddyGradient}>
             <Image source={require('@/assets/images/buddy-nav.png')} resizeMode="cover" style={navStyles.buddyImage} />
@@ -702,6 +705,11 @@ const navStyles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     gap: space.xs,
+    paddingVertical: space.md,
+    borderRadius: radius.xl,
+  },
+  itemActive: {
+    backgroundColor: 'rgba(255, 255, 255, 0.15)',
   },
   label: {
     ...textStyles.labelNavItem,
