@@ -43,7 +43,7 @@ export default function HealthConnectScreen() {
           />
         </View>
 
-        <Text style={styles.title}>Connect to{'\n'}Apple Health</Text>
+        <Text style={styles.title}>Remember those rewards we mentioned?</Text>
         <Text style={styles.subtitle}>
           Betterfly works best when it understands how you move, sleep, and recover. Turn your daily activity into progress, rewards, and personalized goals.
         </Text>
