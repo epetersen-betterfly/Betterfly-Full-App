@@ -1,11 +1,10 @@
 import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/ds/Button';
-import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -27,7 +26,7 @@ function FieldRow({ label, value, editing, onChangeText }: FieldRowProps) {
           style={fieldStyles.input}
           value={value}
           onChangeText={onChangeText}
-          placeholderTextColor={Colors.neutral[500]}
+          placeholderTextColor={Colors.neutral[500] as string}
         />
       ) : (
         <Text style={fieldStyles.value}>{value}</Text>
@@ -38,15 +37,29 @@ function FieldRow({ label, value, editing, onChangeText }: FieldRowProps) {
 
 const fieldStyles = StyleSheet.create({
   row: { gap: space.xs },
-  label: { fontFamily: fontFamily.medium, fontSize: fontSize.xs, color: Colors.textSecondary as string, textTransform: 'uppercase', letterSpacing: 0.5 },
-  value: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textDefault as string },
+  label: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.xs,
+    color: Colors.neutral[400],
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  value: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: 24,
+    color: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255,255,255,0.12)',
+    paddingBottom: space.lg,
+  },
   input: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
     lineHeight: 24,
-    color: Colors.textDefault as string,
+    color: '#FFFFFF',
     borderBottomWidth: 1,
-    borderBottomColor: Colors.neutral[300],
+    borderBottomColor: Colors.green[500],
     paddingVertical: space.xs,
   },
 });
@@ -65,14 +78,23 @@ export default function ConfirmDetailsScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.14} /></View>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.top}>
-          <Text style={styles.title}>Confirm your personal details</Text>
-          <Text style={styles.subtitle}>
-            We pulled this info from your employer's records. Please make sure everything looks correct.
-          </Text>
+      <LinearGradient
+        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
+        locations={[0, 0.3, 0.7, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
+        <View style={styles.progressBarTrack}>
+          <View style={[styles.progressBarFill, { width: '14%' }]} />
         </View>
+      </View>
+
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+        <Text style={styles.title}>Confirm your personal details</Text>
+        <Text style={styles.subtitle}>
+          We pulled this info from your employer's records. Please make sure everything looks correct.
+        </Text>
 
         <View style={styles.card}>
           <View style={styles.cardHeader}>
@@ -91,28 +113,56 @@ export default function ConfirmDetailsScreen() {
         </View>
       </ScrollView>
 
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+      />
+
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button
-          title="Confirm & Continue"
-          onPress={() => router.push('/buddy-intro')}
-         
-        />
+        <Pressable style={styles.button} onPress={() => router.push('/buddy-intro')}>
+          <Text style={styles.buttonText}>Confirm & Continue</Text>
+        </Pressable>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
-  progressArea: { paddingHorizontal: space['4xl'], paddingTop: space.md },
+  container: { flex: 1, backgroundColor: '#042914' },
+  topBar: { paddingHorizontal: space['4xl'] },
+  progressBarTrack: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: Colors.lime[400],
+  },
   scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: 120 },
-  top: { gap: space['2xl'], marginBottom: space['5xl'] },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string },
-  subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string },
+  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 140 },
+  title: {
+    fontFamily: fontFamily.display,
+    fontSize: 56,
+    lineHeight: 60,
+    color: '#FFFFFF',
+    marginBottom: space['2xl'],
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: 16,
+    lineHeight: 24,
+    color: Colors.neutral[300],
+    marginBottom: space['5xl'],
+  },
   card: {
-    backgroundColor: Colors.cream[50],
+    backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.10)',
     padding: space['3xl'],
     gap: space['3xl'],
   },
@@ -121,8 +171,36 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  cardTitle: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.textDefault as string },
-  editLink: { fontFamily: fontFamily.medium, fontSize: fontSize.sm, color: Colors.teal[800] },
-  fields: { gap: space['3xl'] },
-  footer: { paddingHorizontal: space['4xl'] },
+  cardTitle: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: '#FFFFFF',
+  },
+  editLink: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
+    color: Colors.green[400],
+  },
+  fields: { gap: space['2xl'] },
+  glowEllipse: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: 300,
+    opacity: 0.6,
+  },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
+  button: {
+    backgroundColor: Colors.green[950],
+    borderRadius: 28,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 16,
+    color: '#FFFFFF',
+  },
 });
