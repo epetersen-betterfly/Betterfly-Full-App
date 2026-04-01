@@ -48,8 +48,6 @@ function RootLayoutNav() {
       <Stack.Screen name="non-eligible" options={{ animation: "fade" }} />
       <Stack.Screen name="insurance-submitted" options={{ animation: "fade" }} />
       <Stack.Screen name="prevention-info" options={{ animation: "fade" }} />
-      <Stack.Screen name="health-intro" options={{ animation: "fade" }} />
-      <Stack.Screen name="health-questions" />
       <Stack.Screen name="wearables-sync" options={{ animation: "fade" }} />
       <Stack.Screen name="hipaa-consent" />
       <Stack.Screen name="coverage-summary" options={{ animation: "fade" }} />
