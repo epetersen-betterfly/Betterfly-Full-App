@@ -50,7 +50,7 @@ export default function PreventionInfoScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/ai-personalization')}>
+        <Pressable style={styles.button} onPress={() => router.push('/health-intro')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
