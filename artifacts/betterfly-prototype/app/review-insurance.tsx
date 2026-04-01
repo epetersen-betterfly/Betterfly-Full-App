@@ -137,7 +137,6 @@ export default function ReviewInsuranceScreen() {
         </Text>
 
         <View style={styles.sectionBlock}>
-          <Text style={styles.sectionTitle}>Insurance</Text>
           <View style={styles.cardsStack}>
             {insuranceCards.map((c, i) => (
               <CoverageCardItem key={i} {...c} />
