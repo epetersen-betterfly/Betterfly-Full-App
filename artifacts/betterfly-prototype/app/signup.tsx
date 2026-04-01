@@ -117,12 +117,14 @@ const styles = StyleSheet.create({
     fontSize: 56,
     lineHeight: 60,
     color: '#FFFFFF',
+    textAlign: 'center',
   },
   subtitle: {
     fontFamily: fontFamily.regular,
     fontSize: 16,
     lineHeight: 24,
     color: Colors.neutral[300],
+    textAlign: 'center',
   },
   inputCard: {
     backgroundColor: 'rgba(4,41,20,0.74)',
