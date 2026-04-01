@@ -1,12 +1,10 @@
-import { View, Text, Pressable, Image, StyleSheet, Platform, Dimensions } from 'react-native';
+import { View, Text, Pressable, StyleSheet, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import Colors from '@/constants/colors';
 import { fontFamily } from '@/constants/typography';
 import { space } from '@/constants/spacing';
-
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 export default function ValuePropScreen() {
   const router = useRouter();
@@ -24,12 +22,6 @@ export default function ValuePropScreen() {
       </View>
 
       <View style={styles.content}>
-        <Image
-          source={require('@/assets/images/value-prop-insurance.png')}
-          resizeMode="contain"
-          style={styles.heroImage}
-        />
-
         <Text style={styles.title}>
           Insurance that keeps you healthy because the healthier you are the lower your cost.
         </Text>
@@ -66,11 +58,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: space.xl,
-  },
-  heroImage: {
-    width: SCREEN_WIDTH * 0.75,
-    height: SCREEN_WIDTH * 0.75,
-    marginBottom: space['3xl'],
   },
   title: {
     fontFamily: fontFamily.display,
