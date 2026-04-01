@@ -163,8 +163,8 @@ const styles = StyleSheet.create({
     marginTop: space.sm,
   },
   buddyIllustration: {
-    width: 511,
-    height: 562,
+    width: 460,
+    height: 506,
     alignSelf: 'center',
     marginTop: -10,
     marginBottom: -520,
