@@ -19,7 +19,7 @@ const addOnOptions = [
   },
   {
     id: 'add',
-    title: 'Supplemental AD&D',
+    title: 'Critical Illness & Cancer Coverage',
     desc: 'Additional accidental death & dismemberment coverage.',
     current: '$75,000',
     available: 'Up to $500,000',
