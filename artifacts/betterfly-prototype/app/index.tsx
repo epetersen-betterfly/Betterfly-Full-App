@@ -90,8 +90,8 @@ const styles = StyleSheet.create({
   },
   title: {
     ...textStyles.displayLg,
-    fontSize: 52,
-    lineHeight: 52 * 0.9,
+    fontSize: 54,
+    lineHeight: 54 * 0.9,
     color: '#FFFFFF',
     textAlign: 'center',
   },
