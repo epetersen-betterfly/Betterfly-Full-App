@@ -46,11 +46,11 @@ export default function AddDependentsScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/enrollment-dependents')}>
-          <Text style={styles.buttonText}>Yes, add dependents</Text>
-        </Pressable>
         <Pressable style={styles.ghostButton} onPress={() => router.push('/insurance-submitted')}>
           <Text style={styles.ghostButtonText}>No, skip this step</Text>
+        </Pressable>
+        <Pressable style={styles.button} onPress={() => router.push('/enrollment-dependents')}>
+          <Text style={styles.buttonText}>Yes, add dependents</Text>
         </Pressable>
       </View>
     </View>
