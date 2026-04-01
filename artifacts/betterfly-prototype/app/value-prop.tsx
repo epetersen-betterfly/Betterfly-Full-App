@@ -1,10 +1,12 @@
-import { View, Text, Pressable, Image, StyleSheet, Platform } from 'react-native';
+import { View, Text, Pressable, Image, StyleSheet, Platform, Dimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import Colors from '@/constants/colors';
 import { fontFamily } from '@/constants/typography';
 import { space } from '@/constants/spacing';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 export default function ValuePropScreen() {
   const router = useRouter();
@@ -22,13 +24,11 @@ export default function ValuePropScreen() {
       </View>
 
       <View style={styles.content}>
-        <View style={styles.imageContainer}>
-          <Image
-            source={require('@/assets/images/value-prop-insurance.png')}
-            resizeMode="contain"
-            style={styles.heroImage}
-          />
-        </View>
+        <Image
+          source={require('@/assets/images/value-prop-insurance.png')}
+          resizeMode="contain"
+          style={styles.heroImage}
+        />
 
         <Text style={styles.title}>
           Insurance that keeps you healthy because the healthier you are the lower your cost.
@@ -65,18 +65,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: space['2xl'],
-  },
-  imageContainer: {
-    width: 280,
-    height: 280,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: space['4xl'],
+    paddingHorizontal: space.xl,
   },
   heroImage: {
-    width: 280,
-    height: 280,
+    width: SCREEN_WIDTH * 0.75,
+    height: SCREEN_WIDTH * 0.75,
+    marginBottom: space['3xl'],
   },
   title: {
     fontFamily: fontFamily.display,
@@ -84,7 +78,7 @@ const styles = StyleSheet.create({
     lineHeight: 42,
     color: '#FFFFFF',
     textAlign: 'center',
-    paddingHorizontal: space.md,
+    paddingHorizontal: space.sm,
   },
   footer: {
     paddingHorizontal: space['2xl'],
