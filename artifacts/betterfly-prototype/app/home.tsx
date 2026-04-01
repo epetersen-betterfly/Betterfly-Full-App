@@ -166,22 +166,34 @@ function BottomNavBar() {
   const isWeb = Platform.OS === 'web';
   const bottomPad = isWeb ? 20 : Math.max(insets.bottom, 8);
 
-  const items = [
-    { icon: 'home' as const, label: 'Home', active: true },
-    { icon: 'gift' as const, label: 'Benefits', active: false },
-    { icon: 'users' as const, label: 'Community', active: false },
-    { icon: 'shopping-bag' as const, label: 'Shop', active: false },
-  ];
-
   return (
     <View style={[navStyles.container, { paddingBottom: bottomPad }]}>
       <View style={navStyles.bar}>
-        {items.map((item) => (
-          <View key={item.label} style={[navStyles.item, item.active && navStyles.itemActive]}>
-            <Feather name={item.icon} size={20} color={item.active ? '#FFFFFF' : Colors.neutral[400]} />
-            <Text style={[navStyles.label, item.active && navStyles.labelActive]}>{item.label}</Text>
+        <View style={[navStyles.item, navStyles.itemActive]}>
+          <Feather name="home" size={20} color="#FFFFFF" />
+          <Text style={[navStyles.label, navStyles.labelActive]}>Home</Text>
+        </View>
+
+        <View style={navStyles.item}>
+          <View style={navStyles.avatarWrapper}>
+            <View style={navStyles.avatarCircle}>
+              <Feather name="user" size={16} color={Colors.neutral[300]} />
+            </View>
+            <View style={navStyles.onlineDot} />
           </View>
-        ))}
+          <Text style={navStyles.label}>You</Text>
+        </View>
+
+        <View style={navStyles.item}>
+          <Feather name="users" size={20} color={Colors.neutral[400]} />
+          <Text style={navStyles.label}>Community</Text>
+        </View>
+
+        <View style={navStyles.item}>
+          <Feather name="heart" size={20} color={Colors.neutral[400]} />
+          <Text style={navStyles.label}>Marketplace</Text>
+        </View>
+
         <View style={navStyles.buddyBtn}>
           <Image source={require('@/assets/images/buddy-nav.png')} resizeMode="cover" style={navStyles.buddyImage} />
         </View>
@@ -606,40 +618,69 @@ const navStyles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Colors.green[950],
     borderRadius: 28,
-    paddingVertical: space.md,
-    paddingHorizontal: space.md,
+    paddingVertical: 6,
+    paddingLeft: 6,
+    paddingRight: 6,
     height: 68,
   },
   item: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 3,
+    gap: 4,
     paddingVertical: 8,
-    borderRadius: 20,
+    borderRadius: 22,
   },
   itemActive: {
     backgroundColor: 'rgba(255,255,255,0.12)',
     paddingVertical: 10,
+    paddingHorizontal: 4,
   },
   label: {
     fontFamily: fontFamily.medium,
-    fontSize: 10,
+    fontSize: 11,
     color: Colors.neutral[400],
   },
   labelActive: {
     color: '#FFFFFF',
+    fontFamily: fontFamily.semibold,
+  },
+  avatarWrapper: {
+    position: 'relative',
+  },
+  avatarCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.3)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.08)',
+  },
+  onlineDot: {
+    position: 'absolute',
+    top: -1,
+    right: -1,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.lime[400],
+    borderWidth: 1.5,
+    borderColor: Colors.green[950],
   },
   buddyBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     overflow: 'hidden',
-    backgroundColor: Colors.green[800],
-    marginLeft: space.sm,
+    backgroundColor: '#0d3d1f',
+    marginLeft: 4,
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.08)',
   },
   buddyImage: {
-    width: 44,
-    height: 44,
+    width: 48,
+    height: 48,
   },
 });
