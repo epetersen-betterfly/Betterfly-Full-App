@@ -157,6 +157,7 @@ const styles = StyleSheet.create({
     lineHeight: 52,
     color: '#FFFFFF',
     marginBottom: space['2xl'],
+    textAlign: 'center',
   },
   subtitle: {
     fontFamily: fontFamily.regular,
@@ -164,10 +165,12 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: Colors.neutral[300],
     marginBottom: space['2xl'],
+    textAlign: 'center',
   },
   skipRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    alignSelf: 'center',
     gap: space.sm,
     marginBottom: space['4xl'],
   },
