@@ -123,7 +123,7 @@ export default function ConfirmDetailsScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/buddy-intro')}>
-          <Text style={styles.buttonText}>Confirm & Continue</Text>
+          <Text style={styles.buttonText}>Confirm and Continue</Text>
         </Pressable>
       </View>
     </View>
