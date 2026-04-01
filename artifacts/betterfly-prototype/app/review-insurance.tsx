@@ -15,14 +15,19 @@ type CoverageCard = {
   value: string;
   highlight?: boolean;
   small?: boolean;
+  description?: string;
 };
 
-function CoverageCardItem({ title, value, highlight, small }: CoverageCard) {
+function CoverageCardItem({ title, value, highlight, small, description }: CoverageCard) {
   return (
-    <View style={[cardStyles.card, highlight && cardStyles.cardHighlight]}>
-      <Text style={cardStyles.cardLabel}>{title}</Text>
-      <View style={{ flex: 1 }} />
-      <Text style={[cardStyles.cardValue, highlight && cardStyles.cardValueHighlight, small && cardStyles.cardValueSmall]}>{value}</Text>
+    <View style={[cardStyles.card, highlight && cardStyles.cardHighlight, description && cardStyles.cardTall]}>
+      <View style={{ flex: 1 }}>
+        <View style={cardStyles.cardRow}>
+          <Text style={cardStyles.cardLabel}>{title}</Text>
+          <Text style={[cardStyles.cardValue, highlight && cardStyles.cardValueHighlight, small && cardStyles.cardValueSmall]}>{value}</Text>
+        </View>
+        {description && <Text style={cardStyles.cardDescription}>{description}</Text>}
+      </View>
     </View>
   );
 }
@@ -30,15 +35,28 @@ function CoverageCardItem({ title, value, highlight, small }: CoverageCard) {
 const cardStyles = StyleSheet.create({
   card: {
     width: '100%',
-    height: 80,
+    minHeight: 80,
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.12)',
     backgroundColor: 'rgba(255,255,255,0.06)',
     padding: space['2xl'],
+    justifyContent: 'center',
+  },
+  cardTall: {
+    minHeight: 140,
+  },
+  cardRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  cardDescription: {
+    fontFamily: fontFamily.regular,
+    fontSize: 13,
+    lineHeight: 18,
+    color: 'rgba(255,255,255,0.55)',
+    marginTop: space.md,
   },
   cardHighlight: {
     borderColor: Colors.green[500],
@@ -76,7 +94,7 @@ export default function ReviewInsuranceScreen() {
   ];
 
   const insuranceCards: CoverageCard[] = [
-    { title: 'Life Insurance', value: '$50k Payout', highlight: true },
+    { title: 'Life Insurance', value: '$50k Payout', highlight: true, description: 'Already included (on us) Group Life Insurance\nIf something happens to you, your family receives $50,000. Already active, no action needed.' },
   ];
 
   const addonCards: CoverageCard[] = [
