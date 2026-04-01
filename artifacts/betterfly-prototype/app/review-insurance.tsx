@@ -80,8 +80,8 @@ export default function ReviewInsuranceScreen() {
   ];
 
   const addonCards: CoverageCard[] = [
-    { title: 'Supplemental Life Insurance', value: 'As low as $12/month', small: true },
-    { title: 'Supplemental Accident Insurance', value: 'As low as $6/month', small: true },
+    { title: 'Supplemental Life', value: 'As low as $12/month', small: true },
+    { title: 'Supplemental Accident', value: 'As low as $6/month', small: true },
     { title: 'Critical Illness', value: 'As low as $8/month', small: true },
   ];
 
