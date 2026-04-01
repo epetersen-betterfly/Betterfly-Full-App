@@ -26,7 +26,7 @@ export default function VerifyScreen() {
   }, []);
 
   return (
-    <LinearGradient colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']} style={styles.container}>
+    <LinearGradient colors={['#021a0d', '#03220f', '#042914', '#073318', '#0a3d1c', '#0d3d1f', '#0a2e1a']} locations={[0, 0.15, 0.3, 0.5, 0.7, 0.85, 1]} style={styles.container}>
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
           <View style={[styles.progressBarFill, { width: '9%' }]} />
