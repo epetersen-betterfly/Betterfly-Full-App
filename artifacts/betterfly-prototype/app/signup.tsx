@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
     width: 460,
     height: 506,
     position: 'absolute',
-    top: 10,
+    top: 80,
   },
   glowEllipse: {
     position: 'absolute',
