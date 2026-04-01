@@ -70,7 +70,8 @@ export default function WelcomeScreen() {
             {'Hi.\nWe\'re Betterfly'}
           </Text>
           <Text style={styles.subtitle}>
-            {"You're probably here because your employer asked you to be. And you're probably expecting to forget this app exists until something goes wrong.\n\nThat's fair.\nMost insurance works that way.\n\nBetterfly works better."}
+            {"You're probably here because your employer asked you to be. And you're probably expecting to forget this app exists until something goes wrong.\n\nThat's fair.\nMost insurance works that way.\n\n"}
+            <Text style={styles.tagline}>Betterfly works better.</Text>
           </Text>
         </View>
       </View>
@@ -129,6 +130,11 @@ const styles = StyleSheet.create({
   subtitle: {
     ...textStyles.paragraphRegular,
     color: 'rgba(255,255,255,0.65)',
+    textAlign: 'center',
+  },
+  tagline: {
+    fontSize: 11,
+    color: 'rgba(255,255,255,0.45)',
     textAlign: 'center',
   },
   footer: {
