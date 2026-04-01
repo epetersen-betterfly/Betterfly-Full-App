@@ -32,7 +32,7 @@ function CoverageCardItem({ title, value, highlight, small, description }: Cover
             <Text style={[cardStyles.cardTitle, cardStyles.cardTitleHighlight]}>{title}</Text>
             <Text style={[cardStyles.cardValue, cardStyles.cardValueHighlight]}>{value}</Text>
           </View>
-          {description && <Text style={cardStyles.cardDesc}>{description}</Text>}
+          {description && <Text style={[cardStyles.cardDesc, cardStyles.cardDescHighlight]}>{description}</Text>}
         </View>
       </LinearGradient>
     );
@@ -64,7 +64,7 @@ const cardStyles = StyleSheet.create({
     padding: 1.5,
   },
   cardInner: {
-    backgroundColor: 'rgba(4,41,20,0.95)',
+    backgroundColor: '#FFFFFF',
     borderRadius: radius.lg - 1,
     padding: space['3xl'],
     gap: space['2xl'],
@@ -82,7 +82,7 @@ const cardStyles = StyleSheet.create({
     flex: 1,
   },
   cardTitleHighlight: {
-    color: Colors.green[400],
+    color: Colors.green[950],
   },
   cardDesc: {
     fontFamily: fontFamily.regular,
@@ -90,13 +90,16 @@ const cardStyles = StyleSheet.create({
     lineHeight: 20,
     color: Colors.neutral[400],
   },
+  cardDescHighlight: {
+    color: Colors.neutral[600],
+  },
   cardValue: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.sm,
     color: '#FFFFFF',
   },
   cardValueHighlight: {
-    color: Colors.green[400],
+    color: Colors.green[950],
   },
   cardValueSmall: {
     fontSize: fontSize.sm,
