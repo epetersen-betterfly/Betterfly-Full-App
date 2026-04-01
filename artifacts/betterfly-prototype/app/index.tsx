@@ -50,19 +50,19 @@ export default function WelcomeScreen() {
         resizeMode="contain"
       />
 
-      <Image source={butterflyLg1} style={[styles.butterfly, { width: scaleS(106), height: scaleS(106), left: scaleX(73), top: scaleY(116) }]} />
-      <Image source={butterflyMd1} style={[styles.butterfly, { width: scaleS(78), height: scaleS(78), left: scaleX(323), top: scaleY(-8) }]} />
-      <Image source={butterflySm1} style={[styles.butterfly, { width: scaleS(45), height: scaleS(45), left: scaleX(58), top: scaleY(39) }]} />
-      <Image source={butterflyXs1} style={[styles.butterfly, { width: scaleS(23), height: scaleS(23), left: scaleX(202), top: scaleY(39) }]} />
-      <Image source={butterflyXs2} style={[styles.butterfly, { width: scaleS(24), height: scaleS(24), left: scaleX(350), top: scaleY(198) }]} />
-      <Image source={butterflyMd2} style={[styles.butterfly, { width: scaleS(72), height: scaleS(72), left: scaleX(-32), top: scaleY(622) }]} />
-      <Image source={butterflyMd3} style={[styles.butterfly, { width: scaleS(72), height: scaleS(72), left: scaleX(344), top: scaleY(534) }]} />
-      <Image source={butterflyLg2} style={[styles.butterfly, { width: scaleS(87), height: scaleS(87), left: scaleX(49), top: scaleY(500) }]} />
+      <Image source={butterflyLg1} style={[styles.butterfly, { width: scaleS(106), height: scaleS(106), left: scaleX(73), top: scaleY(56) }]} />
+      <Image source={butterflyMd1} style={[styles.butterfly, { width: scaleS(78), height: scaleS(78), left: scaleX(323), top: scaleY(-48) }]} />
+      <Image source={butterflySm1} style={[styles.butterfly, { width: scaleS(45), height: scaleS(45), left: scaleX(58), top: scaleY(-21) }]} />
+      <Image source={butterflyXs1} style={[styles.butterfly, { width: scaleS(23), height: scaleS(23), left: scaleX(202), top: scaleY(-21) }]} />
+      <Image source={butterflyXs2} style={[styles.butterfly, { width: scaleS(24), height: scaleS(24), left: scaleX(350), top: scaleY(138) }]} />
+      <Image source={butterflyMd2} style={[styles.butterfly, { width: scaleS(72), height: scaleS(72), left: scaleX(-32), top: scaleY(562) }]} />
+      <Image source={butterflyMd3} style={[styles.butterfly, { width: scaleS(72), height: scaleS(72), left: scaleX(344), top: scaleY(474) }]} />
+      <Image source={butterflyLg2} style={[styles.butterfly, { width: scaleS(87), height: scaleS(87), left: scaleX(49), top: scaleY(440) }]} />
 
-      <Image source={glowDot} style={[styles.dot, { left: scaleX(272), top: scaleY(139) }]} />
-      <Image source={glowDot} style={[styles.dot, { left: scaleX(312), top: scaleY(682) }]} />
-      <Image source={glowDot} style={[styles.dot, { left: scaleX(49), top: scaleY(622) }]} />
-      <Image source={glowDot} style={[styles.dot, { left: scaleX(17), top: scaleY(378) }]} />
+      <Image source={glowDot} style={[styles.dot, { left: scaleX(272), top: scaleY(79) }]} />
+      <Image source={glowDot} style={[styles.dot, { left: scaleX(312), top: scaleY(622) }]} />
+      <Image source={glowDot} style={[styles.dot, { left: scaleX(49), top: scaleY(562) }]} />
+      <Image source={glowDot} style={[styles.dot, { left: scaleX(17), top: scaleY(318) }]} />
 
       <View style={styles.content}>
         <View style={styles.titleBlock}>
