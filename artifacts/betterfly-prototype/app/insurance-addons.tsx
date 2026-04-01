@@ -41,9 +41,9 @@ export default function InsuranceAddonsScreen() {
 
   const handleNext = () => {
     if (selected.length > 0) {
-      router.push('/select-premium');
+      router.push('/coverage-amount');
     } else {
-      router.push('/prevention-info');
+      router.push('/coverage-amount');
     }
   };
 
