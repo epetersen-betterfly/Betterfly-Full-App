@@ -112,9 +112,10 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
+    paddingBottom: space.xl,
   },
   titleBlock: {
     alignItems: 'center',
