@@ -92,7 +92,7 @@ export default function ConfirmDetailsScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.title}>Confirm your personal details</Text>
+        <Text style={styles.title}>Look familiar?</Text>
         <Text style={styles.subtitle}>
           We pulled this info from your employer's records. Please make sure everything looks correct.
         </Text>
@@ -151,6 +151,7 @@ const styles = StyleSheet.create({
     fontSize: 56,
     lineHeight: 60,
     color: '#FFFFFF',
+    textAlign: 'center',
     marginBottom: space['2xl'],
   },
   subtitle: {
@@ -158,6 +159,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     color: Colors.neutral[300],
+    textAlign: 'center',
     marginBottom: space['5xl'],
   },
   card: {
