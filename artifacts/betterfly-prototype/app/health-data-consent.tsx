@@ -59,14 +59,14 @@ export default function HealthDataConsentScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Pressable onPress={() => router.push('/health-connect')}>
+          <Text style={styles.skipText}>No thanks</Text>
+        </Pressable>
         <Pressable
           style={[styles.button, !agreed && styles.buttonDisabled]}
           onPress={() => agreed && router.push('/health-connect')}
         >
           <Text style={[styles.buttonText, !agreed && styles.buttonTextDisabled]}>Sounds good</Text>
-        </Pressable>
-        <Pressable onPress={() => router.push('/health-connect')}>
-          <Text style={styles.skipText}>No thanks</Text>
         </Pressable>
       </View>
     </View>
