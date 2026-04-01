@@ -50,10 +50,10 @@ export default function HealthConnectScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable onPress={() => router.push('/protection-info')}>
+        <Pressable onPress={() => router.push('/notifications-permission')}>
           <Text style={styles.skipText}>Not right now</Text>
         </Pressable>
-        <Button title="Continue" onPress={() => router.push('/protection-info')} />
+        <Button title="Continue" onPress={() => router.push('/notifications-permission')} />
       </View>
     </View>
   );
