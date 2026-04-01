@@ -1,9 +1,9 @@
-import { View, Text, Pressable, StyleSheet, Platform } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import Colors from '@/constants/colors';
-import { fontFamily } from '@/constants/typography';
+import { fontFamily, textStyles } from '@/constants/typography';
 import { space } from '@/constants/spacing';
 
 export default function ValuePropScreen() {
@@ -21,15 +21,24 @@ export default function ValuePropScreen() {
         </View>
       </View>
 
-      <View style={styles.content}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <Text style={styles.title}>
-          Insurance that keeps you healthy because the healthier you are the lower your cost.
+          Here's how Betterfly works differently
         </Text>
-      </View>
+        <Text style={styles.body}>
+          Most insurance waits for something to go wrong. We actually want you to stay healthy.
+        </Text>
+        <Text style={styles.body}>
+          The healthier you get, the better your coverage — and the more we reward you for it. Like real rewards.* That's not a coincidence. That's the whole idea.
+        </Text>
+        <Text style={styles.footnote}>
+          *Betterfly users have earned over a quarter of a billion dollars in life insurance through their healthy habits
+        </Text>
+      </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/value-prop-wellness')}>
-          <Text style={styles.buttonText}>Next</Text>
+          <Text style={styles.buttonText}>Got it, let's go</Text>
         </Pressable>
       </View>
     </LinearGradient>
@@ -53,19 +62,33 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.lime[400],
     borderRadius: 2,
   },
-  content: {
+  scroll: {
     flex: 1,
+  },
+  content: {
+    flexGrow: 1,
     justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: space.xl,
+    paddingHorizontal: space['2xl'],
   },
   title: {
     fontFamily: fontFamily.display,
     fontSize: 34,
     lineHeight: 42,
     color: '#FFFFFF',
-    textAlign: 'center',
-    paddingHorizontal: space.sm,
+    marginBottom: space.xl,
+  },
+  body: {
+    ...textStyles.paragraphRegular,
+    color: 'rgba(255,255,255,0.75)',
+    marginBottom: space.lg,
+    lineHeight: 24,
+  },
+  footnote: {
+    ...textStyles.paragraphRegular,
+    fontSize: 12,
+    lineHeight: 18,
+    color: 'rgba(255,255,255,0.45)',
+    marginTop: space.md,
   },
   footer: {
     paddingHorizontal: space['2xl'],
