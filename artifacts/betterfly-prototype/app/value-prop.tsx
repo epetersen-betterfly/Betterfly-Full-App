@@ -2,7 +2,9 @@ import { View, Text, Pressable, Image, StyleSheet, Platform } from 'react-native
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Colors, fontFamily, space } from '@/constants/tokens';
+import Colors from '@/constants/colors';
+import { fontFamily } from '@/constants/typography';
+import { space } from '@/constants/spacing';
 
 export default function ValuePropScreen() {
   const router = useRouter();
