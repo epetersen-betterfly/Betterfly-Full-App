@@ -30,12 +30,6 @@ export default function WelcomeScreen() {
 
   return (
     <View style={styles.container}>
-      <Image
-        source={butterflyScatter}
-        style={styles.scatterOverlay}
-        resizeMode="cover"
-      />
-
       <View style={styles.content}>
         <View style={styles.titleBlock}>
           <Text style={styles.title}>
