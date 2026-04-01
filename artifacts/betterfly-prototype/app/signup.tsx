@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
     color: Colors.neutral[300],
   },
   inputCard: {
-    backgroundColor: 'rgba(4,41,20,0.92)',
+    backgroundColor: 'rgba(4,41,20,0.74)',
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.15)',
