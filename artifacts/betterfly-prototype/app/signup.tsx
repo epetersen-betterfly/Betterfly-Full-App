@@ -166,8 +166,8 @@ const styles = StyleSheet.create({
     width: 511,
     height: 562,
     alignSelf: 'center',
-    marginTop: -20,
-    marginBottom: -220,
+    marginTop: -60,
+    marginBottom: -260,
   },
   glowEllipse: {
     position: 'absolute',
