@@ -25,7 +25,7 @@ export default function InsuranceSubmittedScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '73%' }]} />
+          <View style={[styles.progressBarFill, { width: '60%' }]} />
         </View>
       </View>
 

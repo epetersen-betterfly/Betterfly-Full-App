@@ -13,7 +13,11 @@ export default function ValuePropScreen() {
 
   return (
     <LinearGradient colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']} style={styles.container}>
-      <View style={{ paddingTop: topPad }} />
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
+        <View style={styles.progressBarTrack}>
+          <View style={[styles.progressBarFill, { width: '8%' }]} />
+        </View>
+      </View>
 
       <View style={styles.content}>
         <View style={styles.imageContainer}>
@@ -41,6 +45,19 @@ export default function ValuePropScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  progressArea: {
+    paddingHorizontal: space['2xl'],
+  },
+  progressBarTrack: {
+    height: 4,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    borderRadius: 2,
+  },
+  progressBarFill: {
+    height: 4,
+    backgroundColor: Colors.lime[400],
+    borderRadius: 2,
   },
   content: {
     flex: 1,

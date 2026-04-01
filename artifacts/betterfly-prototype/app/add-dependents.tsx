@@ -25,7 +25,7 @@ export default function AddDependentsScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '55%' }]} />
+          <View style={[styles.progressBarFill, { width: '48%' }]} />
         </View>
       </View>
 

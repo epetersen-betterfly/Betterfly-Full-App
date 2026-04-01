@@ -64,7 +64,7 @@ export default function InsuranceAddonsScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '45%' }]} />
+          <View style={[styles.progressBarFill, { width: '40%' }]} />
         </View>
       </View>
 

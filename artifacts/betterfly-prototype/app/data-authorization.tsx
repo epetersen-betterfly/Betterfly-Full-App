@@ -33,7 +33,7 @@ export default function DataAuthorizationScreen() {
 
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '82%' }]} />
+          <View style={[styles.progressBarFill, { width: '68%' }]} />
         </View>
       </View>
 

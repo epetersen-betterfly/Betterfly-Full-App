@@ -49,7 +49,7 @@ export default function AIPersonalizationScreen() {
 
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '86%' }]} />
+          <View style={[styles.progressBarFill, { width: '72%' }]} />
         </View>
       </View>
 

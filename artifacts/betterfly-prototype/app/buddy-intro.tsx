@@ -30,7 +30,7 @@ export default function BuddyIntroScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '18%' }]} />
+          <View style={[styles.progressFill, { width: '20%' }]} />
         </View>
       </View>
 

@@ -24,7 +24,7 @@ export default function ProtectionInfoScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '36%' }]} />
+          <View style={[styles.progressFill, { width: '32%' }]} />
         </View>
       </View>
 

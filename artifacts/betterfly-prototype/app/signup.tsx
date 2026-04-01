@@ -36,7 +36,7 @@ export default function SignupScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '5%' }]} />
+          <View style={[styles.progressBarFill, { width: '4%' }]} />
         </View>
       </View>
 

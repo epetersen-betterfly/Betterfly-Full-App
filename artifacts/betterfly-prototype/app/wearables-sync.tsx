@@ -34,7 +34,7 @@ export default function WearablesSyncScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '34%' }]} />
+          <View style={[styles.progressBarFill, { width: '88%' }]} />
         </View>
       </View>
 

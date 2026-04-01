@@ -35,7 +35,7 @@ export default function NotificationsPermissionScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '34%' }]} />
+          <View style={[styles.progressBarFill, { width: '92%' }]} />
         </View>
       </View>
 

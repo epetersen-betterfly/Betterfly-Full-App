@@ -29,7 +29,7 @@ export default function AcceptTermsScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '27%' }]} />
+          <View style={[styles.progressBarFill, { width: '28%' }]} />
         </View>
       </View>
 
