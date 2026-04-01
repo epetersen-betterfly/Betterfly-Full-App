@@ -103,9 +103,9 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     paddingHorizontal: space['4xl'],
+    justifyContent: 'center',
   },
   content: {
-    paddingTop: space['3xl'],
     gap: space.md,
     alignItems: 'center',
   },
