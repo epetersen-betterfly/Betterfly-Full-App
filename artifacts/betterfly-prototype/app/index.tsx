@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     paddingHorizontal: 30,
-    paddingTop: space.xl * 1.68,
+    paddingTop: space.xl * 3.024,
     gap: 12,
   },
   solidBtn: {
