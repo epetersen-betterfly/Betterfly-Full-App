@@ -37,7 +37,6 @@ function RootLayoutNav() {
       <Stack.Screen name="verify" />
       <Stack.Screen name="confirm-details" />
       <Stack.Screen name="buddy-intro" options={{ animation: "fade" }} />
-      <Stack.Screen name="confirm-dob" />
       <Stack.Screen name="accept-terms" />
       <Stack.Screen name="health-connect" options={{ animation: "fade" }} />
       <Stack.Screen name="notifications-permission" />

@@ -95,7 +95,7 @@ export default function ReviewInsuranceScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '36%' }]} />
+          <View style={[styles.progressFill, { width: '35%' }]} />
         </View>
       </View>
 

@@ -30,7 +30,7 @@ export default function BuddyIntroScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '20%' }]} />
+          <View style={[styles.progressFill, { width: '22%' }]} />
         </View>
       </View>
 
@@ -41,7 +41,7 @@ export default function BuddyIntroScreen() {
       <View style={{ height: 40 }} />
 
       <View style={[styles.bottomArea, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/confirm-dob')}>
+        <Pressable style={styles.button} onPress={() => router.push('/accept-terms')}>
           <Text style={styles.buttonText}>Let's go!</Text>
         </Pressable>
       </View>
