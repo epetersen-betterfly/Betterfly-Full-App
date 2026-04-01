@@ -164,8 +164,8 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   buddyIllustration: {
-    width: 120,
-    height: 120,
+    width: 192,
+    height: 192,
     marginBottom: space.lg,
   },
 });
