@@ -30,8 +30,9 @@ export default function PreventionInfoScreen() {
 
       <View style={styles.body}>
         <View style={styles.speechBubble}>
+          <Text style={styles.speechHeading}>Ok, your insurance is all set up!</Text>
           <Text style={styles.speechText}>
-            Ok, your insurance is all set up!{'\n'}We just have a few questions before{'\n'}we can send you on your way!
+            We just have a few questions before{'\n'}we can send you on your way!
           </Text>
         </View>
 
@@ -86,6 +87,13 @@ const styles = StyleSheet.create({
     marginBottom: -160,
     alignSelf: 'flex-start',
     zIndex: 2,
+  },
+  speechHeading: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 13,
+    lineHeight: 18,
+    color: Colors.neutral[300],
+    marginBottom: space.xs,
   },
   speechText: {
     fontFamily: fontFamily.medium,
