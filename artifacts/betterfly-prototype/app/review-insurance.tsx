@@ -64,7 +64,7 @@ const cardStyles = StyleSheet.create({
   },
   cardLabel: {
     fontFamily: fontFamily.medium,
-    fontSize: 13,
+    fontSize: 16,
     color: Colors.neutral[300],
   },
   cardValue: {
