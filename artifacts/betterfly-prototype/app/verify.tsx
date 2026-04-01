@@ -134,17 +134,18 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(163,230,53,0.25)',
   },
   butterflyWrapper: {
-    width: 200,
-    height: 200,
+    width: 260,
+    height: 260,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: space['2xl'],
+    overflow: 'visible',
   },
   limeGlow: {
     position: 'absolute',
-    width: 200,
-    height: 200,
-    opacity: 0.35,
+    width: 260,
+    height: 260,
+    opacity: 0.5,
   },
   butterflyIcon: {
     width: 120,
