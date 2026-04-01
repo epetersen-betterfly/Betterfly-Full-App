@@ -121,7 +121,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     color: Colors.neutral[300],
-    marginBottom: -6,
   },
   inputCard: {
     backgroundColor: 'rgba(4,41,20,0.74)',
