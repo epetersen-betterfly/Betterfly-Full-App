@@ -178,8 +178,8 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   buddyIllustration: {
-    width: 368,
-    height: 405,
+    width: 460,
+    height: 506,
     position: 'absolute',
     top: 10,
   },
