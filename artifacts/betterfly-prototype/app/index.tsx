@@ -133,9 +133,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   tagline: {
-    fontSize: 18,
-    fontFamily: fontFamily.bold,
-    color: 'rgba(255,255,255,0.65)',
+    ...textStyles.displayLg,
+    color: '#FFFFFF',
     textAlign: 'center',
   },
   footer: {
