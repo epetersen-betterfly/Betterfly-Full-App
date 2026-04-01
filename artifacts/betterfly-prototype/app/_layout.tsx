@@ -57,7 +57,6 @@ function RootLayoutNav() {
       <Stack.Screen name="coverage-summary" options={{ animation: "fade" }} />
       <Stack.Screen name="benefit-detail" options={{ presentation: "modal" }} />
       <Stack.Screen name="enrollment-coverage" />
-      <Stack.Screen name="enrollment-dependents" />
       <Stack.Screen name="enrollment-beneficiaries" />
       <Stack.Screen name="enrollment-confirm" />
       <Stack.Screen name="enrollment-complete" options={{ animation: "fade" }} />
