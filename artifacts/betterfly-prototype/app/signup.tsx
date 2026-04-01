@@ -42,7 +42,7 @@ export default function SignupScreen() {
 
       <View style={styles.body}>
         <View style={styles.content}>
-          <Text style={styles.title}>Let's get started</Text>
+          <Text style={styles.title}>Let's get the boring stuff out of the way first.</Text>
           <Text style={styles.subtitle}>
             Enter your company email. We'll use this to verify your identity and connect you with your employer's benefits.
           </Text>
