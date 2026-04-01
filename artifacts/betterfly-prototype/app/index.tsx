@@ -70,7 +70,7 @@ export default function WelcomeScreen() {
             {'Welcome to\nBetterfly'}
           </Text>
           <Text style={styles.subtitle}>
-            Turn your healthy habits into rewards & get incentivized to use and upgrade your benefits and insurances.
+            Turn your healthy habits into rewards & lower insurance costs.
           </Text>
         </View>
       </View>
