@@ -46,7 +46,7 @@ export default function EnrollmentCoverageScreen() {
             })}
           </View>
         </View>
-        <Button title="Next" onPress={() => router.push('/enrollment-beneficiaries')} disabled={!selected} />
+        <Button title="Next" onPress={() => router.push('/insurance-submitted')} disabled={!selected} />
       </View>
     </View>
   );
