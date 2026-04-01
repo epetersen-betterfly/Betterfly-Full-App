@@ -88,7 +88,7 @@ export default function EnrollmentBeneficiariesScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/enrollment-questions')}>
+        <Pressable style={styles.button} onPress={() => router.push('/insurance-submitted')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
