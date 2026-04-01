@@ -30,7 +30,7 @@ export default function PreventionInfoScreen() {
 
       <View style={styles.body}>
         <View style={styles.speechBubble}>
-          <Text style={styles.speechHeading}>Ok, your insurance is all set up!</Text>
+          <Text style={styles.speechHeading}>Your insurance is all set up!</Text>
           <Text style={styles.speechText}>
             We just have a few questions before{'\n'}we can send you on your way!
           </Text>
