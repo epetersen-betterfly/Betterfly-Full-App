@@ -107,6 +107,7 @@ const styles = StyleSheet.create({
   content: {
     paddingTop: space['3xl'],
     gap: space.md,
+    alignItems: 'center',
   },
   title: {
     fontFamily: fontFamily.display,
@@ -123,6 +124,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   inputCard: {
+    width: '100%',
     backgroundColor: 'rgba(4,41,20,0.74)',
     borderRadius: radius.lg,
     borderWidth: 1,
@@ -130,6 +132,7 @@ const styles = StyleSheet.create({
     padding: space['3xl'],
     gap: space.md,
     zIndex: 2,
+    marginTop: space['3xl'],
   },
   fieldLabel: {
     fontFamily: fontFamily.medium,
