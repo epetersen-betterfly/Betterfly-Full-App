@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   heroImage: {
     width: Dimensions.get('window').width * 0.936,
     height: Dimensions.get('window').width * 0.936,
-    marginBottom: -80,
+    marginBottom: -50,
   },
   title: {
     fontFamily: fontFamily.display,
