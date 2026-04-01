@@ -72,14 +72,16 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 34,
-    lineHeight: 42,
+    fontSize: 56,
+    lineHeight: 58,
     color: '#FFFFFF',
+    textAlign: 'center',
     marginBottom: space.xl,
   },
   body: {
     ...textStyles.paragraphRegular,
     color: 'rgba(255,255,255,0.75)',
+    textAlign: 'center',
     marginBottom: space.lg,
     lineHeight: 24,
   },
@@ -88,6 +90,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 18,
     color: 'rgba(255,255,255,0.45)',
+    textAlign: 'center',
     marginTop: space.md,
   },
   footer: {
