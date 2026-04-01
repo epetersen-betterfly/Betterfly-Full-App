@@ -1,4 +1,4 @@
-import { View, Text, Pressable, ScrollView, StyleSheet, Platform } from 'react-native';
+import { View, Text, Pressable, ScrollView, Image, StyleSheet, Platform, Dimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -22,6 +22,11 @@ export default function ValuePropScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+        <Image
+          source={require('@/assets/images/value-prop-shield.png')}
+          resizeMode="contain"
+          style={styles.heroImage}
+        />
         <Text style={styles.title}>
           Here's how Betterfly works differently
         </Text>
@@ -68,7 +73,13 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     justifyContent: 'center',
+    alignItems: 'center',
     paddingHorizontal: space['2xl'],
+  },
+  heroImage: {
+    width: Dimensions.get('window').width * 0.6,
+    height: Dimensions.get('window').width * 0.6,
+    marginBottom: space.lg,
   },
   title: {
     fontFamily: fontFamily.display,
