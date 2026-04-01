@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
   },
   content: {
-    paddingTop: space['5xl'],
+    paddingTop: space['3xl'],
     gap: space.sm,
   },
   title: {
