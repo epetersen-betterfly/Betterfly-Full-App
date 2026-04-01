@@ -79,10 +79,9 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
-    paddingBottom: space['4xl'],
   },
   titleBlock: {
     alignItems: 'center',
