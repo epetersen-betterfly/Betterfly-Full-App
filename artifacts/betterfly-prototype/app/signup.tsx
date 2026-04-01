@@ -47,6 +47,12 @@ export default function SignupScreen() {
             We'll use this to verify your identity and connect you with your employer's benefits.
           </Text>
 
+          <Image
+            source={require('@/assets/images/buddy-signup.png')}
+            resizeMode="contain"
+            style={styles.buddyIllustration}
+          />
+
           <View style={styles.inputCard}>
             <Text style={styles.fieldLabel}>Company Email</Text>
             <View style={[styles.inputRow, error ? styles.inputRowError : null]}>
@@ -64,12 +70,6 @@ export default function SignupScreen() {
             </View>
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
           </View>
-
-          <Image
-            source={require('@/assets/images/buddy-signup.png')}
-            resizeMode="contain"
-            style={styles.buddyIllustration}
-          />
         </View>
       </View>
 
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.10)',
     padding: space['3xl'],
     gap: space.md,
-    marginTop: space['2xl'],
+    zIndex: 2,
   },
   fieldLabel: {
     fontFamily: fontFamily.medium,
@@ -166,8 +166,9 @@ const styles = StyleSheet.create({
     width: 511,
     height: 562,
     alignSelf: 'center',
-    marginTop: -60,
-    marginBottom: -260,
+    marginTop: -10,
+    marginBottom: -340,
+    zIndex: 0,
   },
   glowEllipse: {
     position: 'absolute',
