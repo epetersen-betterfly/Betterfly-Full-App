@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 46,
+    fontSize: 54,
     lineHeight: 50,
     color: '#FFFFFF',
     textAlign: 'center',
@@ -161,19 +161,6 @@ const styles = StyleSheet.create({
     fontSize: fontSize.xs,
     color: Colors.red[400],
     marginTop: space.sm,
-  },
-  inputCardWrapper: {
-    height: 0,
-    overflow: 'visible',
-    alignItems: 'center',
-    zIndex: 0,
-    marginTop: 10,
-  },
-  buddyIllustration: {
-    width: 460,
-    height: 506,
-    position: 'absolute',
-    top: 80,
   },
   glowEllipse: {
     position: 'absolute',
