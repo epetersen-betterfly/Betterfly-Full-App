@@ -77,7 +77,7 @@ export default function AcceptTermsScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={[styles.button, !allAgreed && styles.buttonDisabled]}
-          onPress={() => allAgreed && router.push('/health-connect')}
+          onPress={() => allAgreed && router.push('/protection-info')}
         >
           <Text style={[styles.buttonText, !allAgreed && styles.buttonTextDisabled]}>Accept & Continue</Text>
         </Pressable>

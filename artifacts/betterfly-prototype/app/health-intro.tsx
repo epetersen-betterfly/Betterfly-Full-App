@@ -61,7 +61,7 @@ export default function HealthIntroScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.ghostButton} onPress={() => router.push('/home')}>
+        <Pressable style={styles.ghostButton} onPress={() => router.push('/health-connect')}>
           <Text style={styles.ghostButtonText}>Skip for now</Text>
         </Pressable>
         <Pressable style={styles.button} onPress={() => router.push('/health-questions')}>

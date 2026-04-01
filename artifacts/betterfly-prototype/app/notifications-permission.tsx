@@ -22,7 +22,7 @@ export default function NotificationsPermissionScreen() {
 
   const handleDialogResponse = () => {
     setShowDialog(false);
-    router.push('/protection-info');
+    router.push('/home');
   };
 
   return (

@@ -80,7 +80,7 @@ export default function HealthQuestionsScreen() {
     if (currentIndex < healthQuestions.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      router.push('/home');
+      router.push('/health-connect');
     }
   };
 
@@ -88,7 +88,7 @@ export default function HealthQuestionsScreen() {
     if (currentIndex < healthQuestions.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      router.push('/home');
+      router.push('/health-connect');
     }
   };
 
