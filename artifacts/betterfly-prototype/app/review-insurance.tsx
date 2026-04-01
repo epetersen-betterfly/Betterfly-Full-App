@@ -127,14 +127,6 @@ export default function ReviewInsuranceScreen() {
           </View>
         </View>
 
-        <View style={styles.sectionBlock}>
-          <Text style={styles.sectionTitle}>Add-ons</Text>
-          <View style={styles.cardsStack}>
-            {addonCards.map((c, i) => (
-              <CoverageCardItem key={i} {...c} />
-            ))}
-          </View>
-        </View>
       </ScrollView>
 
       <Image
