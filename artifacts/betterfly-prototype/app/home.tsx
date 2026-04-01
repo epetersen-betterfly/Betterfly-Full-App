@@ -40,12 +40,14 @@ function AppBar({ topPad }: { topPad: number }) {
 function HeroScore({ value }: { value: string }) {
   return (
     <View style={heroStyles.container}>
-      <Image
-        source={require('@/assets/images/butterfly-verified.png')}
-        resizeMode="contain"
-        style={heroStyles.butterflyIcon}
-      />
-      <Text style={heroStyles.value}>{value}</Text>
+      <View style={heroStyles.valueRow}>
+        <Text style={heroStyles.value}>{value}</Text>
+        <Image
+          source={require('@/assets/images/butterfly-verified.png')}
+          resizeMode="contain"
+          style={heroStyles.butterflyIcon}
+        />
+      </View>
       <Text style={heroStyles.label}>Betterflies</Text>
     </View>
   );
@@ -368,26 +370,30 @@ const appBarStyles = StyleSheet.create({
 const heroStyles = StyleSheet.create({
   container: {
     alignItems: 'center',
-    paddingTop: space['3xl'],
+    paddingTop: space['4xl'],
     paddingBottom: space['2xl'],
   },
+  valueRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
   butterflyIcon: {
-    width: 40,
-    height: 40,
-    marginBottom: space.sm,
+    width: 28,
+    height: 28,
+    marginLeft: -4,
+    marginTop: 8,
   },
   value: {
     fontFamily: fontFamily.display,
-    fontSize: 96,
-    lineHeight: 100,
+    fontSize: 110,
+    lineHeight: 110,
     color: Colors.green[950],
-    textAlign: 'center',
   },
   label: {
     fontFamily: fontFamily.regular,
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.neutral[500],
-    marginTop: space.xs,
+    marginTop: space.sm,
   },
 });
 
@@ -395,28 +401,28 @@ const tabStyles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.md,
+    alignSelf: 'center',
+    backgroundColor: '#EFEDE3',
+    borderRadius: 24,
+    padding: 4,
     marginBottom: space['4xl'],
   },
   chip: {
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space.md,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
     borderRadius: 20,
-    borderWidth: 1,
-    borderColor: Colors.neutral[300],
   },
   chipActive: {
-    backgroundColor: Colors.green[950],
-    borderColor: Colors.green[950],
+    backgroundColor: '#FFFFFF',
   },
   chipText: {
     fontFamily: fontFamily.medium,
-    fontSize: 14,
-    color: Colors.neutral[500],
+    fontSize: 15,
+    color: Colors.neutral[400],
   },
   chipTextActive: {
-    color: '#FFFFFF',
+    color: Colors.green[950],
+    fontFamily: fontFamily.semibold,
   },
 });
 
