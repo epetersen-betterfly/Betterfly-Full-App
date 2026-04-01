@@ -70,7 +70,7 @@ export default function WelcomeScreen() {
             {'Hi, we\'re\nBetterfly'}
           </Text>
           <Text style={styles.subtitle}>
-            Turn your healthy habits into rewards & lower insurance costs.
+            {"You're probably here because your employer asked you to be. And you're probably expecting to forget this app exists until something goes wrong.\n\nThat's fair.\nMost insurance works that way.\n\nBetterfly works better."}
           </Text>
         </View>
       </View>
