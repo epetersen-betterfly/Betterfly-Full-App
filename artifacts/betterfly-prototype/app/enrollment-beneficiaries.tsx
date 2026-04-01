@@ -30,7 +30,7 @@ export default function EnrollmentBeneficiariesScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '56%' }]} />
+          <View style={[styles.progressBarFill, { width: '75%' }]} />
         </View>
       </View>
 

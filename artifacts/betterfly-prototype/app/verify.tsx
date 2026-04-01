@@ -33,7 +33,7 @@ export default function VerifyScreen() {
       />
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '12%' }]} />
+          <View style={[styles.progressBarFill, { width: '30%' }]} />
         </View>
       </View>
 

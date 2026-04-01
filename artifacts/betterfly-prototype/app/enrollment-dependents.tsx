@@ -35,7 +35,7 @@ export default function EnrollmentDependentsScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '52%' }]} />
+          <View style={[styles.progressBarFill, { width: '70%' }]} />
         </View>
       </View>
 

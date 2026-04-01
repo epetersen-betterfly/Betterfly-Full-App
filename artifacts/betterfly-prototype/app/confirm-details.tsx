@@ -87,7 +87,7 @@ export default function ConfirmDetailsScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '16%' }]} />
+          <View style={[styles.progressBarFill, { width: '35%' }]} />
         </View>
       </View>
 

@@ -17,7 +17,7 @@ export default function ValuePropScreen() {
     <LinearGradient colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']} style={styles.container}>
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '8%' }]} />
+          <View style={[styles.progressBarFill, { width: '5%' }]} />
         </View>
       </View>
 

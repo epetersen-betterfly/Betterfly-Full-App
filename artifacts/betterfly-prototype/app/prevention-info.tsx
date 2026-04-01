@@ -24,7 +24,7 @@ export default function PreventionInfoScreen() {
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '64%' }]} />
+          <View style={[styles.progressFill, { width: '85%' }]} />
         </View>
       </View>
 
