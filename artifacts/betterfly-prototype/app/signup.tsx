@@ -44,7 +44,7 @@ export default function SignupScreen() {
         <View style={styles.content}>
           <Text style={styles.title}>Let's get the boring stuff out of the way first.</Text>
           <Text style={styles.subtitle}>
-            Enter your company email. We'll use this to verify your identity and connect you with your employer's benefits.
+            This gets your coverage set up and confirms you're actually you. Easy.
           </Text>
 
           <View style={styles.inputCardWrapper}>
