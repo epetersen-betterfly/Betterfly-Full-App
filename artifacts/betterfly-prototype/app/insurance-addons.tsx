@@ -13,7 +13,7 @@ const addOnOptions = [
   {
     id: 'life',
     title: 'Accident Insurance',
-    desc: 'Increase your life insurance coverage beyond what your employer provides.',
+    desc: 'Covers unexpected injuries — hospital visits, broken bones, that kind of thing. Money goes straight to you.',
     current: '$75,000',
     available: 'Up to $500,000',
   },
