@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space, radius } from '@/constants/spacing';
+import { space } from '@/constants/spacing';
 
 export default function VerifyScreen() {
   const [verifying, setVerifying] = useState(true);
@@ -25,8 +25,43 @@ export default function VerifyScreen() {
     return () => clearTimeout(timer);
   }, []);
 
+  if (verified) {
+    return (
+      <LinearGradient
+        colors={['#042914', '#073318', '#0a3d1c', '#0d3d1f', '#073318', '#042914']}
+        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        style={styles.container}
+      >
+        <View style={styles.centerFull}>
+          <View style={styles.butterflyWrapper}>
+            <Image
+              source={require('@/assets/images/glow-ellipse-lime.png')}
+              resizeMode="contain"
+              style={styles.limeGlow}
+            />
+            <Image
+              source={require('@/assets/images/butterfly-verified.png')}
+              resizeMode="contain"
+              style={styles.butterflyIcon}
+            />
+          </View>
+        </View>
+
+        <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+          <Pressable style={styles.button} onPress={() => router.push('/confirm-details')}>
+            <Text style={styles.buttonText}>Next</Text>
+          </Pressable>
+        </View>
+      </LinearGradient>
+    );
+  }
+
   return (
-    <LinearGradient colors={['#021a0d', '#03220f', '#042914', '#073318', '#0a3d1c', '#0d3d1f', '#0a2e1a']} locations={[0, 0.15, 0.3, 0.5, 0.7, 0.85, 1]} style={styles.container}>
+    <LinearGradient
+      colors={['#021a0d', '#03220f', '#042914', '#073318', '#0a3d1c', '#0d3d1f', '#0a2e1a']}
+      locations={[0, 0.15, 0.3, 0.5, 0.7, 0.85, 1]}
+      style={styles.container}
+    >
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
           <View style={[styles.progressBarFill, { width: '9%' }]} />
@@ -35,62 +70,15 @@ export default function VerifyScreen() {
 
       <View style={styles.body}>
         <View style={styles.center}>
-          {verifying ? (
-            <>
-              <View style={styles.iconCircle}>
-                <ActivityIndicator size="large" color={Colors.lime[400]} />
-              </View>
-              <Text style={styles.title}>Verifying your identity</Text>
-              <Text style={styles.subtitle}>
-                We're confirming your email with your employer's records. This usually takes a few seconds.
-              </Text>
-            </>
-          ) : verified ? (
-            <>
-              <View style={styles.butterflyWrapper}>
-                <Image
-                  source={require('@/assets/images/glow-ellipse-lime.png')}
-                  resizeMode="contain"
-                  style={styles.limeGlow}
-                />
-                <Image
-                  source={require('@/assets/images/butterfly-verified.png')}
-                  resizeMode="contain"
-                  style={styles.butterflyIcon}
-                />
-              </View>
-              <Text style={styles.title}>Identity verified!</Text>
-              <Text style={styles.subtitle}>
-                We've confirmed you're part of Acme Corp. Let's set up your account.
-              </Text>
-            </>
-          ) : (
-            <>
-              <View style={[styles.iconCircle, styles.iconCircleError]}>
-                <Feather name="x-circle" size={48} color={Colors.red[400]} />
-              </View>
-              <Text style={styles.title}>Verification failed</Text>
-              <Text style={styles.subtitle}>
-                We couldn't verify your identity. Please check your email and try again.
-              </Text>
-            </>
-          )}
+          <View style={styles.iconCircle}>
+            <ActivityIndicator size="large" color={Colors.lime[400]} />
+          </View>
+          <Text style={styles.title}>Verifying your identity</Text>
+          <Text style={styles.subtitle}>
+            We're confirming your email with your employer's records. This usually takes a few seconds.
+          </Text>
         </View>
       </View>
-
-      <Image
-        source={require('@/assets/images/glow-ellipse-teal.png')}
-        resizeMode="cover"
-        style={styles.glowEllipse}
-      />
-
-      {!verifying && (
-        <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-          <Pressable style={styles.button} onPress={() => verified ? router.push('/confirm-details') : router.back()}>
-            <Text style={styles.buttonText}>{verified ? 'Continue' : 'Try Again'}</Text>
-          </Pressable>
-        </View>
-      )}
     </LinearGradient>
   );
 }
@@ -118,6 +106,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space['2xl'],
   },
+  centerFull: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   iconCircle: {
     width: 96,
     height: 96,
@@ -129,31 +122,22 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: space['2xl'],
   },
-  iconCircleSuccess: {
-    backgroundColor: 'rgba(163,230,53,0.12)',
-    borderColor: 'rgba(163,230,53,0.25)',
-  },
   butterflyWrapper: {
-    width: 390,
-    height: 390,
+    width: 300,
+    height: 300,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: space['2xl'],
     overflow: 'visible',
   },
   limeGlow: {
     position: 'absolute',
-    width: 390,
-    height: 390,
-    opacity: 0.5,
+    width: 400,
+    height: 400,
+    opacity: 0.45,
   },
   butterflyIcon: {
-    width: 120,
-    height: 120,
-  },
-  iconCircleError: {
-    backgroundColor: 'rgba(248,113,113,0.12)',
-    borderColor: 'rgba(248,113,113,0.25)',
+    width: 130,
+    height: 130,
   },
   title: {
     fontFamily: fontFamily.display,
@@ -170,17 +154,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: 300,
   },
-  glowEllipse: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 200,
-    width: '100%',
-  },
   footer: {
     paddingHorizontal: space['4xl'],
-    gap: space.lg,
   },
   button: {
     backgroundColor: Colors.green[950],
