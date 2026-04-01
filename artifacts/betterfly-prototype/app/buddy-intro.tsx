@@ -22,12 +22,6 @@ export default function BuddyIntroScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      <Image
-        source={require('@/assets/images/buddy-hero.png')}
-        style={styles.heroImage}
-        resizeMode="cover"
-      />
-
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBar}>
           <View style={[styles.progressFill, { width: '40%' }]} />
