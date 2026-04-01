@@ -89,8 +89,8 @@ const styles = StyleSheet.create({
   },
   speechText: {
     fontFamily: fontFamily.medium,
-    fontSize: 16,
-    lineHeight: 24,
+    fontSize: 18,
+    lineHeight: 26,
     color: Colors.neutral[200],
   },
   buddyImage: {
