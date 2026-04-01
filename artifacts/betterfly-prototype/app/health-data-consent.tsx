@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
   },
   button: {
     width: '100%',
-    backgroundColor: Colors.lime[400],
+    backgroundColor: Colors.green[950],
     borderRadius: 28,
     paddingVertical: 16,
     alignItems: 'center',
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontFamily: fontFamily.semibold,
     fontSize: 16,
-    color: Colors.green[950],
+    color: '#FFFFFF',
   },
   buttonTextDisabled: {
     opacity: 0.6,
@@ -183,6 +183,6 @@ const styles = StyleSheet.create({
   skipText: {
     fontFamily: fontFamily.medium,
     fontSize: fontSize.sm,
-    color: Colors.neutral[400],
+    color: Colors.neutral[300],
   },
 });
