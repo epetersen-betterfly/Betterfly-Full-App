@@ -115,7 +115,7 @@ export default function ReviewInsuranceScreen() {
 
         <Text style={styles.title}>Let's start with what's already yours</Text>
         <Text style={styles.subtitle}>
-          Here's a summary of your current insurance.
+          Your employer already set you up with the basics.
         </Text>
 
         <View style={styles.sectionBlock}>
