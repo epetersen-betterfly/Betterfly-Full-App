@@ -47,9 +47,11 @@ export default function VerifyScreen() {
             </>
           ) : verified ? (
             <>
-              <View style={[styles.iconCircle, styles.iconCircleSuccess]}>
-                <Feather name="check-circle" size={48} color={Colors.lime[400]} />
-              </View>
+              <Image
+                source={require('@/assets/images/butterfly-verified.png')}
+                resizeMode="contain"
+                style={styles.butterflyIcon}
+              />
               <Text style={styles.title}>Identity verified!</Text>
               <Text style={styles.subtitle}>
                 We've confirmed you're part of Acme Corp. Let's set up your account.
@@ -123,6 +125,11 @@ const styles = StyleSheet.create({
   iconCircleSuccess: {
     backgroundColor: 'rgba(163,230,53,0.12)',
     borderColor: 'rgba(163,230,53,0.25)',
+  },
+  butterflyIcon: {
+    width: 120,
+    height: 120,
+    marginBottom: space['2xl'],
   },
   iconCircleError: {
     backgroundColor: 'rgba(248,113,113,0.12)',
