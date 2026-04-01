@@ -2,11 +2,9 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/ds/Button';
-import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -18,52 +16,86 @@ export default function InsuranceSubmittedScreen() {
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   return (
-    <LinearGradient
-      colors={[Colors.green[50], Colors.surfaceDefault as string]}
-      style={[styles.container, { paddingTop: topPad + space.md }]}
-    >
-      <View style={styles.progressWrapper}>
-        <ProgressBar progress={0.73} height={4} />
-      </View>
-      <View style={styles.body}>
-        <View style={styles.center}>
-          <View style={styles.successCircle}>
-            <Feather name="check" size={48} color={Colors.iconInverse as string} />
-          </View>
-          <Text style={styles.title}>Insurance Assessment Submitted</Text>
-          <Text style={styles.subtitle}>
-            Your insurance enrollment has been submitted for review. Our team will process your application and notify you once your coverage is active.
-          </Text>
+    <View style={styles.container}>
+      <LinearGradient
+        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
+        locations={[0, 0.3, 0.7, 1]}
+        style={StyleSheet.absoluteFill}
+      />
 
-          <View style={styles.detailsCard}>
-            <View style={styles.detailRow}>
-              <Feather name="clock" size={16} color={Colors.green[600]} />
-              <Text style={styles.detailText}>Processing time: 2-3 business days</Text>
+      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
+        <View style={styles.progressBarTrack}>
+          <View style={[styles.progressBarFill, { width: '73%' }]} />
+        </View>
+      </View>
+
+      <View style={styles.body}>
+        <View style={styles.successCircle}>
+          <Feather name="check" size={48} color="#FFFFFF" />
+        </View>
+        <Text style={styles.title}>Insurance assessment submitted</Text>
+        <Text style={styles.subtitle}>
+          Your insurance enrollment has been submitted for review. Our team will process your application and notify you once your coverage is active.
+        </Text>
+
+        <View style={styles.detailsCard}>
+          <View style={styles.detailRow}>
+            <View style={styles.detailIcon}>
+              <Feather name="clock" size={16} color={Colors.green[400]} />
             </View>
-            <View style={styles.detailRow}>
-              <Feather name="bell" size={16} color={Colors.green[600]} />
-              <Text style={styles.detailText}>We'll notify you when coverage is active</Text>
+            <Text style={styles.detailText}>Processing time: 2-3 business days</Text>
+          </View>
+          <View style={styles.detailRow}>
+            <View style={styles.detailIcon}>
+              <Feather name="bell" size={16} color={Colors.green[400]} />
             </View>
-            <View style={styles.detailRow}>
-              <Feather name="shield" size={16} color={Colors.green[600]} />
-              <Text style={styles.detailText}>Employer coverage is active immediately</Text>
+            <Text style={styles.detailText}>We'll notify you when coverage is active</Text>
+          </View>
+          <View style={styles.detailRow}>
+            <View style={styles.detailIcon}>
+              <Feather name="shield" size={16} color={Colors.green[400]} />
             </View>
+            <Text style={styles.detailText}>Employer coverage is active immediately</Text>
           </View>
         </View>
       </View>
 
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+      />
+
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button title="Continue" onPress={() => router.push('/prevention-info')} />
+        <Pressable style={styles.button} onPress={() => router.push('/prevention-info')}>
+          <Text style={styles.buttonText}>Continue</Text>
+        </Pressable>
       </View>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-  progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space['3xl'] },
-  body: { flex: 1, paddingHorizontal: space['4xl'] },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: space['2xl'] },
+  container: { flex: 1, backgroundColor: '#042914' },
+  topBar: { paddingHorizontal: space['4xl'] },
+  progressBarTrack: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: Colors.lime[400],
+  },
+  body: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: space['4xl'],
+    gap: space['2xl'],
+  },
   successCircle: {
     width: 80,
     height: 80,
@@ -73,17 +105,66 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: space['2xl'],
   },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
-  subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', maxWidth: 320 },
+  title: {
+    fontFamily: fontFamily.display,
+    fontSize: 48,
+    lineHeight: 52,
+    color: '#FFFFFF',
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: 16,
+    lineHeight: 24,
+    color: Colors.neutral[300],
+    textAlign: 'center',
+    maxWidth: 320,
+  },
   detailsCard: {
-    backgroundColor: Colors.cream[50],
+    backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.10)',
     padding: space['3xl'],
     gap: space['2xl'],
     marginTop: space['2xl'],
     alignSelf: 'stretch',
   },
   detailRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
-  detailText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 20, color: Colors.textSecondary as string },
-  footer: { paddingHorizontal: space['4xl'] },
+  detailIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  detailText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[300],
+    flex: 1,
+  },
+  glowEllipse: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: 300,
+    opacity: 0.6,
+  },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
+  button: {
+    backgroundColor: Colors.green[950],
+    borderRadius: 28,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 16,
+    color: '#FFFFFF',
+  },
 });
