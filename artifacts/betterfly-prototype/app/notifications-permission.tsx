@@ -77,11 +77,11 @@ export default function NotificationsPermissionScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={handleEnable}>
-          <Text style={styles.buttonText}>Enable Notifications</Text>
-        </Pressable>
         <Pressable style={styles.ghostButton} onPress={() => router.push('/protection-info')}>
           <Text style={styles.ghostButtonText}>Not now</Text>
+        </Pressable>
+        <Pressable style={styles.button} onPress={handleEnable}>
+          <Text style={styles.buttonText}>Enable Notifications</Text>
         </Pressable>
       </View>
 
