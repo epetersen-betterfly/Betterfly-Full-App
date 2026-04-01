@@ -36,7 +36,7 @@ export default function WelcomeScreen() {
             {'Hi.\nWe\'re Betterfly'}
           </Text>
           <Text style={styles.subtitle}>
-            {"You're probably here because your employer asked you to be. And you're probably expecting to forget this app exists until something goes wrong. That's fair. Most insurance works that way."}
+            {"You're probably here because your employer asked you to be. And you're probably expecting to forget this app exists until something goes wrong.\n\nThat's fair. Most insurance works that way."}
           </Text>
           <Text style={styles.tagline}>Betterfly works better.</Text>
         </View>
