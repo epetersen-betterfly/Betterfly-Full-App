@@ -9,9 +9,7 @@ import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
-const MIN = 50000;
-const MAX = 500000;
-const STEP = 25000;
+const INCREMENTS = [50000, 100000, 200000, 300000, 400000, 500000];
 const MONTHLY_EXPENSES = 4500;
 
 function formatK(val: number) {
@@ -19,7 +17,8 @@ function formatK(val: number) {
 }
 
 export default function CoverageAmountScreen() {
-  const [amount, setAmount] = useState(50000);
+  const [sliderIndex, setSliderIndex] = useState(0);
+  const amount = INCREMENTS[sliderIndex];
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
@@ -54,18 +53,19 @@ export default function CoverageAmountScreen() {
             <Text style={styles.sliderValue}>{formatK(amount)}</Text>
             <Slider
               style={styles.slider}
-              minimumValue={MIN}
-              maximumValue={MAX}
-              step={STEP}
-              value={amount}
-              onValueChange={setAmount}
+              minimumValue={0}
+              maximumValue={INCREMENTS.length - 1}
+              step={1}
+              value={sliderIndex}
+              onValueChange={(val) => setSliderIndex(Math.round(val))}
               minimumTrackTintColor={Colors.lime[400]}
               maximumTrackTintColor="rgba(255,255,255,0.2)"
               thumbTintColor={Colors.lime[400]}
             />
             <View style={styles.sliderRange}>
-              <Text style={styles.rangeText}>{formatK(MIN)}</Text>
-              <Text style={styles.rangeText}>{formatK(MAX)}</Text>
+              {INCREMENTS.map((inc) => (
+                <Text key={inc} style={styles.rangeText}>{formatK(inc)}</Text>
+              ))}
             </View>
           </View>
 
