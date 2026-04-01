@@ -82,8 +82,12 @@ export default function SignupScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={handleContinue}>
-          <Text style={styles.buttonText}>Continue</Text>
+        <Pressable
+          style={[styles.button, !email && styles.buttonDisabled]}
+          onPress={handleContinue}
+          disabled={!email}
+        >
+          <Text style={[styles.buttonText, !email && styles.buttonTextDisabled]}>Continue</Text>
         </Pressable>
       </View>
     </View>
@@ -195,9 +199,15 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     alignItems: 'center',
   },
+  buttonDisabled: {
+    opacity: 0.4,
+  },
   buttonText: {
     fontFamily: fontFamily.semibold,
     fontSize: 16,
     color: '#FFFFFF',
+  },
+  buttonTextDisabled: {
+    opacity: 0.6,
   },
 });
