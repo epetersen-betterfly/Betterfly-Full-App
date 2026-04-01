@@ -145,6 +145,7 @@ const styles = StyleSheet.create({
     lineHeight: 60,
     color: '#FFFFFF',
     marginBottom: space['2xl'],
+    textAlign: 'center',
   },
   subtitle: {
     fontFamily: fontFamily.regular,
@@ -152,6 +153,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: Colors.neutral[300],
     marginBottom: space['5xl'],
+    textAlign: 'center',
   },
   cardList: { gap: space['2xl'] },
   card: {
