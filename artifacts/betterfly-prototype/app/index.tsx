@@ -67,7 +67,7 @@ export default function WelcomeScreen() {
       <View style={styles.content}>
         <View style={styles.titleBlock}>
           <Text style={styles.title}>
-            {'Welcome to\nBetterfly'}
+            {'Hi.\nWe\'re Betterfly.'}
           </Text>
           <Text style={styles.subtitle}>
             Turn your healthy habits into rewards & lower insurance costs.
