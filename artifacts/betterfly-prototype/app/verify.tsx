@@ -51,18 +51,6 @@ export default function VerifyScreen() {
             </>
           ) : verified ? (
             <>
-              <View style={styles.butterflyWrapper}>
-                <Image
-                  source={require('@/assets/images/glow-ellipse-lime.png')}
-                  resizeMode="contain"
-                  style={styles.limeGlow}
-                />
-                <Image
-                  source={require('@/assets/images/butterfly-verified.png')}
-                  resizeMode="contain"
-                  style={styles.butterflyIcon}
-                />
-              </View>
               <Text style={styles.title}>Identity verified!</Text>
               <Text style={styles.subtitle}>
                 We've confirmed you're part of Acme Corp. Let's set up your account.
@@ -81,12 +69,6 @@ export default function VerifyScreen() {
           )}
         </View>
       </View>
-
-      <Image
-        source={require('@/assets/images/glow-ellipse-teal.png')}
-        resizeMode="cover"
-        style={styles.glowEllipse}
-      />
 
       {!verifying && (
         <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
@@ -146,24 +128,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(248,113,113,0.12)',
     borderColor: 'rgba(248,113,113,0.25)',
   },
-  butterflyWrapper: {
-    width: 390,
-    height: 390,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: space['2xl'],
-    overflow: 'visible',
-  },
-  limeGlow: {
-    position: 'absolute',
-    width: 390,
-    height: 390,
-    opacity: 0.5,
-  },
-  butterflyIcon: {
-    width: 120,
-    height: 120,
-  },
   title: {
     fontFamily: fontFamily.display,
     fontSize: 56,
@@ -178,14 +142,6 @@ const styles = StyleSheet.create({
     color: Colors.neutral[300],
     textAlign: 'center',
     maxWidth: 300,
-  },
-  glowEllipse: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 200,
-    width: '100%',
   },
   footer: {
     paddingHorizontal: space['4xl'],
