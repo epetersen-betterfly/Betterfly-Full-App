@@ -19,31 +19,13 @@ type CoverageCard = {
 };
 
 function CoverageCardItem({ title, value, highlight, small, description }: CoverageCard) {
-  if (highlight) {
-    return (
-      <LinearGradient
-        colors={['#E8FB10', '#19F578']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={cardStyles.gradientBorder}
-      >
-        <View style={cardStyles.cardInner}>
-          <View style={cardStyles.cardHeader}>
-            <Text style={[cardStyles.cardTitle, cardStyles.cardTitleHighlight]}>{title}</Text>
-            <Text style={[cardStyles.cardValue, cardStyles.cardValueHighlight]}>{value}</Text>
-          </View>
-          {description && <Text style={[cardStyles.cardDesc, cardStyles.cardDescHighlight]}>{description}</Text>}
-        </View>
-      </LinearGradient>
-    );
-  }
   return (
-    <View style={cardStyles.card}>
+    <View style={[cardStyles.card, highlight && cardStyles.cardHighlight]}>
       <View style={cardStyles.cardHeader}>
-        <Text style={cardStyles.cardTitle}>{title}</Text>
-        <Text style={[cardStyles.cardValue, small && cardStyles.cardValueSmall]}>{value}</Text>
+        <Text style={[cardStyles.cardTitle, highlight && cardStyles.cardTitleHighlight]}>{title}</Text>
+        <Text style={[cardStyles.cardValue, highlight && cardStyles.cardValueHighlight, small && cardStyles.cardValueSmall]}>{value}</Text>
       </View>
-      {description && <Text style={cardStyles.cardDesc}>{description}</Text>}
+      {description && <Text style={[cardStyles.cardDesc, highlight && cardStyles.cardDescHighlight]}>{description}</Text>}
     </View>
   );
 }
@@ -58,16 +40,9 @@ const cardStyles = StyleSheet.create({
     padding: space['3xl'],
     gap: space['2xl'],
   },
-  gradientBorder: {
-    width: '100%',
-    borderRadius: radius.lg,
-    padding: 0.5,
-  },
-  cardInner: {
-    backgroundColor: Colors.green[950],
-    borderRadius: radius.lg - 1,
-    padding: space['3xl'],
-    gap: space['2xl'],
+  cardHighlight: {
+    borderColor: Colors.green[500],
+    backgroundColor: 'rgba(4,41,20,0.8)',
   },
   cardHeader: {
     flexDirection: 'row',
