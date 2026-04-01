@@ -12,7 +12,7 @@ import { space, radius } from '@/constants/spacing';
 const addOnOptions = [
   {
     id: 'life',
-    title: 'Supplemental Life Insurance',
+    title: 'Accident Insurance',
     desc: 'Increase your life insurance coverage beyond what your employer provides.',
     current: '$75,000',
     available: 'Up to $500,000',
