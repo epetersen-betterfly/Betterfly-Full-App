@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     ...textStyles.displayLg,
     fontSize: 36,
     lineHeight: 36 * 0.9,
-    marginTop: space['2xl'] * 2.66,
+    marginTop: space.md,
     color: '#FFFFFF',
     textAlign: 'center',
   },
