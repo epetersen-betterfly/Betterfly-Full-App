@@ -75,6 +75,7 @@ export default function ConfirmDetailsScreen() {
   const [lastName, setLastName] = useState(userProfile.lastName);
   const [email] = useState(userProfile.email);
   const [company] = useState(userProfile.company);
+  const [dob, setDob] = useState('04 / 15 / 1990');
 
   return (
     <View style={styles.container}>
@@ -107,6 +108,7 @@ export default function ConfirmDetailsScreen() {
           <View style={styles.fields}>
             <FieldRow label="First Name" value={firstName} editing={editing} onChangeText={setFirstName} />
             <FieldRow label="Last Name" value={lastName} editing={editing} onChangeText={setLastName} />
+            <FieldRow label="Date of Birth" value={dob} editing={editing} onChangeText={setDob} />
             <FieldRow label="Email" value={email} editing={false} />
             <FieldRow label="Company" value={company} editing={false} />
           </View>
