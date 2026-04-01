@@ -14,16 +14,7 @@ import Colors from '@/constants/colors';
 import { textStyles } from '@/constants/typography';
 import { space, radius, componentHeight } from '@/constants/spacing';
 
-const butterflyLg1 = require('@/assets/images/butterfly-lg-1.png');
-const butterflyLg2 = require('@/assets/images/butterfly-lg-2.png');
-const butterflyMd1 = require('@/assets/images/butterfly-md-1.png');
-const butterflyMd2 = require('@/assets/images/butterfly-md-2.png');
-const butterflyMd3 = require('@/assets/images/butterfly-md-3.png');
-const butterflySm1 = require('@/assets/images/butterfly-sm-1.png');
-const butterflyXs1 = require('@/assets/images/butterfly-xs-1.png');
-const butterflyXs2 = require('@/assets/images/butterfly-xs-2.png');
-const glowEllipse = require('@/assets/images/glow-ellipse.png');
-const glowDot = require('@/assets/images/glow-dot.png');
+const butterflyScatter = require('@/assets/images/butterfly-scatter.png');
 
 const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
 const DESIGN_W = 393;
@@ -40,29 +31,10 @@ export default function WelcomeScreen() {
   return (
     <View style={styles.container}>
       <Image
-        source={glowEllipse}
-        style={[styles.glowBottom, {
-          width: scaleS(368),
-          height: scaleS(205),
-          left: scaleX(380) - scaleS(368) / 2,
-          top: scaleY(937) - scaleS(205) / 2,
-        }]}
-        resizeMode="contain"
+        source={butterflyScatter}
+        style={styles.scatterOverlay}
+        resizeMode="cover"
       />
-
-      <Image source={butterflyLg1} style={[styles.butterfly, { width: scaleS(106), height: scaleS(106), left: scaleX(73), top: scaleY(116) }]} />
-      <Image source={butterflyMd1} style={[styles.butterfly, { width: scaleS(78), height: scaleS(78), left: scaleX(323), top: scaleY(12) }]} />
-      <Image source={butterflySm1} style={[styles.butterfly, { width: scaleS(45), height: scaleS(45), left: scaleX(58), top: scaleY(39) }]} />
-      <Image source={butterflyXs1} style={[styles.butterfly, { width: scaleS(23), height: scaleS(23), left: scaleX(202), top: scaleY(39) }]} />
-      <Image source={butterflyXs2} style={[styles.butterfly, { width: scaleS(24), height: scaleS(24), left: scaleX(350), top: scaleY(198) }]} />
-      <Image source={butterflyMd2} style={[styles.butterfly, { width: scaleS(72), height: scaleS(72), left: scaleX(-32), top: scaleY(622) }]} />
-      <Image source={butterflyMd3} style={[styles.butterfly, { width: scaleS(72), height: scaleS(72), left: scaleX(344), top: scaleY(534) }]} />
-      <Image source={butterflyLg2} style={[styles.butterfly, { width: scaleS(87), height: scaleS(87), left: scaleX(49), top: scaleY(500) }]} />
-
-      <Image source={glowDot} style={[styles.dot, { left: scaleX(272), top: scaleY(139) }]} />
-      <Image source={glowDot} style={[styles.dot, { left: scaleX(312), top: scaleY(682) }]} />
-      <Image source={glowDot} style={[styles.dot, { left: scaleX(49), top: scaleY(622) }]} />
-      <Image source={glowDot} style={[styles.dot, { left: scaleX(17), top: scaleY(378) }]} />
 
       <View style={styles.content}>
         <View style={styles.titleBlock}>
@@ -96,19 +68,14 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.green[950],
     overflow: 'hidden',
   },
-  glowBottom: {
+  scatterOverlay: {
     position: 'absolute',
-    opacity: 0.3,
-  },
-  butterfly: {
-    position: 'absolute',
-    resizeMode: 'contain',
-  },
-  dot: {
-    position: 'absolute',
-    width: scaleS(7),
-    height: scaleS(7),
-    resizeMode: 'contain',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    width: '100%',
+    height: '100%',
   },
   content: {
     flex: 1,
