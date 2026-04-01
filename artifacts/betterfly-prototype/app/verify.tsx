@@ -1,11 +1,10 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/ds/Button';
-import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -16,6 +15,7 @@ export default function VerifyScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
+  const bottomPad = isWeb ? 34 : insets.bottom;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -26,14 +26,19 @@ export default function VerifyScreen() {
   }, []);
 
   return (
-    <View style={styles.container}>
-      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.09} /></View>
+    <LinearGradient colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']} style={styles.container}>
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
+        <View style={styles.progressBarTrack}>
+          <View style={[styles.progressBarFill, { width: '9%' }]} />
+        </View>
+      </View>
+
       <View style={styles.body}>
         <View style={styles.center}>
           {verifying ? (
             <>
               <View style={styles.iconCircle}>
-                <ActivityIndicator size="large" color={Colors.green[600]} />
+                <ActivityIndicator size="large" color={Colors.lime[400]} />
               </View>
               <Text style={styles.title}>Verifying your identity</Text>
               <Text style={styles.subtitle}>
@@ -42,8 +47,8 @@ export default function VerifyScreen() {
             </>
           ) : verified ? (
             <>
-              <View style={[styles.iconCircle, { backgroundColor: Colors.emerald[100] }]}>
-                <Feather name="check-circle" size={48} color={Colors.emerald[600]} />
+              <View style={[styles.iconCircle, styles.iconCircleSuccess]}>
+                <Feather name="check-circle" size={48} color={Colors.lime[400]} />
               </View>
               <Text style={styles.title}>Identity verified!</Text>
               <Text style={styles.subtitle}>
@@ -52,8 +57,8 @@ export default function VerifyScreen() {
             </>
           ) : (
             <>
-              <View style={[styles.iconCircle, { backgroundColor: Colors.red[100] }]}>
-                <Feather name="x-circle" size={48} color={Colors.red[500]} />
+              <View style={[styles.iconCircle, styles.iconCircleError]}>
+                <Feather name="x-circle" size={48} color={Colors.red[400]} />
               </View>
               <Text style={styles.title}>Verification failed</Text>
               <Text style={styles.subtitle}>
@@ -62,31 +67,103 @@ export default function VerifyScreen() {
             </>
           )}
         </View>
-        {!verifying && (
-          <Button
-            title={verified ? 'Continue' : 'Try Again'}
-            onPress={() => verified ? router.push('/confirm-details') : router.back()}
-          />
-        )}
       </View>
-    </View>
+
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+      />
+
+      {!verifying && (
+        <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+          <Pressable style={styles.button} onPress={() => verified ? router.push('/confirm-details') : router.back()}>
+            <Text style={styles.buttonText}>{verified ? 'Continue' : 'Try Again'}</Text>
+          </Pressable>
+        </View>
+      )}
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
-  progressArea: { paddingHorizontal: space['4xl'], paddingTop: space.md },
-  body: { flex: 1, justifyContent: 'space-between', paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: space['2xl'] },
+  container: { flex: 1 },
+  progressArea: { paddingHorizontal: space['4xl'] },
+  progressBarTrack: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: Colors.lime[400],
+  },
+  body: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: space['4xl'],
+  },
+  center: {
+    alignItems: 'center',
+    gap: space['2xl'],
+  },
   iconCircle: {
     width: 96,
     height: 96,
     borderRadius: 48,
-    backgroundColor: Colors.green[50],
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.12)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: space['2xl'],
   },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault, textAlign: 'center' },
-  subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary, textAlign: 'center', maxWidth: 300 },
+  iconCircleSuccess: {
+    backgroundColor: 'rgba(163,230,53,0.12)',
+    borderColor: 'rgba(163,230,53,0.25)',
+  },
+  iconCircleError: {
+    backgroundColor: 'rgba(248,113,113,0.12)',
+    borderColor: 'rgba(248,113,113,0.25)',
+  },
+  title: {
+    fontFamily: fontFamily.display,
+    fontSize: 48,
+    lineHeight: 52,
+    color: '#FFFFFF',
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: 24,
+    color: Colors.neutral[300],
+    textAlign: 'center',
+    maxWidth: 300,
+  },
+  glowEllipse: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 200,
+    width: '100%',
+  },
+  footer: {
+    paddingHorizontal: space['4xl'],
+    gap: space.lg,
+  },
+  button: {
+    backgroundColor: Colors.green[950],
+    borderRadius: 28,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 16,
+    color: '#FFFFFF',
+  },
 });
