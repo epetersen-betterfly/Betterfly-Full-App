@@ -53,7 +53,7 @@ export default function HealthConnectScreen() {
         <Pressable onPress={() => router.push('/notifications-permission')}>
           <Text style={styles.skipText}>Not right now</Text>
         </Pressable>
-        <Button title="Continue" onPress={() => router.push('/notifications-permission')} />
+        <Button title="Continue" onPress={() => router.push('/wearables-sync')} />
       </View>
     </View>
   );
