@@ -1,4 +1,4 @@
-import { View, Text, Pressable, Image, StyleSheet, Platform } from 'react-native';
+import { View, Text, Pressable, StyleSheet, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -44,11 +44,7 @@ export default function ValuePropWellnessScreen() {
         <View style={styles.butterfliesRow}>
           <View style={styles.butterflyItem}>
             <View style={styles.glowGreen}>
-              <Image
-                source={require('@/assets/images/butterfly-body.png')}
-                resizeMode="contain"
-                style={styles.butterflyImage}
-              />
+              <ButterflyIcon color1="#A8E84C" color2="#5DD55D" size={120} />
             </View>
             <Text style={styles.butterflyLabel}>Body</Text>
           </View>
@@ -109,10 +105,6 @@ const styles = StyleSheet.create({
   butterflyItem: {
     alignItems: 'center',
     gap: space.md,
-  },
-  butterflyImage: {
-    width: 120,
-    height: 120,
   },
   glowGreen: {
     shadowColor: '#5DD55D',
