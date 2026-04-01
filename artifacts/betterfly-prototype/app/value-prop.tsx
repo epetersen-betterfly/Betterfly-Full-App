@@ -28,7 +28,7 @@ export default function ValuePropScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/verify')}>
+        <Pressable style={styles.button} onPress={() => router.push('/signup')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>

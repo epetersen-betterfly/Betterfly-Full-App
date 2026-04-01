@@ -23,7 +23,7 @@ export default function SignupScreen() {
       return;
     }
     setError('');
-    router.push('/value-prop');
+    router.push('/verify');
   };
 
   return (
