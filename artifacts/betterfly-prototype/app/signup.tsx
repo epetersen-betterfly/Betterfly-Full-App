@@ -163,11 +163,11 @@ const styles = StyleSheet.create({
     marginTop: space.sm,
   },
   buddyIllustration: {
-    width: 280,
-    height: 308,
+    width: 364,
+    height: 400,
     alignSelf: 'center',
-    marginTop: space['2xl'],
-    marginBottom: -60,
+    marginTop: space.lg,
+    marginBottom: -120,
   },
   glowEllipse: {
     position: 'absolute',
