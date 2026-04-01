@@ -113,7 +113,7 @@ export default function ReviewInsuranceScreen() {
           </View>
         </View>
 
-        <Text style={styles.title}>Your Coverage</Text>
+        <Text style={styles.title}>Let's start with what's already yours</Text>
         <Text style={styles.subtitle}>
           Here's a summary of your current insurance.
         </Text>
