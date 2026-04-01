@@ -45,7 +45,7 @@ export default function PlanDetailScreen() {
       </ScrollView>
 
       <View style={styles.footer}>
-        <Button title="Buy Insurance" onPress={() => router.push('/insurance-submitted')} />
+        <Button title="Buy Insurance" onPress={() => router.push('/prevention-info')} />
       </View>
     </View>
   );

@@ -50,7 +50,7 @@ export default function InsuranceAddonsScreen() {
     if (selected.length > 0) {
       router.push('/select-premium');
     } else {
-      router.push('/insurance-submitted');
+      router.push('/prevention-info');
     }
   };
 
