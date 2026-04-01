@@ -61,7 +61,7 @@ const cardStyles = StyleSheet.create({
   gradientBorder: {
     width: '100%',
     borderRadius: radius.lg,
-    padding: 1.5,
+    padding: 0.5,
   },
   cardInner: {
     backgroundColor: Colors.green[950],
