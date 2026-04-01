@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: fontFamily.display,
     fontSize: 56,
-    lineHeight: 60,
+    lineHeight: 52,
     color: '#FFFFFF',
     paddingHorizontal: space['4xl'],
     marginBottom: space['2xl'],
