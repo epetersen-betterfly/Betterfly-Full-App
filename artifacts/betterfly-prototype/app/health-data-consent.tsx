@@ -156,6 +156,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     color: Colors.neutral[400],
     textDecorationLine: 'underline',
+    textAlign: 'center',
   },
   footer: {
     paddingHorizontal: space['4xl'],
