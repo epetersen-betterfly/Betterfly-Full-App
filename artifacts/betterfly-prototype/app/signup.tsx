@@ -64,6 +64,12 @@ export default function SignupScreen() {
             </View>
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
           </View>
+
+          <Image
+            source={require('@/assets/images/buddy-signup.png')}
+            resizeMode="contain"
+            style={styles.buddyIllustration}
+          />
         </View>
       </View>
 
@@ -155,6 +161,12 @@ const styles = StyleSheet.create({
     fontSize: fontSize.xs,
     color: Colors.red[400],
     marginTop: space.sm,
+  },
+  buddyIllustration: {
+    width: 200,
+    height: 220,
+    alignSelf: 'center',
+    marginTop: space['3xl'],
   },
   glowEllipse: {
     position: 'absolute',
