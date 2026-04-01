@@ -131,10 +131,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   inputCard: {
-    backgroundColor: 'rgba(4,41,20,0.74)',
+    backgroundColor: 'rgba(255,255,255,0.12)',
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
+    borderColor: 'rgba(255,255,255,0.25)',
     padding: space['3xl'],
     gap: space.md,
     zIndex: 2,
