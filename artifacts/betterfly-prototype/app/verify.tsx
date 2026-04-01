@@ -2,7 +2,6 @@ import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -26,7 +25,12 @@ export default function VerifyScreen() {
   }, []);
 
   return (
-    <LinearGradient colors={['#021a0d', '#03220f', '#042914', '#073318', '#0a3d1c', '#0d3d1f', '#0a2e1a']} locations={[0, 0.15, 0.3, 0.5, 0.7, 0.85, 1]} style={styles.container}>
+    <View style={styles.container}>
+      <Image
+        source={require('@/assets/images/bg-verified.png')}
+        resizeMode="cover"
+        style={StyleSheet.absoluteFillObject}
+      />
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
           <View style={[styles.progressBarFill, { width: '9%' }]} />
@@ -91,7 +95,7 @@ export default function VerifyScreen() {
           </Pressable>
         </View>
       )}
-    </LinearGradient>
+    </View>
   );
 }
 
