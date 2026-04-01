@@ -1,14 +1,13 @@
+import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/ds/Button';
-import { Input } from '@/components/ds/Input';
-import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import { space, radius } from '@/constants/spacing';
 
 export default function SignupScreen() {
   const [email, setEmail] = useState('');
@@ -16,6 +15,7 @@ export default function SignupScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
+  const bottomPad = isWeb ? 34 : insets.bottom;
 
   const handleContinue = () => {
     if (!email.includes('@')) {
@@ -28,40 +28,153 @@ export default function SignupScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}><ProgressBar progress={0.05} /></View>
+      <LinearGradient
+        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
+        locations={[0, 0.3, 0.7, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
+        <View style={styles.progressBarTrack}>
+          <View style={[styles.progressBarFill, { width: '5%' }]} />
+        </View>
+      </View>
+
       <View style={styles.body}>
-        <View style={styles.top}>
+        <View style={styles.content}>
           <Text style={styles.title}>Enter your company email</Text>
           <Text style={styles.subtitle}>
             We'll use this to verify your identity and connect you with your employer's benefits.
           </Text>
-          <View style={{ height: space['2xl'] }} />
-          <Input
-            label="Company Email"
-            placeholder="you@company.com"
-            icon="mail"
-            value={email}
-            onChangeText={(t) => { setEmail(t); setError(''); }}
-            error={error}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoComplete="email"
-          />
+
+          <View style={styles.inputCard}>
+            <Text style={styles.fieldLabel}>Company Email</Text>
+            <View style={[styles.inputRow, error ? styles.inputRowError : null]}>
+              <Feather name="mail" size={18} color={error ? Colors.red[400] as string : Colors.neutral[400] as string} />
+              <TextInput
+                style={styles.input}
+                placeholder="you@company.com"
+                placeholderTextColor={Colors.neutral[500] as string}
+                value={email}
+                onChangeText={(t) => { setEmail(t); setError(''); }}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoComplete="email"
+              />
+            </View>
+            {error ? <Text style={styles.errorText}>{error}</Text> : null}
+          </View>
         </View>
-        <View style={styles.bottom}>
-          <Button title="Continue" onPress={handleContinue} />
-        </View>
+      </View>
+
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+      />
+
+      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Pressable style={styles.button} onPress={handleContinue}>
+          <Text style={styles.buttonText}>Continue</Text>
+        </Pressable>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
-  progressArea: { paddingHorizontal: space['4xl'] },
-  body: { flex: 1, justifyContent: 'space-between', paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
-  top: { gap: space['2xl'], paddingTop: space['5xl'] },
-  bottom: {},
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault },
-  subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary },
+  container: { flex: 1, backgroundColor: '#042914' },
+  topBar: { paddingHorizontal: space['4xl'] },
+  progressBarTrack: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: Colors.lime[400],
+  },
+  body: {
+    flex: 1,
+    paddingHorizontal: space['4xl'],
+  },
+  content: {
+    paddingTop: space['5xl'],
+    gap: space['2xl'],
+  },
+  title: {
+    fontFamily: fontFamily.display,
+    fontSize: 56,
+    lineHeight: 60,
+    color: '#FFFFFF',
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: 16,
+    lineHeight: 24,
+    color: Colors.neutral[300],
+  },
+  inputCard: {
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.10)',
+    padding: space['3xl'],
+    gap: space.md,
+    marginTop: space['2xl'],
+  },
+  fieldLabel: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.xs,
+    color: Colors.neutral[400],
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  inputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255,255,255,0.12)',
+    paddingBottom: space.lg,
+  },
+  inputRowError: {
+    borderBottomColor: Colors.red[400],
+  },
+  input: {
+    flex: 1,
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    color: '#FFFFFF',
+    padding: 0,
+  },
+  errorText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: Colors.red[400],
+    marginTop: space.sm,
+  },
+  glowEllipse: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: 300,
+    opacity: 0.6,
+  },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
+  button: {
+    backgroundColor: Colors.green[950],
+    borderRadius: 28,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 16,
+    color: '#FFFFFF',
+  },
 });
