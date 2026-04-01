@@ -32,7 +32,7 @@ export default function ChangeRequestScreen() {
             </Text>
           </View>
           <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-            <Button title="Continue Setup" onPress={() => router.push('/insurance-addons')} />
+            <Button title="Continue Setup" onPress={() => router.push('/prevention-info')} />
           </View>
         </View>
       </View>
