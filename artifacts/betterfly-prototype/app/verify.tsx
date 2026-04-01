@@ -47,11 +47,18 @@ export default function VerifyScreen() {
             </>
           ) : verified ? (
             <>
-              <Image
-                source={require('@/assets/images/butterfly-verified.png')}
-                resizeMode="contain"
-                style={styles.butterflyIcon}
-              />
+              <View style={styles.butterflyWrapper}>
+                <Image
+                  source={require('@/assets/images/glow-ellipse-lime.png')}
+                  resizeMode="contain"
+                  style={styles.limeGlow}
+                />
+                <Image
+                  source={require('@/assets/images/butterfly-verified.png')}
+                  resizeMode="contain"
+                  style={styles.butterflyIcon}
+                />
+              </View>
               <Text style={styles.title}>Identity verified!</Text>
               <Text style={styles.subtitle}>
                 We've confirmed you're part of Acme Corp. Let's set up your account.
@@ -126,10 +133,22 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(163,230,53,0.12)',
     borderColor: 'rgba(163,230,53,0.25)',
   },
+  butterflyWrapper: {
+    width: 200,
+    height: 200,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: space['2xl'],
+  },
+  limeGlow: {
+    position: 'absolute',
+    width: 200,
+    height: 200,
+    opacity: 0.35,
+  },
   butterflyIcon: {
     width: 120,
     height: 120,
-    marginBottom: space['2xl'],
   },
   iconCircleError: {
     backgroundColor: 'rgba(248,113,113,0.12)',
