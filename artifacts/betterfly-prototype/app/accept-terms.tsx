@@ -79,7 +79,7 @@ export default function AcceptTermsScreen() {
           style={[styles.button, !allAgreed && styles.buttonDisabled]}
           onPress={() => allAgreed && router.push('/review-insurance')}
         >
-          <Text style={[styles.buttonText, !allAgreed && styles.buttonTextDisabled]}>Accept & Continue</Text>
+          <Text style={[styles.buttonText, !allAgreed && styles.buttonTextDisabled]}>Accept and Continue</Text>
         </Pressable>
       </View>
     </View>
