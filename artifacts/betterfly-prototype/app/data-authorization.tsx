@@ -1,11 +1,10 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
-import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/ds/Button';
-import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -13,6 +12,7 @@ import { space, radius } from '@/constants/spacing';
 export default function DataAuthorizationScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const handleAuthorize = () => {
@@ -23,17 +23,24 @@ export default function DataAuthorizationScreen() {
     router.push('/health-intro');
   };
 
-  const topPad = isWeb ? 67 : insets.top;
-
   return (
-    <View style={[styles.container, { paddingTop: topPad + space.md }]}>
-      <View style={styles.progressWrapper}>
-        <ProgressBar progress={0.82} height={4} />
+    <View style={styles.container}>
+      <LinearGradient
+        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
+        locations={[0, 0.3, 0.7, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
+        <View style={styles.progressBarTrack}>
+          <View style={[styles.progressBarFill, { width: '82%' }]} />
+        </View>
       </View>
+
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.iconRow}>
           <View style={styles.iconBg}>
-            <Feather name="shield" size={28} color={Colors.teal[800]} />
+            <Feather name="shield" size={28} color={Colors.lime[400]} />
           </View>
         </View>
 
@@ -51,62 +58,151 @@ export default function DataAuthorizationScreen() {
             'Tailored insurance plan matching',
           ].map((item, i) => (
             <View key={i} style={styles.bulletRow}>
-              <Feather name="check" size={16} color={Colors.green[600]} />
+              <Feather name="check" size={16} color={Colors.lime[400]} />
               <Text style={styles.bulletText}>{item}</Text>
             </View>
           ))}
         </View>
 
         <View style={styles.protectionCard}>
-          <Feather name="lock" size={16} color={Colors.green[600]} />
+          <Feather name="lock" size={16} color={Colors.lime[400]} />
           <Text style={styles.protectionText}>
             Your data is protected under HIPAA regulations and encrypted with bank-level security. We never sell your personal information.
           </Text>
         </View>
       </ScrollView>
 
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+      />
+
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button title="Authorize Data Collection" onPress={handleAuthorize} iconRight="check" />
-        <Button title="No thanks" onPress={handleDecline} variant="ghost" />
+        <Pressable style={styles.ghostButton} onPress={handleDecline}>
+          <Text style={styles.ghostButtonText}>No thanks</Text>
+        </Pressable>
+        <Pressable style={styles.button} onPress={handleAuthorize}>
+          <Text style={styles.buttonText}>Authorize Data Collection</Text>
+        </Pressable>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
-  progressWrapper: { paddingHorizontal: space['4xl'], marginBottom: space.lg },
+  container: { flex: 1 },
+  progressArea: { paddingHorizontal: space['4xl'] },
+  progressBarTrack: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: Colors.lime[400],
+  },
   scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: 160 },
+  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: 120 },
   iconRow: { alignItems: 'center', marginBottom: space['3xl'] },
   iconBg: {
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: Colors.teal[50],
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.12)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { fontFamily: fontFamily.bold, fontSize: 24, lineHeight: 32, color: Colors.textDefault as string, textAlign: 'center', marginBottom: space['2xl'] },
-  subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', marginBottom: space['4xl'] },
+  title: {
+    fontFamily: fontFamily.display,
+    fontSize: 48,
+    lineHeight: 52,
+    color: '#FFFFFF',
+    textAlign: 'center',
+    marginBottom: space['2xl'],
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: 16,
+    lineHeight: 24,
+    color: Colors.neutral[300],
+    textAlign: 'center',
+    marginBottom: space['4xl'],
+  },
   infoCard: {
-    backgroundColor: Colors.cream[50],
+    backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.12)',
     padding: space['3xl'],
     gap: space['2xl'],
   },
-  cardTitle: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.textDefault as string },
+  cardTitle: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: '#FFFFFF',
+  },
   bulletRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
-  bulletText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 22, color: Colors.textSecondary as string },
+  bulletText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 22,
+    color: Colors.neutral[300],
+  },
   protectionCard: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: space.lg,
-    backgroundColor: Colors.green[50],
+    backgroundColor: 'rgba(255,255,255,0.06)',
     borderRadius: radius.base,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.10)',
     padding: space['2xl'],
     marginTop: space['3xl'],
   },
-  protectionText: { flex: 1, fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 20, color: Colors.green[800] },
-  footer: { paddingHorizontal: space['4xl'], gap: space.md },
+  protectionText: {
+    flex: 1,
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[300],
+  },
+  glowEllipse: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 200,
+    width: '100%',
+  },
+  footer: {
+    paddingHorizontal: space['4xl'],
+    gap: space.md,
+    zIndex: 2,
+  },
+  button: {
+    backgroundColor: Colors.green[950],
+    borderRadius: 28,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 16,
+    color: '#FFFFFF',
+  },
+  ghostButton: {
+    borderRadius: 28,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  ghostButtonText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 16,
+    color: Colors.neutral[300],
+  },
 });
