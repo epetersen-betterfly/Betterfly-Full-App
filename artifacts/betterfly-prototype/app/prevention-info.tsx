@@ -89,11 +89,11 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   speechHeading: {
-    fontFamily: fontFamily.semibold,
-    fontSize: 13,
-    lineHeight: 18,
-    color: Colors.neutral[300],
-    marginBottom: space.xs,
+    fontFamily: fontFamily.display,
+    fontSize: 32,
+    lineHeight: 36,
+    color: '#FFFFFF',
+    marginBottom: space.sm,
   },
   speechText: {
     fontFamily: fontFamily.medium,
