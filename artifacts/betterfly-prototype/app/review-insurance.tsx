@@ -14,14 +14,15 @@ type CoverageCard = {
   title: string;
   value: string;
   highlight?: boolean;
+  small?: boolean;
 };
 
-function CoverageCardItem({ title, value, highlight }: CoverageCard) {
+function CoverageCardItem({ title, value, highlight, small }: CoverageCard) {
   return (
     <View style={[cardStyles.card, highlight && cardStyles.cardHighlight]}>
       <Text style={cardStyles.cardLabel}>{title}</Text>
       <View style={{ flex: 1 }} />
-      <Text style={[cardStyles.cardValue, highlight && cardStyles.cardValueHighlight]}>{value}</Text>
+      <Text style={[cardStyles.cardValue, highlight && cardStyles.cardValueHighlight, small && cardStyles.cardValueSmall]}>{value}</Text>
     </View>
   );
 }
@@ -56,6 +57,10 @@ const cardStyles = StyleSheet.create({
   cardValueHighlight: {
     color: Colors.green[400],
   },
+  cardValueSmall: {
+    fontSize: 13,
+    fontFamily: fontFamily.medium,
+  },
 });
 
 export default function ReviewInsuranceScreen() {
@@ -75,9 +80,9 @@ export default function ReviewInsuranceScreen() {
   ];
 
   const addonCards: CoverageCard[] = [
-    { title: 'Supplemental Life Insurance', value: 'As low as $12/month' },
-    { title: 'Supplemental Accident Insurance', value: 'As low as $6/month' },
-    { title: 'Critical Illness', value: 'As low as $8/month' },
+    { title: 'Supplemental Life Insurance', value: 'As low as $12/month', small: true },
+    { title: 'Supplemental Accident Insurance', value: 'As low as $6/month', small: true },
+    { title: 'Critical Illness', value: 'As low as $8/month', small: true },
   ];
 
   return (
@@ -197,6 +202,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     paddingHorizontal: space['4xl'],
     marginBottom: space['2xl'],
+    textAlign: 'center',
   },
   subtitle: {
     fontFamily: fontFamily.regular,
@@ -205,6 +211,7 @@ const styles = StyleSheet.create({
     color: Colors.neutral[300],
     paddingHorizontal: space['4xl'],
     marginBottom: space['5xl'],
+    textAlign: 'center',
   },
   sectionBlock: {
     marginBottom: space['4xl'],
