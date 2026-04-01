@@ -48,7 +48,6 @@ export default function ValuePropWellnessScreen() {
               resizeMode="contain"
               style={{ width: 120, height: 120 }}
             />
-            <Text style={styles.butterflyLabel}>Body</Text>
           </View>
         </View>
 
