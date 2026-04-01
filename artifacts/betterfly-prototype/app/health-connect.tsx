@@ -45,7 +45,7 @@ export default function HealthConnectScreen() {
 
         <Text style={styles.title}>Remember those rewards we mentioned?</Text>
         <Text style={styles.subtitle}>
-          Betterfly works best when it understands how you move, sleep, and recover. Turn your daily activity into progress, rewards, and personalized goals.
+          This is how they work. Connect your wearable or health app and Betterfly starts turning your healthy habits into Betterflies — points that transform into real rewards and better coverage.{'\n\n'}+100 Betterflies
         </Text>
       </View>
 
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: fontFamily.display,
     fontSize: 56,
-    lineHeight: 62,
+    lineHeight: 50,
     color: Colors.textInverse as string,
     textAlign: 'center',
   },
