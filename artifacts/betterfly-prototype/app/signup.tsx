@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
     height: 562,
     alignSelf: 'center',
     marginTop: -10,
-    marginBottom: -340,
+    marginBottom: -520,
     zIndex: 0,
   },
   glowEllipse: {
