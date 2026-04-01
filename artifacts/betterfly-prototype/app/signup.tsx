@@ -47,14 +47,6 @@ export default function SignupScreen() {
             This gets your coverage set up and confirms you're actually you. Easy.
           </Text>
 
-          <View style={styles.inputCardWrapper}>
-            <Image
-              source={require('@/assets/images/buddy-signup.png')}
-              resizeMode="contain"
-              style={styles.buddyIllustration}
-            />
-          </View>
-
           <View style={styles.inputCard}>
             <Text style={styles.fieldLabel}>Company Email</Text>
             <View style={[styles.inputRow, error ? styles.inputRowError : null]}>

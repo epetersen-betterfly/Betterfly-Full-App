@@ -51,6 +51,11 @@ export default function VerifyScreen() {
             </>
           ) : verified ? (
             <>
+              <Image
+                source={require('@/assets/images/buddy-signup.png')}
+                resizeMode="contain"
+                style={styles.buddyIllustration}
+              />
               <Text style={styles.title}>Identity verified!</Text>
               <Text style={styles.subtitle}>
                 We've confirmed you're part of Acme Corp. Let's set up your account.
@@ -157,5 +162,10 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.semibold,
     fontSize: 16,
     color: '#FFFFFF',
+  },
+  buddyIllustration: {
+    width: 120,
+    height: 120,
+    marginBottom: space.lg,
   },
 });
