@@ -94,7 +94,7 @@ export default function ConfirmDetailsScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.title}>Look familiar?</Text>
         <Text style={styles.subtitle}>
-          We pulled this info from your employer's records. Please make sure everything looks correct.
+          We pulled this from your employer's records so you don't have to type it all out. If something's off, just hit Edit.
         </Text>
 
         <View style={styles.card}>
