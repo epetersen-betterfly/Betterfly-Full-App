@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   button: {
-    backgroundColor: Colors.lime[400],
+    backgroundColor: Colors.green[950],
     borderRadius: 28,
     paddingVertical: 16,
     alignItems: 'center',
@@ -177,6 +177,6 @@ const styles = StyleSheet.create({
   buttonText: {
     fontFamily: fontFamily.semibold,
     fontSize: 16,
-    color: Colors.green[950],
+    color: '#FFFFFF',
   },
 });
