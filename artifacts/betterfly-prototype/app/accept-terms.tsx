@@ -107,6 +107,7 @@ const styles = StyleSheet.create({
     fontSize: 56,
     lineHeight: 60,
     color: '#FFFFFF',
+    textAlign: 'center',
     marginBottom: space['2xl'],
   },
   subtitle: {
@@ -114,6 +115,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     color: Colors.neutral[300],
+    textAlign: 'center',
     marginBottom: space['5xl'],
   },
   termsSection: {
