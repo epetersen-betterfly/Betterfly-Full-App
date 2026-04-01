@@ -20,14 +20,12 @@ type CoverageCard = {
 
 function CoverageCardItem({ title, value, highlight, small, description }: CoverageCard) {
   return (
-    <View style={[cardStyles.card, highlight && cardStyles.cardHighlight, description && cardStyles.cardTall]}>
-      <View style={{ flex: 1 }}>
-        <View style={cardStyles.cardRow}>
-          <Text style={cardStyles.cardLabel}>{title}</Text>
-          <Text style={[cardStyles.cardValue, highlight && cardStyles.cardValueHighlight, small && cardStyles.cardValueSmall]}>{value}</Text>
-        </View>
-        {description && <Text style={cardStyles.cardDescription}>{description}</Text>}
+    <View style={[cardStyles.card, highlight && cardStyles.cardHighlight]}>
+      <View style={cardStyles.cardHeader}>
+        <Text style={[cardStyles.cardTitle, highlight && cardStyles.cardTitleHighlight]}>{title}</Text>
+        <Text style={[cardStyles.cardValue, highlight && cardStyles.cardValueHighlight, small && cardStyles.cardValueSmall]}>{value}</Text>
       </View>
+      {description && <Text style={cardStyles.cardDesc}>{description}</Text>}
     </View>
   );
 }
@@ -35,49 +33,49 @@ function CoverageCardItem({ title, value, highlight, small, description }: Cover
 const cardStyles = StyleSheet.create({
   card: {
     width: '100%',
-    minHeight: 80,
+    backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    padding: space['2xl'],
-    justifyContent: 'center',
-  },
-  cardTall: {
-    minHeight: 140,
-  },
-  cardRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  cardDescription: {
-    fontFamily: fontFamily.regular,
-    fontSize: 13,
-    lineHeight: 18,
-    color: 'rgba(255,255,255,0.55)',
-    marginTop: space.md,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.10)',
+    padding: space['3xl'],
+    gap: space['2xl'],
   },
   cardHighlight: {
     borderColor: Colors.green[500],
     backgroundColor: 'rgba(4,41,20,0.8)',
   },
-  cardLabel: {
-    fontFamily: fontFamily.medium,
-    fontSize: 16,
-    color: Colors.neutral[300],
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: space.lg,
+  },
+  cardTitle: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: '#FFFFFF',
+    flex: 1,
+  },
+  cardTitleHighlight: {
+    color: Colors.green[400],
+  },
+  cardDesc: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[400],
   },
   cardValue: {
-    fontFamily: fontFamily.bold,
-    fontSize: 18,
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
     color: '#FFFFFF',
   },
   cardValueHighlight: {
     color: Colors.green[400],
   },
   cardValueSmall: {
-    fontSize: 13,
-    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
+    fontFamily: fontFamily.regular,
   },
 });
 
