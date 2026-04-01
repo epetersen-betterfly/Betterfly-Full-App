@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingTop: space['5xl'],
-    gap: space.lg,
+    gap: space.sm,
   },
   title: {
     fontFamily: fontFamily.display,
