@@ -34,7 +34,6 @@ function RootLayoutNav() {
     >
       <Stack.Screen name="index" />
       <Stack.Screen name="value-prop" />
-      <Stack.Screen name="value-prop-marketplace" />
       <Stack.Screen name="signup" />
       <Stack.Screen name="verify" />
       <Stack.Screen name="confirm-details" />
