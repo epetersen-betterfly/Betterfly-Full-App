@@ -57,7 +57,7 @@ export default function ValuePropWellnessScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/signup')}>
+        <Pressable style={styles.button} onPress={() => router.push('/value-prop-coverage')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
