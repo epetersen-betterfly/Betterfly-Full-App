@@ -50,7 +50,7 @@ export default function InsuranceAddonsScreen() {
     if (selected.length > 0) {
       router.push('/select-premium');
     } else {
-      router.push('/add-dependents');
+      router.push('/enrollment-dependents');
     }
   };
 

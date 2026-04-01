@@ -90,7 +90,7 @@ export default function SelectPremiumScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Button
           title="Confirm Selection"
-          onPress={() => router.push('/add-dependents')}
+          onPress={() => router.push('/enrollment-dependents')}
          
         />
       </View>
