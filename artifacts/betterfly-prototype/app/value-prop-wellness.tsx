@@ -43,9 +43,7 @@ export default function ValuePropWellnessScreen() {
       <View style={styles.content}>
         <View style={styles.butterfliesRow}>
           <View style={styles.butterflyItem}>
-            <View style={styles.glowGreen}>
-              <ButterflyIcon color1="#A8E84C" color2="#5DD55D" size={120} />
-            </View>
+            <ButterflyIcon color1="#A8E84C" color2="#5DD55D" size={120} />
             <Text style={styles.butterflyLabel}>Body</Text>
           </View>
           <View style={styles.butterflyItem}>
