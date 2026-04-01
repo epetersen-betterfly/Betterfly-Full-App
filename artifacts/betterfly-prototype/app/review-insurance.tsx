@@ -71,10 +71,12 @@ export default function ReviewInsuranceScreen() {
   ];
 
   const insuranceCards: CoverageCard[] = [
-    { title: 'Life Insurance', value: '$75k Payout', highlight: true },
+    { title: 'Life Insurance', value: '$50k Payout', highlight: true },
   ];
 
   const addonCards: CoverageCard[] = [
+    { title: 'Supplemental Life Insurance', value: 'As low as $12/month' },
+    { title: 'Supplemental Accident Insurance', value: 'As low as $6/month' },
     { title: 'Critical Illness', value: 'As low as $8/month' },
   ];
 
