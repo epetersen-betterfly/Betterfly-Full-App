@@ -33,6 +33,8 @@ function RootLayoutNav() {
       }}
     >
       <Stack.Screen name="index" />
+      <Stack.Screen name="value-prop-wellness" />
+      <Stack.Screen name="value-prop" />
       <Stack.Screen name="signup" />
       <Stack.Screen name="verify" />
       <Stack.Screen name="confirm-details" />
