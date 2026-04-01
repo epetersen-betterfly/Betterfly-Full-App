@@ -50,14 +50,6 @@ export default function ValuePropWellnessScreen() {
             />
             <Text style={styles.butterflyLabel}>Body</Text>
           </View>
-          <View style={styles.butterflyItem}>
-            <ButterflyIcon color1="#C4B5FD" color2="#93A3F8" size={120} />
-            <Text style={styles.butterflyLabel}>Mind</Text>
-          </View>
-          <View style={styles.butterflyItem}>
-            <ButterflyIcon color1="#FCD34D" color2="#F59E0B" size={120} />
-            <Text style={styles.butterflyLabel}>Finance</Text>
-          </View>
         </View>
 
         <Text style={styles.title}>
