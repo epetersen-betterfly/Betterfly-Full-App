@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     overflow: 'visible',
     alignItems: 'center',
     zIndex: 0,
-    marginTop: 40,
+    marginTop: 10,
   },
   buddyIllustration: {
     width: 511,
