@@ -4,79 +4,56 @@ import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Defs, LinearGradient as SvgLinearGradient, Stop } from 'react-native-svg';
 
-import { ProgressBar } from '@/components/ds/ProgressBar';
 import Colors from '@/constants/colors';
-import { fontFamily, fontSize, textStyles } from '@/constants/typography';
-import { space, radius, componentHeight, iconSize } from '@/constants/spacing';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
 
-const RING_SIZE = 220;
-const RING_STROKE = 8;
-const RING_RADIUS = (RING_SIZE - RING_STROKE) / 2;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const DAY_STATUS = ['missed', 'done', 'done', 'done', 'done', 'current', 'upcoming'] as const;
 
-function HeroRing({ value, daysLeft }: { value: string; daysLeft: number }) {
-  const progress = 0.72;
-  const strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
-
+function AppBar({ topPad }: { topPad: number }) {
   return (
-    <View style={heroStyles.container}>
-      <View style={heroStyles.multiplierBadge}>
-        <LinearGradient
-          colors={[Colors.lime[400], Colors.lime[500]]}
-          style={heroStyles.multiplierCircle}
-        >
-          <Text style={heroStyles.multiplierText}>1x</Text>
-        </LinearGradient>
-        <View style={heroStyles.multiplierStem} />
+    <View style={[appBarStyles.container, { paddingTop: topPad + space.md }]}>
+      <View style={appBarStyles.bfCircle}>
+        <Text style={appBarStyles.bfText}>BF</Text>
       </View>
 
-      <Svg width={RING_SIZE} height={RING_SIZE} style={heroStyles.ring}>
-        <Defs>
-          <SvgLinearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={Colors.lime[400]} />
-            <Stop offset="1" stopColor={Colors.neutral[300]} />
-          </SvgLinearGradient>
-        </Defs>
-        <Circle
-          cx={RING_SIZE / 2}
-          cy={RING_SIZE / 2}
-          r={RING_RADIUS}
-          stroke={Colors.neutral[200]}
-          strokeWidth={RING_STROKE}
-          fill="none"
+      <View style={appBarStyles.rewardPill}>
+        <Text style={appBarStyles.rewardLabel}>Next reward</Text>
+        <Image
+          source={require('@/assets/images/butterfly-verified.png')}
+          resizeMode="contain"
+          style={appBarStyles.rewardButterfly}
         />
-        <Circle
-          cx={RING_SIZE / 2}
-          cy={RING_SIZE / 2}
-          r={RING_RADIUS}
-          stroke="url(#ringGrad)"
-          strokeWidth={RING_STROKE}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={RING_CIRCUMFERENCE}
-          strokeDashoffset={strokeDashoffset}
-          transform={`rotate(-90 ${RING_SIZE / 2} ${RING_SIZE / 2})`}
-        />
-      </Svg>
+        <Text style={appBarStyles.rewardCount}>789</Text>
+      </View>
 
-      <View style={heroStyles.centerContent}>
-        <Text style={heroStyles.label}>Betterflies</Text>
-        <View style={heroStyles.valueRow}>
-          <Text style={heroStyles.value}>{value}</Text>
-          <Text style={heroStyles.butterfly}>🦋</Text>
-        </View>
-        <Text style={heroStyles.daysLeft}>{daysLeft} days left</Text>
+      <View style={appBarStyles.bellWrapper}>
+        <Feather name="bell" size={22} color={Colors.green[950]} />
+        <View style={appBarStyles.bellDot} />
       </View>
     </View>
   );
 }
 
-function TabChip({ tabs, selected, onSelect }: { tabs: string[]; selected: number; onSelect: (i: number) => void }) {
+function HeroScore({ value }: { value: string }) {
+  return (
+    <View style={heroStyles.container}>
+      <Image
+        source={require('@/assets/images/butterfly-verified.png')}
+        resizeMode="contain"
+        style={heroStyles.butterflyIcon}
+      />
+      <Text style={heroStyles.value}>{value}</Text>
+      <Text style={heroStyles.label}>Betterflies</Text>
+    </View>
+  );
+}
+
+function TabToggle({ tabs, selected, onSelect }: { tabs: string[]; selected: number; onSelect: (i: number) => void }) {
   return (
     <View style={tabStyles.container}>
-      <View style={tabStyles.dot} />
       {tabs.map((tab, i) => (
         <Pressable
           key={tab}
@@ -90,150 +67,124 @@ function TabChip({ tabs, selected, onSelect }: { tabs: string[]; selected: numbe
   );
 }
 
-function AppBar({ topPad }: { topPad: number }) {
+function ProfileCard() {
   return (
-    <View style={[appBarStyles.container, { paddingTop: topPad + space.md }]}>
-      <Pressable style={appBarStyles.iconBtn} accessibilityRole="button" accessibilityLabel="Betterfly home">
-        <Text style={appBarStyles.bfIcon}>🦋</Text>
-      </Pressable>
-
-      <View style={appBarStyles.rewardPill}>
-        <Text style={appBarStyles.rewardText}>Next reward</Text>
-        <Text style={appBarStyles.rewardIcon}>🦋</Text>
-        <Text style={appBarStyles.rewardCount}>789</Text>
-      </View>
-
-      <Pressable style={appBarStyles.iconBtn} accessibilityRole="button" accessibilityLabel="Profile">
-        <Feather name="user" size={iconSize.md} color={Colors.textDefault as string} />
-      </Pressable>
-    </View>
-  );
-}
-
-function CalloutCard() {
-  return (
-    <View style={calloutStyles.card}>
-      <View style={calloutStyles.leftContent}>
-        <Text style={calloutStyles.label}>Get Started</Text>
-        <Text style={calloutStyles.title}>Complete your profile</Text>
-        <Text style={calloutStyles.subtitle}>You're already 45% complete</Text>
-        <View style={calloutStyles.progressContainer}>
-          <ProgressBar progress={0.45} height={6} variant="accent" />
+    <View style={cardStyles.card}>
+      <View style={cardStyles.topRow}>
+        <Text style={cardStyles.getStarted}>Get Started</Text>
+        <View style={cardStyles.rewardBadge}>
+          <Image
+            source={require('@/assets/images/butterfly-verified.png')}
+            resizeMode="contain"
+            style={cardStyles.rewardIcon}
+          />
+          <Text style={cardStyles.rewardText}>+100</Text>
         </View>
-        <Pressable style={calloutStyles.continueBtn} onPress={() => router.push('/signup')}>
-          <Text style={calloutStyles.continueBtnText}>Continue</Text>
-          <Feather name="arrow-right" size={14} color={Colors.textDefault as string} />
-        </Pressable>
       </View>
 
-      <View style={calloutStyles.rewardBadge}>
-        <Text style={calloutStyles.rewardIcon}>🦋</Text>
-        <Text style={calloutStyles.rewardText}>+100</Text>
-      </View>
+      <Text style={cardStyles.title}>Complete your profile</Text>
+      <Text style={cardStyles.subtitle}>You're already 45% complete</Text>
 
-      <View style={calloutStyles.decorativeContainer}>
+      <View style={cardStyles.progressTrack}>
         <LinearGradient
-          colors={[Colors.lime[500], Colors.green[600]]}
-          style={calloutStyles.decorativeShape}
-        >
-          <Text style={calloutStyles.decorativeEmoji}>💚</Text>
-        </LinearGradient>
+          colors={[Colors.lime[400], '#FACC15']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={[cardStyles.progressFill, { width: '45%' }]}
+        />
       </View>
+
+      <Pressable style={cardStyles.continueBtn} onPress={() => router.push('/signup')}>
+        <Text style={cardStyles.continueBtnText}>Continue</Text>
+        <Feather name="chevron-right" size={14} color={Colors.green[950]} />
+      </Pressable>
+
+      <Image
+        source={require('@/assets/images/butterfly-verified.png')}
+        resizeMode="contain"
+        style={cardStyles.decorButterfly}
+      />
     </View>
   );
 }
 
-function MissionCard({ title, subtitle, icon, reward, progress, isCompleted }: {
-  title: string; subtitle: string; icon: string; reward: number;
-  progress?: number; isCompleted?: boolean;
-}) {
+function WeekTracker() {
   return (
-    <View style={missionStyles.card}>
-      <View style={missionStyles.cardHeader}>
-        <View style={[missionStyles.iconContainer, isCompleted && missionStyles.iconCompleted]}>
-          <Feather
-            name={icon as any}
-            size={iconSize.smMd}
-            color={isCompleted ? Colors.statusSuccessStrong as string : Colors.green[700]}
+    <View style={weekStyles.row}>
+      {DAYS.map((day, i) => {
+        const status = DAY_STATUS[i];
+        return (
+          <View key={day} style={weekStyles.dayCol}>
+            <View style={[
+              weekStyles.circle,
+              status === 'done' && weekStyles.circleDone,
+              status === 'current' && weekStyles.circleCurrent,
+              status === 'missed' && weekStyles.circleMissed,
+              status === 'upcoming' && weekStyles.circleUpcoming,
+            ]}>
+              {status === 'done' && <Feather name="check" size={14} color="#FFFFFF" />}
+              {status === 'missed' && <Feather name="x" size={14} color={Colors.neutral[400]} />}
+              {status === 'current' && <View style={weekStyles.currentDot} />}
+            </View>
+            <Text style={[weekStyles.dayLabel, status === 'current' && weekStyles.dayLabelActive]}>{day}</Text>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+function MissionScoreCard({ score, icon, color, completed }: { score: number; icon: string; color: string; completed?: boolean }) {
+  return (
+    <View style={scoreStyles.card}>
+      <View style={scoreStyles.topRow}>
+        <View style={scoreStyles.badgeRow}>
+          <Image
+            source={require('@/assets/images/butterfly-verified.png')}
+            resizeMode="contain"
+            style={scoreStyles.badgeIcon}
           />
         </View>
-        <View style={missionStyles.rewardBadge}>
-          <Text style={missionStyles.rewardIcon}>🦋</Text>
-          <Text style={missionStyles.rewardText}>{reward}</Text>
-        </View>
+        <Text style={scoreStyles.score}>{score}</Text>
       </View>
-      <Text style={missionStyles.cardTitle} numberOfLines={2}>{title}</Text>
-      <Text style={missionStyles.cardSubtitle} numberOfLines={1}>{subtitle}</Text>
-      {progress !== undefined && !isCompleted && (
-        <View style={missionStyles.progressRow}>
-          <View style={missionStyles.progressBar}>
-            <ProgressBar progress={progress} height={4} />
+      <View style={scoreStyles.bottomRow}>
+        <View style={[scoreStyles.activityCircle, { backgroundColor: color }]}>
+          <Feather name={icon as any} size={20} color={Colors.green[950]} />
+        </View>
+        {completed && (
+          <View style={scoreStyles.checkCircle}>
+            <Feather name="check" size={18} color="#FFFFFF" />
           </View>
-        </View>
-      )}
-      {isCompleted && (
-        <View style={missionStyles.completedBadge}>
-          <Feather name="check" size={12} color={Colors.statusSuccessStrong as string} />
-          <Text style={missionStyles.completedText}>Done</Text>
-        </View>
-      )}
+        )}
+      </View>
     </View>
   );
 }
 
-function NavAvatar() {
-  return (
-    <View style={navStyles.avatarCircle}>
-      <Feather name="user" size={16} color={Colors.neutral[300]} />
-    </View>
-  );
-}
-
-function BottomNavBar({ selectedIndex, onSelect }: { selectedIndex: number; onSelect: (i: number) => void }) {
+function BottomNavBar() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const bottomPad = isWeb ? 20 : Math.max(insets.bottom, 8);
 
   const items = [
-    { icon: 'home' as const, label: 'Home', type: 'icon' as const },
-    { icon: 'user' as const, label: 'You', type: 'avatar' as const },
-    { icon: 'users' as const, label: 'Community', type: 'icon' as const },
-    { icon: 'heart' as const, label: 'Marketplace', type: 'icon' as const },
+    { icon: 'home' as const, label: 'Home', active: true },
+    { icon: 'gift' as const, label: 'Benefits', active: false },
+    { icon: 'users' as const, label: 'Community', active: false },
+    { icon: 'shopping-bag' as const, label: 'Shop', active: false },
   ];
 
   return (
     <View style={[navStyles.container, { paddingBottom: bottomPad }]}>
       <View style={navStyles.bar}>
-        {items.map((item, i) => {
-          const isActive = selectedIndex === i;
-          return (
-            <Pressable key={item.label} style={[navStyles.item, isActive && navStyles.itemActive]} onPress={() => onSelect(i)}>
-              {isActive && <View style={navStyles.glassOverlay} />}
-              {item.type === 'avatar' ? (
-                <View style={{ zIndex: 1 }}>
-                  <NavAvatar />
-                </View>
-              ) : (
-                <Feather
-                  name={item.icon}
-                  size={isActive ? 22 : iconSize.md}
-                  color={isActive ? (Colors.textInverse as string) : Colors.neutral[500]}
-                  style={{ zIndex: 1 }}
-                />
-              )}
-              <Text style={[navStyles.label, isActive && navStyles.labelActive, { zIndex: 1 }]}>
-                {item.label}
-              </Text>
-            </Pressable>
-          );
-        })}
-        <Pressable style={navStyles.buddyBtn}>
-          <View style={navStyles.buddyOuter}>
-            <View style={navStyles.buddyGradient}>
-              <Image source={require('@/assets/images/buddy-nav.png')} resizeMode="cover" style={navStyles.buddyImage} />
-            </View>
+        {items.map((item) => (
+          <View key={item.label} style={[navStyles.item, item.active && navStyles.itemActive]}>
+            <Feather name={item.icon} size={20} color={item.active ? '#FFFFFF' : Colors.neutral[400]} />
+            <Text style={[navStyles.label, item.active && navStyles.labelActive]}>{item.label}</Text>
           </View>
-        </Pressable>
+        ))}
+        <View style={navStyles.buddyBtn}>
+          <Image source={require('@/assets/images/buddy-nav.png')} resizeMode="cover" style={navStyles.buddyImage} />
+        </View>
       </View>
     </View>
   );
@@ -244,8 +195,6 @@ export default function HomeScreen() {
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const [statsTab, setStatsTab] = useState(0);
-  const [navIndex, setNavIndex] = useState(0);
-
   const statValues = ['296', '12'];
 
   return (
@@ -255,84 +204,36 @@ export default function HomeScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <View style={{ height: topPad + componentHeight.lg }} />
+        <View style={{ height: topPad + 60 }} />
 
-        <HeroRing value={statValues[statsTab]} daysLeft={6} />
+        <HeroScore value={statValues[statsTab]} />
 
-        <TabChip
+        <TabToggle
           tabs={['All Time', 'Today']}
           selected={statsTab}
           onSelect={setStatsTab}
         />
 
         <View style={styles.contentArea}>
-          <CalloutCard />
+          <ProfileCard />
 
           <View style={styles.missionsSection}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Today's missions</Text>
-              <Pressable onPress={() => router.push('/missions')}>
-                <Feather name="chevron-right" size={iconSize.smMd} color={Colors.textSecondary as string} />
-              </Pressable>
+              <Feather name="chevron-right" size={20} color={Colors.green[950]} />
             </View>
 
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.missionScroll}>
-              <MissionCard
-                title="Walk 7,000 steps"
-                subtitle="Fitness"
-                icon="activity"
-                reward={25}
-                progress={0.6}
-              />
-              <MissionCard
-                title="Drink 8 glasses of water"
-                subtitle="Wellness"
-                icon="droplet"
-                reward={15}
-                progress={0.75}
-              />
-              <MissionCard
-                title="Sleep 8 hours"
-                subtitle="Rest"
-                icon="moon"
-                reward={50}
-                isCompleted
-              />
-            </ScrollView>
-          </View>
+            <WeekTracker />
 
-          <View style={styles.offersSection}>
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>Limited Insurance Offers</Text>
-              <Pressable onPress={() => router.push('/marketplace')}>
-                <Feather name="chevron-right" size={iconSize.smMd} color={Colors.textSecondary as string} />
-              </Pressable>
+            <View style={styles.scoreRow}>
+              <MissionScoreCard score={66} icon="activity" color={Colors.lime[300]} />
+              <MissionScoreCard score={50} icon="droplet" color={Colors.lime[300]} completed />
             </View>
-
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.offerScroll}>
-              <Pressable style={styles.offerCard} onPress={() => router.push('/benefit-detail')}>
-                <LinearGradient colors={[Colors.teal[100], Colors.teal[50]]} style={styles.offerGradient}>
-                  <Text style={styles.offerBadge}>🔥 Ends in 3 days</Text>
-                  <Text style={styles.offerTitle}>Life Insurance</Text>
-                  <Text style={styles.offerSubtitle}>Starting at $12/mo</Text>
-                </LinearGradient>
-              </Pressable>
-              <Pressable style={styles.offerCard} onPress={() => router.push('/benefit-detail')}>
-                <LinearGradient colors={[Colors.lime[100], Colors.lime[50]]} style={styles.offerGradient}>
-                  <Text style={styles.offerBadge}>⭐ Popular</Text>
-                  <Text style={styles.offerTitle}>Health Insurance</Text>
-                  <Text style={styles.offerSubtitle}>Starting at $45/mo</Text>
-                </LinearGradient>
-              </Pressable>
-            </ScrollView>
           </View>
         </View>
 
-        <Pressable
-          style={styles.restartBtn}
-          onPress={() => router.replace('/')}
-        >
-          <Feather name="rotate-ccw" size={16} color={Colors.textSecondary as string} />
+        <Pressable style={styles.restartBtn} onPress={() => router.replace('/')}>
+          <Feather name="rotate-ccw" size={16} color={Colors.neutral[500]} />
           <Text style={styles.restartText}>Restart Onboarding</Text>
         </Pressable>
 
@@ -340,169 +241,43 @@ export default function HomeScreen() {
       </ScrollView>
 
       <AppBar topPad={topPad} />
-      <BottomNavBar selectedIndex={navIndex} onSelect={setNavIndex} />
+      <BottomNavBar />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.surfaceDefault as string,
-  },
-  scroll: {
-    flex: 1,
-  },
-  scrollContent: {
-    flexGrow: 1,
-  },
-  contentArea: {
-    paddingHorizontal: space['2xl'],
-    gap: space['4xl'],
-  },
-  missionsSection: {
-    gap: space['2xl'],
-  },
+  container: { flex: 1, backgroundColor: '#F7F5EB' },
+  scroll: { flex: 1 },
+  scrollContent: { flexGrow: 1 },
+  contentArea: { paddingHorizontal: space['3xl'], gap: space['4xl'] },
+  missionsSection: { gap: space['2xl'] },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
   sectionTitle: {
-    ...textStyles.h2,
-    color: Colors.textDefault as string,
-  },
-  missionScroll: {
-    gap: space['2xl'],
-  },
-  offersSection: {
-    gap: space['2xl'],
-  },
-  offerScroll: {
-    gap: space['2xl'],
-  },
-  offerCard: {
-    width: 200,
-    borderRadius: radius.lg,
-    overflow: 'hidden',
-  },
-  offerGradient: {
-    padding: space['3xl'],
-    height: 140,
-    justifyContent: 'flex-end',
-  },
-  offerBadge: {
-    ...textStyles.labelSm,
-    color: Colors.textSecondary as string,
-    marginBottom: space.md,
-  },
-  offerTitle: {
-    ...textStyles.h3,
-    color: Colors.textDefault as string,
-    marginBottom: space.xs,
-  },
-  offerSubtitle: {
-    ...textStyles.paragraphSmall,
-    color: Colors.textSecondary as string,
-  },
-});
-
-const heroStyles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: RING_SIZE + 40,
-    marginTop: space['2xl'],
-  },
-  ring: {
-    position: 'absolute',
-  },
-  centerContent: {
-    alignItems: 'center',
-  },
-  label: {
-    ...textStyles.labelMd,
-    color: Colors.textSecondary as string,
-    marginBottom: space.xs,
-  },
-  valueRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  value: {
-    ...textStyles.numberDisplay,
-    color: Colors.textDefault as string,
-  },
-  butterfly: {
+    fontFamily: fontFamily.semibold,
     fontSize: 20,
-    marginLeft: 2,
-    marginTop: 8,
+    color: Colors.green[950],
   },
-  daysLeft: {
-    ...textStyles.labelMd,
-    color: Colors.textSecondary as string,
-    marginTop: space.xs,
+  scoreRow: {
+    flexDirection: 'row',
+    gap: space['2xl'],
   },
-  multiplierBadge: {
-    position: 'absolute',
-    top: 0,
-    alignItems: 'center',
-    zIndex: 1,
-  },
-  multiplierCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 3,
-    borderColor: Colors.surfaceDefault as string,
-  },
-  multiplierText: {
-    ...textStyles.labelMdStrong,
-    color: Colors.textDefault as string,
-  },
-  multiplierStem: {
-    width: 3,
-    height: 12,
-    backgroundColor: Colors.lime[400],
-    borderBottomLeftRadius: 2,
-    borderBottomRightRadius: 2,
-  },
-});
-
-const tabStyles = StyleSheet.create({
-  container: {
+  restartBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: space.md,
-    marginTop: space['2xl'],
-    marginBottom: space['4xl'],
+    marginTop: space['4xl'],
+    paddingVertical: space['2xl'],
   },
-  dot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: Colors.neutral[300],
-  },
-  chip: {
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space.md,
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: Colors.borderDefault as string,
-  },
-  chipActive: {
-    backgroundColor: Colors.surfaceInverse as string,
-    borderColor: Colors.surfaceInverse as string,
-  },
-  chipText: {
-    ...textStyles.labelMdStrong,
-    color: Colors.textSecondary as string,
-  },
-  chipTextActive: {
-    color: Colors.textInverse as string,
+  restartText: {
+    fontFamily: fontFamily.medium,
+    fontSize: 14,
+    color: Colors.neutral[500],
   },
 });
 
@@ -515,191 +290,306 @@ const appBarStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: space['2xl'],
+    paddingHorizontal: space['3xl'],
     paddingBottom: space.md,
     zIndex: 10,
   },
-  iconBtn: {
+  bfCircle: {
     width: 40,
     height: 40,
     borderRadius: 20,
+    borderWidth: 1.5,
+    borderColor: Colors.green[950],
     alignItems: 'center',
     justifyContent: 'center',
   },
-  bfIcon: {
-    fontSize: 22,
+  bfText: {
+    fontFamily: fontFamily.bold,
+    fontSize: 14,
+    color: Colors.green[950],
   },
   rewardPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,
-    backgroundColor: Colors.surfaceRaised as string,
+    borderWidth: 1.5,
+    borderColor: Colors.green[950],
     paddingHorizontal: space['2xl'],
     paddingVertical: space.md,
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: Colors.borderSubtle as string,
+    borderRadius: 24,
   },
-  rewardText: {
-    ...textStyles.labelMdStrong,
-    color: Colors.textDefault as string,
-  },
-  rewardIcon: {
+  rewardLabel: {
+    fontFamily: fontFamily.medium,
     fontSize: 14,
+    color: Colors.green[950],
+  },
+  rewardButterfly: {
+    width: 18,
+    height: 18,
   },
   rewardCount: {
-    ...textStyles.labelMdStrong,
-    color: Colors.textDefault as string,
+    fontFamily: fontFamily.bold,
+    fontSize: 14,
+    color: Colors.green[950],
+  },
+  bellWrapper: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#EFEDE3',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bellDot: {
+    position: 'absolute',
+    top: 8,
+    right: 10,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#EF4444',
+    borderWidth: 1.5,
+    borderColor: '#F7F5EB',
   },
 });
 
-const calloutStyles = StyleSheet.create({
-  card: {
-    backgroundColor: Colors.surfaceInverse as string,
-    borderRadius: radius.lg,
-    padding: space['4xl'],
-    height: 200,
-    overflow: 'hidden',
+const heroStyles = StyleSheet.create({
+  container: {
+    alignItems: 'center',
+    paddingTop: space['3xl'],
+    paddingBottom: space['2xl'],
   },
-  leftContent: {
-    flex: 1,
-    maxWidth: 220,
+  butterflyIcon: {
+    width: 40,
+    height: 40,
+    marginBottom: space.sm,
+  },
+  value: {
+    fontFamily: fontFamily.display,
+    fontSize: 96,
+    lineHeight: 100,
+    color: Colors.green[950],
+    textAlign: 'center',
   },
   label: {
-    ...textStyles.labelSmLight,
-    color: Colors.statusInfoDefault as string,
+    fontFamily: fontFamily.regular,
+    fontSize: 16,
+    color: Colors.neutral[500],
+    marginTop: space.xs,
+  },
+});
+
+const tabStyles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space.md,
+    marginBottom: space['4xl'],
+  },
+  chip: {
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space.md,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: Colors.neutral[300],
+  },
+  chipActive: {
+    backgroundColor: Colors.green[950],
+    borderColor: Colors.green[950],
+  },
+  chipText: {
+    fontFamily: fontFamily.medium,
+    fontSize: 14,
+    color: Colors.neutral[500],
+  },
+  chipTextActive: {
+    color: '#FFFFFF',
+  },
+});
+
+const cardStyles = StyleSheet.create({
+  card: {
+    backgroundColor: Colors.green[950],
+    borderRadius: 20,
+    padding: space['3xl'],
+    overflow: 'hidden',
+    minHeight: 200,
+  },
+  topRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: space['2xl'],
   },
+  getStarted: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 13,
+    color: Colors.lime[400],
+  },
+  rewardBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    paddingHorizontal: space.lg,
+    paddingVertical: space.sm,
+    borderRadius: 16,
+  },
+  rewardIcon: {
+    width: 16,
+    height: 16,
+  },
+  rewardText: {
+    fontFamily: fontFamily.bold,
+    fontSize: 13,
+    color: '#FFFFFF',
+  },
   title: {
-    ...textStyles.labelLgStrong,
-    color: Colors.textInverse as string,
+    fontFamily: fontFamily.bold,
+    fontSize: 20,
+    color: '#FFFFFF',
     marginBottom: space.xs,
   },
   subtitle: {
-    ...textStyles.paragraphSmall,
-    color: Colors.alpha.white60,
+    fontFamily: fontFamily.regular,
+    fontSize: 14,
+    color: 'rgba(255,255,255,0.6)',
   },
-  progressContainer: {
-    width: 182,
+  progressTrack: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: 'rgba(255,255,255,0.15)',
     marginTop: space.lg,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: 6,
+    borderRadius: 3,
   },
   continueBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.sm,
-    backgroundColor: Colors.surfaceRaised as string,
+    gap: space.xs,
+    backgroundColor: '#F7F5EB',
     paddingHorizontal: space['2xl'],
     paddingVertical: space.md,
-    borderRadius: radius.full,
+    borderRadius: 20,
     alignSelf: 'flex-start',
     marginTop: space['2xl'],
   },
   continueBtnText: {
-    ...textStyles.labelButtonSm,
-    color: Colors.textDefault as string,
-  },
-  rewardBadge: {
-    position: 'absolute',
-    top: space['2xl'],
-    right: space['2xl'],
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.xs,
-    backgroundColor: Colors.alpha.white10,
-    paddingHorizontal: space.lg,
-    paddingVertical: space.sm,
-    borderRadius: radius.full,
-  },
-  rewardIcon: {
+    fontFamily: fontFamily.semibold,
     fontSize: 14,
+    color: Colors.green[950],
   },
-  rewardText: {
-    ...textStyles.labelMdStrong,
-    color: Colors.textInverse as string,
-  },
-  decorativeContainer: {
+  decorButterfly: {
     position: 'absolute',
-    right: 0,
-    bottom: 0,
-    width: 140,
-    height: 140,
-  },
-  decorativeShape: {
-    width: 140,
-    height: 140,
-    borderTopLeftRadius: 70,
-    alignItems: 'center',
-    justifyContent: 'center',
-    opacity: 0.8,
-  },
-  decorativeEmoji: {
-    fontSize: 48,
+    right: 10,
+    bottom: 10,
+    width: 100,
+    height: 100,
+    opacity: 0.7,
   },
 });
 
-const missionStyles = StyleSheet.create({
-  card: {
-    width: 155,
-    backgroundColor: Colors.surfaceRaised as string,
-    borderRadius: radius.lg,
-    padding: space['2xl'],
-    gap: space.md,
-    height: 192,
+const weekStyles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
-  cardHeader: {
+  dayCol: {
+    alignItems: 'center',
+    gap: space.sm,
+  },
+  circle: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.neutral[200],
+  },
+  circleDone: {
+    backgroundColor: Colors.green[950],
+  },
+  circleCurrent: {
+    backgroundColor: '#D4C9A8',
+    borderWidth: 2,
+    borderColor: Colors.green[950],
+  },
+  circleMissed: {
+    backgroundColor: '#EFEDE3',
+  },
+  circleUpcoming: {
+    backgroundColor: Colors.neutral[200],
+  },
+  currentDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.green[950],
+  },
+  dayLabel: {
+    fontFamily: fontFamily.medium,
+    fontSize: 12,
+    color: Colors.neutral[500],
+  },
+  dayLabelActive: {
+    color: Colors.green[950],
+    fontFamily: fontFamily.bold,
+  },
+});
+
+const scoreStyles = StyleSheet.create({
+  card: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: space['2xl'],
+    minHeight: 120,
+    justifyContent: 'space-between',
+  },
+  topRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
   },
-  iconContainer: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: Colors.green[50],
+  badgeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  badgeIcon: {
+    width: 20,
+    height: 20,
+  },
+  score: {
+    fontFamily: fontFamily.display,
+    fontSize: 36,
+    lineHeight: 40,
+    color: Colors.green[950],
+  },
+  bottomRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: space['2xl'],
+  },
+  activityCircle: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  iconCompleted: {
-    backgroundColor: Colors.statusSuccessSurface as string,
-  },
-  rewardBadge: {
-    flexDirection: 'row',
+  checkCircle: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.green[950],
     alignItems: 'center',
-    gap: 2,
-  },
-  rewardIcon: {
-    fontSize: 12,
-  },
-  rewardText: {
-    ...textStyles.labelSm,
-    color: Colors.textSecondary as string,
-  },
-  cardTitle: {
-    ...textStyles.labelMdStrong,
-    color: Colors.textDefault as string,
-    flex: 1,
-  },
-  cardSubtitle: {
-    ...textStyles.labelSmLight,
-    color: Colors.textSecondary as string,
-  },
-  progressRow: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
-  progressBar: {
-    width: '100%',
-  },
-  completedBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.xs,
-    flex: 1,
-    alignSelf: 'flex-start',
-  },
-  completedText: {
-    ...textStyles.labelSm,
-    color: Colors.statusSuccessStrong as string,
+    justifyContent: 'center',
   },
 });
 
@@ -717,8 +607,7 @@ const navStyles = StyleSheet.create({
     backgroundColor: Colors.green[950],
     borderRadius: 28,
     paddingVertical: space.md,
-    paddingLeft: space.md,
-    paddingRight: space.md,
+    paddingHorizontal: space.md,
     height: 68,
   },
   item: {
@@ -727,89 +616,30 @@ const navStyles = StyleSheet.create({
     justifyContent: 'center',
     gap: 3,
     paddingVertical: 8,
-    paddingHorizontal: 4,
     borderRadius: 20,
   },
   itemActive: {
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
-    overflow: 'hidden',
+    backgroundColor: 'rgba(255,255,255,0.12)',
     paddingVertical: 10,
-    paddingHorizontal: 8,
-  },
-  glassOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
-    ...Platform.select({
-      web: {
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        background: 'linear-gradient(145deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.05) 100%)',
-      },
-    }),
   },
   label: {
     fontFamily: fontFamily.medium,
-    fontSize: 11,
-    color: Colors.neutral[500],
+    fontSize: 10,
+    color: Colors.neutral[400],
   },
   labelActive: {
-    color: Colors.textInverse as string,
-    fontFamily: fontFamily.semibold,
-  },
-  avatarCircle: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: Colors.green[800],
-    borderWidth: 1.5,
-    borderColor: Colors.green[600],
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
+    color: '#FFFFFF',
   },
   buddyBtn: {
-    marginLeft: 4,
-  },
-  buddyOuter: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: Colors.green[900],
-    borderWidth: 2,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     overflow: 'hidden',
-    marginTop: -6,
-  },
-  buddyGradient: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    overflow: 'hidden',
+    backgroundColor: Colors.green[800],
+    marginLeft: space.sm,
   },
   buddyImage: {
-    width: 60,
-    height: 60,
-  },
-  restartBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.md,
-    paddingVertical: space['3xl'],
-    marginTop: space['2xl'],
-  },
-  restartText: {
-    fontFamily: fontFamily.medium,
-    fontSize: fontSize.sm,
-    color: Colors.textSecondary as string,
+    width: 44,
+    height: 44,
   },
 });
