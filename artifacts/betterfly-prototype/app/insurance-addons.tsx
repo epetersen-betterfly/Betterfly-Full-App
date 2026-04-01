@@ -20,16 +20,9 @@ const addOnOptions = [
   {
     id: 'add',
     title: 'Critical Illness & Cancer Coverage',
-    desc: 'Additional accidental death & dismemberment coverage.',
+    desc: 'A lump sum if you\'re ever diagnosed with something serious. Helps cover what regular insurance doesn\'t touch.',
     current: '$75,000',
     available: 'Up to $500,000',
-  },
-  {
-    id: 'critical',
-    title: 'Critical Illness',
-    desc: 'Lump-sum payment upon diagnosis of a covered critical illness.',
-    current: 'Not enrolled',
-    available: 'Up to $30,000',
   },
 ];
 
