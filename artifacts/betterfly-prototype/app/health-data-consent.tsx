@@ -20,8 +20,8 @@ export default function HealthDataConsentScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
-        locations={[0, 0.3, 0.7, 1]}
+        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
+        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
         style={StyleSheet.absoluteFill}
       />
 
@@ -95,7 +95,7 @@ export default function HealthDataConsentScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#042914' },
+  container: { flex: 1, backgroundColor: '#032015' },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 120 },
