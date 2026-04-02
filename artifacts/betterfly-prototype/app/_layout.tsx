@@ -41,6 +41,7 @@ function RootLayoutNav() {
       <Stack.Screen name="health-connect" options={{ animation: "fade" }} />
       <Stack.Screen name="notifications-permission" />
       <Stack.Screen name="staying-healthy" />
+      <Stack.Screen name="wellness-marketplace" />
       <Stack.Screen name="review-insurance" />
       <Stack.Screen name="change-request" />
       <Stack.Screen name="insurance-addons" />
