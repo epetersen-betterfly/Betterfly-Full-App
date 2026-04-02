@@ -66,7 +66,7 @@ export default function CoverageAmountScreen() {
           </View>
 
           <Text style={styles.dynamicCopy}>
-            That's about{'\n'}{months} months{'\n'}of living expenses{'\n'}covered.
+            That's about{'\n'}{months} months{'\n'}of living expenses covered.
           </Text>
         </View>
       </View>
