@@ -106,7 +106,7 @@ export default function ConfirmDetailsScreen() {
 
         <Text style={styles.title}>Look familiar?</Text>
         <Text style={styles.subtitle}>
-          We pulled this from your employer's records so you don't have to type it all out. If something's off, just hit Edit.
+          We pulled this from your employer's records. If something's off, just hit Edit.
         </Text>
 
         <View style={styles.card}>
