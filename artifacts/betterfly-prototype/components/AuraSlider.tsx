@@ -3,8 +3,8 @@ import { PanResponder, StyleSheet, View } from 'react-native';
 
 import Colors from '@/constants/colors';
 
-const TRACK_HEIGHT = 6;
-const THUMB_SIZE = 28;
+const TRACK_HEIGHT = 8;
+const THUMB_SIZE = 32;
 
 interface AuraSliderProps {
   value: number;
@@ -26,9 +26,9 @@ export default function AuraSlider({
   const containerRef = useRef<View>(null);
   const layoutWidth = useRef(0);
 
-  const activeColor = onDark ? (Colors.lime[400] as string) : (Colors.green[500] as string);
-  const inactiveColor = onDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.08)';
-  const thumbBg = '#FFFFFF';
+  const activeColor = onDark ? (Colors.green[400] as string) : (Colors.green[500] as string);
+  const inactiveColor = onDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+  const thumbBorder = onDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
 
   const fraction = max > min ? (value - min) / (max - min) : 0;
 
@@ -79,12 +79,11 @@ export default function AuraSlider({
           {
             left: `${fraction * 100}%`,
             marginLeft: -(THUMB_SIZE / 2),
-            backgroundColor: thumbBg,
-            borderColor: onDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.08)',
+            borderColor: thumbBorder,
           },
         ]}
       >
-        <View style={[styles.thumbInner, { backgroundColor: activeColor }]} />
+        <View style={[styles.thumbRing, { borderColor: activeColor }]} />
       </View>
     </View>
   );
@@ -118,18 +117,21 @@ const styles = StyleSheet.create({
     width: THUMB_SIZE,
     height: THUMB_SIZE,
     borderRadius: THUMB_SIZE / 2,
-    borderWidth: 1,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 4,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    elevation: 6,
   },
-  thumbInner: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
+  thumbRing: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    borderWidth: 3,
+    backgroundColor: 'transparent',
   },
 });
