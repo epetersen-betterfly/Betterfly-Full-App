@@ -25,7 +25,10 @@ export default function CoverageAmountScreen() {
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
-  const months = Math.round(amount / MONTHLY_EXPENSES);
+  const totalMonths = Math.round(amount / MONTHLY_EXPENSES);
+  const timeLabel = totalMonths > 11
+    ? `${Math.round(totalMonths / 12)} years`
+    : `${totalMonths} months`;
 
   return (
     <View style={styles.container}>
@@ -67,7 +70,7 @@ export default function CoverageAmountScreen() {
 
           <View style={styles.dynamicCopyContainer}>
             <Text style={styles.dynamicCopySmall}>That's about</Text>
-            <Text style={styles.dynamicCopyHighlight}>{months} months</Text>
+            <Text style={styles.dynamicCopyHighlight}>{timeLabel}</Text>
             <Text style={styles.dynamicCopySmall}>of living expenses covered.</Text>
           </View>
         </View>
