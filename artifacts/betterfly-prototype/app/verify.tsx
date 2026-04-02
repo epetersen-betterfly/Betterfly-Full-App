@@ -32,7 +32,7 @@ export default function VerifyScreen() {
           useNativeDriver: true,
         }).start();
       });
-    }, 10000);
+    }, 5000);
     return () => clearTimeout(timer);
   }, []);
 
