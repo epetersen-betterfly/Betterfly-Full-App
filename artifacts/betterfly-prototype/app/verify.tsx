@@ -48,7 +48,7 @@ export default function VerifyScreen() {
             <Feather name="check-circle" size={24} color={Colors.green[400] as string} />
             <Text style={styles.verifiedText}>Identity verified</Text>
           </View>
-          <Text style={styles.title}>Welcome!</Text>
+
           <Text style={styles.subtitle}>
             We've confirmed you're part of Acme Corp. Let's set up your benefits.
           </Text>
