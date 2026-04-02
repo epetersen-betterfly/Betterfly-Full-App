@@ -215,8 +215,8 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   deviceImage: {
-    width: 56,
-    height: 56,
+    width: 78,
+    height: 78,
   },
   deviceIconPlaceholder: {
     width: 56,
