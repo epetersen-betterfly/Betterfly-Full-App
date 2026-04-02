@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -43,6 +43,19 @@ export default function CoverageAmountScreen() {
       </View>
 
       <View style={styles.content}>
+        <View style={styles.speechRow}>
+          <View style={styles.buddyCircle}>
+            <Image
+              source={require('@/assets/images/buddy-nav.png')}
+              resizeMode="cover"
+              style={styles.buddyImg}
+            />
+          </View>
+          <View style={styles.speechBubble}>
+            <Text style={styles.speechText}>Let's figure out the right amount of coverage for you</Text>
+          </View>
+        </View>
+
         <Text style={styles.title}>How much is enough?</Text>
         <Text style={styles.subtitle}>
           You already have $50,000 in life coverage. Let's make sure it's enough.
@@ -101,6 +114,33 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: space['4xl'],
     justifyContent: 'center',
+  },
+  speechRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    marginBottom: space['3xl'],
+  },
+  buddyCircle: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    overflow: 'hidden',
+    backgroundColor: Colors.green[900],
+  },
+  buddyImg: { width: 52, height: 52 },
+  speechBubble: {
+    flex: 1,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderRadius: 20,
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space.lg,
+  },
+  speechText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[200],
   },
   title: {
     fontFamily: fontFamily.display,
