@@ -60,7 +60,7 @@ export default function StayingHealthyScreen() {
 
         <View style={styles.titleBlock}>
           <Text style={styles.title}>
-            Enhance your care with benefits and extended healthcare services
+            Now, let's talk about staying healthy.
           </Text>
         </View>
       </View>
