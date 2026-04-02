@@ -1,4 +1,3 @@
-import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
@@ -8,6 +7,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Colors from '@/constants/colors';
 import { fontFamily } from '@/constants/typography';
 import { space } from '@/constants/spacing';
+import ProgressBar from '@/components/ProgressBar';
+
+const PILLS = [
+  { label: 'Telemedicine', faded: true },
+  { label: 'Blood Exams', faded: false },
+  { label: 'Diagnostics', faded: false },
+  { label: 'Pharmacy Services', faded: false },
+  { label: 'Geneology', faded: true },
+];
 
 export default function StayingHealthyScreen() {
   const insets = useSafeAreaInsets();
@@ -23,29 +31,31 @@ export default function StayingHealthyScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      <View style={[styles.body, { paddingTop: topPad + space['3xl'] }]}>
-        <Text style={styles.title}>Now, let's talk about staying healthy.</Text>
-        <Text style={styles.subtitle}>
-          Covering you for life's rainy days is just the start. Your employer also set you up with tools to help you never get there.
-        </Text>
+      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
+        <ProgressBar screenName="staying-healthy" />
+      </View>
 
-        <View style={styles.featuresList}>
-          <View style={styles.featureRow}>
-            <View style={styles.checkCircle}>
-              <Feather name="check" size={14} color="#FFFFFF" />
+      <View style={styles.body}>
+        <View style={styles.pillsContainer}>
+          {PILLS.map((pill, i) => (
+            <View
+              key={i}
+              style={[
+                styles.pill,
+                pill.faded && styles.pillFaded,
+              ]}
+            >
+              <Text style={[styles.pillText, pill.faded && styles.pillTextFaded]}>
+                {pill.label}
+              </Text>
             </View>
-            <Text style={styles.featureText}>
-              <Text style={styles.featureBold}>Biomarker Lab Testing</Text> — a clear, plain-language picture of what's actually happening inside your body. Yours to explore. We'll break it all down for you.
-            </Text>
-          </View>
-          <View style={styles.featureRow}>
-            <View style={styles.checkCircle}>
-              <Feather name="check" size={14} color="#FFFFFF" />
-            </View>
-            <Text style={styles.featureText}>
-              <Text style={styles.featureBold}>Telemedicine</Text> — a doctor, whenever you need one. No waiting rooms.
-            </Text>
-          </View>
+          ))}
+        </View>
+
+        <View style={styles.titleBlock}>
+          <Text style={styles.title}>
+            Enhance your care with benefits and extended healthcare services
+          </Text>
         </View>
       </View>
 
@@ -58,7 +68,7 @@ export default function StayingHealthyScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/home')}>
-          <Text style={styles.buttonText}>Great</Text>
+          <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
     </View>
@@ -67,52 +77,45 @@ export default function StayingHealthyScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#032015' },
+  topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
+    justifyContent: 'center',
     paddingHorizontal: space['4xl'],
-    gap: space['2xl'],
+  },
+  pillsContainer: {
+    alignItems: 'center',
+    gap: 14,
+    marginBottom: space['4xl'],
+  },
+  pill: {
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.20)',
+    borderRadius: 28,
+    paddingHorizontal: 28,
+    paddingVertical: 14,
+  },
+  pillFaded: {
+    opacity: 0.4,
+  },
+  pillText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 18,
+    color: '#FFFFFF',
+  },
+  pillTextFaded: {
+    color: Colors.neutral[300],
+  },
+  titleBlock: {
+    marginTop: space['2xl'],
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 48,
-    lineHeight: 46,
+    fontSize: 44,
+    lineHeight: 42,
     color: '#FFFFFF',
-    marginTop: space['3xl'],
-  },
-  subtitle: {
-    fontFamily: fontFamily.regular,
-    fontSize: 16,
-    lineHeight: 24,
-    color: Colors.neutral[300],
-  },
-  featuresList: {
-    gap: space['2xl'],
-    marginTop: space.lg,
-  },
-  featureRow: {
-    flexDirection: 'row',
-    gap: space.lg,
-    alignItems: 'flex-start',
-  },
-  checkCircle: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 2,
-  },
-  featureText: {
-    fontFamily: fontFamily.regular,
-    fontSize: 15,
-    lineHeight: 22,
-    color: Colors.neutral[300],
-    flex: 1,
-  },
-  featureBold: {
-    fontFamily: fontFamily.semibold,
-    color: '#FFFFFF',
+    textAlign: 'center',
   },
   glowEllipse: {
     position: 'absolute',

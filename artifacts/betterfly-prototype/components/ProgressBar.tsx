@@ -21,6 +21,7 @@ const FLOW_SCREENS = [
   'health-connect',
   'wearables-sync',
   'notifications-permission',
+  'staying-healthy',
 ];
 
 interface ProgressBarProps {
