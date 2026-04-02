@@ -43,8 +43,17 @@ export default function CoverageConfirmScreen() {
       </View>
 
       <View style={styles.content}>
-        <View style={styles.iconCircle}>
-          <Feather name="shield" size={40} color={Colors.green[400] as string} />
+        <View style={styles.speechRow}>
+          <View style={styles.buddyCircle}>
+            <Image
+              source={require('@/assets/images/buddy-nav.png')}
+              resizeMode="cover"
+              style={styles.buddyImg}
+            />
+          </View>
+          <View style={styles.speechBubble}>
+            <Text style={styles.speechText}>Nice — you're taking a big step to protect your loved ones</Text>
+          </View>
         </View>
 
         <Text style={styles.title}>Great choice!</Text>
@@ -77,13 +86,6 @@ export default function CoverageConfirmScreen() {
             </View>
           </View>
         </View>
-
-        <View style={styles.infoCard}>
-          <Feather name="info" size={18} color={Colors.neutral[400] as string} />
-          <Text style={styles.infoText}>
-            No commitment yet. We will follow up in a few days to review and finalize your additional coverage.
-          </Text>
-        </View>
       </View>
 
       <Image
@@ -111,16 +113,33 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space['2xl'],
   },
-  iconCircle: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: 'rgba(25, 245, 120, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(25, 245, 120, 0.25)',
+  speechRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: space.lg,
+    gap: space.lg,
+    alignSelf: 'stretch',
+    marginBottom: space.md,
+  },
+  buddyCircle: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    overflow: 'hidden',
+    backgroundColor: Colors.green[900],
+  },
+  buddyImg: { width: 52, height: 52 },
+  speechBubble: {
+    flex: 1,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderRadius: 20,
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space.lg,
+  },
+  speechText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[200],
   },
   title: {
     fontFamily: fontFamily.display,
@@ -201,24 +220,6 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: 'rgba(255,255,255,0.10)',
     marginVertical: space['2xl'],
-  },
-  infoCard: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: space.lg,
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
-    padding: space['3xl'],
-    marginTop: space.md,
-  },
-  infoText: {
-    flex: 1,
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: 20,
-    color: Colors.neutral[400],
   },
   glowEllipse: {
     position: 'absolute',
