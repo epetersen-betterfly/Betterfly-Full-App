@@ -1,7 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Animated, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -10,8 +10,9 @@ import { space } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 export default function VerifyScreen() {
-  const [verifying, setVerifying] = useState(true);
-  const [verified, setVerified] = useState(false);
+  const [phase, setPhase] = useState<'verifying' | 'verified'>('verifying');
+  const fadeOut = React.useRef(new Animated.Value(1)).current;
+  const fadeIn = React.useRef(new Animated.Value(0)).current;
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
@@ -19,8 +20,18 @@ export default function VerifyScreen() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setVerifying(false);
-      setVerified(true);
+      Animated.timing(fadeOut, {
+        toValue: 0,
+        duration: 400,
+        useNativeDriver: true,
+      }).start(() => {
+        setPhase('verified');
+        Animated.timing(fadeIn, {
+          toValue: 1,
+          duration: 500,
+          useNativeDriver: true,
+        }).start();
+      });
     }, 2000);
     return () => clearTimeout(timer);
   }, []);
@@ -37,47 +48,39 @@ export default function VerifyScreen() {
       </View>
 
       <View style={styles.body}>
-        <View style={styles.center}>
-          {verifying ? (
-            <>
-              <View style={styles.iconCircle}>
-                <ActivityIndicator size="large" color={Colors.lime[400]} />
-              </View>
-              <Text style={styles.title}>Verifying your identity</Text>
-              <Text style={styles.subtitle}>
-                We're confirming your email with your employer's records. This usually takes a few seconds.
-              </Text>
-            </>
-          ) : verified ? (
-            <>
-              <Image
-                source={require('@/assets/images/buddy-signup.png')}
-                resizeMode="contain"
-                style={styles.buddyIllustration}
-              />
-              <Text style={styles.title}>Identity verified!</Text>
-              <Text style={styles.subtitle}>
-                We've confirmed you're part of Acme Corp. Let's set up your account.
-              </Text>
-            </>
-          ) : (
-            <>
-              <View style={[styles.iconCircle, styles.iconCircleError]}>
-                <Feather name="x-circle" size={48} color={Colors.red[400]} />
-              </View>
-              <Text style={styles.title}>Verification failed</Text>
-              <Text style={styles.subtitle}>
-                We couldn't verify your identity. Please check your email and try again.
-              </Text>
-            </>
-          )}
-        </View>
+        {phase === 'verifying' ? (
+          <Animated.View style={[styles.center, { opacity: fadeOut }]}>
+            <View style={styles.iconCircle}>
+              <ActivityIndicator size="large" color={Colors.lime[400]} />
+            </View>
+            <Text style={styles.title}>Verifying your identity</Text>
+            <Text style={styles.subtitle}>
+              We're confirming your email with your employer's records. This usually takes a few seconds.
+            </Text>
+          </Animated.View>
+        ) : (
+          <Animated.View style={[styles.center, { opacity: fadeIn }]}>
+            <Image
+              source={require('@/assets/images/buddy-signup.png')}
+              resizeMode="contain"
+              style={styles.buddyIllustration}
+            />
+            <View style={styles.verifiedBadge}>
+              <Feather name="check-circle" size={24} color={Colors.green[400] as string} />
+              <Text style={styles.verifiedText}>Identity verified</Text>
+            </View>
+            <Text style={styles.title}>Welcome to Betterfly!</Text>
+            <Text style={styles.subtitle}>
+              We've confirmed you're part of Acme Corp. Let's set up your benefits.
+            </Text>
+          </Animated.View>
+        )}
       </View>
 
-      {!verifying && (
+      {phase === 'verified' && (
         <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-          <Pressable style={styles.button} onPress={() => verified ? router.push('/confirm-details') : router.back()}>
-            <Text style={styles.buttonText}>{verified ? 'Continue' : 'Try Again'}</Text>
+          <Pressable style={styles.button} onPress={() => router.push('/confirm-details')}>
+            <Text style={styles.buttonText}>Let's go</Text>
           </Pressable>
         </View>
       )}
@@ -117,10 +120,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: space['2xl'],
   },
-  iconCircleError: {
-    backgroundColor: 'rgba(248,113,113,0.12)',
-    borderColor: 'rgba(248,113,113,0.25)',
-  },
   title: {
     fontFamily: fontFamily.display,
     fontSize: 56,
@@ -136,6 +135,25 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: 300,
   },
+  verifiedBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    backgroundColor: 'rgba(25, 245, 120, 0.12)',
+    borderRadius: 50,
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space.md,
+  },
+  verifiedText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: Colors.green[400],
+  },
+  buddyIllustration: {
+    width: 300,
+    height: 300,
+    marginBottom: space.md,
+  },
   footer: {
     paddingHorizontal: space['4xl'],
     gap: space.lg,
@@ -150,10 +168,5 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.semibold,
     fontSize: 16,
     color: '#FFFFFF',
-  },
-  buddyIllustration: {
-    width: 384,
-    height: 384,
-    marginBottom: space.lg,
   },
 });
