@@ -45,7 +45,7 @@ export default function HealthDataConsentScreen() {
 
         <Text style={styles.title}>Your health data makes this all work.</Text>
         <Text style={styles.subtitle}>
-          We use data to personalize your experience, power insights, and reward you for healthy habits.
+          We use data to personalize your experience and reward you for healthy habits.
         </Text>
 
         <View style={styles.termsSection}>
