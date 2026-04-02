@@ -29,9 +29,9 @@ export default function GoodBusinessScreen() {
 
       <View style={styles.body}>
         <View style={styles.textBlock}>
-          <Text style={styles.title}>Hi. I'm Buddy</Text>
+          <Text style={styles.title}>Hi. I'm Buddy.</Text>
           <Text style={styles.subtitle}>
-            I'm your guide to all things Betterfly. I'll help you with your coverage, your rewards, and your health. Whenever you have a question, I'm one tap away.
+            I've been here the whole time. I'm your guide to all things Betterfly. I'll help you with your coverage, your rewards, and your health. Whenever you have a question, I'm one tap away.
           </Text>
         </View>
 
