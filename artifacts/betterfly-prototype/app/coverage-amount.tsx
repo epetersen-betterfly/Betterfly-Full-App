@@ -116,8 +116,7 @@ const styles = StyleSheet.create({
   sliderContainer: {
     backgroundColor: 'rgba(4,41,20,0.8)',
     borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: Colors.green[800],
+    borderWidth: 0,
     padding: space['3xl'],
     gap: space.lg,
   },
