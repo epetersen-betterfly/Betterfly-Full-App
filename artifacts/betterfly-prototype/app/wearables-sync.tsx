@@ -136,7 +136,7 @@ export default function WearablesSyncScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={[styles.button, !selected && styles.buttonDisabled]}
-          onPress={() => selected && router.push('/notifications-permission')}
+          onPress={() => selected && router.push({ pathname: '/connecting-device', params: { device: selected } })}
         >
           <Text style={[styles.buttonText, !selected && styles.buttonTextDisabled]}>Next</Text>
         </Pressable>
