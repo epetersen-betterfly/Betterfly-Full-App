@@ -97,6 +97,7 @@ export default function SignupScreen() {
         source={require('@/assets/images/glow-ellipse-teal.png')}
         resizeMode="cover"
         style={styles.glowEllipse}
+        pointerEvents="none"
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
