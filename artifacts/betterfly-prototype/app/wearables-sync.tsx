@@ -28,8 +28,8 @@ export default function WearablesSyncScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
-        locations={[0, 0.3, 0.7, 1]}
+        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
+        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
         style={StyleSheet.absoluteFill}
       />
 
@@ -67,12 +67,16 @@ export default function WearablesSyncScreen() {
             return (
               <Pressable
                 key={device.id}
-                style={[styles.deviceCard, isSelected && styles.deviceCardSelected]}
+                style={[
+                  styles.deviceCard,
+                  device.id === 'apple' && styles.deviceCardGlass,
+                  isSelected && styles.deviceCardSelected,
+                ]}
                 onPress={() => setSelected(device.id)}
               >
                 {device.id === 'apple' ? (
                   <Image
-                    source={require('@/assets/images/apple-watch.png')}
+                    source={require('@/assets/images/apple-watch-icon.png')}
                     resizeMode="contain"
                     style={styles.deviceImage}
                   />
@@ -122,7 +126,7 @@ export default function WearablesSyncScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#042914' },
+  container: { flex: 1, backgroundColor: '#032015' },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 120 },
@@ -188,17 +192,27 @@ const styles = StyleSheet.create({
     gap: space['2xl'],
     paddingVertical: space['2xl'],
     paddingRight: space['3xl'],
-    paddingLeft: space.lg,
+    paddingLeft: space['2xl'],
     borderRadius: 16,
-    backgroundColor: '#1a5c3a',
-    borderWidth: 2,
-    borderColor: 'transparent',
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.12)',
     minHeight: 72,
     overflow: 'hidden',
   },
   deviceCardSelected: {
     borderColor: Colors.lime[400],
-    backgroundColor: '#1a6b42',
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    borderWidth: 2,
+  },
+  deviceCardGlass: {
+    backgroundColor: 'rgba(255,255,255,0.10)',
+    borderColor: 'rgba(255,255,255,0.25)',
+    shadowColor: 'rgba(255,255,255,0.15)',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 1,
+    shadowRadius: 12,
+    elevation: 6,
   },
   deviceImage: {
     width: 56,
@@ -209,7 +223,7 @@ const styles = StyleSheet.create({
     height: 56,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255,255,255,0.06)',
     borderRadius: 12,
   },
   deviceName: {
