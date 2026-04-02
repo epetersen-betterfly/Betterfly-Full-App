@@ -61,7 +61,10 @@ export default function HealthDataConsentScreen() {
           <View style={[styles.checkbox, agreed && styles.checkboxChecked]}>
             {agreed && <Feather name="check" size={16} color="#FFFFFF" />}
           </View>
-          <Text style={styles.checkLabel}>Health Data Authorization</Text>
+          <View style={styles.checkContent}>
+            <Text style={styles.checkLabel}>Health Data Authorization</Text>
+            <Text style={styles.checkDesc}>I authorize Betterfly to collect and use my health data</Text>
+          </View>
         </Pressable>
 
         <Pressable style={styles.learnMoreRow}>
@@ -191,11 +194,20 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.green[600],
     borderColor: Colors.green[600],
   },
-  checkLabel: {
+  checkContent: {
     flex: 1,
+    gap: space.sm,
+  },
+  checkLabel: {
     fontFamily: fontFamily.medium,
     fontSize: fontSize.base,
     color: '#FFFFFF',
+  },
+  checkDesc: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[400],
   },
   learnMoreRow: {
     alignItems: 'center',
