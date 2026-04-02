@@ -100,7 +100,7 @@ export default function ConfirmDetailsScreen() {
             />
           </View>
           <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>Here's a summary of your personal details</Text>
+            <Text style={styles.speechText}>Here's a summary of your personal info</Text>
           </View>
         </View>
 
