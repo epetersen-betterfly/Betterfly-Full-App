@@ -49,21 +49,18 @@ export default function SignupScreen() {
           This gets your coverage set up and confirms you're actually you. Easy.
         </Text>
 
-        <View style={styles.inputCard}>
-          <Text style={styles.fieldLabel}>Company Email</Text>
-          <View style={[styles.inputRow, error ? styles.inputRowError : null]}>
-            <Feather name="mail" size={18} color={error ? Colors.red[400] as string : Colors.neutral[400] as string} />
-            <TextInput
-              style={styles.input}
-              placeholder="you@company.com"
-              placeholderTextColor={Colors.neutral[500] as string}
-              value={email}
-              onChangeText={(t) => { setEmail(t); setError(''); }}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoComplete="email"
-            />
-          </View>
+        <View style={styles.textField}>
+          <Text style={[styles.fieldLabel, email.length > 0 && styles.fieldLabelActive]}>Email</Text>
+          <TextInput
+            style={[styles.input, error ? styles.inputError : null]}
+            placeholder="Enter your email address"
+            placeholderTextColor={Colors.neutral[500] as string}
+            value={email}
+            onChangeText={(t) => { setEmail(t); setError(''); }}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoComplete="email"
+          />
           {error ? <Text style={styles.errorText}>{error}</Text> : null}
         </View>
 
@@ -136,47 +133,39 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: space['5xl'],
   },
-  inputCard: {
+  textField: {
     width: '100%',
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
-    padding: space['3xl'],
-    gap: space.md,
-    zIndex: 2,
     marginBottom: space['3xl'],
+    zIndex: 2,
   },
   fieldLabel: {
     fontFamily: fontFamily.medium,
-    fontSize: fontSize.xs,
+    fontSize: fontSize.sm,
     color: Colors.neutral[400],
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    marginBottom: space.md,
   },
-  inputRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.lg,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255,255,255,0.12)',
-    paddingBottom: space.lg,
-  },
-  inputRowError: {
-    borderBottomColor: Colors.red[400],
+  fieldLabelActive: {
+    color: Colors.green[400],
   },
   input: {
-    flex: 1,
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
     color: '#FFFFFF',
-    padding: 0,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.15)',
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space['2xl'],
+  },
+  inputError: {
+    borderColor: Colors.red[400],
   },
   errorText: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.xs,
     color: Colors.red[400],
-    marginTop: space.sm,
+    marginTop: space.md,
   },
   termsSection: {
     backgroundColor: 'rgba(255,255,255,0.08)',
