@@ -160,8 +160,8 @@ const styles = StyleSheet.create({
   selectionCard: {
     backgroundColor: 'rgba(4,41,20,0.8)',
     borderRadius: radius.lg,
-    borderWidth: 1.5,
-    borderColor: Colors.green[500],
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.10)',
     padding: space['3xl'],
     gap: space.lg,
   },
