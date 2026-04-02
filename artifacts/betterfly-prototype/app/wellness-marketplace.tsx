@@ -40,9 +40,6 @@ export default function WellnessMarketplaceScreen() {
           <Text style={styles.title}>
             Your healthy habits also unlock wellness savings in the Marketplace
           </Text>
-          <Text style={styles.subtitle}>
-            The Betterfly marketplace gives you exclusive access to preventive health services at reduced rates.
-          </Text>
         </View>
       </View>
 
