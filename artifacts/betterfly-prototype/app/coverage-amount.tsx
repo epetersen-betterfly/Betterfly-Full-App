@@ -65,9 +65,11 @@ export default function CoverageAmountScreen() {
             </View>
           </View>
 
-          <Text style={styles.dynamicCopy}>
-            That's about{'\n'}{months} months{'\n'}of living expenses covered.
-          </Text>
+          <View style={styles.dynamicCopyContainer}>
+            <Text style={styles.dynamicCopySmall}>That's about</Text>
+            <Text style={styles.dynamicCopyHighlight}>{months} months</Text>
+            <Text style={styles.dynamicCopySmall}>of living expenses covered.</Text>
+          </View>
         </View>
       </View>
 
@@ -135,13 +137,23 @@ const styles = StyleSheet.create({
     fontSize: fontSize.xs,
     color: Colors.neutral[400],
   },
-  dynamicCopy: {
+  dynamicCopyContainer: {
+    alignItems: 'center',
+    marginTop: space['2xl'],
+  },
+  dynamicCopySmall: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
     lineHeight: 24,
-    color: Colors.neutral[300],
+    color: Colors.neutral[400],
     textAlign: 'center',
-    marginTop: space.md,
+  },
+  dynamicCopyHighlight: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize['2xl'],
+    lineHeight: 36,
+    color: '#FFFFFF',
+    textAlign: 'center',
   },
   footer: {
     paddingHorizontal: space['4xl'],
