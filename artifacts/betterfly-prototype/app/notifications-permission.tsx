@@ -1,4 +1,3 @@
-import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
@@ -6,8 +5,8 @@ import { Image, Platform, Pressable, StyleSheet, Text, View, Modal } from 'react
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
-import { fontFamily, fontSize } from '@/constants/typography';
-import { space, radius } from '@/constants/spacing';
+import { fontFamily } from '@/constants/typography';
+import { space } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 export default function NotificationsPermissionScreen() {
@@ -44,26 +43,11 @@ export default function NotificationsPermissionScreen() {
           Get notified about your daily goals, insurance updates, rewards earned, and personalized health insights.
         </Text>
 
-        <View style={styles.benefitsList}>
-          <View style={styles.benefitRow}>
-            <View style={styles.benefitIcon}>
-              <Feather name="target" size={16} color={Colors.green[400]} />
-            </View>
-            <Text style={styles.benefitText}>Daily goal reminders</Text>
-          </View>
-          <View style={styles.benefitRow}>
-            <View style={styles.benefitIcon}>
-              <Feather name="shield" size={16} color={Colors.green[400]} />
-            </View>
-            <Text style={styles.benefitText}>Insurance coverage updates</Text>
-          </View>
-          <View style={styles.benefitRow}>
-            <View style={styles.benefitIcon}>
-              <Feather name="gift" size={16} color={Colors.green[400]} />
-            </View>
-            <Text style={styles.benefitText}>Rewards & milestone alerts</Text>
-          </View>
-        </View>
+        <Image
+          source={require('@/assets/images/buddy-thumbs-up.png')}
+          resizeMode="contain"
+          style={styles.buddyImage}
+        />
       </View>
 
       <Image
@@ -142,31 +126,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: 320,
   },
-  benefitsList: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
-    padding: space['3xl'],
-    gap: space['2xl'],
-    alignSelf: 'stretch',
+  buddyImage: {
+    width: 200,
+    height: 240,
     marginTop: space.lg,
-  },
-  benefitRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
-  benefitIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  benefitText: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: 20,
-    color: Colors.neutral[300],
-    flex: 1,
   },
   glowEllipse: {
     position: 'absolute',
