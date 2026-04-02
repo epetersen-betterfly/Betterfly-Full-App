@@ -8,6 +8,7 @@ import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space } from '@/constants/spacing';
 
+import ProgressBar from '@/components/ProgressBar';
 export default function VerifyScreen() {
   const [verifying, setVerifying] = useState(true);
   const [verified, setVerified] = useState(false);
@@ -32,9 +33,7 @@ export default function VerifyScreen() {
         style={styles.bgImage}
       />
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
-        <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '30%' }]} />
-        </View>
+        <ProgressBar screenName="verify" />
       </View>
 
       <View style={styles.body}>
@@ -98,17 +97,6 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   progressArea: { paddingHorizontal: space['4xl'] },
-  progressBarTrack: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    overflow: 'hidden',
-  },
-  progressBarFill: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: Colors.lime[400],
-  },
   body: {
     flex: 1,
     justifyContent: 'center',

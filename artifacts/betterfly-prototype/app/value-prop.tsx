@@ -6,6 +6,7 @@ import Colors from '@/constants/colors';
 import { fontFamily, textStyles } from '@/constants/typography';
 import { space } from '@/constants/spacing';
 
+import ProgressBar from '@/components/ProgressBar';
 export default function ValuePropScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -16,9 +17,7 @@ export default function ValuePropScreen() {
   return (
     <LinearGradient colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']} style={styles.container}>
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
-        <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '5%' }]} />
-        </View>
+        <ProgressBar screenName="value-prop" />
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
@@ -56,16 +55,6 @@ const styles = StyleSheet.create({
   },
   progressArea: {
     paddingHorizontal: space['2xl'],
-  },
-  progressBarTrack: {
-    height: 4,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    borderRadius: 2,
-  },
-  progressBarFill: {
-    height: 4,
-    backgroundColor: Colors.lime[400],
-    borderRadius: 2,
   },
   scroll: {
     flex: 1,

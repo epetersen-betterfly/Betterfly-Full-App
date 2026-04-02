@@ -8,6 +8,7 @@ import Colors from '@/constants/colors';
 import { fontFamily } from '@/constants/typography';
 import { space } from '@/constants/spacing';
 
+import ProgressBar from '@/components/ProgressBar';
 export default function PreventionInfoScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
@@ -23,9 +24,7 @@ export default function PreventionInfoScreen() {
       />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '85%' }]} />
-        </View>
+        <ProgressBar screenName="prevention-info" />
       </View>
 
       <View style={styles.body}>
@@ -61,17 +60,6 @@ export default function PreventionInfoScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: { paddingHorizontal: space['4xl'] },
-  progressBar: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: Colors.lime[400],
-  },
   body: {
     flex: 1,
     justifyContent: 'flex-end',

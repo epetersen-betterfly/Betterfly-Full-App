@@ -9,6 +9,7 @@ import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
+import ProgressBar from '@/components/ProgressBar';
 const wearables = [
   { id: 'apple', name: 'Apple Watch' },
   { id: 'oura', name: 'Oura Ring' },
@@ -33,9 +34,7 @@ export default function WearablesSyncScreen() {
       />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '95%' }]} />
-        </View>
+        <ProgressBar screenName="wearables-sync" />
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
@@ -115,17 +114,6 @@ export default function WearablesSyncScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: { paddingHorizontal: space['4xl'] },
-  progressBarTrack: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    overflow: 'hidden',
-  },
-  progressBarFill: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: Colors.lime[400],
-  },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 120 },
   speechBubbleRow: {

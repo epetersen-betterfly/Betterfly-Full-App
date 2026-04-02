@@ -9,6 +9,7 @@ import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
+import ProgressBar from '@/components/ProgressBar';
 const INCREMENTS = [50000, 100000, 200000, 300000, 400000, 500000];
 const MONTHLY_EXPENSES = 4500;
 
@@ -35,9 +36,7 @@ export default function CoverageAmountScreen() {
       />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <View style={styles.progressBarTrack}>
-          <View style={[styles.progressBarFill, { width: '65%' }]} />
-        </View>
+        <ProgressBar screenName="coverage-amount" />
       </View>
 
       <View style={styles.content}>
@@ -87,17 +86,6 @@ export default function CoverageAmountScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: { paddingHorizontal: space['4xl'] },
-  progressBarTrack: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    overflow: 'hidden',
-  },
-  progressBarFill: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: Colors.lime[400],
-  },
   content: {
     flex: 1,
     paddingHorizontal: space['4xl'],

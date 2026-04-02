@@ -10,6 +10,7 @@ import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 import { userProfile } from '@/data/mock_data';
 
+import ProgressBar from '@/components/ProgressBar';
 type CoverageCard = {
   title: string;
   value: string;
@@ -113,9 +114,7 @@ export default function ReviewInsuranceScreen() {
       />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '55%' }]} />
-        </View>
+        <ProgressBar screenName="review-insurance" />
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
@@ -165,17 +164,6 @@ export default function ReviewInsuranceScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: { paddingHorizontal: space['4xl'] },
-  progressBar: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: Colors.lime[400],
-  },
   scroll: { flex: 1 },
   scrollContent: { paddingBottom: 120 },
   speechRow: {

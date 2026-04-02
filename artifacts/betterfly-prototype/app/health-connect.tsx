@@ -9,6 +9,7 @@ import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
+import ProgressBar from '@/components/ProgressBar';
 export default function HealthConnectScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
@@ -24,9 +25,7 @@ export default function HealthConnectScreen() {
       />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <View style={styles.progressBar}>
-          <View style={[styles.progressFill, { width: '90%' }]} />
-        </View>
+        <ProgressBar screenName="health-connect" />
       </View>
 
       <View style={styles.heroArea}>
@@ -63,17 +62,6 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: {
     paddingHorizontal: space['4xl'],
-  },
-  progressBar: {
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: Colors.lime[400],
   },
   heroArea: {
     flex: 1,
