@@ -30,6 +30,19 @@ export default function HealthDataConsentScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+        <View style={styles.speechRow}>
+          <View style={styles.buddyCircle}>
+            <Image
+              source={require('@/assets/images/buddy-nav.png')}
+              resizeMode="cover"
+              style={styles.buddyImg}
+            />
+          </View>
+          <View style={styles.speechBubble}>
+            <Text style={styles.speechText}>Your data stays safe — we never share it with your employer</Text>
+          </View>
+        </View>
+
         <Text style={styles.title}>Your health data makes this all work.</Text>
         <Text style={styles.subtitle}>
           We use it to personalize your experience, power your insights, and reward you for your healthy habits.
@@ -91,7 +104,34 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 120 },
+  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 120 },
+  speechRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    marginBottom: space['4xl'],
+  },
+  buddyCircle: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    overflow: 'hidden',
+    backgroundColor: Colors.green[900],
+  },
+  buddyImg: { width: 52, height: 52 },
+  speechBubble: {
+    flex: 1,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderRadius: 20,
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space.lg,
+  },
+  speechText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[200],
+  },
   title: {
     fontFamily: fontFamily.display,
     fontSize: 56,
