@@ -22,7 +22,7 @@ export default function NotificationsPermissionScreen() {
 
   const handleDialogResponse = () => {
     setShowDialog(false);
-    router.push('/home');
+    router.push('/staying-healthy');
   };
 
   return (
@@ -60,7 +60,7 @@ export default function NotificationsPermissionScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.ghostButton} onPress={() => router.push('/home')}>
+        <Pressable style={styles.ghostButton} onPress={() => router.push('/staying-healthy')}>
           <Text style={styles.ghostButtonText}>Not now</Text>
         </Pressable>
         <Pressable style={styles.button} onPress={handleEnable}>
