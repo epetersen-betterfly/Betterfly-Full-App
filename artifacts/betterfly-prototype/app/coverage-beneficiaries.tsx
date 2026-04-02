@@ -121,7 +121,7 @@ export default function CoverageBeneficiariesScreen() {
       />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <ProgressBar screenName="coverage-amount" />
+        <ProgressBar screenName="coverage-beneficiaries" />
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>

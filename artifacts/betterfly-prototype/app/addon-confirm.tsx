@@ -42,7 +42,7 @@ export default function AddonConfirmScreen() {
       />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <ProgressBar screenName="insurance-addons" />
+        <ProgressBar screenName="addon-confirm" />
       </View>
 
       <View style={styles.content}>

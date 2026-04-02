@@ -39,7 +39,7 @@ export default function CoverageConfirmScreen() {
       />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <ProgressBar screenName="coverage-amount" />
+        <ProgressBar screenName="coverage-confirm" />
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
