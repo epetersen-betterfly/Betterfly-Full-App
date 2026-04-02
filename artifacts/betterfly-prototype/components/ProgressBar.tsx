@@ -37,7 +37,7 @@ export default function ProgressBar({ screenName }: ProgressBarProps) {
     <View style={styles.track}>
       <View style={[styles.fillWrapper, { width: `${progress}%` }]}>
         <LinearGradient
-          colors={['#0a5c2e', '#19864a', '#2ea86a']}
+          colors={['#22C55E', '#84CC16', '#A3E635']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={styles.fill}
