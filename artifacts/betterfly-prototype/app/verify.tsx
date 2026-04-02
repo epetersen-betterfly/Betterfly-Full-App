@@ -49,10 +49,7 @@ export default function VerifyScreen() {
             <Text style={styles.verifiedText}>Identity verified</Text>
           </View>
 
-          <Text style={styles.title}>Let's set up your benefits.</Text>
-          <Text style={styles.subtitle}>
-            At Betterfly, the healthier you get, the better your coverage.
-          </Text>
+          <Text style={styles.title}>The healthier you get, the better your coverage.</Text>
         </Animated.View>
       </View>
 
