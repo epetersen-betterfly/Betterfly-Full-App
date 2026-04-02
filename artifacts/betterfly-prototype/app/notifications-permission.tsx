@@ -43,6 +43,9 @@ export default function NotificationsPermissionScreen() {
           Get notified about your daily goals, insurance updates, rewards earned, and personalized health insights.
         </Text>
 
+      </View>
+
+      <View style={styles.buddyContainer}>
         <Image
           source={require('@/assets/images/buddy-thumbs-up.png')}
           resizeMode="contain"
@@ -126,10 +129,14 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: 320,
   },
+  buddyContainer: {
+    alignSelf: 'flex-end',
+    overflow: 'hidden',
+    marginRight: -20,
+  },
   buddyImage: {
-    width: 200,
-    height: 240,
-    marginTop: space.lg,
+    width: 280,
+    height: 340,
   },
   glowEllipse: {
     position: 'absolute',
