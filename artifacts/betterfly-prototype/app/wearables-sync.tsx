@@ -38,12 +38,14 @@ export default function WearablesSyncScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.speechBubbleRow}>
-          <Image
-            source={require('@/assets/images/buddy-nav.png')}
-            style={styles.buddyFace}
-            resizeMode="contain"
-          />
+        <View style={styles.speechRow}>
+          <View style={styles.buddyCircle}>
+            <Image
+              source={require('@/assets/images/buddy-nav.png')}
+              resizeMode="cover"
+              style={styles.buddyImg}
+            />
+          </View>
           <View style={styles.speechBubble}>
             <Text style={styles.speechText}>Connect a wearable if you have one!</Text>
           </View>
@@ -116,27 +118,31 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 120 },
-  speechBubbleRow: {
+  speechRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.lg,
-    marginBottom: space['3xl'],
+    marginBottom: space['4xl'],
   },
-  buddyFace: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+  buddyCircle: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    overflow: 'hidden',
+    backgroundColor: Colors.green[900],
   },
+  buddyImg: { width: 52, height: 52 },
   speechBubble: {
-    backgroundColor: 'rgba(255,255,255,0.10)',
+    flex: 1,
+    backgroundColor: 'rgba(255,255,255,0.12)',
     borderRadius: 20,
     paddingHorizontal: space['2xl'],
     paddingVertical: space.lg,
-    flex: 1,
   },
   speechText: {
-    fontFamily: fontFamily.medium,
+    fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
+    lineHeight: 20,
     color: Colors.neutral[200],
   },
   title: {
