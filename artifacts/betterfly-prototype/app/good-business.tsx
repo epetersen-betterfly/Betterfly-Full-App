@@ -53,7 +53,7 @@ export default function GoodBusinessScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/home')}>
-          <Text style={styles.buttonText}>Next</Text>
+          <Text style={styles.buttonText}>Done</Text>
         </Pressable>
       </View>
     </View>
@@ -65,12 +65,12 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
-    justifyContent: 'space-between',
-    paddingTop: space['3xl'],
+    justifyContent: 'flex-end',
   },
   textBlock: {
     paddingHorizontal: space['4xl'],
     gap: space['2xl'],
+    marginBottom: space.lg,
   },
   title: {
     fontFamily: fontFamily.display,
