@@ -2,14 +2,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import Slider from '@react-native-community/slider';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
-
 import ProgressBar from '@/components/ProgressBar';
+import AuraSlider from '@/components/AuraSlider';
+
 const INCREMENTS = [50000, 100000, 200000, 300000, 400000, 500000];
 const MONTHLY_EXPENSES = 4500;
 
@@ -50,16 +50,12 @@ export default function CoverageAmountScreen() {
 
           <View style={styles.sliderContainer}>
             <Text style={styles.sliderValue}>{formatK(amount)}</Text>
-            <Slider
-              style={styles.slider}
-              minimumValue={0}
-              maximumValue={INCREMENTS.length - 1}
-              step={1}
+            <AuraSlider
               value={sliderIndex}
+              min={0}
+              max={INCREMENTS.length - 1}
+              step={1}
               onValueChange={(val) => setSliderIndex(Math.round(val))}
-              minimumTrackTintColor={Colors.lime[400]}
-              maximumTrackTintColor="rgba(255,255,255,0.2)"
-              thumbTintColor={Colors.lime[400]}
             />
             <View style={styles.sliderRange}>
               {INCREMENTS.map((inc) => (
@@ -129,10 +125,6 @@ const styles = StyleSheet.create({
     fontSize: 36,
     color: '#FFFFFF',
     textAlign: 'center',
-  },
-  slider: {
-    width: '100%',
-    height: 40,
   },
   sliderRange: {
     flexDirection: 'row',
