@@ -13,7 +13,7 @@ const PILLS = [
   { label: 'Telemedicine', faded: true },
   { label: 'Diagnostics', faded: false },
   { label: 'Biomarker Lab Testing', faded: false },
-  { label: 'Preventive care', faded: true },
+  { label: 'Preventive Care', faded: true },
 ];
 
 export default function StayingHealthyScreen() {
