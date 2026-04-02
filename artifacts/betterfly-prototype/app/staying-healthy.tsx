@@ -92,10 +92,10 @@ const styles = StyleSheet.create({
   limeGlow: {
     position: 'absolute',
     alignSelf: 'center',
-    width: 480,
-    height: 480,
+    width: 600,
+    height: 600,
     opacity: 0.6,
-    top: '15%',
+    top: '5%',
   },
   pillsContainer: {
     alignItems: 'center',
