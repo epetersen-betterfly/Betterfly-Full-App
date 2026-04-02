@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
-import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -42,7 +42,7 @@ export default function CoverageConfirmScreen() {
         <ProgressBar screenName="coverage-amount" />
       </View>
 
-      <View style={styles.content}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.speechRow}>
           <View style={styles.buddyCircle}>
             <Image
@@ -81,7 +81,7 @@ export default function CoverageConfirmScreen() {
             </View>
           </View>
         </View>
-      </View>
+      </ScrollView>
 
       <Image
         source={require('@/assets/images/glow-ellipse-teal.png')}
@@ -101,13 +101,13 @@ export default function CoverageConfirmScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: { paddingHorizontal: space['4xl'] },
-  content: {
-    flex: 1,
+  scroll: { flex: 1 },
+  scrollContent: {
     paddingHorizontal: space['4xl'],
-    justifyContent: 'center',
+    paddingTop: space['3xl'],
+    paddingBottom: 140,
     alignItems: 'center',
     gap: space['2xl'],
-    marginTop: -space['4xl'],
   },
   speechRow: {
     flexDirection: 'row',
