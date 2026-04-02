@@ -15,6 +15,7 @@ const deviceImages: Record<string, any> = {
   oura: require('@/assets/images/oura-ring-icon.png'),
   samsung: require('@/assets/images/samsung-watch-icon.png'),
   whoop: require('@/assets/images/whoop-icon.png'),
+  garmin: require('@/assets/images/garmin-watch-icon.png'),
 };
 
 const wearables = [
