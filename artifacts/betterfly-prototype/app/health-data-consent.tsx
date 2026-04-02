@@ -167,10 +167,10 @@ const styles = StyleSheet.create({
   divider: { height: 1, backgroundColor: 'rgba(255,255,255,0.10)', marginVertical: space['3xl'] },
   checkRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: space['2xl'],
     backgroundColor: 'rgba(255,255,255,0.08)',
-    borderRadius: 50,
+    borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.10)',
     paddingHorizontal: space['2xl'],
