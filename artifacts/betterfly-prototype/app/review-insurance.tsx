@@ -42,7 +42,7 @@ const cardStyles = StyleSheet.create({
     gap: space['2xl'],
   },
   cardHighlight: {
-    borderColor: Colors.green[500],
+    borderColor: 'rgba(255,255,255,0.10)',
     backgroundColor: 'rgba(4,41,20,0.8)',
   },
   cardHeader: {
