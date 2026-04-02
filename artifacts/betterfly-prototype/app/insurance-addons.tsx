@@ -42,7 +42,7 @@ export default function InsuranceAddonsScreen() {
 
   const handleNext = () => {
     if (selected.length > 0) {
-      router.push('/addon-confirm');
+      router.push({ pathname: '/addon-confirm', params: { selected: selected.join(',') } });
     } else {
       router.push('/coverage-amount');
     }

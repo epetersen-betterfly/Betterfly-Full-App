@@ -1,6 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +10,20 @@ import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
 
+const ADD_ON_MAP: Record<string, { title: string; desc: string }> = {
+  life: {
+    title: 'Accident Insurance',
+    desc: 'Covers unexpected injuries — hospital visits, broken bones, that kind of thing.',
+  },
+  add: {
+    title: 'Critical Illness & Cancer Coverage',
+    desc: 'A lump sum if you\'re ever diagnosed with something serious.',
+  },
+};
+
 export default function AddonConfirmScreen() {
+  const { selected } = useLocalSearchParams<{ selected: string }>();
+  const selectedIds = selected ? selected.split(',') : [];
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
@@ -35,8 +48,26 @@ export default function AddonConfirmScreen() {
 
         <Text style={styles.title}>Great choices!</Text>
         <Text style={styles.subtitle}>
-          We've noted your selections. You'll be able to complete your add-on enrollment after you finish onboarding.
+          You've selected additional coverage. You can complete enrollment after onboarding.
         </Text>
+
+        <View style={styles.selectionsList}>
+          {selectedIds.map((id) => {
+            const addon = ADD_ON_MAP[id];
+            if (!addon) return null;
+            return (
+              <View key={id} style={styles.selectionCard}>
+                <View style={styles.selectionHeader}>
+                  <View style={styles.checkBadge}>
+                    <Feather name="check" size={14} color="#FFFFFF" />
+                  </View>
+                  <Text style={styles.selectionTitle}>{addon.title}</Text>
+                </View>
+                <Text style={styles.selectionDesc}>{addon.desc}</Text>
+              </View>
+            );
+          })}
+        </View>
 
         <View style={styles.infoCard}>
           <Feather name="info" size={18} color={Colors.neutral[400] as string} />
@@ -91,6 +122,44 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: 300,
   },
+  selectionsList: {
+    width: '100%',
+    gap: space.lg,
+    marginTop: space.lg,
+  },
+  selectionCard: {
+    backgroundColor: 'rgba(4,41,20,0.8)',
+    borderRadius: radius.lg,
+    borderWidth: 1.5,
+    borderColor: Colors.green[500],
+    padding: space['3xl'],
+    gap: space.lg,
+  },
+  selectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+  },
+  checkBadge: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: Colors.green[500],
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  selectionTitle: {
+    flex: 1,
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: Colors.green[400],
+  },
+  selectionDesc: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[400],
+  },
   infoCard: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -100,7 +169,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.12)',
     padding: space['3xl'],
-    marginTop: space['2xl'],
+    marginTop: space.md,
   },
   infoText: {
     flex: 1,
