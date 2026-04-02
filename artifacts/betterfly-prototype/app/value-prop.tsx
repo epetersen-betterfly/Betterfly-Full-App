@@ -15,7 +15,7 @@ export default function ValuePropScreen() {
   const bottomPad = isWeb ? 34 : Math.max(insets.bottom, 20);
 
   return (
-    <LinearGradient colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']} style={styles.container}>
+    <LinearGradient colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']} locations={[0, 0.2, 0.4, 0.6, 0.8, 1]} style={styles.container}>
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <ProgressBar screenName="value-prop" />
       </View>
