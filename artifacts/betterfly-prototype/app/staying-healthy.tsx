@@ -13,7 +13,7 @@ const PILLS = [
   { label: 'Telemedicine', faded: true },
   { label: 'Diagnostics', faded: false },
   { label: 'Biomarker Lab Testing', faded: false },
-  { label: 'Geneology', faded: true },
+  { label: 'Preventive care', faded: true },
 ];
 
 export default function StayingHealthyScreen() {
@@ -60,6 +60,9 @@ export default function StayingHealthyScreen() {
         <View style={styles.titleBlock}>
           <Text style={styles.title}>
             Now, let's talk about staying healthy.
+          </Text>
+          <Text style={styles.subtitle}>
+            Covering you for life's rainy days is just the start. Your employer also set you up with tools to help you never get there.
           </Text>
         </View>
       </View>
@@ -122,12 +125,20 @@ const styles = StyleSheet.create({
   },
   titleBlock: {
     marginTop: space['2xl'],
+    gap: space.lg,
   },
   title: {
     fontFamily: fontFamily.display,
     fontSize: 44,
     lineHeight: 42,
     color: '#FFFFFF',
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: 16,
+    lineHeight: 24,
+    color: Colors.neutral[300],
     textAlign: 'center',
   },
   glowEllipse: {
