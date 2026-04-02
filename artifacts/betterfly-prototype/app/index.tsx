@@ -14,7 +14,7 @@ import Colors from '@/constants/colors';
 import { textStyles } from '@/constants/typography';
 import { space, radius, componentHeight } from '@/constants/spacing';
 
-const butterflyScatter = require('@/assets/images/butterfly-scatter.png');
+const butterflyScatter = require('@/assets/images/bg-butterflies-colorful.png');
 
 const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
 const DESIGN_W = 393;
