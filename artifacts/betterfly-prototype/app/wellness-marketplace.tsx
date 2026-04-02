@@ -41,7 +41,7 @@ export default function WellnessMarketplaceScreen() {
             Your healthy habits also unlock wellness savings in the Marketplace
           </Text>
           <Text style={styles.subtitle}>
-            The Betterfly marketplace gives you exclusive access to preventive health services — at rates most people never get.{'\n\n'}Nutrition. Mental wellness. Fitness. Labs. The things that keep you out of the doctor's office in the first place.{'\n\n'}The more you invest in your health, the more Betterfly rewards you for it.
+            The Betterfly marketplace gives you exclusive access to preventive health services — at rates most people never get.{'\n\n'}Nutrition. Mental wellness. Fitness. Labs. The things that keep you out of the doctor's office in the first place.
           </Text>
         </View>
       </View>
