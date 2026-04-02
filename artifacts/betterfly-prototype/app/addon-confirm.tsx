@@ -46,9 +46,9 @@ export default function AddonConfirmScreen() {
           <Feather name="check" size={40} color={Colors.green[400] as string} />
         </View>
 
-        <Text style={styles.title}>Great choices!</Text>
+        <Text style={styles.title}>Great choice!</Text>
         <Text style={styles.subtitle}>
-          You've selected additional coverage. You can complete enrollment after onboarding.
+          Your are interested in additional coverage. We'll follow-up in a few days to help you with enrollment.
         </Text>
 
         <View style={styles.selectionsList}>
@@ -72,7 +72,7 @@ export default function AddonConfirmScreen() {
         <View style={styles.infoCard}>
           <Feather name="info" size={18} color={Colors.neutral[400] as string} />
           <Text style={styles.infoText}>
-            No commitment yet — you can review and finalize your additional coverage once your account is fully set up.
+            No commitment yet. We will follow-up in a few days to review and finalize your additional coverage.
           </Text>
         </View>
       </View>
