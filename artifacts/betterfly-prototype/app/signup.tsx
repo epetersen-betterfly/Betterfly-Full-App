@@ -75,6 +75,7 @@ export default function SignupScreen() {
           {error ? <Text style={styles.errorText}>{error}</Text> : null}
         </View>
 
+        <Text style={styles.sectionLabel}>Terms and Conditions</Text>
         <View style={styles.termsSection}>
           <Pressable style={[styles.checkRow, termsAgreed && styles.checkRowActive]} onPress={() => setTermsAgreed(!termsAgreed)}>
             <View style={[styles.checkbox, termsAgreed && styles.checkboxChecked]}>
@@ -165,6 +166,12 @@ const styles = StyleSheet.create({
     fontSize: fontSize.xs,
     color: Colors.red[400],
     marginTop: space.md,
+  },
+  sectionLabel: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+    marginBottom: space.md,
   },
   termsSection: {
     gap: space.lg,
