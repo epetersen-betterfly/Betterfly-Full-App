@@ -48,7 +48,7 @@ export default function AddonConfirmScreen() {
       <View style={styles.content}>
         <Text style={styles.title}>Great choice!</Text>
         <Text style={styles.subtitle}>
-          Your are interested in additional coverage. We'll follow-up in a few days to help you with enrollment.
+          You can complete additional coverage enrollment after we finish setting up your account
         </Text>
 
         <View style={styles.selectionsList}>
