@@ -44,7 +44,7 @@ export default function HealthConnectScreen() {
 
         <Text style={styles.title}>Remember those rewards we mentioned?</Text>
         <Text style={styles.subtitle}>
-          This is how they work. Connect your wearable or health app and Betterfly starts turning your healthy habits into Betterflies — points that transform into real rewards and better coverage.{'\n\n'}+100 Betterflies
+          This is how they work. Connect your wearable or health app and Betterfly does the rest — automatically tracking your steps, workouts, and daily activity in the background. Betterfly starts turning your healthy habits into Betterflies — points that transform into real rewards and better coverage.{'\n\n'}Sync today and earn:{'\n'}+100 Betterflies{'\n'}$100 no cost insurance{'\n'}A donation to a cause you care about
         </Text>
       </View>
 
