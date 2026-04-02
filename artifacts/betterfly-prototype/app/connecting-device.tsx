@@ -149,8 +149,8 @@ const styles = StyleSheet.create({
   },
   butterfliesImg: {
     position: 'absolute',
-    width: 360,
-    height: 360,
+    width: 400,
+    height: 400,
   },
   deviceImageContainer: {
     width: 140,
