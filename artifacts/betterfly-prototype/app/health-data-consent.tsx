@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -29,33 +29,48 @@ export default function HealthDataConsentScreen() {
         <ProgressBar screenName="health-data-consent" />
       </View>
 
-      <View style={styles.content}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.title}>Your health data makes this all work.</Text>
+        <Text style={styles.subtitle}>
+          We use it to personalize your experience, power your insights, and reward you for your healthy habits.
+        </Text>
 
-        <View style={styles.infoCard}>
+        <View style={styles.termsSection}>
           <Text style={styles.infoText}>
-            We know — "health data" sounds intense.
+            We know — "health data" sounds intense. But here's the truth:
           </Text>
-          <Text style={styles.infoText}>
-            But here's the truth: we use it to make Betterfly work for you. To personalize your experience, power your insights, and reward you for your healthy habits.
-          </Text>
+
+          <View style={styles.divider} />
+
           <Text style={styles.infoTextBold}>
             We never sell it. We never share it with your employer. HIPAA protected. Full stop.
           </Text>
         </View>
 
         <View style={styles.consentSection}>
-          <Pressable style={styles.checkboxRow} onPress={() => setAgreed(!agreed)}>
+          <Pressable style={styles.checkRow} onPress={() => setAgreed(!agreed)}>
             <View style={[styles.checkbox, agreed && styles.checkboxChecked]}>
               {agreed && <Feather name="check" size={14} color="#FFFFFF" />}
             </View>
-            <Text style={styles.checkboxLabel}>I authorize Betterfly to collect and use my health data</Text>
-          </Pressable>
-          <Pressable>
-            <Text style={styles.learnMore}>Learn more about how we protect your data</Text>
+            <View style={styles.checkContent}>
+              <Text style={styles.checkTitle}>Health Data Authorization</Text>
+              <Text style={styles.checkText}>
+                I authorize Betterfly to collect and use my health data to personalize benefits and rewards.
+              </Text>
+            </View>
           </Pressable>
         </View>
-      </View>
+
+        <Pressable style={styles.learnMoreRow}>
+          <Text style={styles.learnMore}>Learn more about how we protect your data</Text>
+        </Pressable>
+      </ScrollView>
+
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+      />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable onPress={() => router.push('/health-connect')}>
@@ -75,25 +90,30 @@ export default function HealthDataConsentScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: { paddingHorizontal: space['4xl'] },
-  content: {
-    flex: 1,
-    paddingHorizontal: space['4xl'],
-    justifyContent: 'center',
-  },
+  scroll: { flex: 1 },
+  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 120 },
   title: {
     fontFamily: fontFamily.display,
     fontSize: 56,
     lineHeight: 50,
     color: '#FFFFFF',
     textAlign: 'center',
-    marginBottom: space['4xl'],
+    marginBottom: space['2xl'],
   },
-  infoCard: {
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: 16,
+    lineHeight: 24,
+    color: Colors.neutral[300],
+    textAlign: 'center',
+    marginBottom: space['5xl'],
+  },
+  termsSection: {
+    backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.10)',
     padding: space['3xl'],
-    gap: space['2xl'],
     marginBottom: space['4xl'],
   },
   infoText: {
@@ -110,18 +130,15 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     textAlign: 'center',
   },
+  divider: { height: 1, backgroundColor: 'rgba(255,255,255,0.10)', marginVertical: space['3xl'] },
   consentSection: {
-    gap: space.lg,
+    marginBottom: space['2xl'],
   },
-  checkboxRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: space.lg,
-  },
+  checkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: space.lg },
   checkbox: {
     width: 22,
     height: 22,
-    borderRadius: 4,
+    borderRadius: 6,
     borderWidth: 1.5,
     borderColor: 'rgba(255,255,255,0.3)',
     alignItems: 'center',
@@ -129,27 +146,35 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   checkboxChecked: {
-    backgroundColor: Colors.lime[400],
-    borderColor: Colors.lime[400],
+    backgroundColor: Colors.green[500],
+    borderColor: Colors.green[500],
   },
-  checkboxLabel: {
-    flex: 1,
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: 20,
-    color: '#FFFFFF',
+  checkContent: { flex: 1, gap: space.md },
+  checkTitle: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: '#FFFFFF' },
+  checkText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 22, color: Colors.neutral[400] },
+  learnMoreRow: {
+    alignItems: 'center',
   },
   learnMore: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
     color: Colors.neutral[400],
     textDecorationLine: 'underline',
-    textAlign: 'center',
+  },
+  glowEllipse: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: 300,
+    opacity: 0.6,
   },
   footer: {
     paddingHorizontal: space['4xl'],
     alignItems: 'center',
     gap: space['2xl'],
+    zIndex: 2,
   },
   button: {
     width: '100%',
