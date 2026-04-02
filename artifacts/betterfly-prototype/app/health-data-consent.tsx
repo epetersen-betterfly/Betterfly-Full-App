@@ -57,19 +57,12 @@ export default function HealthDataConsentScreen() {
           </Text>
         </View>
 
-        <View style={styles.consentSection}>
-          <Pressable style={styles.checkRow} onPress={() => setAgreed(!agreed)}>
-            <View style={[styles.checkbox, agreed && styles.checkboxChecked]}>
-              {agreed && <Feather name="check" size={14} color="#FFFFFF" />}
-            </View>
-            <View style={styles.checkContent}>
-              <Text style={styles.checkTitle}>Health Data Authorization</Text>
-              <Text style={styles.checkText}>
-                I authorize Betterfly to collect and use my health data to personalize benefits and rewards.
-              </Text>
-            </View>
-          </Pressable>
-        </View>
+        <Pressable style={[styles.checkRow, agreed && styles.checkRowActive]} onPress={() => setAgreed(!agreed)}>
+          <View style={[styles.checkbox, agreed && styles.checkboxChecked]}>
+            {agreed && <Feather name="check" size={16} color="#FFFFFF" />}
+          </View>
+          <Text style={styles.checkLabel}>Health Data Authorization</Text>
+        </Pressable>
 
         <Pressable style={styles.learnMoreRow}>
           <Text style={styles.learnMore}>Learn more about how we protect your data</Text>
@@ -169,27 +162,41 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   divider: { height: 1, backgroundColor: 'rgba(255,255,255,0.10)', marginVertical: space['3xl'] },
-  consentSection: {
-    marginBottom: space['2xl'],
+  checkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space['2xl'],
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderRadius: 50,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.10)',
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space['2xl'],
   },
-  checkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: space.lg },
+  checkRowActive: {
+    backgroundColor: 'rgba(25,134,74,0.25)',
+    borderColor: 'rgba(25,134,74,0.4)',
+  },
   checkbox: {
-    width: 22,
-    height: 22,
-    borderRadius: 6,
+    width: 28,
+    height: 28,
+    borderRadius: 8,
     borderWidth: 1.5,
     borderColor: 'rgba(255,255,255,0.3)',
+    backgroundColor: 'rgba(255,255,255,0.06)',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 2,
   },
   checkboxChecked: {
-    backgroundColor: Colors.green[500],
-    borderColor: Colors.green[500],
+    backgroundColor: Colors.green[600],
+    borderColor: Colors.green[600],
   },
-  checkContent: { flex: 1, gap: space.md },
-  checkTitle: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: '#FFFFFF' },
-  checkText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 22, color: Colors.neutral[400] },
+  checkLabel: {
+    flex: 1,
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.base,
+    color: '#FFFFFF',
+  },
   learnMoreRow: {
     alignItems: 'center',
   },
