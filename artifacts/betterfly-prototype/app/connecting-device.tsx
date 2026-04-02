@@ -164,10 +164,11 @@ const styles = StyleSheet.create({
   },
   checkBadge: {
     position: 'absolute',
-    top: 0,
-    right: 0,
+    top: -10,
+    right: -5,
     width: 48,
     height: 48,
+    zIndex: 1,
   },
   title: {
     fontFamily: fontFamily.display,
