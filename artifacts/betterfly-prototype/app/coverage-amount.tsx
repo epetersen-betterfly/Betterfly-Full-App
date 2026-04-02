@@ -138,8 +138,7 @@ const styles = StyleSheet.create({
   dynamicCopy: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.xl,
-    fontStyle: 'italic',
-    lineHeight: 20,
+    lineHeight: 28,
     color: Colors.neutral[300],
     textAlign: 'center',
     marginTop: space.md,
