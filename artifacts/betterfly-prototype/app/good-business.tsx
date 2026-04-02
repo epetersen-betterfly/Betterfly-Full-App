@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   buddyContainer: {
     alignItems: 'center',
     overflow: 'hidden',
-    marginBottom: -80,
+    marginBottom: -140,
   },
   buddyImage: {
     width: 448,
