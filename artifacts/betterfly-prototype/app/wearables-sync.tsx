@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -73,26 +73,43 @@ export default function WearablesSyncScreen() {
             return (
               <Pressable
                 key={device.id}
-                style={[
-                  styles.deviceCard,
-                  isSelected && styles.deviceCardSelected,
-                ]}
                 onPress={() => setSelected(device.id)}
+                style={isSelected ? undefined : styles.deviceCard}
               >
-                <View style={styles.deviceImageCropped}>
-                  <Image
-                    source={deviceImages[device.id] || deviceImages['apple']}
-                    resizeMode="cover"
-                    style={device.id === 'samsung' ? styles.deviceImageMedium : styles.deviceImageLarge}
-                  />
-                </View>
-                <Text style={[styles.deviceName, isSelected && styles.deviceNameSelected]}>
-                  {device.name}
-                </Text>
-                {isSelected && (
-                  <View style={styles.checkCircle}>
-                    <Feather name="check" size={14} color="#000000" />
-                  </View>
+                {isSelected ? (
+                  <LinearGradient
+                    colors={['#6BBF3B', '#3DAA40', '#22C55E', '#A3E635']}
+                    start={{ x: 0, y: 0.5 }}
+                    end={{ x: 1, y: 0.5 }}
+                    style={[styles.deviceCard, styles.deviceCardSelectedGradient]}
+                  >
+                    <View style={styles.deviceImageCropped}>
+                      <Image
+                        source={deviceImages[device.id] || deviceImages['apple']}
+                        resizeMode="cover"
+                        style={device.id === 'samsung' ? styles.deviceImageMedium : styles.deviceImageLarge}
+                      />
+                    </View>
+                    <Text style={[styles.deviceName, styles.deviceNameSelected]}>
+                      {device.name}
+                    </Text>
+                    <View style={styles.checkCircle}>
+                      <Feather name="check" size={16} color="#FFFFFF" />
+                    </View>
+                  </LinearGradient>
+                ) : (
+                  <>
+                    <View style={styles.deviceImageCropped}>
+                      <Image
+                        source={deviceImages[device.id] || deviceImages['apple']}
+                        resizeMode="cover"
+                        style={device.id === 'samsung' ? styles.deviceImageMedium : styles.deviceImageLarge}
+                      />
+                    </View>
+                    <Text style={styles.deviceName}>
+                      {device.name}
+                    </Text>
+                  </>
                 )}
               </Pressable>
             );
@@ -200,10 +217,10 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.12)',
     overflow: 'hidden',
   },
-  deviceCardSelected: {
-    borderColor: Colors.lime[400],
-    backgroundColor: 'rgba(255,255,255,0.14)',
-    borderWidth: 2,
+  deviceCardSelectedGradient: {
+    borderWidth: 0,
+    backgroundColor: 'transparent',
+    borderColor: 'transparent',
   },
   deviceCardGlass: {
     backgroundColor: 'rgba(255,255,255,0.10)',
@@ -247,10 +264,10 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   checkCircle: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: Colors.lime[400],
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: 'rgba(0,0,0,0.25)',
     alignItems: 'center',
     justifyContent: 'center',
   },
