@@ -50,7 +50,7 @@ export default function ConnectingDeviceScreen() {
       <View style={styles.speechRow}>
         <View style={styles.buddySmall}>
           <Image
-            source={require('@/assets/images/buddy.png')}
+            source={require('@/assets/images/buddy-mascot.png')}
             style={styles.buddySmallImg}
             resizeMode="cover"
           />
