@@ -101,8 +101,8 @@ const styles = StyleSheet.create({
   },
   tagline: {
     ...textStyles.displayLg,
-    fontSize: 36,
-    lineHeight: 36 * 0.9,
+    fontSize: 44,
+    lineHeight: 44 * 0.9,
     marginTop: space.md,
     color: '#FFFFFF',
     textAlign: 'center',
