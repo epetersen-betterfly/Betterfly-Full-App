@@ -39,9 +39,6 @@ export default function NotificationsPermissionScreen() {
       </View>
 
       <View style={styles.body}>
-        <View style={styles.iconCircle}>
-          <Feather name="bell" size={48} color={Colors.green[400]} />
-        </View>
         <Text style={styles.title}>Stay in the loop</Text>
         <Text style={styles.subtitle}>
           Get notified about your daily goals, insurance updates, rewards earned, and personalized health insights.
