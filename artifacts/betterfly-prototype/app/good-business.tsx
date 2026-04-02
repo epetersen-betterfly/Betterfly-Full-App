@@ -89,11 +89,11 @@ const styles = StyleSheet.create({
   buddyContainer: {
     alignItems: 'center',
     overflow: 'hidden',
-    marginBottom: -40,
+    marginBottom: -80,
   },
   buddyImage: {
-    width: 320,
-    height: 340,
+    width: 448,
+    height: 476,
   },
   glowEllipse: {
     position: 'absolute',
