@@ -83,7 +83,7 @@ export default function WearablesSyncScreen() {
                   <Image
                     source={deviceImages[device.id] || deviceImages['apple']}
                     resizeMode="cover"
-                    style={styles.deviceImageLarge}
+                    style={device.id === 'samsung' ? styles.deviceImageMedium : styles.deviceImageLarge}
                   />
                 </View>
                 <Text style={[styles.deviceName, isSelected && styles.deviceNameSelected]}>
@@ -224,6 +224,10 @@ const styles = StyleSheet.create({
   deviceImageLarge: {
     width: 80,
     height: 80,
+  },
+  deviceImageMedium: {
+    width: 60,
+    height: 60,
   },
   deviceIconPlaceholder: {
     width: 56,
