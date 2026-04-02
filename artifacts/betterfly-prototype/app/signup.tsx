@@ -50,10 +50,10 @@ export default function SignupScreen() {
         </Text>
 
         <View style={styles.textField}>
-          <Text style={[styles.fieldLabel, email.length > 0 && styles.fieldLabelActive]}>Email</Text>
+          <Text style={[styles.fieldLabel, email.length > 0 && styles.fieldLabelActive]}>Company Email</Text>
           <TextInput
             style={[styles.input, error ? styles.inputError : null]}
-            placeholder="Enter your email address"
+            placeholder="Enter your company email address"
             placeholderTextColor={Colors.neutral[500] as string}
             value={email}
             onChangeText={(t) => { setEmail(t); setError(''); }}
