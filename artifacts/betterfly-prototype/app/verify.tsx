@@ -50,7 +50,7 @@ export default function VerifyScreen() {
           </View>
 
           <Text style={styles.subtitle}>
-            We've confirmed you're part of Acme Corp. Let's set up your benefits.
+            Let's set up your benefits. At Betterfly, the healthier you get, the better your coverage.
           </Text>
         </Animated.View>
       </View>
