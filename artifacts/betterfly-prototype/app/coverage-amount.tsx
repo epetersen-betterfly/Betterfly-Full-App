@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   },
   dynamicCopy: {
     fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
+    fontSize: fontSize.base,
     fontStyle: 'italic',
     lineHeight: 20,
     color: Colors.neutral[300],
