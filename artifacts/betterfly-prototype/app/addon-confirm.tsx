@@ -69,12 +69,6 @@ export default function AddonConfirmScreen() {
           })}
         </View>
 
-        <View style={styles.infoCard}>
-          <Feather name="info" size={18} color={Colors.neutral[400] as string} />
-          <Text style={styles.infoText}>
-            No commitment yet. Finalize your additional coverage after we finish setting up your account.
-          </Text>
-        </View>
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
