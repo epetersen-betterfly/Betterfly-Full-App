@@ -73,19 +73,17 @@ export default function WearablesSyncScreen() {
                 ]}
                 onPress={() => setSelected(device.id)}
               >
-                {device.id === 'apple' ? (
-                  <View style={styles.deviceImageCropped}>
-                    <Image
-                      source={require('@/assets/images/apple-watch-icon.png')}
-                      resizeMode="cover"
-                      style={styles.deviceImageLarge}
-                    />
-                  </View>
-                ) : (
-                  <View style={styles.deviceIconPlaceholder}>
-                    <Feather name="watch" size={24} color={isSelected ? '#FFFFFF' : Colors.neutral[300]} />
-                  </View>
-                )}
+                <View style={styles.deviceImageCropped}>
+                  <Image
+                    source={
+                      device.id === 'apple'
+                        ? require('@/assets/images/apple-watch-icon.png')
+                        : require('@/assets/images/oura-ring-icon.png')
+                    }
+                    resizeMode="cover"
+                    style={styles.deviceImageLarge}
+                  />
+                </View>
                 <Text style={[styles.deviceName, isSelected && styles.deviceNameSelected]}>
                   {device.name}
                 </Text>
