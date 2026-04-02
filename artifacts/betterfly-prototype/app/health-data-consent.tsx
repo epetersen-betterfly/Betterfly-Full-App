@@ -53,7 +53,7 @@ export default function HealthDataConsentScreen() {
             We know "health data" sounds intense. But here's the truth:
           </Text>
           <Text style={styles.infoTextBold}>
-            We never sell it. We never share it with your employer. HIPAA protected. Full stop.
+            We never sell it. We never share it with your employer. HIPAA protected.
           </Text>
         </View>
 
