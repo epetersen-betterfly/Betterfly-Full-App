@@ -48,14 +48,12 @@ export default function HealthDataConsentScreen() {
           We use it to personalize your experience, power your insights, and reward you for your healthy habits.
         </Text>
 
-        <View style={styles.termsSection}>
-          <Text style={styles.infoText}>
-            We know "health data" sounds intense. But here's the truth:
-          </Text>
-          <Text style={styles.infoTextBold}>
-            We never sell it. We never share it with your employer. HIPAA protected.
-          </Text>
-        </View>
+        <Text style={styles.infoText}>
+          We know "health data" sounds intense. But here's the truth:
+        </Text>
+        <Text style={styles.infoTextBold}>
+          We never sell it. We never share it with your employer. HIPAA protected.
+        </Text>
 
         <Pressable style={[styles.checkRow, agreed && styles.checkRowActive]} onPress={() => setAgreed(!agreed)}>
           <View style={[styles.checkbox, agreed && styles.checkboxChecked]}>
@@ -163,6 +161,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: '#FFFFFF',
     textAlign: 'center',
+    marginBottom: space['4xl'],
   },
   divider: { height: 1, backgroundColor: 'rgba(255,255,255,0.10)', marginVertical: space['3xl'] },
   checkRow: {
