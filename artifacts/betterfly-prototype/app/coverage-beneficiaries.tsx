@@ -26,7 +26,8 @@ export default function CoverageBeneficiariesScreen() {
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([
-    { id: 1, name: '', relationship: '', percentage: '100' },
+    { id: 1, name: 'Sarah Johnson', relationship: 'Spouse', percentage: '60' },
+    { id: 2, name: 'Emma Johnson', relationship: 'Child', percentage: '40' },
   ]);
 
   const updateBeneficiary = (id: number, field: keyof Beneficiary, value: string) => {
