@@ -50,7 +50,10 @@ export default function HealthDataConsentScreen() {
 
         <View style={styles.termsSection}>
           <Text style={styles.infoText}>
-            We know "health data" sounds intense. But here's the truth: We never sell it. We never share it with your employer. HIPAA protected. Full stop.
+            We know "health data" sounds intense. But here's the truth:
+          </Text>
+          <Text style={styles.infoTextBold}>
+            We never sell it. We never share it with your employer. HIPAA protected. Full stop.
           </Text>
         </View>
 
