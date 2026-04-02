@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: 480,
     height: 480,
-    opacity: 0.25,
+    opacity: 0.6,
     top: '15%',
   },
   pillsContainer: {
