@@ -36,6 +36,12 @@ export default function StayingHealthyScreen() {
       </View>
 
       <View style={styles.body}>
+        <Image
+          source={require('@/assets/images/glow-ellipse-lime.png')}
+          resizeMode="contain"
+          style={styles.limeGlow}
+          pointerEvents="none"
+        />
         <View style={styles.pillsContainer}>
           {PILLS.map((pill, i) => (
             <View
@@ -82,6 +88,14 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: space['4xl'],
+  },
+  limeGlow: {
+    position: 'absolute',
+    alignSelf: 'center',
+    width: 320,
+    height: 320,
+    opacity: 0.25,
+    top: '15%',
   },
   pillsContainer: {
     alignItems: 'center',
