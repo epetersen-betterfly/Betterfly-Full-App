@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   buddyContainer: {
     alignSelf: 'flex-end',
     overflow: 'hidden',
-    marginRight: -20,
+    marginRight: -40,
     marginTop: -60,
   },
   buddyImage: {
