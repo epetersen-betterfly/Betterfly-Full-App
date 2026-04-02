@@ -64,7 +64,7 @@ export default function InsuranceAddonsScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.title}>Insurance options</Text>
         <Text style={styles.subtitle}>
-          Not all rainy days are created equal. Select all you might be interested in.
+          Select all you might be interested in.
         </Text>
 
         <View style={styles.cardList}>
