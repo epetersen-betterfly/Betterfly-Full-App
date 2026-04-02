@@ -52,7 +52,7 @@ export default function WellnessMarketplaceScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/good-business')}>
-          <Text style={styles.buttonText}>Next</Text>
+          <Text style={styles.buttonText}>Nice</Text>
         </Pressable>
       </View>
     </View>
