@@ -37,7 +37,7 @@ export default function GoodBusinessScreen() {
 
         <View style={styles.buddyContainer}>
           <Image
-            source={require('@/assets/images/buddy-thumbs-up.png')}
+            source={require('@/assets/images/buddy-doctor.png')}
             resizeMode="contain"
             style={styles.buddyImage}
           />
@@ -89,10 +89,11 @@ const styles = StyleSheet.create({
   buddyContainer: {
     alignItems: 'center',
     overflow: 'hidden',
+    marginBottom: -40,
   },
   buddyImage: {
-    width: 300,
-    height: 320,
+    width: 320,
+    height: 340,
   },
   glowEllipse: {
     position: 'absolute',
