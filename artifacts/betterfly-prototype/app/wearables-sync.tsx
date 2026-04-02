@@ -10,6 +10,12 @@ import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
+const deviceImages: Record<string, any> = {
+  apple: require('@/assets/images/apple-watch-icon.png'),
+  oura: require('@/assets/images/oura-ring-icon.png'),
+  samsung: require('@/assets/images/samsung-watch-icon.png'),
+};
+
 const wearables = [
   { id: 'apple', name: 'Apple Watch' },
   { id: 'oura', name: 'Oura Ring' },
@@ -75,11 +81,7 @@ export default function WearablesSyncScreen() {
               >
                 <View style={styles.deviceImageCropped}>
                   <Image
-                    source={
-                      device.id === 'apple'
-                        ? require('@/assets/images/apple-watch-icon.png')
-                        : require('@/assets/images/oura-ring-icon.png')
-                    }
+                    source={deviceImages[device.id] || deviceImages['apple']}
                     resizeMode="cover"
                     style={styles.deviceImageLarge}
                   />
