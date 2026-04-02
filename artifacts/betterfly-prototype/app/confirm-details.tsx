@@ -91,6 +91,19 @@ export default function ConfirmDetailsScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+        <View style={styles.speechRow}>
+          <View style={styles.buddyCircle}>
+            <Image
+              source={require('@/assets/images/buddy-nav.png')}
+              resizeMode="cover"
+              style={styles.buddyImg}
+            />
+          </View>
+          <View style={styles.speechBubble}>
+            <Text style={styles.speechText}>Here's a summary of your personal details</Text>
+          </View>
+        </View>
+
         <Text style={styles.title}>Look familiar?</Text>
         <Text style={styles.subtitle}>
           We pulled this from your employer's records so you don't have to type it all out. If something's off, just hit Edit.
@@ -133,7 +146,34 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 140 },
+  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 140 },
+  speechRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    marginBottom: space['4xl'],
+  },
+  buddyCircle: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    overflow: 'hidden',
+    backgroundColor: Colors.green[900],
+  },
+  buddyImg: { width: 52, height: 52 },
+  speechBubble: {
+    flex: 1,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderRadius: 20,
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space.lg,
+  },
+  speechText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[200],
+  },
   title: {
     fontFamily: fontFamily.display,
     fontSize: 56,
