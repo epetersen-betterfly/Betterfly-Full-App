@@ -61,7 +61,7 @@ export default function SignupScreen() {
         </Text>
 
         <View style={styles.textField}>
-          <Text style={[styles.fieldLabel, email.length > 0 && styles.fieldLabelActive]}>Company Email</Text>
+          <Text style={styles.fieldLabel}>Company Email</Text>
           <TextInput
             style={[styles.input, error ? styles.inputError : null]}
             placeholder="Enter your company email address"
