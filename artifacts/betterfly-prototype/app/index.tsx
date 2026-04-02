@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   },
   scatterOverlay: {
     position: 'absolute',
-    top: -40,
+    top: 0,
     left: 0,
     right: 0,
     bottom: 0,
