@@ -11,7 +11,6 @@ import ProgressBar from '@/components/ProgressBar';
 
 const PILLS = [
   { label: 'Telemedicine', faded: true },
-  { label: 'Diagnostics', faded: false },
   { label: 'Biomarker Lab Testing', faded: false },
   { label: 'Preventive Care', faded: true },
 ];
@@ -76,7 +75,7 @@ export default function StayingHealthyScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/wellness-marketplace')}>
-          <Text style={styles.buttonText}>Next</Text>
+          <Text style={styles.buttonText}>Great</Text>
         </Pressable>
       </View>
     </View>
