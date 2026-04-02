@@ -87,7 +87,7 @@ export default function HealthDataConsentScreen() {
           style={[styles.button, !agreed && styles.buttonDisabled]}
           onPress={() => agreed && router.push('/health-connect')}
         >
-          <Text style={[styles.buttonText, !agreed && styles.buttonTextDisabled]}>Sounds good</Text>
+          <Text style={[styles.buttonText, !agreed && styles.buttonTextDisabled]}>I authorize Betterfly</Text>
         </Pressable>
       </View>
     </View>
