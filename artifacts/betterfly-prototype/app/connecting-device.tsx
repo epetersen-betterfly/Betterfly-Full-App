@@ -153,14 +153,14 @@ const styles = StyleSheet.create({
     height: 400,
   },
   deviceImageContainer: {
-    width: 140,
-    height: 140,
+    width: 182,
+    height: 182,
     alignItems: 'center',
     justifyContent: 'center',
   },
   deviceImg: {
-    width: 140,
-    height: 140,
+    width: 182,
+    height: 182,
   },
   checkBadge: {
     position: 'absolute',
