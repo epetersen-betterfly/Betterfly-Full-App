@@ -72,7 +72,7 @@ export default function AddonConfirmScreen() {
         <View style={styles.infoCard}>
           <Feather name="info" size={18} color={Colors.neutral[400] as string} />
           <Text style={styles.infoText}>
-            No commitment yet. We will follow-up in a few days to review and finalize your additional coverage.
+            No commitment yet. Finalize your additional coverage after we finish setting up your account.
           </Text>
         </View>
       </View>
