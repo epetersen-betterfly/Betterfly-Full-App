@@ -70,9 +70,17 @@ export default function WearablesSyncScreen() {
                 style={[styles.deviceCard, isSelected && styles.deviceCardSelected]}
                 onPress={() => setSelected(device.id)}
               >
-                <View style={styles.deviceIconPlaceholder}>
-                  <Feather name="watch" size={24} color={isSelected ? '#FFFFFF' : Colors.neutral[300]} />
-                </View>
+                {device.id === 'apple' ? (
+                  <Image
+                    source={require('@/assets/images/apple-watch.png')}
+                    resizeMode="contain"
+                    style={styles.deviceImage}
+                  />
+                ) : (
+                  <View style={styles.deviceIconPlaceholder}>
+                    <Feather name="watch" size={24} color={isSelected ? '#FFFFFF' : Colors.neutral[300]} />
+                  </View>
+                )}
                 <Text style={[styles.deviceName, isSelected && styles.deviceNameSelected]}>
                   {device.name}
                 </Text>
@@ -178,21 +186,26 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space['2xl'],
-    paddingVertical: space['2xl'],
-    paddingHorizontal: space['3xl'],
-    borderRadius: 100,
+    paddingVertical: space.lg,
+    paddingHorizontal: space['2xl'],
+    borderRadius: radius.lg,
     backgroundColor: Colors.green[800],
-    borderWidth: 0,
-    minHeight: 64,
+    borderWidth: 2,
+    borderColor: 'transparent',
+    minHeight: 72,
   },
   deviceCardSelected: {
-    borderWidth: 2,
     borderColor: Colors.lime[400],
     backgroundColor: Colors.green[700],
   },
+  deviceImage: {
+    width: 48,
+    height: 48,
+    borderRadius: 8,
+  },
   deviceIconPlaceholder: {
-    width: 40,
-    height: 40,
+    width: 48,
+    height: 48,
     alignItems: 'center',
     justifyContent: 'center',
   },
