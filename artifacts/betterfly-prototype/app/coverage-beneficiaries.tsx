@@ -17,6 +17,62 @@ interface Beneficiary {
   percentage: string;
 }
 
+type FieldRowProps = {
+  label: string;
+  value: string;
+  editing: boolean;
+  onChangeText?: (t: string) => void;
+  keyboardType?: 'default' | 'numeric';
+};
+
+function FieldRow({ label, value, editing, onChangeText, keyboardType = 'default' }: FieldRowProps) {
+  return (
+    <View style={fieldStyles.row}>
+      <Text style={fieldStyles.label}>{label}</Text>
+      {editing ? (
+        <TextInput
+          style={fieldStyles.input}
+          value={value}
+          onChangeText={onChangeText}
+          placeholderTextColor={Colors.neutral[500] as string}
+          keyboardType={keyboardType}
+        />
+      ) : (
+        <Text style={fieldStyles.value}>{value}</Text>
+      )}
+    </View>
+  );
+}
+
+const fieldStyles = StyleSheet.create({
+  row: { gap: space.xs },
+  label: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.xs,
+    color: Colors.neutral[400],
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  value: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: 24,
+    color: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255,255,255,0.12)',
+    paddingBottom: space.lg,
+  },
+  input: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: 24,
+    color: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.green[400],
+    paddingBottom: space.lg,
+  },
+});
+
 export default function CoverageBeneficiariesScreen() {
   const { amount } = useLocalSearchParams<{ amount: string }>();
   const coverageAmount = Number(amount) || 100000;
@@ -26,9 +82,11 @@ export default function CoverageBeneficiariesScreen() {
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([
-    { id: 1, name: 'Sarah Johnson', relationship: 'Spouse', percentage: '60' },
+    { id: 1, name: 'Hugo Johnson', relationship: 'Spouse', percentage: '60' },
     { id: 2, name: 'Emma Johnson', relationship: 'Child', percentage: '40' },
   ]);
+
+  const [editingId, setEditingId] = useState<number | null>(null);
 
   const updateBeneficiary = (id: number, field: keyof Beneficiary, value: string) => {
     setBeneficiaries((prev) =>
@@ -39,11 +97,13 @@ export default function CoverageBeneficiariesScreen() {
   const addBeneficiary = () => {
     const newId = Math.max(...beneficiaries.map((b) => b.id)) + 1;
     setBeneficiaries((prev) => [...prev, { id: newId, name: '', relationship: '', percentage: '' }]);
+    setEditingId(newId);
   };
 
   const removeBeneficiary = (id: number) => {
     if (beneficiaries.length <= 1) return;
     setBeneficiaries((prev) => prev.filter((b) => b.id !== id));
+    if (editingId === id) setEditingId(null);
   };
 
   const totalPercent = beneficiaries.reduce((sum, b) => sum + (Number(b.percentage) || 0), 0);
@@ -70,52 +130,48 @@ export default function CoverageBeneficiariesScreen() {
           Add the people you'd like to protect with your {formatCurrency(coverageAmount)} coverage and set how it's split.
         </Text>
 
-        {beneficiaries.map((b, idx) => (
-          <View key={b.id} style={styles.card}>
-            <View style={styles.cardTitleRow}>
-              <Text style={styles.cardLabel}>Beneficiary {idx + 1}</Text>
-              {beneficiaries.length > 1 && (
-                <Pressable onPress={() => removeBeneficiary(b.id)} hitSlop={8}>
-                  <Feather name="x" size={18} color={Colors.neutral[400] as string} />
-                </Pressable>
-              )}
-            </View>
+        {beneficiaries.map((b, idx) => {
+          const isEditing = editingId === b.id;
+          return (
+            <View key={b.id} style={styles.card}>
+              <View style={styles.cardHeader}>
+                <Text style={styles.cardTitle}>Beneficiary {idx + 1}</Text>
+                <View style={styles.cardActions}>
+                  {beneficiaries.length > 1 && (
+                    <Pressable onPress={() => removeBeneficiary(b.id)} hitSlop={8}>
+                      <Text style={styles.removeLink}>Remove</Text>
+                    </Pressable>
+                  )}
+                  <Pressable onPress={() => setEditingId(isEditing ? null : b.id)}>
+                    <Text style={styles.editLink}>{isEditing ? 'Done' : 'Edit'}</Text>
+                  </Pressable>
+                </View>
+              </View>
 
-            <View style={styles.fieldGroup}>
-              <Text style={styles.fieldLabel}>Full Name</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="e.g. Sarah Johnson"
-                placeholderTextColor={Colors.neutral[500] as string}
-                value={b.name}
-                onChangeText={(v) => updateBeneficiary(b.id, 'name', v)}
-              />
+              <View style={styles.fields}>
+                <FieldRow
+                  label="Full Name"
+                  value={b.name}
+                  editing={isEditing}
+                  onChangeText={(v) => updateBeneficiary(b.id, 'name', v)}
+                />
+                <FieldRow
+                  label="Relationship"
+                  value={b.relationship}
+                  editing={isEditing}
+                  onChangeText={(v) => updateBeneficiary(b.id, 'relationship', v)}
+                />
+                <FieldRow
+                  label="Allocation (%)"
+                  value={b.percentage}
+                  editing={isEditing}
+                  onChangeText={(v) => updateBeneficiary(b.id, 'percentage', v)}
+                  keyboardType="numeric"
+                />
+              </View>
             </View>
-
-            <View style={styles.fieldGroup}>
-              <Text style={styles.fieldLabel}>Relationship</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="e.g. Spouse, Child, Parent"
-                placeholderTextColor={Colors.neutral[500] as string}
-                value={b.relationship}
-                onChangeText={(v) => updateBeneficiary(b.id, 'relationship', v)}
-              />
-            </View>
-
-            <View style={styles.fieldGroup}>
-              <Text style={styles.fieldLabel}>Allocation (%)</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="e.g. 50"
-                placeholderTextColor={Colors.neutral[500] as string}
-                value={b.percentage}
-                onChangeText={(v) => updateBeneficiary(b.id, 'percentage', v)}
-                keyboardType="numeric"
-              />
-            </View>
-          </View>
-        ))}
+          );
+        })}
 
         <Pressable style={styles.addButton} onPress={addBeneficiary}>
           <Feather name="plus-circle" size={20} color={Colors.green[400] as string} />
@@ -158,7 +214,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#042914' },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 140 },
+  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 140 },
   title: {
     fontFamily: fontFamily.display,
     fontSize: 56,
@@ -184,33 +240,32 @@ const styles = StyleSheet.create({
     gap: space['3xl'],
     marginBottom: space['2xl'],
   },
-  cardTitleRow: {
+  cardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  cardLabel: {
+  cardTitle: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
     color: '#FFFFFF',
   },
-  fieldGroup: { gap: space.md },
-  fieldLabel: {
+  cardActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space['2xl'],
+  },
+  editLink: {
     fontFamily: fontFamily.medium,
     fontSize: fontSize.sm,
-    color: Colors.neutral[400],
+    color: Colors.green[400],
   },
-  input: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.base,
-    color: '#FFFFFF',
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space['2xl'],
+  removeLink: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[500],
   },
+  fields: { gap: space['2xl'] },
   addButton: {
     flexDirection: 'row',
     alignItems: 'center',
