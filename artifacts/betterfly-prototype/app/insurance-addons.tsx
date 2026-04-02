@@ -15,15 +15,16 @@ const addOnOptions = [
     id: 'life',
     title: 'Accident Insurance',
     desc: 'Covers unexpected injuries — hospital visits, broken bones, that kind of thing. Money goes straight to you.',
-    current: '$75,000',
-    available: 'Up to $500,000',
   },
   {
     id: 'add',
     title: 'Critical Illness & Cancer Coverage',
     desc: 'A lump sum if you\'re ever diagnosed with something serious. Helps cover what regular insurance doesn\'t touch.',
-    current: '$75,000',
-    available: 'Up to $500,000',
+  },
+  {
+    id: 'dental',
+    title: 'Dental and Vision',
+    desc: 'Routine checkups, cleanings, eye exams, and glasses or contacts. Preventive care that keeps you feeling your best.',
   },
 ];
 
@@ -61,7 +62,7 @@ export default function InsuranceAddonsScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.title}>Insurance add-ons</Text>
+        <Text style={styles.title}>Insurance options</Text>
         <Text style={styles.subtitle}>
           Not all rainy days are created equal. Select all you might be interested in.
         </Text>
@@ -82,16 +83,6 @@ export default function InsuranceAddonsScreen() {
                   </View>
                 </View>
                 <Text style={styles.cardDesc}>{opt.desc}</Text>
-                <View style={styles.cardMeta}>
-                  <View style={styles.metaRow}>
-                    <Text style={styles.metaLabel}>Current</Text>
-                    <Text style={styles.metaValue}>{opt.current}</Text>
-                  </View>
-                  <View style={styles.metaRow}>
-                    <Text style={styles.metaLabel}>Available</Text>
-                    <Text style={[styles.metaValue, styles.metaValueHighlight]}>{opt.available}</Text>
-                  </View>
-                </View>
               </Pressable>
             );
           })}

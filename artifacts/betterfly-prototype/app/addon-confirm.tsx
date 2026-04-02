@@ -19,6 +19,10 @@ const ADD_ON_MAP: Record<string, { title: string; desc: string }> = {
     title: 'Critical Illness & Cancer Coverage',
     desc: 'A lump sum if you\'re ever diagnosed with something serious.',
   },
+  dental: {
+    title: 'Dental and Vision',
+    desc: 'Routine checkups, cleanings, eye exams, and glasses or contacts.',
+  },
 };
 
 export default function AddonConfirmScreen() {
