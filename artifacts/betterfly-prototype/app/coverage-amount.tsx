@@ -10,7 +10,7 @@ import { space, radius } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
 import AuraSlider from '@/components/AuraSlider';
 
-const INCREMENTS = [50000, 100000, 200000, 300000, 400000, 500000];
+const INCREMENTS = [50000, 100000, 200000, 500000];
 const MONTHLY_EXPENSES = 4500;
 
 function formatK(val: number) {
