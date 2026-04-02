@@ -153,7 +153,7 @@ export default function ReviewInsuranceScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/insurance-addons')}>
+        <Pressable style={styles.button} onPress={() => router.push('/coverage-amount')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>

@@ -83,7 +83,7 @@ export default function CoverageAmountScreen() {
             if (amount > 50000) {
               router.push(`/coverage-confirm?amount=${amount}`);
             } else {
-              router.push('/prevention-info');
+              router.push('/insurance-addons');
             }
           }}
         >

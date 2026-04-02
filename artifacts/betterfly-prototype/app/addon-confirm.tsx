@@ -82,7 +82,7 @@ export default function AddonConfirmScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/coverage-amount')}>
+        <Pressable style={styles.button} onPress={() => router.push('/prevention-info')}>
           <Text style={styles.buttonText}>Continue</Text>
         </Pressable>
       </View>

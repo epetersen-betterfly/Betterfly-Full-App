@@ -93,7 +93,7 @@ export default function CoverageConfirmScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/prevention-info')}>
+        <Pressable style={styles.button} onPress={() => router.push('/insurance-addons')}>
           <Text style={styles.buttonText}>Continue</Text>
         </Pressable>
       </View>
