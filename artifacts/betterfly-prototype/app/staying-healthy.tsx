@@ -92,8 +92,8 @@ const styles = StyleSheet.create({
   limeGlow: {
     position: 'absolute',
     alignSelf: 'center',
-    width: 320,
-    height: 320,
+    width: 480,
+    height: 480,
     opacity: 0.25,
     top: '15%',
   },
