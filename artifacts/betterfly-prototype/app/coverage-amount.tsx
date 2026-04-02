@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     fontStyle: 'italic',
     lineHeight: 20,
-    color: Colors.lime[400],
+    color: Colors.neutral[300],
     textAlign: 'center',
     marginTop: space.md,
   },
