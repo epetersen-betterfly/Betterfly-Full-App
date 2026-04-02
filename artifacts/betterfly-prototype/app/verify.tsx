@@ -50,9 +50,6 @@ export default function VerifyScreen() {
           </View>
 
           <Text style={styles.title}>Let's set up your benefits.</Text>
-          <Text style={styles.subtitle}>
-            At Betterfly, the healthier you get, the better your coverage.
-          </Text>
         </Animated.View>
       </View>
 
