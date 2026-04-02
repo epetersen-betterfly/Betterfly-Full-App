@@ -10,7 +10,6 @@ const FLOW_SCREENS = [
   'signup',
   'verify',
   'confirm-details',
-  'accept-terms',
   'review-insurance',
   'insurance-addons',
   'coverage-amount',

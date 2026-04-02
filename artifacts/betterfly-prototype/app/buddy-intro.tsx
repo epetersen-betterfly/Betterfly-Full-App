@@ -35,7 +35,7 @@ export default function BuddyIntroScreen() {
       <View style={{ height: 40 }} />
 
       <View style={[styles.bottomArea, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/accept-terms')}>
+        <Pressable style={styles.button} onPress={() => router.push('/review-insurance')}>
           <Text style={styles.buttonText}>Let's go!</Text>
         </Pressable>
       </View>
