@@ -211,6 +211,7 @@ const styles = StyleSheet.create({
   },
   learnMoreRow: {
     alignItems: 'center',
+    marginTop: space['2xl'],
   },
   learnMore: {
     fontFamily: fontFamily.regular,
