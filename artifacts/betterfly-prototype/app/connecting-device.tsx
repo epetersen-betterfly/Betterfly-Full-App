@@ -62,13 +62,12 @@ export default function ConnectingDeviceScreen() {
 
       <View style={styles.center}>
         <View style={styles.butterfliesArea}>
-          <Text style={styles.butterfly1}>🦋</Text>
-          <Text style={styles.butterfly2}>🦋</Text>
-          <Text style={styles.butterfly3}>🦋</Text>
-          <Text style={styles.butterfly4}>🦋</Text>
-          <Text style={styles.butterfly5}>🦋</Text>
-          <Text style={styles.butterfly6}>🦋</Text>
-
+          <Image
+            source={require('@/assets/images/butterflies.png')}
+            resizeMode="contain"
+            style={styles.butterfliesImg}
+            pointerEvents="none"
+          />
           <View style={styles.deviceImageContainer}>
             <Image
               source={deviceImages[device || 'apple'] || deviceImages['apple']}
@@ -147,12 +146,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  butterfly1: { position: 'absolute', top: 10, left: 40, fontSize: 24, transform: [{ rotate: '-20deg' }] },
-  butterfly2: { position: 'absolute', top: 0, right: 60, fontSize: 20, transform: [{ rotate: '15deg' }] },
-  butterfly3: { position: 'absolute', top: 60, left: 10, fontSize: 16, transform: [{ rotate: '-40deg' }] },
-  butterfly4: { position: 'absolute', top: 80, right: 15, fontSize: 18, transform: [{ rotate: '30deg' }] },
-  butterfly5: { position: 'absolute', bottom: 30, left: 30, fontSize: 14, transform: [{ rotate: '10deg' }] },
-  butterfly6: { position: 'absolute', bottom: 20, right: 40, fontSize: 22, transform: [{ rotate: '-15deg' }] },
+  butterfliesImg: {
+    position: 'absolute',
+    width: 280,
+    height: 280,
+  },
   deviceImageContainer: {
     width: 140,
     height: 140,
