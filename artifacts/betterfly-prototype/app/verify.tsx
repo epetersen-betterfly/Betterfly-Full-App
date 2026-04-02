@@ -1,7 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import React from 'react';
-import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, Animated, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -10,10 +10,31 @@ import { space } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 export default function VerifyScreen() {
+  const [phase, setPhase] = useState<'loading' | 'verified'>('loading');
+  const fadeOut = React.useRef(new Animated.Value(1)).current;
+  const fadeIn = React.useRef(new Animated.Value(0)).current;
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      Animated.timing(fadeOut, {
+        toValue: 0,
+        duration: 400,
+        useNativeDriver: true,
+      }).start(() => {
+        setPhase('verified');
+        Animated.timing(fadeIn, {
+          toValue: 1,
+          duration: 500,
+          useNativeDriver: true,
+        }).start();
+      });
+    }, 10000);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -27,28 +48,42 @@ export default function VerifyScreen() {
       </View>
 
       <View style={styles.body}>
-        <View style={styles.center}>
-          <Image
-            source={require('@/assets/images/buddy-signup.png')}
-            resizeMode="contain"
-            style={styles.buddyIllustration}
-          />
-          <View style={styles.verifiedBadge}>
-            <Feather name="check-circle" size={24} color={Colors.green[400] as string} />
-            <Text style={styles.verifiedText}>Identity verified</Text>
-          </View>
-          <Text style={styles.title}>Welcome to Betterfly!</Text>
-          <Text style={styles.subtitle}>
-            We've confirmed you're part of Acme Corp. Let's set up your benefits.
-          </Text>
-        </View>
+        {phase === 'loading' ? (
+          <Animated.View style={[styles.center, { opacity: fadeOut }]}>
+            <View style={styles.iconCircle}>
+              <ActivityIndicator size="large" color={Colors.lime[400]} />
+            </View>
+            <Text style={styles.title}>Verifying your identity</Text>
+            <Text style={styles.subtitle}>
+              We're confirming your email with your employer's records. This usually takes a few seconds.
+            </Text>
+          </Animated.View>
+        ) : (
+          <Animated.View style={[styles.center, { opacity: fadeIn }]}>
+            <Image
+              source={require('@/assets/images/buddy-signup.png')}
+              resizeMode="contain"
+              style={styles.buddyIllustration}
+            />
+            <View style={styles.verifiedBadge}>
+              <Feather name="check-circle" size={24} color={Colors.green[400] as string} />
+              <Text style={styles.verifiedText}>Identity verified</Text>
+            </View>
+            <Text style={styles.title}>Welcome to Betterfly!</Text>
+            <Text style={styles.subtitle}>
+              We've confirmed you're part of Acme Corp. Let's set up your benefits.
+            </Text>
+          </Animated.View>
+        )}
       </View>
 
-      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/confirm-details')}>
-          <Text style={styles.buttonText}>Let's go</Text>
-        </Pressable>
-      </View>
+      {phase === 'verified' && (
+        <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+          <Pressable style={styles.button} onPress={() => router.push('/confirm-details')}>
+            <Text style={styles.buttonText}>Let's go</Text>
+          </Pressable>
+        </View>
+      )}
     </View>
   );
 }
@@ -73,6 +108,17 @@ const styles = StyleSheet.create({
   center: {
     alignItems: 'center',
     gap: space['2xl'],
+  },
+  iconCircle: {
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: space['2xl'],
   },
   title: {
     fontFamily: fontFamily.display,
