@@ -175,13 +175,13 @@ const styles = StyleSheet.create({
     marginBottom: space['4xl'],
   },
   buddyCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     overflow: 'hidden',
     backgroundColor: Colors.green[900],
   },
-  buddyImg: { width: 36, height: 36 },
+  buddyImg: { width: 52, height: 52 },
   speechBubble: {
     backgroundColor: 'rgba(255,255,255,0.12)',
     borderRadius: 20,
