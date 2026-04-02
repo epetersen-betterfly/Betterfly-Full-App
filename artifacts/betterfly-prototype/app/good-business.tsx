@@ -29,9 +29,9 @@ export default function GoodBusinessScreen() {
 
       <View style={styles.body}>
         <View style={styles.textBlock}>
-          <Text style={styles.title}>That was easy.{'\n'}Here's what's next.</Text>
+          <Text style={styles.title}>Hi. I'm Buddy</Text>
           <Text style={styles.subtitle}>
-            When you succeed in your health and protection goals, we all benefit. While we do collect activity data, it's all anonymized and we'll never share any identifying information with your employer.
+            I'm your guide to all things Betterfly. I'll help you with your coverage, your rewards, and your health. Whenever you have a question, I'm one tap away.
           </Text>
         </View>
 
