@@ -104,8 +104,8 @@ const styles = StyleSheet.create({
     color: Colors.green[400],
   },
   buddyIllustration: {
-    width: 300,
-    height: 300,
+    width: 390,
+    height: 390,
     marginBottom: space.md,
   },
   footer: {
