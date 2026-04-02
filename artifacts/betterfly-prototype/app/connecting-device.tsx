@@ -74,11 +74,6 @@ export default function ConnectingDeviceScreen() {
               resizeMode="contain"
               style={styles.deviceImg}
             />
-            <Image
-              source={require('@/assets/images/check-circle.png')}
-              style={styles.checkBadge}
-              resizeMode="contain"
-            />
           </View>
         </View>
 
