@@ -135,8 +135,8 @@ const styles = StyleSheet.create({
     marginRight: -20,
   },
   buddyImage: {
-    width: 280,
-    height: 340,
+    width: 336,
+    height: 408,
   },
   glowEllipse: {
     position: 'absolute',
