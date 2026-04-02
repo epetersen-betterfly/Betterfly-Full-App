@@ -49,7 +49,7 @@ export default function VerifyScreen() {
             <Text style={styles.verifiedText}>Identity verified</Text>
           </View>
 
-          <Text style={styles.title}>Let's set up your benefits.</Text>
+          <Text style={styles.title}>Let's review your coverage.</Text>
         </Animated.View>
       </View>
 
