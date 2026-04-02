@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   },
   textField: {
     width: '100%',
-    marginBottom: space['3xl'],
+    marginBottom: space['5xl'],
     zIndex: 2,
   },
   fieldLabel: {
