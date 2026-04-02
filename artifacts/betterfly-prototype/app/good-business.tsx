@@ -28,18 +28,20 @@ export default function GoodBusinessScreen() {
       </View>
 
       <View style={styles.body}>
-        <Text style={styles.title}>Helping you get healthy is good business</Text>
-        <Text style={styles.subtitle}>
-          When you succeed in your health and protection goals, we all benefit. While we do collect activity data, it's all anonymized and we'll never share any identifying information with your employer.
-        </Text>
-      </View>
+        <View style={styles.textBlock}>
+          <Text style={styles.title}>Helping you get healthy is good business</Text>
+          <Text style={styles.subtitle}>
+            When you succeed in your health and protection goals, we all benefit. While we do collect activity data, it's all anonymized and we'll never share any identifying information with your employer.
+          </Text>
+        </View>
 
-      <View style={styles.buddyContainer}>
-        <Image
-          source={require('@/assets/images/buddy-thumbs-up.png')}
-          resizeMode="contain"
-          style={styles.buddyImage}
-        />
+        <View style={styles.buddyContainer}>
+          <Image
+            source={require('@/assets/images/buddy-thumbs-up.png')}
+            resizeMode="contain"
+            style={styles.buddyImage}
+          />
+        </View>
       </View>
 
       <Image
@@ -63,7 +65,10 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'space-between',
+    paddingTop: space['3xl'],
+  },
+  textBlock: {
     paddingHorizontal: space['4xl'],
     gap: space['2xl'],
   },
@@ -72,6 +77,7 @@ const styles = StyleSheet.create({
     fontSize: 52,
     lineHeight: 48,
     color: '#FFFFFF',
+    textAlign: 'center',
   },
   subtitle: {
     fontFamily: fontFamily.regular,
@@ -82,11 +88,11 @@ const styles = StyleSheet.create({
   },
   buddyContainer: {
     alignItems: 'center',
-    marginTop: -40,
+    overflow: 'hidden',
   },
   buddyImage: {
-    width: 280,
-    height: 300,
+    width: 300,
+    height: 320,
   },
   glowEllipse: {
     position: 'absolute',
