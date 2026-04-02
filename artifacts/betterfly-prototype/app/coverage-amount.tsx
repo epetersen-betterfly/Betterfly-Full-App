@@ -77,7 +77,16 @@ export default function CoverageAmountScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/prevention-info')}>
+        <Pressable
+          style={styles.button}
+          onPress={() => {
+            if (amount > 50000) {
+              router.push(`/coverage-confirm?amount=${amount}`);
+            } else {
+              router.push('/prevention-info');
+            }
+          }}
+        >
           <Text style={styles.buttonText}>This works for me</Text>
         </Pressable>
       </View>
