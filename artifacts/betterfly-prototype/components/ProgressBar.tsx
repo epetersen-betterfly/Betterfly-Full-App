@@ -23,6 +23,7 @@ const FLOW_SCREENS = [
   'notifications-permission',
   'staying-healthy',
   'wellness-marketplace',
+  'good-business',
 ];
 
 interface ProgressBarProps {
