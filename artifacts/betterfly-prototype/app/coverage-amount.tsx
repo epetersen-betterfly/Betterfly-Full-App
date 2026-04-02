@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     paddingHorizontal: space['4xl'],
-    justifyContent: 'center',
+    paddingTop: space['3xl'],
   },
   speechRow: {
     flexDirection: 'row',
