@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   buddyIllustration: {
     width: 390,
     height: 390,
-    marginBottom: space.md,
+    marginBottom: -space.lg,
   },
   footer: {
     paddingHorizontal: space['4xl'],
