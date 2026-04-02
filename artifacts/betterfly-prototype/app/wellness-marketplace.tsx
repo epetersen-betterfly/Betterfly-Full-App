@@ -40,6 +40,9 @@ export default function WellnessMarketplaceScreen() {
           <Text style={styles.title}>
             Your healthy habits also unlock wellness savings in the Marketplace
           </Text>
+          <Text style={styles.subtitle}>
+            The Betterfly marketplace gives you exclusive access to preventive health services — at rates most people never get.{'\n\n'}Nutrition. Mental wellness. Fitness. Labs. The things that keep you out of the doctor's office in the first place.{'\n\n'}The more you invest in your health, the more Betterfly rewards you for it.
+          </Text>
         </View>
       </View>
 
@@ -77,12 +80,20 @@ const styles = StyleSheet.create({
   },
   titleBlock: {
     marginTop: space.lg,
+    gap: space.lg,
   },
   title: {
     fontFamily: fontFamily.display,
     fontSize: 40,
     lineHeight: 40,
     color: '#FFFFFF',
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: 14,
+    lineHeight: 22,
+    color: Colors.neutral[300],
     textAlign: 'center',
   },
   glowEllipse: {
