@@ -141,15 +141,16 @@ const styles = StyleSheet.create({
     gap: space['2xl'],
   },
   butterfliesArea: {
-    width: 240,
-    height: 200,
+    width: 300,
+    height: 250,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'visible',
   },
   butterfliesImg: {
     position: 'absolute',
-    width: 280,
-    height: 280,
+    width: 500,
+    height: 500,
   },
   deviceImageContainer: {
     width: 140,
