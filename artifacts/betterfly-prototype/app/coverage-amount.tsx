@@ -56,6 +56,7 @@ export default function CoverageAmountScreen() {
               max={INCREMENTS.length - 1}
               step={1}
               onValueChange={(val) => setSliderIndex(Math.round(val))}
+              onDark
             />
             <View style={styles.sliderRange}>
               {INCREMENTS.map((inc) => (

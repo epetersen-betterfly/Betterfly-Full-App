@@ -1,13 +1,10 @@
 import React, { useRef } from 'react';
-import { Animated, PanResponder, StyleSheet, View } from 'react-native';
+import { PanResponder, StyleSheet, View } from 'react-native';
 
 import Colors from '@/constants/colors';
 
 const TRACK_HEIGHT = 6;
 const THUMB_SIZE = 28;
-const ACTIVE_TRACK_COLOR = Colors.green[500] as string;
-const INACTIVE_TRACK_COLOR = 'rgba(255,255,255,0.12)';
-const THUMB_COLOR = '#FFFFFF';
 
 interface AuraSliderProps {
   value: number;
@@ -15,7 +12,7 @@ interface AuraSliderProps {
   max: number;
   step: number;
   onValueChange: (value: number) => void;
-  trackWidth?: number;
+  onDark?: boolean;
 }
 
 export default function AuraSlider({
@@ -24,9 +21,14 @@ export default function AuraSlider({
   max,
   step,
   onValueChange,
+  onDark = true,
 }: AuraSliderProps) {
   const containerRef = useRef<View>(null);
   const layoutWidth = useRef(0);
+
+  const activeColor = onDark ? (Colors.lime[400] as string) : (Colors.green[500] as string);
+  const inactiveColor = onDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.08)';
+  const thumbBg = '#FFFFFF';
 
   const fraction = max > min ? (value - min) / (max - min) : 0;
 
@@ -67,8 +69,8 @@ export default function AuraSlider({
       {...panResponder.panHandlers}
     >
       <View style={styles.trackContainer}>
-        <View style={styles.trackInactive} />
-        <View style={[styles.trackActive, { width: `${fraction * 100}%` }]} />
+        <View style={[styles.track, { backgroundColor: inactiveColor }]} />
+        <View style={[styles.trackActive, { width: `${fraction * 100}%`, backgroundColor: activeColor }]} />
       </View>
 
       <View
@@ -77,10 +79,12 @@ export default function AuraSlider({
           {
             left: `${fraction * 100}%`,
             marginLeft: -(THUMB_SIZE / 2),
+            backgroundColor: thumbBg,
+            borderColor: onDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.08)',
           },
         ]}
       >
-        <View style={styles.thumbInner} />
+        <View style={[styles.thumbInner, { backgroundColor: activeColor }]} />
       </View>
     </View>
   );
@@ -98,9 +102,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     position: 'relative',
   },
-  trackInactive: {
+  track: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: INACTIVE_TRACK_COLOR,
     borderRadius: TRACK_HEIGHT / 2,
   },
   trackActive: {
@@ -108,7 +111,6 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     bottom: 0,
-    backgroundColor: ACTIVE_TRACK_COLOR,
     borderRadius: TRACK_HEIGHT / 2,
   },
   thumb: {
@@ -116,12 +118,12 @@ const styles = StyleSheet.create({
     width: THUMB_SIZE,
     height: THUMB_SIZE,
     borderRadius: THUMB_SIZE / 2,
-    backgroundColor: THUMB_COLOR,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.3,
     shadowRadius: 4,
     elevation: 4,
   },
@@ -129,6 +131,5 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: ACTIVE_TRACK_COLOR,
   },
 });
