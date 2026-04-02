@@ -58,17 +58,12 @@ export default function CoverageConfirmScreen() {
 
         <Text style={styles.title}>Great choice!</Text>
         <Text style={styles.subtitle}>
-          You're interested in additional coverage. We'll follow up in a few days to help you finalize enrollment.
+          You're interested in additional coverage.
         </Text>
 
         <View style={styles.selectionsList}>
           <View style={styles.selectionCard}>
-            <View style={styles.selectionHeader}>
-              <View style={styles.checkBadge}>
-                <Feather name="check" size={14} color="#FFFFFF" />
-              </View>
-              <Text style={styles.selectionTitle}>Additional Life Coverage</Text>
-            </View>
+            <Text style={styles.selectionTitle}>Additional Life Coverage</Text>
             <Text style={styles.selectionDesc}>
               +{formatCurrency(additionalAmount)} on top of your included $50k base coverage, for a total of {formatCurrency(coverageAmount)}.
             </Text>
@@ -112,6 +107,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: space['2xl'],
+    marginTop: -space['4xl'],
   },
   speechRow: {
     flexDirection: 'row',
