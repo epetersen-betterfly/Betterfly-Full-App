@@ -46,10 +46,6 @@ export default function AddonConfirmScreen() {
       </View>
 
       <View style={styles.content}>
-        <View style={styles.iconCircle}>
-          <Feather name="check" size={40} color={Colors.green[400] as string} />
-        </View>
-
         <Text style={styles.title}>Great choice!</Text>
         <Text style={styles.subtitle}>
           Your are interested in additional coverage. We'll follow-up in a few days to help you with enrollment.
