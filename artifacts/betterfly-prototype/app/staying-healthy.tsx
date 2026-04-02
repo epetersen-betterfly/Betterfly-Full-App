@@ -11,9 +11,8 @@ import ProgressBar from '@/components/ProgressBar';
 
 const PILLS = [
   { label: 'Telemedicine', faded: true },
-  { label: 'Blood Exams', faded: false },
   { label: 'Diagnostics', faded: false },
-  { label: 'Pharmacy Services', faded: false },
+  { label: 'Biomarker Lab Testing', faded: false },
   { label: 'Geneology', faded: true },
 ];
 
