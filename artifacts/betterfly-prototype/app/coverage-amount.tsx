@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 54,
+    fontSize: 56,
     lineHeight: 50,
     color: '#FFFFFF',
     textAlign: 'center',

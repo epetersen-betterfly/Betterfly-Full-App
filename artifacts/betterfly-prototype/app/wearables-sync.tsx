@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: fontFamily.display,
     fontSize: 48,
-    lineHeight: 52,
+    lineHeight: 43,
     color: '#FFFFFF',
     marginBottom: space['2xl'],
     textAlign: 'center',
