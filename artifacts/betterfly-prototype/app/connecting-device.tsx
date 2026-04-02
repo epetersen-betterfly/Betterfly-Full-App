@@ -112,15 +112,15 @@ const styles = StyleSheet.create({
     paddingTop: space.lg,
   },
   buddySmall: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     overflow: 'hidden',
     backgroundColor: Colors.green[900],
   },
   buddySmallImg: {
-    width: 40,
-    height: 40,
+    width: 52,
+    height: 52,
   },
   speechBubble: {
     flex: 1,
@@ -165,10 +165,10 @@ const styles = StyleSheet.create({
   },
   checkBadge: {
     position: 'absolute',
-    top: 5,
-    right: 5,
-    width: 32,
-    height: 32,
+    top: 0,
+    right: 0,
+    width: 48,
+    height: 48,
   },
   title: {
     fontFamily: fontFamily.display,
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
   },
   button: {
-    backgroundColor: Colors.lime[400],
+    backgroundColor: Colors.green[950],
     borderRadius: 100,
     paddingVertical: 18,
     alignItems: 'center',
@@ -196,6 +196,6 @@ const styles = StyleSheet.create({
   buttonText: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
-    color: Colors.green[950],
+    color: '#FFFFFF',
   },
 });
