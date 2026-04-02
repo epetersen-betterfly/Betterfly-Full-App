@@ -75,9 +75,11 @@ export default function ConnectingDeviceScreen() {
               resizeMode="contain"
               style={styles.deviceImg}
             />
-            <View style={styles.checkBadge}>
-              <Feather name="check" size={16} color={Colors.lime[400]} />
-            </View>
+            <Image
+              source={require('@/assets/images/check-circle.png')}
+              style={styles.checkBadge}
+              resizeMode="contain"
+            />
           </View>
         </View>
 
@@ -165,14 +167,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 5,
     right: 5,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: Colors.lime[400],
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: 32,
+    height: 32,
   },
   title: {
     fontFamily: fontFamily.display,
