@@ -1,4 +1,5 @@
 import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
 import { Animated, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -27,10 +28,10 @@ export default function VerifyScreen() {
 
   return (
     <View style={styles.container}>
-      <Image
-        source={require('@/assets/images/bg-verified.png')}
-        resizeMode="cover"
-        style={styles.bgImage}
+      <LinearGradient
+        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
+        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        style={StyleSheet.absoluteFill}
       />
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <ProgressBar screenName="verify" />
@@ -64,7 +65,7 @@ export default function VerifyScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#042914' },
+  container: { flex: 1, backgroundColor: '#032015' },
   bgImage: {
     position: 'absolute',
     top: 0,
