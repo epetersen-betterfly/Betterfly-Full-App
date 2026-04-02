@@ -65,30 +65,18 @@ export default function SignupScreen() {
         </View>
 
         <View style={styles.termsSection}>
-          <Pressable style={styles.checkRow} onPress={() => setTermsAgreed(!termsAgreed)}>
+          <Pressable style={[styles.checkRow, termsAgreed && styles.checkRowActive]} onPress={() => setTermsAgreed(!termsAgreed)}>
             <View style={[styles.checkbox, termsAgreed && styles.checkboxChecked]}>
               {termsAgreed && <Feather name="check" size={14} color="#FFFFFF" />}
             </View>
-            <View style={styles.checkContent}>
-              <Text style={styles.checkTitle}>Terms of Service</Text>
-              <Text style={styles.checkText}>
-                I agree to Betterfly's Terms of Service, including the use of my wellness data to personalize benefits and rewards.
-              </Text>
-            </View>
+            <Text style={styles.checkLabel}>I accept the Terms of Service</Text>
           </Pressable>
 
-          <View style={styles.divider} />
-
-          <Pressable style={styles.checkRow} onPress={() => setPrivacyAgreed(!privacyAgreed)}>
+          <Pressable style={[styles.checkRow, privacyAgreed && styles.checkRowActive]} onPress={() => setPrivacyAgreed(!privacyAgreed)}>
             <View style={[styles.checkbox, privacyAgreed && styles.checkboxChecked]}>
               {privacyAgreed && <Feather name="check" size={14} color="#FFFFFF" />}
             </View>
-            <View style={styles.checkContent}>
-              <Text style={styles.checkTitle}>Privacy Policy</Text>
-              <Text style={styles.checkText}>
-                I acknowledge and accept Betterfly's Privacy Policy and consent to the collection and processing of my personal data.
-              </Text>
-            </View>
+            <Text style={styles.checkLabel}>I accept the Privacy Policy</Text>
           </Pressable>
         </View>
       </ScrollView>
@@ -168,31 +156,43 @@ const styles = StyleSheet.create({
     marginTop: space.md,
   },
   termsSection: {
+    gap: space.lg,
+  },
+  checkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space['2xl'],
     backgroundColor: 'rgba(255,255,255,0.08)',
-    borderRadius: radius.lg,
+    borderRadius: 50,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.10)',
-    padding: space['3xl'],
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space['2xl'],
   },
-  checkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: space.lg },
+  checkRowActive: {
+    backgroundColor: 'rgba(25,134,74,0.25)',
+    borderColor: 'rgba(25,134,74,0.4)',
+  },
   checkbox: {
-    width: 22,
-    height: 22,
-    borderRadius: 6,
+    width: 28,
+    height: 28,
+    borderRadius: 8,
     borderWidth: 1.5,
     borderColor: 'rgba(255,255,255,0.3)',
+    backgroundColor: 'rgba(255,255,255,0.06)',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 2,
   },
   checkboxChecked: {
-    backgroundColor: Colors.green[500],
-    borderColor: Colors.green[500],
+    backgroundColor: Colors.green[600],
+    borderColor: Colors.green[600],
   },
-  checkContent: { flex: 1, gap: space.md },
-  checkTitle: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: '#FFFFFF' },
-  checkText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 22, color: Colors.neutral[400] },
-  divider: { height: 1, backgroundColor: 'rgba(255,255,255,0.10)', marginVertical: space['3xl'] },
+  checkLabel: {
+    flex: 1,
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.base,
+    color: '#FFFFFF',
+  },
   glowEllipse: {
     position: 'absolute',
     bottom: 0,
