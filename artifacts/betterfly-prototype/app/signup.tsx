@@ -22,9 +22,20 @@ export default function SignupScreen() {
 
   const allReady = email.length > 0 && termsAgreed && privacyAgreed;
 
+  const PERSONAL_DOMAINS = [
+    'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com',
+    'icloud.com', 'mail.com', 'protonmail.com', 'zoho.com', 'yandex.com',
+    'live.com', 'msn.com', 'me.com', 'mac.com', 'comcast.net',
+  ];
+
   const handleContinue = () => {
     if (!email.includes('@')) {
       setError('Please enter a valid company email');
+      return;
+    }
+    const domain = email.split('@')[1]?.toLowerCase();
+    if (!domain || PERSONAL_DOMAINS.includes(domain)) {
+      setError('Please use your company email. Personal emails like Gmail or Yahoo are not accepted.');
       return;
     }
     setError('');
