@@ -91,6 +91,16 @@ export default function SignupScreen() {
             <Text style={styles.checkLabel}>I accept the Privacy Policy</Text>
           </Pressable>
         </View>
+
+        <View style={styles.linksSection}>
+          <Pressable onPress={() => {}}>
+            <Text style={styles.linkText}>Terms of Service</Text>
+          </Pressable>
+          <Text style={styles.linkDot}>·</Text>
+          <Pressable onPress={() => {}}>
+            <Text style={styles.linkText}>Privacy Policy</Text>
+          </Pressable>
+        </View>
       </ScrollView>
 
       <Image
@@ -211,6 +221,24 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.medium,
     fontSize: fontSize.base,
     color: '#FFFFFF',
+  },
+  linksSection: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: space.lg,
+    marginTop: space['3xl'],
+  },
+  linkText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+    textDecorationLine: 'underline',
+  },
+  linkDot: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[500],
   },
   glowEllipse: {
     position: 'absolute',
