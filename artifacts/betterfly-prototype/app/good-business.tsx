@@ -74,8 +74,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 52,
-    lineHeight: 48,
+    fontSize: 56,
+    lineHeight: 52,
     color: '#FFFFFF',
     textAlign: 'center',
   },
