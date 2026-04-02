@@ -151,6 +151,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.10)',
     padding: space['3xl'],
+    gap: space['2xl'],
     marginBottom: space['4xl'],
   },
   infoText: {
