@@ -1,4 +1,3 @@
-import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
@@ -29,51 +28,12 @@ export default function WellnessMarketplaceScreen() {
       </View>
 
       <View style={styles.body}>
-        <View style={styles.cardsArea}>
-          <View style={[styles.card, styles.cardLarge]}>
-            <View style={styles.cardBadge}>
-              <Text style={styles.badgeIcon}>🦋</Text>
-              <Text style={styles.badgeText}>+100</Text>
-            </View>
-            <View style={styles.cardImageBox}>
-              <View style={styles.headspaceCircle}>
-                <Text style={styles.headspaceEmoji}>😌</Text>
-              </View>
-            </View>
-            <Text style={styles.cardTitle}>Headspace Subscription</Text>
-            <View style={styles.priceRow}>
-              <Text style={styles.priceNew}>$125</Text>
-              <Text style={styles.priceOld}>$145</Text>
-            </View>
-          </View>
-
-          <View style={styles.rightColumn}>
-            <View style={[styles.card, styles.cardSmall]}>
-              <View style={styles.appleIconWrap}>
-                <Feather name="smartphone" size={20} color="#999" />
-              </View>
-              <Text style={styles.cardPriceSmall}>$10</Text>
-            </View>
-
-            <View style={[styles.card, styles.cardMedium]}>
-              <View style={styles.cardBadgeSmall}>
-                <Text style={styles.badgeIcon}>🦋</Text>
-                <Text style={styles.badgeText}>+200</Text>
-              </View>
-              <View style={styles.watchImageWrap}>
-                <Text style={styles.watchEmoji}>⌚</Text>
-              </View>
-              <Text style={styles.cardTitle}>Garmin Smart Watch</Text>
-              <View style={styles.priceRow}>
-                <Text style={styles.priceNew}>$250</Text>
-                <Text style={styles.priceOld}>$299</Text>
-              </View>
-            </View>
-          </View>
-
-          <View style={styles.cartIconWrap}>
-            <Feather name="shopping-bag" size={20} color="#22C55E" />
-          </View>
+        <View style={styles.imageWrap}>
+          <Image
+            source={require('@/assets/images/marketplace-cards.png')}
+            resizeMode="contain"
+            style={styles.cardsImage}
+          />
         </View>
 
         <View style={styles.titleBlock}>
@@ -107,137 +67,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: space['3xl'],
   },
-  cardsArea: {
-    flexDirection: 'row',
-    gap: 12,
-    alignItems: 'flex-start',
-    marginBottom: space['4xl'],
-  },
-  rightColumn: {
-    gap: 12,
-    flex: 1,
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: 12,
-  },
-  cardLarge: {
-    width: 170,
-  },
-  cardSmall: {
-    flexDirection: 'row',
+  imageWrap: {
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    marginBottom: space['3xl'],
   },
-  cardMedium: {
-    flex: 1,
-  },
-  cardBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#E0F2FE',
-    borderRadius: 12,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    alignSelf: 'flex-start',
-    gap: 4,
-    marginBottom: 8,
-  },
-  cardBadgeSmall: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#E0F2FE',
-    borderRadius: 12,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    alignSelf: 'flex-start',
-    gap: 4,
-    marginBottom: 6,
-  },
-  badgeIcon: {
-    fontSize: 10,
-  },
-  badgeText: {
-    fontFamily: fontFamily.semibold,
-    fontSize: 11,
-    color: '#0369A1',
-  },
-  cardImageBox: {
-    backgroundColor: '#FCD34D',
-    borderRadius: 12,
-    height: 100,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 10,
-  },
-  headspaceCircle: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: '#F59E0B',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headspaceEmoji: {
-    fontSize: 28,
-  },
-  cardTitle: {
-    fontFamily: fontFamily.semibold,
-    fontSize: 13,
-    color: '#1A1A1A',
-    marginBottom: 4,
-  },
-  priceRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  priceNew: {
-    fontFamily: fontFamily.semibold,
-    fontSize: 14,
-    color: '#1A1A1A',
-  },
-  priceOld: {
-    fontFamily: fontFamily.regular,
-    fontSize: 12,
-    color: '#999',
-    textDecorationLine: 'line-through',
-  },
-  appleIconWrap: {
-    width: 32,
-    height: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cardPriceSmall: {
-    fontFamily: fontFamily.semibold,
-    fontSize: 18,
-    color: '#1A1A1A',
-  },
-  watchImageWrap: {
-    backgroundColor: '#F3F4F6',
-    borderRadius: 12,
-    height: 70,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 8,
-  },
-  watchEmoji: {
-    fontSize: 32,
-  },
-  cartIconWrap: {
-    position: 'absolute',
-    bottom: -20,
-    left: 0,
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: 'rgba(34,197,94,0.15)',
-    alignItems: 'center',
-    justifyContent: 'center',
+  cardsImage: {
+    width: 300,
+    height: 260,
   },
   titleBlock: {
     marginTop: space.lg,
