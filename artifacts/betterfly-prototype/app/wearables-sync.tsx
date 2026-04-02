@@ -69,22 +69,21 @@ export default function WearablesSyncScreen() {
                 key={device.id}
                 style={[
                   styles.deviceCard,
-                  device.id === 'apple' && styles.deviceCardGlass,
                   isSelected && styles.deviceCardSelected,
                 ]}
                 onPress={() => setSelected(device.id)}
               >
-                {device.id === 'apple' ? (
-                  <Image
-                    source={require('@/assets/images/apple-watch-icon.png')}
-                    resizeMode="contain"
-                    style={styles.deviceImage}
-                  />
-                ) : (
-                  <View style={styles.deviceIconPlaceholder}>
+                <View style={styles.deviceIconPlaceholder}>
+                  {device.id === 'apple' ? (
+                    <Image
+                      source={require('@/assets/images/apple-watch-icon.png')}
+                      resizeMode="contain"
+                      style={styles.deviceImage}
+                    />
+                  ) : (
                     <Feather name="watch" size={24} color={isSelected ? '#FFFFFF' : Colors.neutral[300]} />
-                  </View>
-                )}
+                  )}
+                </View>
                 <Text style={[styles.deviceName, isSelected && styles.deviceNameSelected]}>
                   {device.name}
                 </Text>
@@ -214,8 +213,8 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   deviceImage: {
-    width: 78,
-    height: 78,
+    width: 44,
+    height: 44,
   },
   deviceIconPlaceholder: {
     width: 56,
