@@ -96,7 +96,7 @@ const cardStyles = StyleSheet.create({
     color: Colors.textInverse as string,
   },
   cardValueHighlight: {
-    color: Colors.green[400],
+    color: '#FFFFFF',
   },
   cardValueSmall: {
     fontSize: fontSize.sm,
