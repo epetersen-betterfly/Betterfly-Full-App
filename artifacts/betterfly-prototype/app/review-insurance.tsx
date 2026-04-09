@@ -70,7 +70,7 @@ const cardStyles = StyleSheet.create({
     flex: 1,
   },
   cardTitleHighlight: {
-    color: Colors.textDefault as string,
+    color: Colors.green[950],
   },
   cardDesc: {
     fontFamily: fontFamily.regular,
@@ -79,7 +79,7 @@ const cardStyles = StyleSheet.create({
     color: Colors.neutral[400],
   },
   cardDescHighlight: {
-    color: Colors.neutral[600],
+    color: Colors.neutral[400],
   },
   cardValue: {
     fontFamily: fontFamily.semibold,
@@ -88,8 +88,8 @@ const cardStyles = StyleSheet.create({
   },
   cardValueLarge: {
     fontFamily: fontFamily.semibold,
-    fontSize: fontSize['4xl'],
-    color: Colors.green[800],
+    fontSize: fontSize['2xl'],
+    color: Colors.green[950],
   },
   cardValueSmall: {
     fontSize: fontSize.sm,
