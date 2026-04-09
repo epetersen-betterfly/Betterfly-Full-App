@@ -27,10 +27,10 @@ export default function ValuePropScreen() {
           style={styles.heroImage}
         />
         <Text style={styles.title}>
-          We want you to stay healthy
+          Here's how Betterfly works differently
         </Text>
         <Text style={styles.body}>
-          Most insurance waits for something to go wrong. We actually want you to stay healthy.{'\n\n'}The healthier you get, the better your coverage, and the more we reward you for it with real rewards.*
+          We actually want you to stay healthy.{'\n\n'}The healthier you get, the better your coverage, and the more we reward you for it with real rewards.*
         </Text>
         <Text style={styles.footnote}>
           *Betterfly users have earned over a quarter of a billion dollars in life insurance through their healthy habits
