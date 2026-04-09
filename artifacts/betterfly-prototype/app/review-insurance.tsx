@@ -33,7 +33,8 @@ function CoverageCardItem({ title, value, highlight, small, description }: Cover
   if (highlight) {
     return (
       <LinearGradient
-        colors={['#0A3D1F', '#042914', '#021A0C']}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[cardStyles.card, cardStyles.cardHighlight]}
