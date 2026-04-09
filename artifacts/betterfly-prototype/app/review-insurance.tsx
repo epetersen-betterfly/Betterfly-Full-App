@@ -35,7 +35,7 @@ function CoverageCardItem({ title, value, highlight, small, description }: Cover
     return (
       <View style={[cardStyles.card, cardStyles.cardHighlight]}>
         <BlurView
-          intensity={40}
+          intensity={20}
           tint="light"
           style={StyleSheet.absoluteFill}
         />
