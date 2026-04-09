@@ -45,7 +45,7 @@ export default function VerifyScreen() {
             style={styles.buddyIllustration}
           />
           <View style={styles.verifiedBadge}>
-            <Feather name="check-circle" size={24} color={Colors.green[400] as string} />
+            <Feather name="check-circle" size={24} color={Colors.green[100] as string} />
             <Text style={styles.verifiedText}>Identity verified</Text>
           </View>
 
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.md,
-    backgroundColor: Colors.statusSuccessSurface as string,
+    backgroundColor: Colors.green[800] as string,
     borderRadius: radius.full,
     paddingHorizontal: space['2xl'],
     paddingVertical: space.md,
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   verifiedText: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.sm,
-    color: Colors.green[400],
+    color: Colors.green[100],
   },
   buddyIllustration: {
     width: 468,
