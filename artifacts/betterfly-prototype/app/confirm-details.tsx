@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     color: Colors.green[400],
   },
-  fields: { gap: space.lg },
+  fields: { gap: space.sm },
   glowEllipse: {
     position: 'absolute',
     bottom: 0,
