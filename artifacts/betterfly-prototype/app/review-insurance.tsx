@@ -20,13 +20,32 @@ type CoverageCard = {
 };
 
 function CoverageCardItem({ title, value, highlight, small, description }: CoverageCard) {
-  return (
-    <View style={[cardStyles.card, highlight && cardStyles.cardHighlight]}>
+  const content = (
+    <>
       <View style={cardStyles.cardHeader}>
         <Text style={[cardStyles.cardTitle, highlight && cardStyles.cardTitleHighlight]}>{title}</Text>
         <Text style={[cardStyles.cardValue, highlight && cardStyles.cardValueHighlight, small && cardStyles.cardValueSmall]}>{value}</Text>
       </View>
       {description && <Text style={[cardStyles.cardDesc, highlight && cardStyles.cardDescHighlight]}>{description}</Text>}
+    </>
+  );
+
+  if (highlight) {
+    return (
+      <LinearGradient
+        colors={['#0A3D1F', '#042914', '#021A0C']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={[cardStyles.card, cardStyles.cardHighlight]}
+      >
+        {content}
+      </LinearGradient>
+    );
+  }
+
+  return (
+    <View style={cardStyles.card}>
+      {content}
     </View>
   );
 }
@@ -42,8 +61,7 @@ const cardStyles = StyleSheet.create({
     gap: space['2xl'],
   },
   cardHighlight: {
-    borderColor: Colors.alpha.white10,
-    backgroundColor: Colors.surfaceDarkAlt as string,
+    borderColor: Colors.green[800],
   },
   cardHeader: {
     flexDirection: 'row',
