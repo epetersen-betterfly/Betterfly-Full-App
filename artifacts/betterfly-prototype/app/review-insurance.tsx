@@ -79,7 +79,7 @@ const cardStyles = StyleSheet.create({
     color: Colors.neutral[400],
   },
   cardDescHighlight: {
-    color: Colors.neutral[400],
+    color: Colors.neutral[600],
   },
   cardValue: {
     fontFamily: fontFamily.semibold,
