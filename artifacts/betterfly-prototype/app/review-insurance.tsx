@@ -42,8 +42,8 @@ const cardStyles = StyleSheet.create({
     gap: space['2xl'],
   },
   cardHighlight: {
-    borderColor: Colors.alpha.white10,
-    backgroundColor: Colors.surfaceDarkAlt as string,
+    borderColor: Colors.green[700],
+    backgroundColor: Colors.green[900] as string,
   },
   cardHeader: {
     flexDirection: 'row',
