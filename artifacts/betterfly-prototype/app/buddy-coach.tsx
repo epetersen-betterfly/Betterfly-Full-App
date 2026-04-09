@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     marginBottom: space['2xl'],
   },
   mascot: { width: 80, height: 80 },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
+  title: { fontFamily: fontFamily.bold, fontSize: fontSize['2xl'], lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', maxWidth: 320 },
   featureList: { gap: space['2xl'], marginTop: space['2xl'], alignSelf: 'stretch' },
   featureRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },

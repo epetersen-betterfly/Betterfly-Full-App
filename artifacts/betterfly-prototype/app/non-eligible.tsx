@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: space['2xl'],
   },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
+  title: { fontFamily: fontFamily.bold, fontSize: fontSize['2xl'], lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', maxWidth: 320 },
   infoCard: {
     flexDirection: 'row',

@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: 120 },
   top: { gap: space['2xl'], marginBottom: space['4xl'] },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string },
+  title: { fontFamily: fontFamily.bold, fontSize: fontSize['2xl'], lineHeight: 36, color: Colors.textDefault as string },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string },
   habitsList: { gap: space['2xl'] },
   habitCard: {
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
   rewardBadge: {
     alignSelf: 'flex-start',
     backgroundColor: Colors.green[50],
-    borderRadius: 20,
+    borderRadius: radius.lg,
     paddingHorizontal: space['2xl'],
     paddingVertical: space.xs,
   },

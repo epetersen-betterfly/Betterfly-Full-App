@@ -63,7 +63,7 @@ export default function ActivationScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string, paddingHorizontal: space['4xl'] },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault },
+  title: { fontFamily: fontFamily.bold, fontSize: fontSize['2xl'], lineHeight: 36, color: Colors.textDefault },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, color: Colors.textSecondary, marginTop: space.md, marginBottom: space['5xl'] },
   timeline: { flex: 1 },
   timelineItem: { flexDirection: 'row', gap: space['2xl'] },

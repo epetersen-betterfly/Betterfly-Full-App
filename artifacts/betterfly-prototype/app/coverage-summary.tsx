@@ -163,8 +163,8 @@ const styles = StyleSheet.create({
   pillRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    marginBottom: 40,
+    gap: space.xs,
+    marginBottom: space['6xl'],
   },
   buddyIcon: {
     width: 49,
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   pill: {
     backgroundColor: Colors.alpha.white10,
     borderRadius: 24,
-    paddingHorizontal: 12,
+    paddingHorizontal: space.lg,
     paddingVertical: 10,
     justifyContent: 'center',
   },
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
   },
   titleBlock: {
     gap: 18,
-    marginBottom: 32,
+    marginBottom: space['5xl'],
   },
   title: {
     fontFamily: fontFamily.display,
@@ -220,14 +220,14 @@ const styles = StyleSheet.create({
     marginBottom: 13,
   },
   cardsRow: {
-    gap: 14,
+    gap: space.xl,
   },
   statCard: {
     width: CARD_W,
     height: CARD_H,
     borderRadius: CARD_R,
-    paddingHorizontal: 14,
-    paddingTop: 14,
+    paddingHorizontal: space.xl,
+    paddingTop: space.xl,
     paddingBottom: 18,
     justifyContent: 'space-between',
     overflow: 'hidden',
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
     color: Colors.alpha.white65,
   },
   statBottom: {
-    gap: 2,
+    gap: space['2xs'],
   },
   statValue: {
     fontFamily: fontFamily.semibold,
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.base,
     padding: space['3xl'],
     gap: space.md,
-    marginTop: 4,
+    marginTop: space.xs,
   },
   infoTitle: {
     fontFamily: fontFamily.semibold,
@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    paddingHorizontal: 16,
+    paddingHorizontal: space['2xl'],
   },
   nextBtn: {
     height: componentHeight.md,

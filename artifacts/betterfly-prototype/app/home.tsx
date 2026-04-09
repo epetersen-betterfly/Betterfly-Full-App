@@ -591,7 +591,7 @@ const scoreStyles = StyleSheet.create({
   },
   score: {
     fontFamily: fontFamily.display,
-    fontSize: 36,
+    fontSize: fontSize['3xl'],
     lineHeight: 40,
     color: Colors.green[950],
   },

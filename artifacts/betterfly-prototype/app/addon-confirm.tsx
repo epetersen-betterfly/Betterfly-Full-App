@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   checkBadge: {
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: radius.md,
     backgroundColor: Colors.green[500],
     alignItems: 'center',
     justifyContent: 'center',

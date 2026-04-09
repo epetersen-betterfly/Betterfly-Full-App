@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   body: { flex: 1, justifyContent: 'space-between', paddingHorizontal: space['4xl'] },
   top: { gap: space['2xl'], paddingTop: space['4xl'] },
-  title: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string },
+  title: { fontFamily: fontFamily.bold, fontSize: fontSize['2xl'], lineHeight: 36, color: Colors.textDefault as string },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string },
   inputCard: {
     backgroundColor: Colors.cream[50],
@@ -115,6 +115,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: space['2xl'],
   },
-  confirmTitle: { fontFamily: fontFamily.bold, fontSize: 28, lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
+  confirmTitle: { fontFamily: fontFamily.bold, fontSize: fontSize['2xl'], lineHeight: 36, color: Colors.textDefault as string, textAlign: 'center' },
   confirmSubtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.textSecondary as string, textAlign: 'center', maxWidth: 300 },
 });

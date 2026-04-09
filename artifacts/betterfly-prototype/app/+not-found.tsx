@@ -1,6 +1,10 @@
 import { Link, Stack } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 
+import Colors from "@/constants/colors";
+import { fontSize } from "@/constants/typography";
+import { space } from "@/constants/spacing";
+
 export default function NotFoundScreen() {
   return (
     <>
@@ -21,18 +25,18 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    padding: 20,
+    padding: space['3xl'],
   },
   title: {
-    fontSize: 20,
+    fontSize: fontSize.xl,
     fontWeight: "bold",
   },
   link: {
-    marginTop: 15,
-    paddingVertical: 15,
+    marginTop: space.xl,
+    paddingVertical: space.xl,
   },
   linkText: {
-    fontSize: 14,
-    color: "#2e78b7",
+    fontSize: fontSize.sm,
+    color: Colors.textLink as string,
   },
 });

@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['2xl'], gap: space['2xl'], paddingBottom: space['5xl'] },
   rewardCard: { flexDirection: 'row', alignItems: 'center', gap: space['3xl'], padding: space['3xl'], borderRadius: radius.base },
   rewardIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: Colors.alpha.white60, alignItems: 'center', justifyContent: 'center' },
-  rewardInfo: { flex: 1, gap: 4 },
+  rewardInfo: { flex: 1, gap: space.xs },
   rewardValue: { fontFamily: fontFamily.bold, fontSize: fontSize.lg, color: Colors.green[900] },
   rewardLabel: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.green[800] },
   sectionTitle: { fontFamily: fontFamily.semibold, fontSize: fontSize.lg, color: Colors.textDefault, marginTop: space.md },
