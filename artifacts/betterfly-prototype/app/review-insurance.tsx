@@ -42,8 +42,8 @@ const cardStyles = StyleSheet.create({
     gap: space['2xl'],
   },
   cardHighlight: {
-    borderColor: Colors.alpha.white10,
-    backgroundColor: Colors.surfaceDarkAlt as string,
+    borderColor: Colors.neutral[200],
+    backgroundColor: Colors.surfaceRaised as string,
   },
   cardHeader: {
     flexDirection: 'row',
@@ -58,7 +58,7 @@ const cardStyles = StyleSheet.create({
     flex: 1,
   },
   cardTitleHighlight: {
-    color: Colors.textInverse as string,
+    color: Colors.textDefault as string,
   },
   cardDesc: {
     fontFamily: fontFamily.regular,
@@ -67,7 +67,7 @@ const cardStyles = StyleSheet.create({
     color: Colors.neutral[400],
   },
   cardDescHighlight: {
-    color: Colors.alpha.white55,
+    color: Colors.neutral[500],
   },
   cardValue: {
     fontFamily: fontFamily.semibold,
