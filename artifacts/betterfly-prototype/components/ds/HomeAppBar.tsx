@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React from 'react';
-import { Image, Platform, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -22,7 +23,12 @@ export function HomeAppBar({ rewardCount = 789 }: HomeAppBarProps) {
         <Text style={styles.bfText}>BF</Text>
       </View>
 
-      <View style={styles.rewardPill}>
+      <Pressable
+        style={styles.rewardPill}
+        onPress={() => router.push('/(tabs)/rewards')}
+        accessibilityRole="button"
+        accessibilityLabel="Open rewards"
+      >
         <Text style={styles.rewardLabel}>Next reward</Text>
         <Image
           source={require('@/assets/images/butterfly-verified.png')}
@@ -30,7 +36,7 @@ export function HomeAppBar({ rewardCount = 789 }: HomeAppBarProps) {
           style={styles.rewardButterfly}
         />
         <Text style={styles.rewardCount}>{rewardCount}</Text>
-      </View>
+      </Pressable>
 
       <View style={styles.bellWrapper}>
         <Feather name="bell" size={22} color={Colors.iconPrimary as string} />
