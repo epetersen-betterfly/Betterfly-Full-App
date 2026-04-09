@@ -5,7 +5,7 @@ import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
+import Colors, { darkGradientAlt } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
@@ -36,8 +36,8 @@ export default function AddonConfirmScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
-        locations={[0, 0.3, 0.7, 1]}
+        colors={darkGradientAlt.colors}
+        locations={darkGradientAlt.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -59,7 +59,7 @@ export default function AddonConfirmScreen() {
               <View key={id} style={styles.selectionCard}>
                 <View style={styles.selectionHeader}>
                   <View style={styles.checkBadge}>
-                    <Feather name="check" size={14} color="#FFFFFF" />
+                    <Feather name="check" size={14} color={Colors.textInverse as string} />
                   </View>
                   <Text style={styles.selectionTitle}>{addon.title}</Text>
                 </View>
@@ -81,7 +81,7 @@ export default function AddonConfirmScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#042914' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   content: {
     flex: 1,
@@ -103,9 +103,9 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 56,
+    fontSize: fontSize['5xl'],
     lineHeight: 50,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
   },
   subtitle: {
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     marginTop: space.lg,
   },
   selectionCard: {
-    backgroundColor: 'rgba(4,41,20,0.8)',
+    backgroundColor: Colors.surfaceDarkAlt as string,
     borderRadius: radius.lg,
     borderWidth: 1.5,
     borderColor: Colors.green[500],
@@ -158,10 +158,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: space.lg,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
+    borderColor: Colors.alpha.white12,
     padding: space['3xl'],
     marginTop: space.md,
   },
@@ -176,14 +176,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
   },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });

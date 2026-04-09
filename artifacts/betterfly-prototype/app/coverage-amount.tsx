@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
+import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
@@ -33,8 +33,8 @@ export default function CoverageAmountScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
-        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -108,7 +108,7 @@ export default function CoverageAmountScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#032015' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   content: {
     flex: 1,
@@ -131,8 +131,8 @@ const styles = StyleSheet.create({
   buddyImg: { width: 52, height: 52 },
   speechBubble: {
     flex: 1,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    borderRadius: 20,
+    backgroundColor: Colors.alpha.white12,
+    borderRadius: radius.lg,
     paddingHorizontal: space['2xl'],
     paddingVertical: space.lg,
   },
@@ -144,15 +144,15 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 56,
+    fontSize: fontSize['5xl'],
     lineHeight: 50,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
     marginBottom: space['3xl'],
   },
   subtitle: {
     fontFamily: fontFamily.regular,
-    fontSize: 16,
+    fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[300],
     textAlign: 'center',
@@ -164,11 +164,11 @@ const styles = StyleSheet.create({
   sliderLabel: {
     fontFamily: fontFamily.medium,
     fontSize: fontSize.base,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
   },
   sliderContainer: {
-    backgroundColor: 'rgba(4,41,20,0.8)',
+    backgroundColor: Colors.surfaceDarkAlt as string,
     borderRadius: radius.lg,
     borderWidth: 0,
     padding: space['3xl'],
@@ -176,8 +176,8 @@ const styles = StyleSheet.create({
   },
   sliderValue: {
     fontFamily: fontFamily.display,
-    fontSize: 48,
-    color: '#FFFFFF',
+    fontSize: fontSize['4xl'],
+    color: Colors.textInverse as string,
     textAlign: 'center',
   },
   sliderRange: {
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.bold,
     fontSize: fontSize['2xl'],
     lineHeight: 36,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
   },
   footer: {
@@ -212,14 +212,14 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });

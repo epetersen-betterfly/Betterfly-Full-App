@@ -5,7 +5,7 @@ import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
-import Colors from '@/constants/colors';
+import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
@@ -19,8 +19,8 @@ export default function HealthConnectScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
-        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -59,7 +59,7 @@ export default function HealthConnectScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#032015' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: {
     paddingHorizontal: space['4xl'],
   },
@@ -79,12 +79,12 @@ const styles = StyleSheet.create({
   appIcon: {
     width: 64,
     height: 64,
-    borderRadius: 16,
+    borderRadius: radius.base,
   },
   appIconBetterfly: {
     width: 64,
     height: 64,
-    borderRadius: 16,
+    borderRadius: radius.base,
   },
   title: {
     fontFamily: fontFamily.display,

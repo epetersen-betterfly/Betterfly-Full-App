@@ -6,7 +6,7 @@ import React, { useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
+import Colors, { darkGradientAlt } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
@@ -28,8 +28,8 @@ export default function EnrollmentDependentsScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
-        locations={[0, 0.3, 0.7, 1]}
+        colors={darkGradientAlt.colors}
+        locations={darkGradientAlt.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -89,12 +89,12 @@ export default function EnrollmentDependentsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#042914' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   progressBarTrack: {
     height: 4,
     borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: Colors.alpha.white15,
     overflow: 'hidden',
   },
   progressBarFill: {
@@ -106,24 +106,24 @@ const styles = StyleSheet.create({
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 140 },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 56,
+    fontSize: fontSize['5xl'],
     lineHeight: 60,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     marginBottom: space['2xl'],
   },
   subtitle: {
     fontFamily: fontFamily.regular,
-    fontSize: 16,
+    fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[300],
     marginBottom: space['5xl'],
   },
   cardList: { gap: space['2xl'] },
   card: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
+    borderColor: Colors.alpha.white10,
     padding: space['3xl'],
   },
   depRow: { flexDirection: 'row', alignItems: 'center', gap: space['2xl'] },
@@ -131,22 +131,22 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: Colors.alpha.white12,
     alignItems: 'center',
     justifyContent: 'center',
   },
   depInitial: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.green[400] },
   depInfo: { flex: 1, gap: 2 },
-  depName: { fontFamily: fontFamily.medium, fontSize: fontSize.base, color: '#FFFFFF' },
+  depName: { fontFamily: fontFamily.medium, fontSize: fontSize.base, color: Colors.textInverse as string },
   depRel: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.neutral[400] },
   addBtn: { flexDirection: 'row', alignItems: 'center', gap: space.lg, paddingVertical: space.lg },
   addIcon: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: Colors.alpha.white8,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
+    borderColor: Colors.alpha.white10,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -162,24 +162,24 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: space['4xl'], gap: space.md, zIndex: 2 },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
   ghostButton: {
-    borderRadius: 28,
-    paddingVertical: 16,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   ghostButtonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
+    fontSize: fontSize.base,
     color: Colors.neutral[300],
   },
 });

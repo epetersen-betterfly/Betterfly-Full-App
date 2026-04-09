@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
+import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
@@ -36,8 +36,8 @@ export default function WearablesSyncScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
-        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -96,7 +96,7 @@ export default function WearablesSyncScreen() {
                       {device.name}
                     </Text>
                     <View style={styles.checkCircle}>
-                      <Feather name="check" size={16} color="#FFFFFF" />
+                      <Feather name="check" size={16} color={Colors.textInverse as string} />
                     </View>
                   </LinearGradient>
                 ) : (
@@ -147,7 +147,7 @@ export default function WearablesSyncScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#032015' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 120 },
@@ -167,8 +167,8 @@ const styles = StyleSheet.create({
   buddyImg: { width: 52, height: 52 },
   speechBubble: {
     flex: 1,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    borderRadius: 20,
+    backgroundColor: Colors.alpha.white12,
+    borderRadius: radius.lg,
     paddingHorizontal: space['2xl'],
     paddingVertical: space.lg,
   },
@@ -180,15 +180,15 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 48,
+    fontSize: fontSize['4xl'],
     lineHeight: 43,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     marginBottom: space['2xl'],
     textAlign: 'center',
   },
   subtitle: {
     fontFamily: fontFamily.regular,
-    fontSize: 16,
+    fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[300],
     marginBottom: space['2xl'],
@@ -214,10 +214,10 @@ const styles = StyleSheet.create({
     paddingVertical: space.md,
     paddingRight: space['3xl'],
     paddingLeft: space['2xl'],
-    borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderRadius: radius.base,
+    backgroundColor: Colors.alpha.white8,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
+    borderColor: Colors.alpha.white12,
     overflow: 'hidden',
   },
   deviceCardSelectedGradient: {
@@ -226,9 +226,9 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
   },
   deviceCardGlass: {
-    backgroundColor: 'rgba(255,255,255,0.10)',
-    borderColor: 'rgba(255,255,255,0.25)',
-    shadowColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: Colors.alpha.white10,
+    borderColor: Colors.alpha.white25,
+    shadowColor: Colors.alpha.white15,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 1,
     shadowRadius: 12,
@@ -254,33 +254,33 @@ const styles = StyleSheet.create({
     height: 56,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderRadius: 12,
+    backgroundColor: Colors.alpha.white5,
+    borderRadius: radius.md,
   },
   deviceName: {
     flex: 1,
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
   },
   deviceNameSelected: {
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
   },
   checkCircle: {
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: 'rgba(0,0,0,0.25)',
+    backgroundColor: Colors.alpha.black25,
     alignItems: 'center',
     justifyContent: 'center',
   },
   noWearableCard: {
     padding: space['2xl'],
     borderRadius: radius.lg,
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: Colors.alpha.white5,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
-    gap: 4,
+    borderColor: Colors.alpha.white8,
+    gap: space.xs,
   },
   noWearableTitle: {
     fontFamily: fontFamily.semibold,
@@ -303,9 +303,9 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonDisabled: {
@@ -313,8 +313,8 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
   buttonTextDisabled: {
     opacity: 0.6,

@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import Colors from '@/constants/colors';
 import { space } from '@/constants/spacing';
 
 const FLOW_SCREENS = [
@@ -40,7 +41,7 @@ export default function ProgressBar({ screenName }: ProgressBarProps) {
     <View style={styles.track}>
       <View style={[styles.fillWrapper, { width: `${progress}%` }]}>
         <LinearGradient
-          colors={['#064E2B', '#0A7A3F', '#00A651']}
+          colors={[Colors.green[900] as string, Colors.green[700] as string, Colors.emerald[600] as string]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={styles.fill}
@@ -54,7 +55,7 @@ const styles = StyleSheet.create({
   track: {
     height: 4,
     borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: Colors.alpha.white15,
     overflow: 'hidden',
   },
   fillWrapper: {

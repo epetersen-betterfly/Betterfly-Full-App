@@ -5,9 +5,9 @@ import React, { useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
+import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space, radius } from '@/constants/spacing';
+import { space, radius, componentHeight } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 export default function SignupScreen() {
@@ -45,8 +45,8 @@ export default function SignupScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
-        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -79,14 +79,14 @@ export default function SignupScreen() {
         <View style={styles.termsSection}>
           <Pressable style={[styles.checkRow, termsAgreed && styles.checkRowActive]} onPress={() => setTermsAgreed(!termsAgreed)}>
             <View style={[styles.checkbox, termsAgreed && styles.checkboxChecked]}>
-              {termsAgreed && <Feather name="check" size={14} color="#FFFFFF" />}
+              {termsAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
             </View>
             <Text style={styles.checkLabel}>I accept the Terms of Service</Text>
           </Pressable>
 
           <Pressable style={[styles.checkRow, privacyAgreed && styles.checkRowActive]} onPress={() => setPrivacyAgreed(!privacyAgreed)}>
             <View style={[styles.checkbox, privacyAgreed && styles.checkboxChecked]}>
-              {privacyAgreed && <Feather name="check" size={14} color="#FFFFFF" />}
+              {privacyAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
             </View>
             <Text style={styles.checkLabel}>I accept the Privacy Policy</Text>
           </Pressable>
@@ -124,21 +124,21 @@ export default function SignupScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#032015' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 120 },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 56,
+    fontSize: fontSize['5xl'],
     lineHeight: 50,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
     marginBottom: space['2xl'],
   },
   subtitle: {
     fontFamily: fontFamily.regular,
-    fontSize: 16,
+    fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[300],
     textAlign: 'center',
@@ -161,11 +161,11 @@ const styles = StyleSheet.create({
   input: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
-    color: '#FFFFFF',
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    color: Colors.textInverse as string,
+    backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
+    borderColor: Colors.alpha.white15,
     paddingHorizontal: space['2xl'],
     paddingVertical: space['2xl'],
   },
@@ -191,10 +191,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space['2xl'],
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    borderRadius: 50,
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.full,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
+    borderColor: Colors.alpha.white10,
     paddingHorizontal: space['2xl'],
     paddingVertical: space['2xl'],
   },
@@ -205,10 +205,10 @@ const styles = StyleSheet.create({
   checkbox: {
     width: 28,
     height: 28,
-    borderRadius: 8,
+    borderRadius: radius.sm,
     borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.3)',
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    borderColor: Colors.alpha.white30,
+    backgroundColor: Colors.alpha.white5,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: fontFamily.medium,
     fontSize: fontSize.base,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
   },
   linksSection: {
     flexDirection: 'row',
@@ -251,9 +251,9 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonDisabled: {
@@ -261,8 +261,8 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
   buttonTextDisabled: {
     opacity: 0.6,

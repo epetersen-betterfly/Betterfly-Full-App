@@ -4,9 +4,9 @@ import React from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
-import { fontFamily } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import Colors, { darkGradientAlt } from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
 
 export default function BuddyIntroScreen() {
   const insets = useSafeAreaInsets();
@@ -17,8 +17,8 @@ export default function BuddyIntroScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
-        locations={[0, 0.3, 0.7, 1]}
+        colors={darkGradientAlt.colors}
+        locations={darkGradientAlt.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -44,14 +44,14 @@ export default function BuddyIntroScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#042914' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: {
     paddingHorizontal: space['4xl'],
   },
   progressBar: {
     height: 6,
     borderRadius: 3,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: Colors.alpha.white15,
     overflow: 'hidden',
   },
   progressFill: {
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 56,
+    fontSize: fontSize['5xl'],
     lineHeight: 60,
     color: Colors.textInverse as string,
     textAlign: 'center',
@@ -76,14 +76,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
   },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });

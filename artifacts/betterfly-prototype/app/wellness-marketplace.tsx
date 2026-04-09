@@ -4,9 +4,9 @@ import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
-import { fontFamily } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import Colors, { darkGradient } from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
 
 export default function WellnessMarketplaceScreen() {
@@ -18,8 +18,8 @@ export default function WellnessMarketplaceScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
-        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -60,7 +60,7 @@ export default function WellnessMarketplaceScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#032015' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
@@ -81,14 +81,14 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 40,
+    fontSize: fontSize['3xl'],
     lineHeight: 40,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
   },
   subtitle: {
     fontFamily: fontFamily.regular,
-    fontSize: 14,
+    fontSize: fontSize.sm,
     lineHeight: 22,
     color: Colors.neutral[300],
     textAlign: 'center',
@@ -104,14 +104,14 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: space['4xl'], gap: space.md, zIndex: 2 },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });

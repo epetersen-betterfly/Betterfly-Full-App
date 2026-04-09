@@ -4,9 +4,9 @@ import React from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
+import Colors, { darkGradientAlt } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import { space, radius } from '@/constants/spacing';
 
 export default function ProtectionInfoScreen() {
   const insets = useSafeAreaInsets();
@@ -17,8 +17,8 @@ export default function ProtectionInfoScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
-        locations={[0, 0.3, 0.7, 1]}
+        colors={darkGradientAlt.colors}
+        locations={darkGradientAlt.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -65,12 +65,12 @@ export default function ProtectionInfoScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#042914' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   progressBar: {
     height: 4,
     borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: Colors.alpha.white15,
     overflow: 'hidden',
   },
   progressFill: {
@@ -83,8 +83,8 @@ const styles = StyleSheet.create({
   illustrationContainer: { width: 333, height: 333, alignItems: 'center', justifyContent: 'center', marginBottom: -20 },
   butterfliesOverlay: { position: 'absolute', width: 333, height: 333 },
   shieldImage: { width: 333, height: 333 },
-  title: { fontFamily: fontFamily.display, fontSize: 56, lineHeight: 60, color: '#FFFFFF', textAlign: 'center', paddingHorizontal: space['4xl'] },
-  subtitle: { fontFamily: fontFamily.regular, fontSize: 16, lineHeight: 24, color: Colors.neutral[300], textAlign: 'center', maxWidth: 320 },
+  title: { fontFamily: fontFamily.display, fontSize: fontSize['5xl'], lineHeight: 60, color: Colors.textInverse as string, textAlign: 'center', paddingHorizontal: space['4xl'] },
+  subtitle: { fontFamily: fontFamily.regular, fontSize: fontSize.base, lineHeight: 24, color: Colors.neutral[300], textAlign: 'center', maxWidth: 320 },
   glowEllipse: {
     position: 'absolute',
     bottom: 0,
@@ -96,14 +96,14 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });

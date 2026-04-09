@@ -124,7 +124,7 @@ function WeekTracker() {
               status === 'missed' && weekStyles.circleMissed,
               status === 'upcoming' && weekStyles.circleUpcoming,
             ]}>
-              {status === 'done' && <Feather name="check" size={14} color="#FFFFFF" />}
+              {status === 'done' && <Feather name="check" size={14} color={Colors.textInverse as string} />}
               {status === 'missed' && <Feather name="x" size={14} color={Colors.neutral[400]} />}
               {status === 'current' && <View style={weekStyles.currentDot} />}
             </View>
@@ -155,7 +155,7 @@ function MissionScoreCard({ score, icon, color, completed }: { score: number; ic
         </View>
         {completed && (
           <View style={scoreStyles.checkCircle}>
-            <Feather name="check" size={18} color="#FFFFFF" />
+            <Feather name="check" size={18} color={Colors.textInverse as string} />
           </View>
         )}
       </View>
@@ -172,7 +172,7 @@ function BottomNavBar() {
     <View style={[navStyles.container, { paddingBottom: bottomPad }]}>
       <View style={navStyles.bar}>
         <View style={[navStyles.item, navStyles.itemActive]}>
-          <Feather name="home" size={20} color="#FFFFFF" />
+          <Feather name="home" size={20} color={Colors.textInverse as string} />
           <Text style={[navStyles.label, navStyles.labelActive]}>Home</Text>
         </View>
 
@@ -261,7 +261,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F7F5EB' },
+  container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   scroll: { flex: 1 },
   scrollContent: { flexGrow: 1 },
   contentArea: { paddingHorizontal: space['3xl'], gap: space['4xl'] },
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: fontFamily.semibold,
-    fontSize: 20,
+    fontSize: fontSize.xl,
     color: Colors.green[950],
   },
   scoreRow: {
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
   },
   restartText: {
     fontFamily: fontFamily.medium,
-    fontSize: 14,
+    fontSize: fontSize.sm,
     color: Colors.neutral[500],
   },
 });
@@ -319,7 +319,7 @@ const appBarStyles = StyleSheet.create({
   },
   bfText: {
     fontFamily: fontFamily.bold,
-    fontSize: 14,
+    fontSize: fontSize.sm,
     color: Colors.green[950],
   },
   rewardPill: {
@@ -330,11 +330,11 @@ const appBarStyles = StyleSheet.create({
     borderColor: Colors.green[950],
     paddingHorizontal: space['2xl'],
     paddingVertical: space.md,
-    borderRadius: 24,
+    borderRadius: radius.xl,
   },
   rewardLabel: {
     fontFamily: fontFamily.medium,
-    fontSize: 14,
+    fontSize: fontSize.sm,
     color: Colors.green[950],
   },
   rewardButterfly: {
@@ -343,14 +343,14 @@ const appBarStyles = StyleSheet.create({
   },
   rewardCount: {
     fontFamily: fontFamily.bold,
-    fontSize: 14,
+    fontSize: fontSize.sm,
     color: Colors.green[950],
   },
   bellWrapper: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#EFEDE3',
+    backgroundColor: Colors.neutral[200] as string,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -361,9 +361,9 @@ const appBarStyles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#EF4444',
+    backgroundColor: Colors.red[400] as string,
     borderWidth: 1.5,
-    borderColor: '#F7F5EB',
+    borderColor: Colors.surfaceDefault as string,
   },
 });
 
@@ -391,7 +391,7 @@ const heroStyles = StyleSheet.create({
   },
   label: {
     fontFamily: fontFamily.regular,
-    fontSize: 17,
+    fontSize: fontSize.lg,
     color: Colors.neutral[500],
     marginTop: space.sm,
   },
@@ -402,21 +402,21 @@ const tabStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'center',
-    backgroundColor: '#E8E5D9',
-    borderRadius: 28,
+    backgroundColor: Colors.neutral[200] as string,
+    borderRadius: radius.alert,
     padding: 3,
     marginBottom: space['4xl'],
     borderWidth: 1,
-    borderColor: '#DDD9CC',
+    borderColor: Colors.neutral[300] as string,
   },
   chip: {
-    paddingHorizontal: 22,
-    paddingVertical: 10,
-    borderRadius: 24,
+    paddingHorizontal: space['3xl'],
+    paddingVertical: space.lg,
+    borderRadius: radius.xl,
   },
   chipActive: {
-    backgroundColor: '#FFFFFF',
-    shadowColor: '#000',
+    backgroundColor: Colors.surfaceRaised as string,
+    shadowColor: Colors.green[950] as string,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.08,
     shadowRadius: 2,
@@ -424,7 +424,7 @@ const tabStyles = StyleSheet.create({
   },
   chipText: {
     fontFamily: fontFamily.medium,
-    fontSize: 15,
+    fontSize: fontSize.sm,
     color: Colors.neutral[400],
   },
   chipTextActive: {
@@ -436,7 +436,7 @@ const tabStyles = StyleSheet.create({
 const cardStyles = StyleSheet.create({
   card: {
     backgroundColor: Colors.green[950],
-    borderRadius: 20,
+    borderRadius: radius.lg,
     padding: space['3xl'],
     paddingBottom: space['4xl'],
     overflow: 'hidden',
@@ -450,17 +450,17 @@ const cardStyles = StyleSheet.create({
   },
   getStarted: {
     fontFamily: fontFamily.semibold,
-    fontSize: 14,
+    fontSize: fontSize.sm,
     color: Colors.lime[400],
   },
   rewardBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    backgroundColor: 'rgba(255,255,255,0.10)',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 16,
+    gap: space.xs,
+    backgroundColor: Colors.alpha.white10,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.sm,
+    borderRadius: radius.base,
   },
   rewardIcon: {
     width: 16,
@@ -468,24 +468,24 @@ const cardStyles = StyleSheet.create({
   },
   rewardText: {
     fontFamily: fontFamily.bold,
-    fontSize: 14,
-    color: '#FFFFFF',
+    fontSize: fontSize.sm,
+    color: Colors.textInverse as string,
   },
   title: {
     fontFamily: fontFamily.bold,
-    fontSize: 22,
-    color: '#FFFFFF',
+    fontSize: fontSize.xl,
+    color: Colors.textInverse as string,
     marginBottom: 4,
   },
   subtitle: {
     fontFamily: fontFamily.regular,
-    fontSize: 15,
-    color: 'rgba(255,255,255,0.55)',
+    fontSize: fontSize.sm,
+    color: Colors.alpha.white55,
   },
   progressTrack: {
     height: 8,
     borderRadius: 4,
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: Colors.alpha.white12,
     marginTop: 10,
     overflow: 'hidden',
   },
@@ -497,16 +497,16 @@ const cardStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.xs,
-    backgroundColor: '#F7F5EB',
-    paddingHorizontal: 18,
-    paddingVertical: 10,
-    borderRadius: 20,
+    backgroundColor: Colors.surfaceDefault as string,
+    paddingHorizontal: space['3xl'],
+    paddingVertical: space.lg,
+    borderRadius: radius.lg,
     alignSelf: 'flex-start',
     marginTop: space['3xl'],
   },
   continueBtnText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 15,
+    fontSize: fontSize.sm,
     color: Colors.green[950],
   },
   decorButterfly: {
@@ -540,12 +540,12 @@ const weekStyles = StyleSheet.create({
     backgroundColor: Colors.green[950],
   },
   circleCurrent: {
-    backgroundColor: '#D4C9A8',
+    backgroundColor: Colors.cream[400] as string,
     borderWidth: 2,
     borderColor: Colors.green[950],
   },
   circleMissed: {
-    backgroundColor: '#EFEDE3',
+    backgroundColor: Colors.neutral[200] as string,
   },
   circleUpcoming: {
     backgroundColor: Colors.neutral[200],
@@ -558,7 +558,7 @@ const weekStyles = StyleSheet.create({
   },
   dayLabel: {
     fontFamily: fontFamily.medium,
-    fontSize: 12,
+    fontSize: fontSize.xs,
     color: Colors.neutral[500],
   },
   dayLabelActive: {
@@ -570,8 +570,8 @@ const weekStyles = StyleSheet.create({
 const scoreStyles = StyleSheet.create({
   card: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: Colors.surfaceRaised as string,
+    borderRadius: radius.base,
     padding: space['2xl'],
     minHeight: 120,
     justifyContent: 'space-between',
@@ -630,32 +630,32 @@ const navStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 6,
-    paddingLeft: 6,
-    paddingRight: 6,
+    borderRadius: radius.alert,
+    paddingVertical: space.sm,
+    paddingLeft: space.sm,
+    paddingRight: space.sm,
     height: 68,
   },
   item: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
-    paddingVertical: 8,
+    gap: space.xs,
+    paddingVertical: space.md,
     borderRadius: 22,
   },
   itemActive: {
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    paddingVertical: 10,
+    backgroundColor: Colors.alpha.white12,
+    paddingVertical: space.lg,
     paddingHorizontal: 4,
   },
   label: {
     fontFamily: fontFamily.medium,
-    fontSize: 11,
+    fontSize: fontSize['2xs'],
     color: Colors.neutral[400],
   },
   labelActive: {
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     fontFamily: fontFamily.semibold,
   },
   avatarWrapper: {
@@ -666,10 +666,10 @@ const navStyles = StyleSheet.create({
     height: 28,
     borderRadius: 14,
     borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.3)',
+    borderColor: Colors.alpha.white30,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: Colors.alpha.white8,
   },
   onlineDot: {
     position: 'absolute',
@@ -687,10 +687,10 @@ const navStyles = StyleSheet.create({
     height: 52,
     borderRadius: 26,
     overflow: 'hidden',
-    backgroundColor: '#0d3d1f',
+    backgroundColor: Colors.surfaceDarkAlt as string,
     marginLeft: 4,
     borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: Colors.alpha.white8,
   },
   buddyImage: {
     width: 48,

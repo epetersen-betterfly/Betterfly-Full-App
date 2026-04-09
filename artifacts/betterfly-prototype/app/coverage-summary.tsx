@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     height: 47,
   },
   pill: {
-    backgroundColor: 'rgba(255,255,255,0.1)',
+    backgroundColor: Colors.alpha.white10,
     borderRadius: 24,
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     lineHeight: fontSize.sm * 1.4,
     letterSpacing: -0.14,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
   },
   titleBlock: {
     gap: 18,
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.display,
     fontSize: fontSize['5xl'],
     lineHeight: fontSize['5xl'] * 0.9,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
   },
   subtitleRow: {
     flexDirection: 'row',
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     ...textStyles.paragraphRegular,
-    color: 'rgba(255,255,255,0.65)',
+    color: Colors.alpha.white65,
   },
   butterflyInline: {
     width: 16,
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     lineHeight: fontSize.base * 1.3,
     letterSpacing: -0.16,
-    color: 'rgba(255,255,255,0.65)',
+    color: Colors.alpha.white65,
     marginBottom: 13,
   },
   cardsRow: {
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     fontSize: 11.4,
     lineHeight: 11.4 * 1.2,
     letterSpacing: -0.13,
-    color: 'rgba(255,255,255,0.65)',
+    color: Colors.alpha.white65,
   },
   statBottom: {
     gap: 2,
@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.sm,
     lineHeight: fontSize.sm * 1.3,
-    color: 'rgba(255,255,255,0.65)',
+    color: Colors.alpha.white65,
   },
   infoText: {
     fontFamily: fontFamily.regular,
@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.xxl,
     backgroundColor: Colors.green[950],
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
+    borderColor: Colors.alpha.white15,
     alignItems: 'center',
     justifyContent: 'center',
   },

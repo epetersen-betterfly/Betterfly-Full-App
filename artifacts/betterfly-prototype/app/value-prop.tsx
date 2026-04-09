@@ -2,9 +2,9 @@ import { View, Text, Pressable, ScrollView, Image, StyleSheet, Platform, Dimensi
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import Colors from '@/constants/colors';
-import { fontFamily, textStyles } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import Colors, { darkGradient } from '@/constants/colors';
+import { fontFamily, fontSize, textStyles } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 export default function ValuePropScreen() {
@@ -15,7 +15,7 @@ export default function ValuePropScreen() {
   const bottomPad = isWeb ? 34 : Math.max(insets.bottom, 20);
 
   return (
-    <LinearGradient colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']} locations={[0, 0.2, 0.4, 0.6, 0.8, 1]} style={styles.container}>
+    <LinearGradient colors={darkGradient.colors} locations={darkGradient.locations} style={styles.container}>
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <ProgressBar screenName="value-prop" />
       </View>
@@ -69,24 +69,24 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 56,
+    fontSize: fontSize['5xl'],
     lineHeight: 48,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
     marginBottom: space.xl,
   },
   body: {
     ...textStyles.paragraphRegular,
-    color: 'rgba(255,255,255,0.75)',
+    color: Colors.alpha.white75,
     textAlign: 'center',
     marginBottom: space.lg,
     lineHeight: 24,
   },
   footnote: {
     ...textStyles.paragraphRegular,
-    fontSize: 12,
+    fontSize: fontSize.xs,
     lineHeight: 18,
-    color: 'rgba(255,255,255,0.45)',
+    color: Colors.alpha.white40,
     textAlign: 'center',
     marginTop: space.md,
   },
@@ -95,14 +95,14 @@ const styles = StyleSheet.create({
     paddingTop: space.xl,
   },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });

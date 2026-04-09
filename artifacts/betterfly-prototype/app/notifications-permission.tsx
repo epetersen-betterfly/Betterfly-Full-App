@@ -4,9 +4,9 @@ import React, { useState } from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, View, Modal } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
-import { fontFamily } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import Colors, { darkGradient } from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 export default function NotificationsPermissionScreen() {
@@ -28,8 +28,8 @@ export default function NotificationsPermissionScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
-        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -94,7 +94,7 @@ export default function NotificationsPermissionScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#032015' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
@@ -107,23 +107,23 @@ const styles = StyleSheet.create({
     width: 96,
     height: 96,
     borderRadius: 48,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: Colors.alpha.white8,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
+    borderColor: Colors.alpha.white10,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: space.lg,
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 56,
+    fontSize: fontSize['5xl'],
     lineHeight: 50,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
   },
   subtitle: {
     fontFamily: fontFamily.regular,
-    fontSize: 16,
+    fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[300],
     textAlign: 'center',
@@ -150,32 +150,32 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: space['4xl'], gap: space.md, zIndex: 2 },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
   ghostButton: {
-    borderRadius: 28,
-    paddingVertical: 16,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   ghostButtonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
+    fontSize: fontSize.base,
     color: Colors.neutral[300],
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: Colors.alpha.black50,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 40,
+    paddingHorizontal: space['6xl'],
   },
   iosDialog: {
     backgroundColor: 'rgba(240,240,240,0.95)',

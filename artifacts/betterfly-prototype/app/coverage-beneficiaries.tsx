@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
+import Colors, { darkGradientAlt } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
@@ -57,16 +57,16 @@ const fieldStyles = StyleSheet.create({
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
     lineHeight: 24,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255,255,255,0.12)',
+    borderBottomColor: Colors.alpha.white12,
     paddingBottom: space.lg,
   },
   input: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
     lineHeight: 24,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     borderBottomWidth: 1,
     borderBottomColor: Colors.green[400],
     paddingBottom: space.lg,
@@ -115,8 +115,8 @@ export default function CoverageBeneficiariesScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']}
-        locations={[0, 0.3, 0.7, 1]}
+        colors={darkGradientAlt.colors}
+        locations={darkGradientAlt.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -211,31 +211,31 @@ export default function CoverageBeneficiariesScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#042914' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 140 },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 56,
+    fontSize: fontSize['5xl'],
     lineHeight: 50,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
     marginBottom: space['2xl'],
   },
   subtitle: {
     fontFamily: fontFamily.regular,
-    fontSize: 16,
+    fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[300],
     textAlign: 'center',
     marginBottom: space['5xl'],
   },
   card: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
+    borderColor: Colors.alpha.white10,
     padding: space['3xl'],
     gap: space['3xl'],
     marginBottom: space['2xl'],
@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
   },
   cardActions: {
     flexDirection: 'row',
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
     color: Colors.green[400],
   },
   allocationBar: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
     padding: space['3xl'],
     gap: space.md,
@@ -319,9 +319,9 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonDisabled: {
@@ -329,8 +329,8 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
   buttonTextDisabled: {
     opacity: 0.6,

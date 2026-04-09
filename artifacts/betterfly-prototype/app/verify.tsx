@@ -5,9 +5,9 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
+import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import { space, radius } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 
@@ -29,8 +29,8 @@ export default function VerifyScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
-        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
@@ -63,7 +63,7 @@ export default function VerifyScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#032015' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   bgImage: {
     position: 'absolute',
     top: 0,
@@ -85,9 +85,9 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 56,
+    fontSize: fontSize['5xl'],
     lineHeight: 50,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
   },
   subtitle: {
@@ -102,8 +102,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.md,
-    backgroundColor: 'rgba(25, 245, 120, 0.12)',
-    borderRadius: 50,
+    backgroundColor: Colors.statusSuccessSurface as string,
+    borderRadius: radius.full,
     paddingHorizontal: space['2xl'],
     paddingVertical: space.md,
   },
@@ -122,14 +122,14 @@ const styles = StyleSheet.create({
     gap: space.lg,
   },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });

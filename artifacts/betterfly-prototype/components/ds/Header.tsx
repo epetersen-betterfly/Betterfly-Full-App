@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import { space, componentHeight } from '@/constants/spacing';
 
 interface HeaderProps {
   title?: string;
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: space['2xl'],
-    height: 52,
+    height: componentHeight.md,
   },
   iconButton: {
     width: 40,

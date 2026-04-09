@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Colors from '@/constants/colors';
-import { textStyles } from '@/constants/typography';
+import { textStyles, fontSize } from '@/constants/typography';
 import { space, radius, componentHeight } from '@/constants/spacing';
 
 const butterflyScatter = require('@/assets/images/bg-butterflies-colorful.png');
@@ -64,7 +64,7 @@ export default function WelcomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.green[950],
+    backgroundColor: Colors.surfaceInverse as string,
     overflow: 'hidden',
   },
   scatterOverlay: {
@@ -83,20 +83,20 @@ const styles = StyleSheet.create({
   },
   titleBlock: {
     alignItems: 'center',
-    gap: 16,
+    gap: space['2xl'],
     width: '100%',
     maxWidth: 345,
   },
   title: {
     ...textStyles.displayLg,
-    fontSize: 56,
+    fontSize: fontSize['5xl'],
     lineHeight: 54 * 0.9,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
   },
   subtitle: {
     ...textStyles.paragraphRegular,
-    color: 'rgba(255,255,255,0.65)',
+    color: Colors.alpha.white65,
     textAlign: 'center',
   },
   tagline: {
@@ -104,18 +104,18 @@ const styles = StyleSheet.create({
     fontSize: 44,
     lineHeight: 44 * 0.9,
     marginTop: space.md,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
   },
   footer: {
-    paddingHorizontal: 30,
+    paddingHorizontal: space['5xl'],
     paddingTop: 0,
-    gap: 12,
+    gap: space.lg,
   },
   solidBtn: {
     height: componentHeight.md,
     borderRadius: radius.xxl,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.surfaceRaised as string,
     alignItems: 'center',
     justifyContent: 'center',
   },

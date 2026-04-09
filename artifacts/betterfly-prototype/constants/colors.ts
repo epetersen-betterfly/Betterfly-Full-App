@@ -148,14 +148,24 @@ const alpha = {
   black5: 'rgba(0,0,0,0.05)',
   black10: 'rgba(0,0,0,0.10)',
   black20: 'rgba(0,0,0,0.20)',
+  black25: 'rgba(0,0,0,0.25)',
   black40: 'rgba(0,0,0,0.40)',
+  black50: 'rgba(0,0,0,0.50)',
   black60: 'rgba(0,0,0,0.60)',
   black80: 'rgba(0,0,0,0.80)',
   white5: 'rgba(255,255,255,0.05)',
+  white8: 'rgba(255,255,255,0.08)',
   white10: 'rgba(255,255,255,0.10)',
+  white12: 'rgba(255,255,255,0.12)',
+  white15: 'rgba(255,255,255,0.15)',
   white20: 'rgba(255,255,255,0.20)',
+  white25: 'rgba(255,255,255,0.25)',
+  white30: 'rgba(255,255,255,0.30)',
   white40: 'rgba(255,255,255,0.40)',
+  white55: 'rgba(255,255,255,0.55)',
   white60: 'rgba(255,255,255,0.60)',
+  white65: 'rgba(255,255,255,0.65)',
+  white75: 'rgba(255,255,255,0.75)',
   white80: 'rgba(255,255,255,0.80)',
 };
 
@@ -212,6 +222,18 @@ const semantic = {
   statusInfoDefault: lime[500],
   statusInfoSurface: lime[50],
   statusInfoStrong: teal[700],
+};
+
+/** Primary dark-screen gradient (green forest) */
+export const darkGradient = {
+  colors: ['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622'] as [string, string, string, string, string, string],
+  locations: [0, 0.2, 0.4, 0.6, 0.8, 1] as [number, number, number, number, number, number],
+};
+
+/** Alternate dark-screen gradient (deeper green) */
+export const darkGradientAlt = {
+  colors: ['#021a0d', '#042914', '#0d3d1f', '#0a2e1a'] as [string, string, string, string],
+  locations: [0, 0.3, 0.7, 1] as [number, number, number, number],
 };
 
 export default {

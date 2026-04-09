@@ -27,8 +27,8 @@ export default function AuraSlider({
   const layoutWidth = useRef(0);
 
   const activeColor = onDark ? (Colors.green[400] as string) : (Colors.green[500] as string);
-  const inactiveColor = onDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
-  const thumbBorder = onDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+  const inactiveColor = onDark ? Colors.alpha.white8 : Colors.alpha.black10;
+  const thumbBorder = onDark ? Colors.alpha.white5 : Colors.alpha.black5;
 
   const fraction = max > min ? (value - min) / (max - min) : 0;
 
@@ -117,11 +117,11 @@ const styles = StyleSheet.create({
     width: THUMB_SIZE,
     height: THUMB_SIZE,
     borderRadius: THUMB_SIZE / 2,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.surfaceRaised as string,
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
+    shadowColor: Colors.green[950] as string,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 6,

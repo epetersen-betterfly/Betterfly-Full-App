@@ -5,9 +5,9 @@ import React from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
+import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import { space, radius } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 
@@ -38,8 +38,8 @@ export default function ConnectingDeviceScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
-        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -96,7 +96,7 @@ export default function ConnectingDeviceScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#032015' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   speechRow: {
     flexDirection: 'row',
@@ -118,8 +118,8 @@ const styles = StyleSheet.create({
   },
   speechBubble: {
     flex: 1,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    borderRadius: 20,
+    backgroundColor: Colors.alpha.white12,
+    borderRadius: radius.lg,
     paddingVertical: space.md,
     paddingHorizontal: space.lg,
   },
@@ -183,14 +183,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
   },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 100,
-    paddingVertical: 18,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.full,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
-    color: '#FFFFFF',
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });

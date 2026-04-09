@@ -4,9 +4,9 @@ import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
-import { fontFamily } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import Colors, { darkGradient } from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
 
 const PILLS = [
@@ -24,8 +24,8 @@ export default function StayingHealthyScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#032015', '#084a2e', '#0a5c3a', '#07493a', '#084a35', '#053622']}
-        locations={[0, 0.2, 0.4, 0.6, 0.8, 1]}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -83,7 +83,7 @@ export default function StayingHealthyScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#032015' },
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
@@ -100,24 +100,24 @@ const styles = StyleSheet.create({
   },
   pillsContainer: {
     alignItems: 'center',
-    gap: 14,
+    gap: space.xl,
     marginBottom: space['4xl'],
   },
   pill: {
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: Colors.alpha.white12,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.20)',
-    borderRadius: 28,
-    paddingHorizontal: 28,
-    paddingVertical: 14,
+    borderColor: Colors.alpha.white20,
+    borderRadius: radius.alert,
+    paddingHorizontal: radius.alert,
+    paddingVertical: space.xl,
   },
   pillFaded: {
     opacity: 0.4,
   },
   pillText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 18,
-    color: '#FFFFFF',
+    fontSize: fontSize.lg,
+    color: Colors.textInverse as string,
   },
   pillTextFaded: {
     color: Colors.neutral[300],
@@ -128,14 +128,14 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: 52,
+    fontSize: fontSize['4xl'],
     lineHeight: 48,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
   },
   subtitle: {
     fontFamily: fontFamily.regular,
-    fontSize: 16,
+    fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[300],
     textAlign: 'center',
@@ -151,14 +151,14 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: space['4xl'], gap: space.md, zIndex: 2 },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });

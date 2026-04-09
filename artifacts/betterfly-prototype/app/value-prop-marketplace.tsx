@@ -2,9 +2,9 @@ import { View, Text, Pressable, Image, StyleSheet, Platform, Dimensions } from '
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import Colors from '@/constants/colors';
-import { fontFamily } from '@/constants/typography';
-import { space } from '@/constants/spacing';
+import Colors, { darkGradientAlt } from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -16,7 +16,7 @@ export default function ValuePropMarketplaceScreen() {
   const bottomPad = isWeb ? 34 : Math.max(insets.bottom, 20);
 
   return (
-    <LinearGradient colors={['#021a0d', '#042914', '#0d3d1f', '#0a2e1a']} style={styles.container}>
+    <LinearGradient colors={darkGradientAlt.colors} style={styles.container}>
       <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
         <View style={styles.progressBarTrack}>
           <View style={[styles.progressBarFill, { width: '20%' }]} />
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   },
   progressBarTrack: {
     height: 4,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: Colors.alpha.white15,
     borderRadius: 2,
   },
   progressBarFill: {
@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.display,
     fontSize: 34,
     lineHeight: 42,
-    color: '#FFFFFF',
+    color: Colors.textInverse as string,
     textAlign: 'center',
     paddingHorizontal: space.sm,
   },
@@ -84,16 +84,16 @@ const styles = StyleSheet.create({
     paddingTop: space.xl,
   },
   button: {
-    backgroundColor: Colors.green[950],
-    borderRadius: 28,
-    paddingVertical: 16,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: Colors.alpha.white10,
   },
   buttonText: {
     fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });
