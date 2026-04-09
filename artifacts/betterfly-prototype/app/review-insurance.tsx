@@ -21,32 +21,23 @@ type CoverageCard = {
 };
 
 function CoverageCardItem({ title, value, highlight, small, description }: CoverageCard) {
-  const content = (
-    <>
-      <View style={cardStyles.cardHeader}>
-        <Text style={[cardStyles.cardTitle, highlight && cardStyles.cardTitleHighlight]}>{title}</Text>
-        <Text style={[cardStyles.cardValue, highlight && cardStyles.cardValueHighlight, small && cardStyles.cardValueSmall]}>{value}</Text>
-      </View>
-      {description && <Text style={[cardStyles.cardDesc, highlight && cardStyles.cardDescHighlight]}>{description}</Text>}
-    </>
-  );
-
   if (highlight) {
     return (
       <View style={[cardStyles.card, cardStyles.cardHighlight]}>
-        <BlurView
-          intensity={20}
-          tint="light"
-          style={StyleSheet.absoluteFill}
-        />
-        {content}
+        <Text style={[cardStyles.cardTitle, cardStyles.cardTitleHighlight]}>{title}</Text>
+        <Text style={cardStyles.cardValueLarge}>{value}</Text>
+        {description && <Text style={[cardStyles.cardDesc, cardStyles.cardDescHighlight]}>{description}</Text>}
       </View>
     );
   }
 
   return (
     <View style={cardStyles.card}>
-      {content}
+      <View style={cardStyles.cardHeader}>
+        <Text style={cardStyles.cardTitle}>{title}</Text>
+        <Text style={[cardStyles.cardValue, small && cardStyles.cardValueSmall]}>{value}</Text>
+      </View>
+      {description && <Text style={cardStyles.cardDesc}>{description}</Text>}
     </View>
   );
 }
@@ -63,7 +54,7 @@ const cardStyles = StyleSheet.create({
   },
   cardHighlight: {
     backgroundColor: Colors.surfaceDefault as string,
-    borderColor: 'rgba(232,251,16,0.1)',
+    borderColor: Colors.neutral[200],
     overflow: 'hidden',
   },
   cardHeader: {
@@ -95,8 +86,10 @@ const cardStyles = StyleSheet.create({
     fontSize: fontSize.sm,
     color: Colors.textInverse as string,
   },
-  cardValueHighlight: {
-    color: Colors.green[700],
+  cardValueLarge: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize['4xl'],
+    color: Colors.green[800],
   },
   cardValueSmall: {
     fontSize: fontSize.sm,
