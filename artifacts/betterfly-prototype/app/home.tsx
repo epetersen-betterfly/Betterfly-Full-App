@@ -205,58 +205,13 @@ function BottomNavBar() {
 }
 
 export default function HomeScreen() {
-  const insets = useSafeAreaInsets();
-  const isWeb = Platform.OS === 'web';
-  const topPad = isWeb ? 67 : insets.top;
-  const [statsTab, setStatsTab] = useState(0);
-  const statValues = ['296', '12'];
+  // Legacy screen — redirects to tab-based home
+  React.useEffect(() => {
+    router.replace('/(tabs)');
+  }, []);
 
   return (
-    <View style={styles.container}>
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        <View style={{ height: topPad + 60 }} />
-
-        <HeroScore value={statValues[statsTab]} />
-
-        <TabToggle
-          tabs={['All Time', 'Today']}
-          selected={statsTab}
-          onSelect={setStatsTab}
-        />
-
-        <View style={styles.contentArea}>
-          <ProfileCard />
-
-          <View style={styles.missionsSection}>
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>Today's missions</Text>
-              <Feather name="chevron-right" size={20} color={Colors.green[950]} />
-            </View>
-
-            <WeekTracker />
-
-            <View style={styles.scoreRow}>
-              <MissionScoreCard score={66} icon="activity" color={Colors.lime[300]} />
-              <MissionScoreCard score={50} icon="droplet" color={Colors.lime[300]} completed />
-            </View>
-          </View>
-        </View>
-
-        <Pressable style={styles.restartBtn} onPress={() => router.replace('/')}>
-          <Feather name="rotate-ccw" size={16} color={Colors.neutral[500]} />
-          <Text style={styles.restartText}>Restart Onboarding</Text>
-        </Pressable>
-
-        <View style={{ height: 120 }} />
-      </ScrollView>
-
-      <AppBar topPad={topPad} />
-      <BottomNavBar />
-    </View>
+    <View style={styles.container} />
   );
 }
 

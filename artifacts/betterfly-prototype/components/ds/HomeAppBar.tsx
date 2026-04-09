@@ -1,0 +1,113 @@
+import { Feather } from '@expo/vector-icons';
+import React from 'react';
+import { Image, Platform, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import Colors from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
+
+interface HomeAppBarProps {
+  rewardCount?: number;
+}
+
+export function HomeAppBar({ rewardCount = 789 }: HomeAppBarProps) {
+  const insets = useSafeAreaInsets();
+  const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 67 : insets.top;
+
+  return (
+    <View style={[styles.container, { paddingTop: topPad + space.md }]}>
+      <View style={styles.bfCircle}>
+        <Text style={styles.bfText}>BF</Text>
+      </View>
+
+      <View style={styles.rewardPill}>
+        <Text style={styles.rewardLabel}>Next reward</Text>
+        <Image
+          source={require('@/assets/images/butterfly-verified.png')}
+          resizeMode="contain"
+          style={styles.rewardButterfly}
+        />
+        <Text style={styles.rewardCount}>{rewardCount}</Text>
+      </View>
+
+      <View style={styles.bellWrapper}>
+        <Feather name="bell" size={22} color={Colors.iconPrimary as string} />
+        <View style={styles.bellDot} />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: space['3xl'],
+    paddingBottom: space.md,
+    zIndex: 10,
+  },
+  bfCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderWidth: 1.5,
+    borderColor: Colors.iconPrimary as string,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bfText: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.sm,
+    color: Colors.textPrimary as string,
+  },
+  rewardPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    borderWidth: 1.5,
+    borderColor: Colors.iconPrimary as string,
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space.md,
+    borderRadius: radius.xl,
+  },
+  rewardLabel: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
+    color: Colors.textPrimary as string,
+  },
+  rewardButterfly: {
+    width: 18,
+    height: 18,
+  },
+  rewardCount: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.sm,
+    color: Colors.textPrimary as string,
+  },
+  bellWrapper: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: Colors.surfaceDisabled as string,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bellDot: {
+    position: 'absolute',
+    top: 8,
+    right: 10,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.red[400] as string,
+    borderWidth: 1.5,
+    borderColor: Colors.surfaceDefault as string,
+  },
+});

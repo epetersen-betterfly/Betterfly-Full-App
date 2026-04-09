@@ -64,6 +64,7 @@ function RootLayoutNav() {
       <Stack.Screen name="plan-detail" options={{ presentation: "modal" }} />
       <Stack.Screen name="activation" options={{ animation: "fade" }} />
       <Stack.Screen name="home" options={{ animation: "fade" }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false, animation: "fade" }} />
       <Stack.Screen name="missions" />
       <Stack.Screen name="+not-found" />
     </Stack>
