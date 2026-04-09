@@ -243,7 +243,7 @@ const heroStyles = StyleSheet.create({
     width: 28,
     height: 28,
     marginLeft: -4,
-    marginTop: 8,
+    marginTop: space.md,
   },
   value: {
     fontFamily: fontFamily.display,

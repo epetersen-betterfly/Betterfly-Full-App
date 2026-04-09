@@ -336,7 +336,7 @@ const heroStyles = StyleSheet.create({
     width: 28,
     height: 28,
     marginLeft: -4,
-    marginTop: 8,
+    marginTop: space.md,
   },
   value: {
     fontFamily: fontFamily.display,
@@ -430,7 +430,7 @@ const cardStyles = StyleSheet.create({
     fontFamily: fontFamily.bold,
     fontSize: fontSize.xl,
     color: Colors.textInverse as string,
-    marginBottom: 4,
+    marginBottom: space.xs,
   },
   subtitle: {
     fontFamily: fontFamily.regular,
@@ -602,7 +602,7 @@ const navStyles = StyleSheet.create({
   itemActive: {
     backgroundColor: Colors.alpha.white12,
     paddingVertical: space.lg,
-    paddingHorizontal: 4,
+    paddingHorizontal: space.xs,
   },
   label: {
     fontFamily: fontFamily.medium,

@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
   leaderboardAvatar: {
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: radius.base,
     backgroundColor: Colors.surfaceDisabled as string,
     alignItems: 'center',
     justifyContent: 'center',

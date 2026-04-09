@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.alpha.white30,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 2,
+    marginTop: space['2xs'],
   },
   radioOuterSelected: { borderColor: Colors.green[500] },
   radioInner: { width: 12, height: 12, borderRadius: 6, backgroundColor: Colors.green[500] },

@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   productIcon: {
     width: 48,
     height: 48,
-    borderRadius: 24,
+    borderRadius: radius.xl,
     backgroundColor: Colors.teal[50],
     alignItems: 'center',
     justifyContent: 'center',

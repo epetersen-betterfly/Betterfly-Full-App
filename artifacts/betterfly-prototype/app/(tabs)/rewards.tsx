@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     marginLeft: -2,
-    marginTop: 6,
+    marginTop: space.sm,
   },
   balanceSubtext: {
     fontFamily: fontFamily.regular,
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
   categoryIconBg: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: radius.lg,
     backgroundColor: Colors.green[50],
     alignItems: 'center',
     justifyContent: 'center',
