@@ -1,4 +1,5 @@
 import { Feather } from '@expo/vector-icons';
+import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
@@ -32,15 +33,14 @@ function CoverageCardItem({ title, value, highlight, small, description }: Cover
 
   if (highlight) {
     return (
-      <LinearGradient
-        colors={darkGradient.colors}
-        locations={darkGradient.locations}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={[cardStyles.card, cardStyles.cardHighlight]}
-      >
+      <View style={[cardStyles.card, cardStyles.cardHighlight]}>
+        <BlurView
+          intensity={40}
+          tint="light"
+          style={StyleSheet.absoluteFill}
+        />
         {content}
-      </LinearGradient>
+      </View>
     );
   }
 
@@ -62,7 +62,9 @@ const cardStyles = StyleSheet.create({
     gap: space['2xl'],
   },
   cardHighlight: {
-    borderWidth: 0,
+    backgroundColor: Colors.alpha.white12,
+    borderColor: Colors.alpha.white15,
+    overflow: 'hidden',
   },
   cardHeader: {
     flexDirection: 'row',
