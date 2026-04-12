@@ -38,7 +38,7 @@ export default function ValuePropScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/signup')}>
+        <Pressable style={styles.button} onPress={() => router.push('/staying-healthy')}>
           <Text style={styles.buttonText}>Got it, let's go</Text>
         </Pressable>
       </View>
