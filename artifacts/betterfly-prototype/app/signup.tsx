@@ -21,7 +21,7 @@ export default function SignupScreen() {
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
-  const allReady = termsAgreed && privacyAgreed && healthDataAgreed;
+  const allReady = termsAgreed && privacyAgreed;
 
   const PERSONAL_DOMAINS = [
     'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com',
