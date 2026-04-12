@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors, { darkGradientAlt } from '@/constants/colors';
+import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 import { userProfile } from '@/data/mock_data';
@@ -81,8 +81,8 @@ export default function ConfirmDetailsScreen() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={darkGradientAlt.colors}
-        locations={darkGradientAlt.locations}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
