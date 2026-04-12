@@ -62,6 +62,19 @@ export default function InsuranceAddonsScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+        <View style={styles.speechRow}>
+          <View style={styles.buddyCircle}>
+            <Image
+              source={require('@/assets/images/buddy-nav.png')}
+              resizeMode="cover"
+              style={styles.buddyImg}
+            />
+          </View>
+          <View style={styles.speechBubble}>
+            <Text style={styles.speechText}>Here are some extras worth a look</Text>
+          </View>
+        </View>
+
         <Text style={styles.title}>Insurance options</Text>
         <Text style={styles.subtitle}>
           Select all you might be interested in.
@@ -112,6 +125,35 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 120 },
+  speechRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    marginBottom: space['4xl'],
+  },
+  buddyCircle: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    overflow: 'hidden',
+    backgroundColor: Colors.green[900],
+  },
+  buddyImg: { width: 52, height: 52 },
+  speechBubble: {
+    flex: 1,
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    paddingVertical: space.lg,
+    paddingHorizontal: space.xl,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+  },
+  speechText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[200],
+  },
   title: {
     fontFamily: fontFamily.display,
     fontSize: fontSize['5xl'],
