@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
     height: 300,
     opacity: 0.6,
   },
-  footer: { paddingHorizontal: space['4xl'], zIndex: 2, gap: space['2xl'] },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2, gap: space['4xl'] },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,
