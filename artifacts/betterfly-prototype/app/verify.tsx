@@ -46,7 +46,6 @@ export default function VerifyScreen() {
             style={styles.buddyIllustration}
           />
           <Text style={styles.title}>You're in, {userProfile.firstName}</Text>
-          <Text style={styles.subtitle}>No login needed, you're all set.</Text>
 
           <View style={styles.signedInCard}>
             <Text style={styles.signedInLabel}>SIGNED IN AS</Text>
