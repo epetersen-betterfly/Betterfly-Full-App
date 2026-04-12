@@ -29,7 +29,7 @@ export default function SignupScreen() {
   ];
 
   const handleContinue = () => {
-    router.push('/verify');
+    router.push('/confirm-details');
   };
 
   return (
