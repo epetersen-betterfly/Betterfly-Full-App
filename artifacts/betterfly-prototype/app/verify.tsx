@@ -10,6 +10,7 @@ import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
+import { userProfile } from '@/data/mock_data';
 
 export default function VerifyScreen() {
   const fadeIn = useRef(new Animated.Value(0)).current;
@@ -44,12 +45,13 @@ export default function VerifyScreen() {
             resizeMode="contain"
             style={styles.buddyIllustration}
           />
-          <View style={styles.verifiedBadge}>
-            <Feather name="check-circle" size={24} color={Colors.green[100] as string} />
-            <Text style={styles.verifiedText}>Identity verified</Text>
-          </View>
+          <Text style={styles.title}>You're in, {userProfile.firstName}</Text>
+          <Text style={styles.subtitle}>No login needed, you're all set.</Text>
 
-          <Text style={styles.title}>Let's review your coverage.</Text>
+          <View style={styles.signedInCard}>
+            <Text style={styles.signedInLabel}>SIGNED IN AS</Text>
+            <Text style={styles.signedInName}>{userProfile.firstName} {userProfile.lastName} · {userProfile.company}</Text>
+          </View>
         </Animated.View>
       </View>
 
@@ -98,19 +100,27 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: 300,
   },
-  verifiedBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    backgroundColor: Colors.green[800] as string,
-    borderRadius: radius.full,
+  signedInCard: {
+    width: '100%',
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
     paddingHorizontal: space['2xl'],
-    paddingVertical: space.md,
+    paddingVertical: space['2xl'],
+    gap: space.sm,
+    marginTop: space['2xl'],
   },
-  verifiedText: {
+  signedInLabel: {
     fontFamily: fontFamily.semibold,
-    fontSize: fontSize.sm,
-    color: Colors.green[100],
+    fontSize: fontSize.xs,
+    color: Colors.neutral[400],
+    letterSpacing: 1,
+  },
+  signedInName: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.base,
+    color: Colors.textInverse as string,
   },
   buddyIllustration: {
     width: 468,
