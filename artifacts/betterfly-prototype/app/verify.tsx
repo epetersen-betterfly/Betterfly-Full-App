@@ -72,8 +72,9 @@ const styles = StyleSheet.create({
   progressArea: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     paddingHorizontal: space['4xl'],
+    paddingBottom: space['2xl'],
   },
   center: {
     alignItems: 'center',
