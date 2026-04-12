@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Colors from '@/constants/colors';
-import { textStyles, fontSize } from '@/constants/typography';
+import { textStyles, fontSize, fontFamily } from '@/constants/typography';
 import { space, radius, componentHeight } from '@/constants/spacing';
 
 const butterflyScatter = require('@/assets/images/bg-butterflies-colorful.png');
@@ -97,9 +97,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   tagline: {
-    ...textStyles.displayLg,
-    fontSize: fontSize['2xl'],
-    lineHeight: fontSize['2xl'] * 1.2,
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize['3xl'],
+    lineHeight: fontSize['3xl'] * 1.2,
     marginTop: space.md,
     color: Colors.textInverse as string,
     textAlign: 'center',
