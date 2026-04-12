@@ -93,9 +93,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   subtitle: {
-    fontFamily: fontFamily.display,
-    fontSize: fontSize['3xl'],
-    lineHeight: fontSize['3xl'] * 1.1,
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.xl,
+    lineHeight: fontSize.xl * 1.3,
     color: Colors.textInverse as string,
     textAlign: 'center',
   },
