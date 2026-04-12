@@ -49,10 +49,6 @@ export default function MagicLinkScreen() {
       style={styles.container}
     >
       <View style={styles.content}>
-        <View style={styles.orbContainer}>
-          <View style={styles.orb} />
-        </View>
-
         <Animated.View style={[styles.spinnerWrap, { transform: [{ rotate: spin }] }]}>
           <View style={styles.spinnerTrack}>
             <View style={styles.spinnerHead} />
