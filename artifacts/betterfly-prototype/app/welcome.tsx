@@ -93,10 +93,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   subtitle: {
-    fontFamily: fontFamily.medium,
-    fontSize: fontSize.xl,
-    lineHeight: fontSize.xl * 1.3,
-    color: Colors.textInverse as string,
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: fontSize.base * 1.5,
+    color: Colors.alpha.white55,
     textAlign: 'center',
   },
   tagline: {
