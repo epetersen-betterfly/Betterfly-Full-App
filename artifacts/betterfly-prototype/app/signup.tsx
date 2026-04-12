@@ -15,12 +15,13 @@ export default function SignupScreen() {
   const [error, setError] = useState('');
   const [termsAgreed, setTermsAgreed] = useState(false);
   const [privacyAgreed, setPrivacyAgreed] = useState(false);
+  const [healthDataAgreed, setHealthDataAgreed] = useState(false);
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
-  const allReady = termsAgreed && privacyAgreed;
+  const allReady = termsAgreed && privacyAgreed && healthDataAgreed;
 
   const PERSONAL_DOMAINS = [
     'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com',
@@ -59,16 +60,7 @@ export default function SignupScreen() {
         </View>
 
         <Text style={styles.title}>Let's get the boring stuff out of the way first.</Text>
-      </ScrollView>
 
-      <Image
-        source={require('@/assets/images/glow-ellipse-teal.png')}
-        resizeMode="cover"
-        style={styles.glowEllipse}
-        pointerEvents="none"
-      />
-
-      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Text style={styles.sectionLabel}>Terms and Conditions</Text>
         <View style={styles.termsSection}>
           <Pressable style={[styles.checkRow, termsAgreed && styles.checkRowActive]} onPress={() => setTermsAgreed(!termsAgreed)}>
@@ -96,6 +88,25 @@ export default function SignupScreen() {
           </Pressable>
         </View>
 
+        <Text style={[styles.sectionLabel, { marginTop: space['5xl'] }]}>Health Data Authorization</Text>
+        <View style={styles.termsSection}>
+          <Pressable style={[styles.checkRow, healthDataAgreed && styles.checkRowActive]} onPress={() => setHealthDataAgreed(!healthDataAgreed)}>
+            <View style={[styles.checkbox, healthDataAgreed && styles.checkboxChecked]}>
+              {healthDataAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
+            </View>
+            <Text style={styles.checkLabel}>I authorize Betterfly to access my health data</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+        pointerEvents="none"
+      />
+
+      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={[styles.button, !allReady && styles.buttonDisabled]}
           onPress={handleContinue}
