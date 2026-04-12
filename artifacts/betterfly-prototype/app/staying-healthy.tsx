@@ -71,7 +71,7 @@ export default function StayingHealthyScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/signup')}>
-          <Text style={styles.buttonText}>Great</Text>
+          <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
     </View>
