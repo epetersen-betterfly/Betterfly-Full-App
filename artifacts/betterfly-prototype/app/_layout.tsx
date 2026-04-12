@@ -28,7 +28,7 @@ function RootLayoutNav() {
     <Stack
       screenOptions={{
         headerShown: false,
-        animation: "slide_from_right",
+        animation: "fade",
         contentStyle: { backgroundColor: Colors.surfaceDefault as string },
       }}
     >
