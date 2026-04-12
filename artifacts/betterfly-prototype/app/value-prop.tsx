@@ -6,7 +6,7 @@ import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize, textStyles } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
-import ProgressBar from '@/components/ProgressBar';
+
 export default function ValuePropScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -16,10 +16,6 @@ export default function ValuePropScreen() {
 
   return (
     <LinearGradient colors={darkGradient.colors} locations={darkGradient.locations} style={styles.container}>
-      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
-        <ProgressBar screenName="value-prop" />
-      </View>
-
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <Image
           source={require('@/assets/images/value-prop-shield.png')}

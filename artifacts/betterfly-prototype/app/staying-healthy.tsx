@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
-import ProgressBar from '@/components/ProgressBar';
+
 
 const PILLS = [
   { label: 'Telemedicine', faded: true },
@@ -28,10 +28,6 @@ export default function StayingHealthyScreen() {
         locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
-
-      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <ProgressBar screenName="staying-healthy" />
-      </View>
 
       <View style={styles.body}>
         <Image
