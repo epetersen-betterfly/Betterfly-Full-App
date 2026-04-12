@@ -58,11 +58,6 @@ export default function MagicLinkScreen() {
         <Text style={styles.title}>Signing you in...</Text>
         <Text style={styles.subtitle}>Verifying your identity automatically.</Text>
 
-        <View style={styles.dots}>
-          <View style={styles.dot} />
-          <View style={styles.dot} />
-          <View style={styles.dot} />
-        </View>
       </View>
     </LinearGradient>
   );
