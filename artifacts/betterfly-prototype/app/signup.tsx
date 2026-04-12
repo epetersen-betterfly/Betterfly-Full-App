@@ -55,7 +55,7 @@ export default function SignupScreen() {
             />
           </View>
           <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>Just a couple of quick things</Text>
+            <Text style={styles.speechText}>Your data stays safe and we never share it with your employer</Text>
           </View>
         </View>
 
