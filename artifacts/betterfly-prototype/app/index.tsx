@@ -28,8 +28,8 @@ export default function MagicLinkScreen() {
     loop.start();
 
     const timer = setTimeout(() => {
-      router.replace('/welcome');
-    }, 3000);
+      router.replace('/verify');
+    }, 5000);
 
     return () => {
       clearTimeout(timer);

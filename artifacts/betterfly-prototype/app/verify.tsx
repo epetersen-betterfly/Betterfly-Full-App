@@ -56,7 +56,7 @@ export default function VerifyScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/confirm-details')}>
+        <Pressable style={styles.button} onPress={() => router.push('/welcome')}>
           <Text style={styles.buttonText}>Let's go</Text>
         </Pressable>
       </View>
