@@ -7,9 +7,11 @@ import { space } from '@/constants/spacing';
 
 const FLOW_SCREENS = [
   'index',
-  'value-prop',
-  'signup',
   'verify',
+  'welcome',
+  'value-prop',
+  'staying-healthy',
+  'signup',
   'confirm-details',
   'review-insurance',
   'coverage-amount',
@@ -22,8 +24,6 @@ const FLOW_SCREENS = [
   'health-connect',
   'wearables-sync',
   'notifications-permission',
-  'staying-healthy',
-  'wellness-marketplace',
   'good-business',
 ];
 
