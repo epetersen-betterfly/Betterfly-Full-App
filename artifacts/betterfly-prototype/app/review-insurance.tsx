@@ -79,7 +79,7 @@ const cardStyles = StyleSheet.create({
     color: Colors.neutral[400],
   },
   cardDescHighlight: {
-    color: Colors.textInverse as string,
+    color: Colors.alpha.white80,
   },
   cardValue: {
     fontFamily: fontFamily.semibold,
