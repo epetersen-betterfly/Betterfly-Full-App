@@ -98,8 +98,8 @@ const styles = StyleSheet.create({
   },
   tagline: {
     ...textStyles.displayLg,
-    fontSize: 44,
-    lineHeight: 44 * 0.9,
+    fontSize: fontSize['2xl'],
+    lineHeight: fontSize['2xl'] * 1.2,
     marginTop: space.md,
     color: Colors.textInverse as string,
     textAlign: 'center',
