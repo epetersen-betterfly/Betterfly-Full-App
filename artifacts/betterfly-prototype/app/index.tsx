@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
 import {
@@ -9,7 +8,7 @@ import {
   View,
 } from 'react-native';
 
-import Colors, { darkGradientAlt } from '@/constants/colors';
+import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space } from '@/constants/spacing';
 
@@ -43,11 +42,7 @@ export default function MagicLinkScreen() {
   });
 
   return (
-    <LinearGradient
-      colors={darkGradientAlt.colors}
-      locations={darkGradientAlt.locations}
-      style={styles.container}
-    >
+    <View style={styles.container}>
       <View style={styles.content}>
         <Animated.View style={[styles.spinnerWrap, { transform: [{ rotate: spin }] }]}>
           <View style={styles.spinnerTrack}>
@@ -59,7 +54,7 @@ export default function MagicLinkScreen() {
         <Text style={styles.subtitle}>Verifying your identity automatically.</Text>
 
       </View>
-    </LinearGradient>
+    </View>
   );
 }
 
@@ -69,6 +64,7 @@ const SPINNER_SIZE = 48;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: Colors.surfaceInverse as string,
   },
   content: {
     flex: 1,
