@@ -50,9 +50,9 @@ export default function WelcomeScreen() {
           style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
           onPress={() => router.push('/value-prop')}
           accessibilityRole="button"
-          accessibilityLabel="Let's go"
+          accessibilityLabel="Get started"
         >
-          <Text style={styles.solidBtnText}>Let's go</Text>
+          <Text style={styles.solidBtnText}>Get started</Text>
         </Pressable>
       </View>
     </View>
