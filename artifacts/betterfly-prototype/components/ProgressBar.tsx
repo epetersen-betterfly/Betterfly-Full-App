@@ -6,7 +6,6 @@ import Colors from '@/constants/colors';
 import { space } from '@/constants/spacing';
 
 const FLOW_SCREENS = [
-  'signup',
   'confirm-details',
   'review-insurance',
   'coverage-amount',

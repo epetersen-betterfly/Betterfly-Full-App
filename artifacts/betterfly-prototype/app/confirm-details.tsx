@@ -77,6 +77,10 @@ export default function ConfirmDetailsScreen() {
   const [email] = useState(userProfile.email);
   const [company] = useState(userProfile.company);
   const [dob, setDob] = useState('04 / 15 / 1990');
+  const [termsAgreed, setTermsAgreed] = useState(false);
+  const [privacyAgreed, setPrivacyAgreed] = useState(false);
+
+  const allReady = termsAgreed && privacyAgreed;
 
   return (
     <View style={styles.container}>
@@ -100,7 +104,7 @@ export default function ConfirmDetailsScreen() {
             />
           </View>
           <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>Here's a summary of your personal info</Text>
+            <Text style={styles.speechText}>Let's get the boring stuff out of the way</Text>
           </View>
         </View>
 
@@ -125,6 +129,33 @@ export default function ConfirmDetailsScreen() {
             <FieldRow label="Company" value={company} editing={false} />
           </View>
         </View>
+
+        <Text style={styles.sectionLabel}>Terms and Conditions</Text>
+        <View style={styles.termsSection}>
+          <Pressable style={[styles.checkRow, termsAgreed && styles.checkRowActive]} onPress={() => setTermsAgreed(!termsAgreed)}>
+            <View style={[styles.checkbox, termsAgreed && styles.checkboxChecked]}>
+              {termsAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
+            </View>
+            <Text style={styles.checkLabel}>I accept the Terms of Service</Text>
+          </Pressable>
+
+          <Pressable style={[styles.checkRow, privacyAgreed && styles.checkRowActive]} onPress={() => setPrivacyAgreed(!privacyAgreed)}>
+            <View style={[styles.checkbox, privacyAgreed && styles.checkboxChecked]}>
+              {privacyAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
+            </View>
+            <Text style={styles.checkLabel}>I accept the Privacy Policy</Text>
+          </Pressable>
+        </View>
+
+        <View style={styles.linksSection}>
+          <Pressable onPress={() => {}}>
+            <Text style={styles.linkText}>Terms of Service</Text>
+          </Pressable>
+          <Text style={styles.linkDot}>·</Text>
+          <Pressable onPress={() => {}}>
+            <Text style={styles.linkText}>Privacy Policy</Text>
+          </Pressable>
+        </View>
       </ScrollView>
 
       <Image
@@ -134,8 +165,12 @@ export default function ConfirmDetailsScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/review-insurance')}>
-          <Text style={styles.buttonText}>Confirm and Continue</Text>
+        <Pressable
+          style={[styles.button, !allReady && styles.buttonDisabled]}
+          onPress={() => router.push('/review-insurance')}
+          disabled={!allReady}
+        >
+          <Text style={[styles.buttonText, !allReady && styles.buttonTextDisabled]}>Confirm and Continue</Text>
         </Pressable>
       </View>
     </View>
@@ -197,6 +232,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.alpha.white10,
     padding: space['3xl'],
     gap: space['3xl'],
+    marginBottom: space['5xl'],
   },
   cardHeader: {
     flexDirection: 'row',
@@ -214,6 +250,68 @@ const styles = StyleSheet.create({
     color: Colors.green[400],
   },
   fields: { gap: space.sm },
+  sectionLabel: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+    marginBottom: space.md,
+  },
+  termsSection: {
+    gap: space.lg,
+  },
+  checkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space['2xl'],
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space['2xl'],
+  },
+  checkRowActive: {
+    backgroundColor: 'rgba(25,134,74,0.25)',
+    borderColor: 'rgba(25,134,74,0.4)',
+  },
+  checkbox: {
+    width: 28,
+    height: 28,
+    borderRadius: radius.sm,
+    borderWidth: 1.5,
+    borderColor: Colors.alpha.white30,
+    backgroundColor: Colors.alpha.white5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checkboxChecked: {
+    backgroundColor: Colors.green[600],
+    borderColor: Colors.green[600],
+  },
+  checkLabel: {
+    flex: 1,
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.base,
+    color: Colors.textInverse as string,
+  },
+  linksSection: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: space.lg,
+    marginTop: space['3xl'],
+  },
+  linkText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+    textDecorationLine: 'underline',
+  },
+  linkDot: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[500],
+  },
   glowEllipse: {
     position: 'absolute',
     bottom: 0,
@@ -230,9 +328,15 @@ const styles = StyleSheet.create({
     paddingVertical: space['2xl'],
     alignItems: 'center',
   },
+  buttonDisabled: {
+    opacity: 0.4,
+  },
   buttonText: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
     color: Colors.interactivePrimaryOnDefault as string,
+  },
+  buttonTextDisabled: {
+    opacity: 0.6,
   },
 });
