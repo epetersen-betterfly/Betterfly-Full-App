@@ -168,9 +168,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   sliderContainer: {
-    backgroundColor: Colors.surfaceDarkAlt as string,
+    backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
-    borderWidth: 0,
+    borderWidth: 1.5,
+    borderColor: Colors.alpha.white10,
     padding: space['3xl'],
     gap: space.lg,
   },
