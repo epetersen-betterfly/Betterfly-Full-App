@@ -49,9 +49,9 @@ export default function WelcomeScreen() {
           style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
           onPress={() => router.push('/value-prop')}
           accessibilityRole="button"
-          accessibilityLabel="Get Started"
+          accessibilityLabel="Let's go"
         >
-          <Text style={styles.solidBtnText}>Get Started</Text>
+          <Text style={styles.solidBtnText}>Let's go</Text>
         </Pressable>
       </View>
     </View>
@@ -111,14 +111,14 @@ const styles = StyleSheet.create({
   },
   solidBtn: {
     height: componentHeight.md,
-    borderRadius: radius.xxl,
-    backgroundColor: Colors.surfaceRaised as string,
+    borderRadius: radius.alert,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
     alignItems: 'center',
     justifyContent: 'center',
   },
   solidBtnText: {
     ...textStyles.labelLg,
-    color: Colors.green[950],
+    color: Colors.interactivePrimaryOnDefault as string,
   },
   btnPressed: {
     opacity: 0.8,
