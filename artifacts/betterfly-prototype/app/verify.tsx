@@ -129,6 +129,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     paddingHorizontal: space['4xl'],
+    paddingTop: space['4xl'],
     gap: space.lg,
   },
   button: {
