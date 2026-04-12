@@ -9,7 +9,6 @@ import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
-import ProgressBar from '@/components/ProgressBar';
 import { userProfile } from '@/data/mock_data';
 
 export default function VerifyScreen() {
@@ -34,10 +33,6 @@ export default function VerifyScreen() {
         locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
-      <View style={[styles.progressArea, { paddingTop: topPad + space.md }]}>
-        <ProgressBar screenName="verify" />
-      </View>
-
       <View style={styles.body}>
         <Animated.View style={[styles.center, { opacity: fadeIn }]}>
           <Image
