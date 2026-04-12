@@ -15,7 +15,6 @@ const FLOW_SCREENS = [
   'insurance-addons',
   'addon-confirm',
   'prevention-info',
-  'health-data-consent',
   'health-connect',
   'wearables-sync',
   'notifications-permission',
