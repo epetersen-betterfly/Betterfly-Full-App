@@ -20,7 +20,7 @@ export default function SignupScreen() {
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
-  const allReady = email.length > 0 && termsAgreed && privacyAgreed;
+  const allReady = termsAgreed && privacyAgreed;
 
   const PERSONAL_DOMAINS = [
     'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com',
@@ -56,24 +56,6 @@ export default function SignupScreen() {
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.title}>Let's get the boring stuff out of the way first.</Text>
-        <Text style={styles.subtitle}>
-          This gets your coverage set up and confirms you're actually you. Easy.
-        </Text>
-
-        <View style={styles.textField}>
-          <Text style={styles.fieldLabel}>Company Email</Text>
-          <TextInput
-            style={[styles.input, error ? styles.inputError : null]}
-            placeholder="Enter your company email address"
-            placeholderTextColor={Colors.neutral[500] as string}
-            value={email}
-            onChangeText={(t) => { setEmail(t); setError(''); }}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoComplete="email"
-          />
-          {error ? <Text style={styles.errorText}>{error}</Text> : null}
-        </View>
 
         <Text style={styles.sectionLabel}>Terms and Conditions</Text>
         <View style={styles.termsSection}>
