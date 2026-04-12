@@ -98,7 +98,7 @@ export default function ConfirmDetailsScreen() {
             />
           </View>
           <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>Let's get the boring stuff out of the way</Text>
+            <Text style={styles.speechText}>Here's what your employer shared with us</Text>
           </View>
         </View>
 
