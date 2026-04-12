@@ -7,6 +7,7 @@ import { space } from '@/constants/spacing';
 
 const FLOW_SCREENS = [
   'confirm-details',
+  'signup',
   'review-insurance',
   'coverage-amount',
   'coverage-confirm',
