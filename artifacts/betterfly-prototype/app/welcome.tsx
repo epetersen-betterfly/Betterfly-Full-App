@@ -40,7 +40,8 @@ export default function WelcomeScreen() {
           <Text style={styles.title}>
             {'We\'re Betterfly.'}
           </Text>
-          <Text style={styles.tagline}>We give you access to better health. Most insurance waits for something to go wrong. We actually want you to stay healthy.</Text>
+          <Text style={styles.tagline}>We give you access to better health.</Text>
+          <Text style={styles.tagline}>Most insurance waits for something to go wrong. We actually want you to stay healthy.</Text>
         </View>
       </View>
 
