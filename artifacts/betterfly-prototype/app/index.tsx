@@ -98,8 +98,8 @@ const styles = StyleSheet.create({
   },
   tagline: {
     fontFamily: fontFamily.regular,
-    fontSize: fontSize['3xl'],
-    lineHeight: fontSize['3xl'] * 1.2,
+    fontSize: fontSize['2xl'],
+    lineHeight: fontSize['2xl'] * 1.2,
     marginTop: space.md,
     color: Colors.textInverse as string,
     textAlign: 'center',
