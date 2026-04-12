@@ -1,126 +1,137 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
-  Dimensions,
-  Image,
-  Platform,
-  Pressable,
+  Animated,
+  Easing,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Colors from '@/constants/colors';
-import { textStyles, fontSize, fontFamily } from '@/constants/typography';
-import { space, radius, componentHeight } from '@/constants/spacing';
 
-const butterflyScatter = require('@/assets/images/bg-butterflies-colorful.png');
+import Colors, { darkGradientAlt } from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space } from '@/constants/spacing';
 
-const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
-const DESIGN_W = 393;
-const DESIGN_H = 852;
-const scaleX = (v: number) => (v / DESIGN_W) * SCREEN_W;
-const scaleY = (v: number) => (v / DESIGN_H) * SCREEN_H;
-const scaleS = (v: number) => (v / DESIGN_W) * SCREEN_W;
+export default function MagicLinkScreen() {
+  const spinAnim = useRef(new Animated.Value(0)).current;
 
-export default function WelcomeScreen() {
-  const insets = useSafeAreaInsets();
-  const isWeb = Platform.OS === 'web';
-  const bottomPad = isWeb ? 34 : insets.bottom;
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.timing(spinAnim, {
+        toValue: 1,
+        duration: 1000,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      }),
+    );
+    loop.start();
+
+    const timer = setTimeout(() => {
+      router.replace('/welcome');
+    }, 3000);
+
+    return () => {
+      clearTimeout(timer);
+      loop.stop();
+    };
+  }, []);
+
+  const spin = spinAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '360deg'],
+  });
 
   return (
-    <View style={styles.container}>
-      <Image
-        source={butterflyScatter}
-        style={styles.scatterOverlay}
-        resizeMode="cover"
-      />
+    <LinearGradient
+      colors={darkGradientAlt.colors}
+      locations={darkGradientAlt.locations}
+      style={styles.container}
+    >
       <View style={styles.content}>
-        <View style={styles.titleBlock}>
-          <Text style={styles.title}>
-            {'We\'re Betterfly.'}
-          </Text>
-          <Text style={styles.tagline}>We give you access to better health. Most insurance waits for something to go wrong. We actually want you to stay healthy.</Text>
+        <View style={styles.orbContainer}>
+          <View style={styles.orb} />
+        </View>
+
+        <Animated.View style={[styles.spinnerWrap, { transform: [{ rotate: spin }] }]}>
+          <View style={styles.spinnerTrack}>
+            <View style={styles.spinnerHead} />
+          </View>
+        </Animated.View>
+
+        <Text style={styles.title}>Signing you in...</Text>
+        <Text style={styles.subtitle}>Verifying your identity automatically.</Text>
+
+        <View style={styles.dots}>
+          <View style={styles.dot} />
+          <View style={styles.dot} />
+          <View style={styles.dot} />
         </View>
       </View>
-
-      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable
-          style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
-          onPress={() => router.push('/value-prop')}
-          accessibilityRole="button"
-          accessibilityLabel="Get Started"
-        >
-          <Text style={styles.solidBtnText}>Get Started</Text>
-        </Pressable>
-      </View>
-    </View>
+    </LinearGradient>
   );
 }
+
+const ORB_SIZE = 120;
+const SPINNER_SIZE = 48;
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.surfaceInverse as string,
-    overflow: 'hidden',
-  },
-  scatterOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
   },
   content: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
-    marginTop: -40,
   },
-  titleBlock: {
-    alignItems: 'center',
-    gap: space['2xl'],
-    width: '100%',
-    maxWidth: 345,
+  orbContainer: {
+    marginBottom: space['2xl'],
+  },
+  orb: {
+    width: ORB_SIZE,
+    height: ORB_SIZE,
+    borderRadius: ORB_SIZE / 2,
+    backgroundColor: Colors.alpha.white10,
+  },
+  spinnerWrap: {
+    width: SPINNER_SIZE,
+    height: SPINNER_SIZE,
+    marginBottom: space['2xl'],
+  },
+  spinnerTrack: {
+    width: SPINNER_SIZE,
+    height: SPINNER_SIZE,
+    borderRadius: SPINNER_SIZE / 2,
+    borderWidth: 2.5,
+    borderColor: 'transparent',
+    borderTopColor: Colors.alpha.white80,
+  },
+  spinnerHead: {
+    display: 'none',
   },
   title: {
-    ...textStyles.displayLg,
-    fontSize: fontSize['5xl'],
-    lineHeight: 54 * 0.9,
+    fontFamily: fontFamily.display,
+    fontSize: fontSize['4xl'],
     color: Colors.textInverse as string,
     textAlign: 'center',
+    marginBottom: space.md,
   },
   subtitle: {
-    ...textStyles.paragraphRegular,
-    color: Colors.alpha.white65,
-    textAlign: 'center',
-  },
-  tagline: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
-    lineHeight: fontSize.base * 1.5,
-    marginTop: space.md,
     color: Colors.alpha.white55,
     textAlign: 'center',
+    marginBottom: space['3xl'],
   },
-  footer: {
-    paddingHorizontal: space['5xl'],
-    paddingTop: 0,
-    gap: space.lg,
+  dots: {
+    flexDirection: 'row',
+    gap: space.md,
   },
-  solidBtn: {
-    height: componentHeight.md,
-    borderRadius: radius.xxl,
-    backgroundColor: Colors.surfaceRaised as string,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  solidBtnText: {
-    ...textStyles.labelLg,
-    color: Colors.green[950],
-  },
-  btnPressed: {
-    opacity: 0.8,
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.alpha.white30,
   },
 });

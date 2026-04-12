@@ -32,7 +32,8 @@ function RootLayoutNav() {
         contentStyle: { backgroundColor: Colors.surfaceDefault as string },
       }}
     >
-      <Stack.Screen name="index" />
+      <Stack.Screen name="index" options={{ animation: "fade" }} />
+      <Stack.Screen name="welcome" options={{ animation: "fade" }} />
       <Stack.Screen name="value-prop" />
       <Stack.Screen name="signup" />
       <Stack.Screen name="verify" />
