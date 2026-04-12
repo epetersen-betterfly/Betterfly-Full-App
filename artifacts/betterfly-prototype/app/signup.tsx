@@ -47,6 +47,16 @@ export default function SignupScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.title}>Let's get the boring stuff out of the way first.</Text>
 
+      </ScrollView>
+
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+        pointerEvents="none"
+      />
+
+      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Text style={styles.sectionLabel}>Terms and Conditions</Text>
         <View style={styles.termsSection}>
           <Pressable style={[styles.checkRow, termsAgreed && styles.checkRowActive]} onPress={() => setTermsAgreed(!termsAgreed)}>
@@ -73,16 +83,7 @@ export default function SignupScreen() {
             <Text style={styles.linkText}>Privacy Policy</Text>
           </Pressable>
         </View>
-      </ScrollView>
 
-      <Image
-        source={require('@/assets/images/glow-ellipse-teal.png')}
-        resizeMode="cover"
-        style={styles.glowEllipse}
-        pointerEvents="none"
-      />
-
-      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={[styles.button, !allReady && styles.buttonDisabled]}
           onPress={handleContinue}
