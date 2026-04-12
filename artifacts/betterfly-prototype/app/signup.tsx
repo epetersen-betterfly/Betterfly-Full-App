@@ -29,16 +29,6 @@ export default function SignupScreen() {
   ];
 
   const handleContinue = () => {
-    if (!email.includes('@')) {
-      setError('Please enter a valid company email');
-      return;
-    }
-    const domain = email.split('@')[1]?.toLowerCase();
-    if (!domain || PERSONAL_DOMAINS.includes(domain)) {
-      setError('Please use your company email. Personal emails like Gmail or Yahoo are not accepted.');
-      return;
-    }
-    setError('');
     router.push('/verify');
   };
 
