@@ -38,7 +38,7 @@ export default function WelcomeScreen() {
       <View style={styles.content}>
         <View style={styles.titleBlock}>
           <Text style={styles.title}>
-            {'Hi.\nWe\'re Betterfly.'}
+            {'We\'re Betterfly.\nWe give you access to better health.'}
           </Text>
           <Text style={styles.subtitle}>
             {"You're probably here because your employer asked you to be. And you're probably expecting to forget this app exists until something goes wrong. That's fair. Most insurance works that way."}
