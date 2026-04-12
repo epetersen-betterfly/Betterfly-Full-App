@@ -145,7 +145,7 @@ export default function ReviewInsuranceScreen() {
           </View>
         </View>
 
-        <Text style={styles.title}>Let's start with what's already yours</Text>
+        <Text style={styles.title}>Let's look at what's already yours</Text>
         <Text style={styles.subtitle}>
           Your employer already set you up with the basics.
         </Text>
