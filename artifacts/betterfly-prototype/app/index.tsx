@@ -98,10 +98,10 @@ const styles = StyleSheet.create({
   },
   tagline: {
     fontFamily: fontFamily.regular,
-    fontSize: fontSize.xl,
-    lineHeight: fontSize.xl * 1.2,
+    fontSize: fontSize.base,
+    lineHeight: fontSize.base * 1.5,
     marginTop: space.md,
-    color: Colors.textInverse as string,
+    color: Colors.alpha.white55,
     textAlign: 'center',
   },
   footer: {
