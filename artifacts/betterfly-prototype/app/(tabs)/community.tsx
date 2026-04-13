@@ -127,8 +127,16 @@ export default function CommunityTabScreen() {
         <View style={styles.feedHeaderRow}>
           <Text style={styles.feedTitle}>Feed</Text>
           <View style={styles.circlesBadge}>
-            <Feather name="globe" size={14} color={Colors.textPrimary as string} />
+            <View style={styles.circlesBadgeAvatars}>
+              <View style={[styles.circlesBadgeAvatar, { backgroundColor: '#6B705C', zIndex: 2 }]}>
+                <MaterialIcons name="groups" size={12} color="#FFFFFF" />
+              </View>
+              <View style={[styles.circlesBadgeAvatar, { backgroundColor: '#7B6F3E', marginLeft: -10, zIndex: 1 }]}>
+                <MaterialIcons name="groups" size={12} color="#FFFFFF" />
+              </View>
+            </View>
             <Text style={styles.circlesBadgeText}>2 circles</Text>
+            <Feather name="chevron-down" size={14} color={Colors.textPrimary as string} />
           </View>
         </View>
 
@@ -312,13 +320,27 @@ const styles = StyleSheet.create({
   circlesBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.sm,
+    gap: space.lg,
     borderWidth: 1,
     borderColor: Colors.neutral[200],
     borderRadius: radius.full,
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space.lg,
+    paddingRight: space['2xl'],
+    paddingLeft: 6,
+    paddingVertical: 6,
     backgroundColor: '#FFFFFF',
+  },
+  circlesBadgeAvatars: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  circlesBadgeAvatar: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
   },
   circlesBadgeText: {
     fontFamily: fontFamily.medium,
