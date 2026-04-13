@@ -8,6 +8,11 @@ import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
+const ADDONS = [
+  { title: 'Accidental Coverage', amount: '$25k', desc: 'Adds extra protection if an accident happens' },
+  { title: 'Income Protection', amount: '$10k', desc: 'Covers lost income during recovery' },
+];
+
 const KEY_TERMS = [
   { label: 'Coverage Type', value: 'Life protection' },
   { label: 'Payout', value: 'Lump-sum payment to dependents' },
@@ -64,6 +69,43 @@ export default function LifeInsuranceDetailScreen() {
               <Text style={styles.termValue}>{r.value}</Text>
             </View>
           ))}
+        </View>
+
+        {/* Coverage */}
+        <Text style={styles.sectionTitle}>Coverage</Text>
+        <View style={styles.coverageCard}>
+          <View style={styles.coverageIcon} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.coverageTitle}>Your Coverage Breakdown</Text>
+            <Text style={styles.coverageSub}>Terms, beneficiaries, and more.</Text>
+          </View>
+        </View>
+
+        {/* Available add-ons */}
+        <Text style={styles.sectionTitle}>Available add-ons</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.addonScroll} contentContainerStyle={styles.addonScrollContent}>
+          {ADDONS.map((a) => (
+            <View key={a.title} style={styles.addonCard}>
+              <View style={styles.addonIconRow}>
+                <View style={styles.addonIcon} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.addonTitle}>{a.title}</Text>
+                  <Text style={styles.addonAmount}>{a.amount}</Text>
+                </View>
+              </View>
+              <Text style={styles.addonDesc}>{a.desc}</Text>
+            </View>
+          ))}
+        </ScrollView>
+        <View style={styles.dotsRow}>
+          <View style={[styles.dot, styles.dotActive]} />
+          <View style={styles.dot} />
+        </View>
+
+        {/* Additional documentation */}
+        <View style={styles.docCard}>
+          <View style={styles.docIcon} />
+          <Text style={styles.docTitle}>Additional documentation</Text>
         </View>
 
         <View style={{ height: 40 }} />
@@ -212,6 +254,118 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary as string,
     flex: 0.6,
     textAlign: 'right',
+  },
+  coverageCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
+    padding: space['2xl'],
+    gap: space['2xl'],
+    marginBottom: space['3xl'],
+  },
+  coverageIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: Colors.neutral[200],
+  },
+  coverageTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.textPrimary as string,
+    marginBottom: 2,
+  },
+  coverageSub: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+  },
+  addonScroll: {
+    marginHorizontal: -space['3xl'],
+  },
+  addonScrollContent: {
+    paddingHorizontal: space['3xl'],
+    gap: space.lg,
+  },
+  addonCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
+    padding: space['2xl'],
+    width: 260,
+  },
+  addonIconRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    marginBottom: space.lg,
+  },
+  addonIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: Colors.neutral[200],
+  },
+  addonTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.textPrimary as string,
+  },
+  addonAmount: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.textPrimary as string,
+  },
+  addonDesc: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+    lineHeight: fontSize.sm * 1.5,
+  },
+  dotsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: space.sm,
+    marginTop: space['2xl'],
+    marginBottom: space['3xl'],
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.neutral[200],
+  },
+  dotActive: {
+    width: 20,
+    borderRadius: 10,
+    backgroundColor: Colors.surfaceInverse as string,
+  },
+  docCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
+    padding: space['2xl'],
+    gap: space['2xl'],
+    marginBottom: space.lg,
+  },
+  docIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: Colors.neutral[200],
+  },
+  docTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.textPrimary as string,
   },
   footer: { paddingHorizontal: space['3xl'] },
   returnBtn: {
