@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space, radius } from '@/constants/spacing';
+import { space } from '@/constants/spacing';
 
 type TabItem = {
   name: string;
@@ -29,7 +29,7 @@ interface BottomTabBarProps {
 export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
-  const bottomPad = isWeb ? 20 : Math.max(insets.bottom, 8);
+  const bottomPad = isWeb ? 16 : Math.max(insets.bottom, 8);
 
   const handlePress = (tabName: string) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -39,30 +39,31 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
   return (
     <View style={[styles.container, { paddingBottom: bottomPad }]}>
       <View style={styles.bar}>
-        {TABS.map((tab) => {
-          const isActive = activeTab === tab.name;
-          return (
-            <Pressable
-              key={tab.name}
-              onPress={() => handlePress(tab.name)}
-              style={[styles.item, isActive && styles.itemActive]}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: isActive }}
-              accessibilityLabel={tab.label}
-            >
-              <Feather
-                name={tab.icon}
-                size={20}
-                color={isActive ? (Colors.textInverse as string) : Colors.neutral[400]}
-              />
-              <Text style={[styles.label, isActive && styles.labelActive]}>
-                {tab.label}
-              </Text>
-            </Pressable>
-          );
-        })}
+        <View style={styles.tabsRow}>
+          {TABS.map((tab) => {
+            const isActive = activeTab === tab.name;
+            return (
+              <Pressable
+                key={tab.name}
+                onPress={() => handlePress(tab.name)}
+                style={[styles.item, isActive && styles.itemActive]}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: isActive }}
+                accessibilityLabel={tab.label}
+              >
+                <Feather
+                  name={tab.icon}
+                  size={22}
+                  color={isActive ? (Colors.textInverse as string) : Colors.neutral[500]}
+                />
+                <Text style={[styles.label, isActive && styles.labelActive]}>
+                  {tab.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
 
-{/* Buddy mascot button — floating chat overlay, not a tab */}
         <Pressable
           style={styles.buddyBtn}
           onPress={() => {}}
@@ -91,44 +92,52 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.surfaceInverse as string,
-    borderRadius: radius.alert,
-    paddingVertical: space.sm,
-    paddingHorizontal: space.sm,
-    height: 68,
+    borderRadius: 999,
+    paddingVertical: 6,
+    paddingLeft: 6,
+    paddingRight: 6,
+    height: 72,
+  },
+  tabsRow: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   item: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: space.xs,
-    paddingVertical: space.md,
-    borderRadius: 22,
+    gap: 4,
+    paddingVertical: 8,
+    borderRadius: 999,
+    height: 60,
   },
   itemActive: {
-    backgroundColor: Colors.alpha.white12,
-    paddingVertical: space.lg,
+    backgroundColor: 'rgba(255,255,255,0.12)',
   },
   label: {
     fontFamily: fontFamily.medium,
-    fontSize: fontSize['2xs'],
-    color: Colors.neutral[400],
+    fontSize: 10,
+    color: Colors.neutral[500],
   },
   labelActive: {
     color: Colors.textInverse as string,
     fontFamily: fontFamily.semibold,
   },
   buddyBtn: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     overflow: 'hidden',
     backgroundColor: Colors.surfaceDarkAlt as string,
-    marginLeft: space.xs,
+    marginLeft: 4,
     borderWidth: 2,
-    borderColor: Colors.alpha.white8,
+    borderColor: 'rgba(255,255,255,0.08)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   buddyImage: {
-    width: 48,
-    height: 48,
+    width: 52,
+    height: 52,
   },
 });
