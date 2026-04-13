@@ -126,9 +126,9 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.semibold,
   },
   buddyBtn: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 72,
+    height: 72,
+    borderRadius: 36,
     overflow: 'hidden',
     backgroundColor: Colors.surfaceDarkAlt as string,
     borderWidth: 2,
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buddyImage: {
-    width: 52,
-    height: 52,
+    width: 64,
+    height: 64,
   },
 });
