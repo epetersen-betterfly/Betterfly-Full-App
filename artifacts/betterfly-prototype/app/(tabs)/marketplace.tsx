@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: 28,
+    fontSize: fontSize['3xl'],
     color: '#FFFFFF',
     marginBottom: space.sm,
   },

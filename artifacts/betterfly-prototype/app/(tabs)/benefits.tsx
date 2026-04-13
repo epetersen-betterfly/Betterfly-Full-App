@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize.lg,
-    color: Colors.textPrimary as string,
+    color: '#929087',
   },
   sectionCount: {
     fontFamily: fontFamily.regular,
