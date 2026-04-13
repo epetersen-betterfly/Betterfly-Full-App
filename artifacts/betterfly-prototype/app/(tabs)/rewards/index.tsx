@@ -38,7 +38,7 @@ export default function RewardsLandingScreen() {
       <Header title="Rewards" showBack />
       <ScrollView
         style={s.scroll}
-        contentContainerStyle={[s.scrollContent, { paddingTop: topPad + space['7xl'] + space['2xl'] }]}
+        contentContainerStyle={[s.scrollContent, { paddingTop: topPad + space['7xl'] }]}
         showsVerticalScrollIndicator={false}
       >
         <View style={s.sectionHeader}>
