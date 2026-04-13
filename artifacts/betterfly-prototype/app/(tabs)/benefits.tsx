@@ -1,4 +1,5 @@
 import { Feather } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React, { useRef, useState } from 'react';
 import {
   Dimensions,
@@ -77,7 +78,7 @@ function VoluntaryCard({ name, price, oldPrice }: { name: string; price: string;
         </View>
         <View style={volStyles.cardImagePlaceholder} />
       </View>
-      <Pressable style={volStyles.requestBtn}>
+      <Pressable style={volStyles.requestBtn} onPress={() => router.push('/choose-plan')}>
         <Text style={volStyles.requestBtnText}>Request benefit</Text>
       </Pressable>
     </View>

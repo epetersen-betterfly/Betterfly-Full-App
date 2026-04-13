@@ -62,6 +62,7 @@ function RootLayoutNav() {
       <Stack.Screen name="enrollment-confirm" />
       <Stack.Screen name="enrollment-complete" options={{ animation: "fade" }} />
       <Stack.Screen name="marketplace" />
+      <Stack.Screen name="choose-plan" />
       <Stack.Screen name="plan-detail" options={{ presentation: "modal" }} />
       <Stack.Screen name="activation" options={{ animation: "fade" }} />
       <Stack.Screen name="home" options={{ animation: "fade" }} />
