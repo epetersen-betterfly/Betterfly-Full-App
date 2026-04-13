@@ -273,7 +273,7 @@ const cardStyles = StyleSheet.create({
     backgroundColor: Colors.surfaceRaised as string,
     borderRadius: radius.lg,
     padding: space['3xl'],
-    gap: space['2xl'],
+    gap: space.lg,
     borderWidth: 1,
     borderColor: Colors.neutral[200],
   },
