@@ -31,7 +31,7 @@ export function HomeAppBar({ rewardCount = 789 }: HomeAppBarProps) {
       >
         <Text style={styles.rewardLabel}>Next reward</Text>
         <Image
-          source={require('@/assets/images/butterfly-verified.png')}
+          source={require('@/assets/images/butterfly-hero.png')}
           resizeMode="contain"
           style={styles.rewardButterfly}
         />
@@ -76,25 +76,26 @@ const styles = StyleSheet.create({
   rewardPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.sm,
-    borderWidth: 1.5,
-    borderColor: Colors.iconPrimary as string,
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space.md,
-    borderRadius: radius.xl,
+    gap: space.md,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: space['3xl'],
+    paddingVertical: space['lg'],
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200] as string,
   },
   rewardLabel: {
     fontFamily: fontFamily.medium,
     fontSize: fontSize.sm,
-    color: Colors.textPrimary as string,
+    color: Colors.neutral[500] as string,
   },
   rewardButterfly: {
-    width: 18,
-    height: 18,
+    width: 22,
+    height: 22,
   },
   rewardCount: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize.sm,
+    fontSize: fontSize.base,
     color: Colors.textPrimary as string,
   },
   bellWrapper: {
