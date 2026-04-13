@@ -9,10 +9,10 @@ import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
 const CIRCLES = [
-  { label: 'Harbor & ...', letter: 'H', bg: Colors.surfaceInverse as string },
-  { label: 'Besties', icon: true, bg: '#6B705C' },
-  { label: 'Design Dpt', icon: true, bg: '#7B6F3E' },
-  { label: 'Runners', icon: true, bg: '#5C6B5C' },
+  { label: 'Harbor & ...', letter: 'H', bg: Colors.surfaceInverse as string, avatar: 'https://i.pravatar.cc/100?img=20' },
+  { label: 'Besties', icon: true, bg: '#6B705C', avatar: 'https://i.pravatar.cc/100?img=25' },
+  { label: 'Design Dpt', icon: true, bg: '#7B6F3E', avatar: 'https://i.pravatar.cc/100?img=30' },
+  { label: 'Runners', icon: true, bg: '#5C6B5C', avatar: 'https://i.pravatar.cc/100?img=35' },
 ];
 
 const FEED_ITEMS = [
@@ -76,13 +76,7 @@ export default function CommunityTabScreen() {
         <View style={styles.circlesRow}>
           {CIRCLES.map((c) => (
             <View key={c.label} style={styles.circleItem}>
-              <View style={[styles.circleAvatar, { backgroundColor: c.bg }]}>
-                {c.icon ? (
-                  <MaterialIcons name="groups" size={22} color="#FFFFFF" />
-                ) : (
-                  <Text style={styles.circleLetter}>{c.letter}</Text>
-                )}
-              </View>
+              <Image source={{ uri: c.avatar }} style={styles.circleAvatar} />
               <Text style={styles.circleLabel} numberOfLines={1}>{c.label}</Text>
             </View>
           ))}
