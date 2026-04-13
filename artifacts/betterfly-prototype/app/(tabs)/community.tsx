@@ -35,10 +35,7 @@ export default function CommunityTabScreen() {
         contentContainerStyle={[styles.scrollContent, { paddingTop: topPad + space['4xl'] }]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.headerRow}>
-          <Text style={styles.screenTitle}>My Circles</Text>
-          <Feather name="settings" size={22} color={Colors.textPrimary as string} />
-        </View>
+        <Text style={styles.screenTitle}>My Circles</Text>
 
         <View style={styles.circlesRow}>
           {CIRCLES.map((c) => (
@@ -129,16 +126,11 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['3xl'] },
-  headerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: space['3xl'],
-  },
   screenTitle: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize['2xl'],
     color: Colors.textPrimary as string,
+    marginBottom: space['3xl'],
   },
   circlesRow: {
     flexDirection: 'row',
