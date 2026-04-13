@@ -510,8 +510,6 @@ const s = StyleSheet.create({
     marginBottom: space.md,
   },
   heartsContainer: {
-    flex: 1,
-    justifyContent: 'flex-end',
     marginHorizontal: -space['3xl'],
   },
   heartsImg: {
