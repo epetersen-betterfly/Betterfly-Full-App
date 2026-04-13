@@ -322,7 +322,7 @@ const cardStyles = StyleSheet.create({
     backgroundColor: Colors.surfaceDefault as string,
     alignSelf: 'flex-start',
     paddingHorizontal: space['2xl'],
-    paddingVertical: space.lg,
+    paddingVertical: space.sm,
     borderRadius: radius.full,
   },
   detailsBtnText: {
