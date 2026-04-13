@@ -1,0 +1,177 @@
+import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
+import React, { useState } from 'react';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import Colors, { darkGradient } from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
+
+const OPTIONS = [
+  { id: 'very-active', label: 'Very active', desc: 'I exercise 3 or more times a week' },
+  { id: 'moderate', label: 'Moderately active', desc: 'I exercise 1 to 3 times a week' },
+  { id: 'minimal', label: 'Minimal activity', desc: 'I rarely exercise' },
+  { id: 'not-sure', label: 'Not sure', desc: 'My activity level varies a lot' },
+];
+
+function StepProgress({ current, total }: { current: number; total: number }) {
+  return (
+    <View style={stepStyles.wrap}>
+      {Array.from({ length: total }).map((_, i) => (
+        <View key={i} style={[stepStyles.segment, i < current ? stepStyles.segmentFilled : stepStyles.segmentEmpty]} />
+      ))}
+    </View>
+  );
+}
+
+function OptionCard({ option, selected, onSelect }: { option: typeof OPTIONS[0]; selected: boolean; onSelect: () => void }) {
+  return (
+    <Pressable style={optStyles.card} onPress={onSelect}>
+      <View style={optStyles.content}>
+        <Text style={optStyles.label}>{option.label}</Text>
+        <Text style={optStyles.desc}>{option.desc}</Text>
+      </View>
+      <View style={selected ? optStyles.radioSelected : optStyles.radio}>
+        {selected && <View style={optStyles.radioInner} />}
+      </View>
+    </Pressable>
+  );
+}
+
+export default function ActivityLevelScreen() {
+  const insets = useSafeAreaInsets();
+  const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 20 : insets.top;
+  const bottomPad = isWeb ? 34 : insets.bottom;
+  const [selected, setSelected] = useState<string | null>(null);
+
+  return (
+    <LinearGradient
+      colors={darkGradient.colors}
+      locations={darkGradient.locations}
+      style={styles.container}
+    >
+      <View style={[styles.header, { paddingTop: topPad + space.lg }]}>
+        <Pressable onPress={() => router.back()} style={styles.backBtn}>
+          <Feather name="chevron-left" size={24} color={Colors.textInverse as string} />
+        </Pressable>
+        <View style={styles.progressWrap}>
+          <StepProgress current={3} total={5} />
+        </View>
+      </View>
+
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.stepCardWrap}>
+          <View style={styles.stepCard}>
+            <Text style={styles.stepLabel}>Step 3 of 5</Text>
+            <Text style={styles.stepTitle}>How would you describe your usual physical activity?</Text>
+          </View>
+          <Image
+            source={require('@/assets/images/buddy-nav.png')}
+            style={styles.buddyIcon}
+            resizeMode="contain"
+          />
+        </View>
+
+        <View style={styles.optionList}>
+          {OPTIONS.map((opt) => (
+            <OptionCard
+              key={opt.id}
+              option={opt}
+              selected={selected === opt.id}
+              onSelect={() => setSelected(opt.id)}
+            />
+          ))}
+        </View>
+
+        <View style={{ height: 100 }} />
+      </ScrollView>
+
+      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Pressable
+          style={({ pressed }) => [styles.nextBtn, !selected && styles.nextBtnDisabled, pressed && styles.btnPressed]}
+          onPress={() => { if (selected) router.push('/review-enrollment'); }}
+          disabled={!selected}
+        >
+          <Text style={[styles.nextBtnText, !selected && styles.nextBtnTextDisabled]}>Next</Text>
+        </Pressable>
+      </View>
+    </LinearGradient>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: space['3xl'],
+    gap: space['2xl'],
+    paddingBottom: space['2xl'],
+  },
+  backBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  progressWrap: { flex: 1, paddingRight: 40 },
+  scroll: { flex: 1 },
+  scrollContent: { paddingHorizontal: space['3xl'] },
+  stepCardWrap: { marginBottom: space['3xl'] },
+  stepCard: {
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderRadius: radius.lg,
+    padding: space['3xl'],
+    gap: space.md,
+  },
+  stepLabel: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.alpha.white55 },
+  stepTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.xl,
+    lineHeight: fontSize.xl * 1.3,
+    color: Colors.textInverse as string,
+  },
+  buddyIcon: { width: 40, height: 40, marginTop: -12, marginLeft: space['2xl'] },
+  optionList: { gap: space['2xl'], marginBottom: space['3xl'] },
+  footer: { paddingHorizontal: space['3xl'] },
+  nextBtn: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: radius.full,
+    height: 56,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  nextBtnDisabled: { backgroundColor: 'rgba(255,255,255,0.15)' },
+  nextBtnText: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.surfaceInverse as string },
+  nextBtnTextDisabled: { color: Colors.alpha.white55 },
+  btnPressed: { opacity: 0.8 },
+});
+
+const stepStyles = StyleSheet.create({
+  wrap: { flexDirection: 'row', gap: 6 },
+  segment: { flex: 1, height: 4, borderRadius: 2 },
+  segmentFilled: { backgroundColor: Colors.green[400] },
+  segmentEmpty: { backgroundColor: 'rgba(255,255,255,0.15)' },
+});
+
+const optStyles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderRadius: radius.lg,
+    padding: space['3xl'],
+    gap: space['2xl'],
+  },
+  content: { flex: 1, gap: space.sm },
+  label: { fontFamily: fontFamily.bold, fontSize: fontSize.base, color: Colors.textInverse as string },
+  desc: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: fontSize.sm * 1.5, color: Colors.alpha.white55 },
+  radio: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: 'rgba(255,255,255,0.25)' },
+  radioSelected: {
+    width: 28, height: 28, borderRadius: 14, borderWidth: 2,
+    borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center',
+  },
+  radioInner: { width: 16, height: 16, borderRadius: 8, backgroundColor: '#FFFFFF' },
+});

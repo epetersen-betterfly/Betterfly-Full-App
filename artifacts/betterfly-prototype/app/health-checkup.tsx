@@ -107,7 +107,7 @@ export default function HealthCheckupScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={({ pressed }) => [styles.nextBtn, !selected && styles.nextBtnDisabled, pressed && styles.btnPressed]}
-          onPress={() => { if (selected) router.back(); }}
+          onPress={() => { if (selected) router.push('/activity-level'); }}
           disabled={!selected}
         >
           <Text style={[styles.nextBtnText, !selected && styles.nextBtnTextDisabled]}>Next</Text>
