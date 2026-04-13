@@ -33,33 +33,19 @@ const ACCENTS = [
 ];
 
 function FloatingButterfly({ cfg }: { cfg: typeof ACCENTS[0] }) {
-  const bob = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(bob, { toValue: 1, duration: 2200 + Math.random() * 1000, easing: Easing.inOut(Easing.sin), useNativeDriver: false }),
-        Animated.timing(bob, { toValue: -1, duration: 2200 + Math.random() * 1000, easing: Easing.inOut(Easing.sin), useNativeDriver: false }),
-      ])
-    ).start();
-  }, []);
-
   return (
-    <Animated.View
+    <View
       style={{
         position: 'absolute',
         left: cfg.x - cfg.sz / 2,
         top: cfg.y - cfg.sz / 2,
         width: cfg.sz,
         height: cfg.sz,
-        transform: [
-          { translateY: bob.interpolate({ inputRange: [-1, 1], outputRange: [-10, 10] }) },
-          { rotate: `${cfg.rot}deg` },
-        ],
+        transform: [{ rotate: `${cfg.rot}deg` }],
       }}
     >
       <Image source={cfg.img} style={{ width: cfg.sz, height: cfg.sz }} resizeMode="contain" />
-    </Animated.View>
+    </View>
   );
 }
 
