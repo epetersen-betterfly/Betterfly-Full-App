@@ -30,7 +30,7 @@ export default function LifeInsuranceDetailScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.header, { paddingTop: topPad + space.md }]}>
+      <View style={[styles.header, { paddingTop: topPad + space['3xl'] }]}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
           <Feather name="chevron-left" size={24} color={Colors.textPrimary as string} />
         </Pressable>
