@@ -106,11 +106,11 @@ export default function CommunityTabScreen() {
             <Text style={styles.challengeTitle}>Sweater Weather 5K Stroll</Text>
             <View style={styles.progressRow}>
               <View style={styles.progressAvatar}>
-                <Feather name="user" size={12} color={Colors.neutral[400]} />
+                <Feather name="user" size={14} color={Colors.neutral[400]} />
               </View>
               <View style={styles.progressTrack}>
                 <LinearGradient
-                  colors={['#F2C07D', '#E8967A', '#E07085']}
+                  colors={['#F5D44B', '#F2C07D', '#E8967A', '#E07085']}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
                   style={[styles.progressFill, { width: '65%' }]}
@@ -118,8 +118,8 @@ export default function CommunityTabScreen() {
               </View>
             </View>
             <View style={styles.challengeMeta}>
-              <Feather name="zap" size={14} color={Colors.neutral[400]} />
-              <Text style={styles.challengeMetaText}>  65% complete  ·  12 days to go</Text>
+              <MaterialIcons name="directions-walk" size={16} color={Colors.neutral[400]} />
+              <Text style={styles.challengeMetaText}>  {'\u2022'} 65% complete {'\u2022'} 12 days to go</Text>
             </View>
           </View>
         </View>
@@ -242,23 +242,26 @@ const styles = StyleSheet.create({
     marginBottom: space['4xl'],
   },
   challengeBanner: {
-    height: 120,
-    backgroundColor: '#E8F5E9',
+    height: 160,
+    backgroundColor: '#F0EDE3',
     justifyContent: 'center',
     paddingHorizontal: space['3xl'],
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
   },
   bannerImage: {
-    width: 100,
-    height: 80,
+    width: 140,
+    height: 120,
   },
   challengeBody: {
     padding: space['2xl'],
   },
   challengeTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize.lg,
+    fontSize: fontSize['2xl'],
     color: Colors.textPrimary as string,
-    marginBottom: space.lg,
+    marginBottom: space['2xl'],
+    lineHeight: fontSize['2xl'] * 1.3,
   },
   progressRow: {
     flexDirection: 'row',
@@ -267,10 +270,10 @@ const styles = StyleSheet.create({
     marginBottom: space.lg,
   },
   progressAvatar: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: Colors.neutral[100],
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.neutral[200],
     alignItems: 'center',
     justifyContent: 'center',
   },
