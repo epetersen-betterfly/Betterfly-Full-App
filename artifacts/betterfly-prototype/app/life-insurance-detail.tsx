@@ -92,16 +92,16 @@ const styles = StyleSheet.create({
   scrollContent: { paddingHorizontal: space['3xl'] },
   availableBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: Colors.green[50],
-    borderRadius: radius.full,
-    paddingHorizontal: space['2xl'],
+    backgroundColor: Colors.green[300],
+    borderRadius: 8,
+    paddingHorizontal: space.lg,
     paddingVertical: space.sm,
     marginBottom: space['2xl'],
   },
   availableBadgeText: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.xs,
-    color: Colors.green[700],
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
+    color: Colors.textPrimary as string,
   },
   heroRow: {
     flexDirection: 'row',
