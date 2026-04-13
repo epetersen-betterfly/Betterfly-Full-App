@@ -20,6 +20,36 @@ const FEED_ITEMS = [
     name: 'Emily R',
     time: 'Today',
     achievement: 'Set a Personal Best: Walking',
+    icon: 'star',
+    action: 'kudos',
+  },
+  {
+    name: 'Alex M',
+    time: 'Today',
+    achievement: 'Joined the Fall Weekend Challenge',
+    icon: 'mountain',
+    action: 'join',
+  },
+  {
+    name: 'Sophia L',
+    time: '1d ago',
+    achievement: 'Completed their first challenge',
+    icon: 'flame-pink',
+    action: 'kudos',
+  },
+  {
+    name: 'Sam S',
+    time: '1d ago',
+    achievement: 'Personal Highest Streak: 8 days',
+    icon: 'check',
+    action: 'kudos',
+  },
+  {
+    name: 'John S',
+    time: '2d ago',
+    achievement: 'Completed the Roll the Hills: 20K Challenge',
+    icon: 'flame-pink',
+    action: 'kudos',
   },
 ];
 
@@ -112,12 +142,27 @@ export default function CommunityTabScreen() {
                 <Text style={styles.feedName}>{item.name}</Text>
                 <Text style={styles.feedTime}>{item.time}</Text>
               </View>
-              <Image source={require('@/assets/images/star-icon.png')} style={{ width: 28, height: 28 }} resizeMode="contain" />
+              {item.icon === 'star' && (
+                <Image source={require('@/assets/images/star-icon.png')} style={styles.feedIcon} resizeMode="contain" />
+              )}
+              {item.icon === 'mountain' && (
+                <View style={styles.feedIconMountain}>
+                  <Feather name="triangle" size={20} color={Colors.green[700]} />
+                </View>
+              )}
+              {item.icon === 'flame-pink' && (
+                <Text style={{ fontSize: 24 }}>{'\uD83D\uDD25'}</Text>
+              )}
+              {item.icon === 'check' && (
+                <View style={styles.feedIconCheck}>
+                  <Feather name="check" size={16} color="#FFFFFF" />
+                </View>
+              )}
             </View>
             <Text style={styles.feedAchievement}>{item.achievement}</Text>
             <Pressable style={styles.kudosBtn}>
-              <Feather name="thumbs-up" size={14} color={Colors.textPrimary as string} />
-              <Text style={styles.kudosText}>Give Kudos</Text>
+              <Feather name={item.action === 'join' ? 'flag' : 'thumbs-up'} size={14} color={Colors.textPrimary as string} />
+              <Text style={styles.kudosText}>{item.action === 'join' ? 'Join challenge' : 'Give Kudos'}</Text>
             </Pressable>
           </View>
         ))}
@@ -310,6 +355,24 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.regular,
     fontSize: fontSize.xs,
     color: Colors.neutral[400],
+  },
+  feedIcon: {
+    width: 28,
+    height: 28,
+  },
+  feedIconMountain: {
+    width: 32,
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  feedIconCheck: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#7CB342',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   feedAchievement: {
     fontFamily: fontFamily.bold,
