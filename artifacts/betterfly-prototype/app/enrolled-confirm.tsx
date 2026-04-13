@@ -47,6 +47,11 @@ export default function EnrolledConfirmScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.heroSection}>
+          <Image
+            source={require('@/assets/images/buddy-meditating.png')}
+            style={styles.buddyImage}
+            resizeMode="contain"
+          />
           <Text style={styles.heading}>You're enrolled!</Text>
           <Text style={styles.subheading}>
             Your Accidental Insurance (Enhanced) is being activated. Premiums start with your next pay period.
@@ -105,8 +110,8 @@ const styles = StyleSheet.create({
   },
   heading: {
     fontFamily: fontFamily.display,
-    fontSize: 42,
-    lineHeight: 48,
+    fontSize: 48,
+    lineHeight: 54,
     color: Colors.textInverse as string,
     textAlign: 'center',
     marginBottom: space.lg,
