@@ -47,11 +47,6 @@ export default function EnrolledConfirmScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.heroSection}>
-          <Image
-            source={require('@/assets/images/buddy-meditating.png')}
-            style={styles.buddyImage}
-            resizeMode="contain"
-          />
           <Text style={styles.heading}>You're enrolled!</Text>
           <Text style={styles.subheading}>
             Your Accidental Insurance (Enhanced) is being activated. Premiums start with your next pay period.
