@@ -287,15 +287,15 @@ const cardStyles = StyleSheet.create({
     height: 56,
   },
   activeBadge: {
-    backgroundColor: Colors.statusSuccessSurface as string,
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space.sm,
-    borderRadius: radius.full,
+    backgroundColor: Colors.green[300],
+    paddingHorizontal: space['3xl'],
+    paddingVertical: space.md,
+    borderRadius: radius.base,
   },
   activeBadgeText: {
     fontFamily: fontFamily.medium,
     fontSize: fontSize.sm,
-    color: Colors.statusSuccessStrong as string,
+    color: Colors.textPrimary as string,
   },
   title: {
     fontFamily: fontFamily.bold,
