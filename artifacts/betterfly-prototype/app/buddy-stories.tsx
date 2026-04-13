@@ -493,8 +493,7 @@ const s = StyleSheet.create({
 
   textContent: {
     flex: 1,
-    justifyContent: 'flex-start',
-    paddingTop: space['3xl'],
+    justifyContent: 'flex-end',
   },
   textHeadline: {
     fontFamily: fontFamily.display,
@@ -508,7 +507,7 @@ const s = StyleSheet.create({
     fontSize: fontSize.sm,
     color: 'rgba(255,255,255,0.7)',
     lineHeight: 22,
-    marginBottom: space['3xl'],
+    marginBottom: space.md,
   },
   heartsContainer: {
     flex: 1,
