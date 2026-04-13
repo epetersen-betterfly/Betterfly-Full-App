@@ -1,65 +1,94 @@
 import { Feather } from '@expo/vector-icons';
-import React, { useState } from 'react';
+import React from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space, radius, shadow } from '@/constants/spacing';
-import { marketplaceProducts } from '@/data/mock_data';
+import { space, radius } from '@/constants/spacing';
 
-const CATEGORIES = ['All', 'Insurance', 'Protection', 'Services'];
+const PROTECTION_ITEMS = [
+  { name: 'Hospital Indemnity', price: '$8/mo', oldPrice: '$12/mo', points: '+60', icon: 'lock' },
+  { name: 'Life Insurance Plus', price: '$15/mo', oldPrice: '$22/mo', points: '+45', icon: 'lock' },
+  { name: 'Critical Illness', price: '$10/mo', oldPrice: '$16/mo', points: '+30', icon: 'lock' },
+];
+
+const CARE_ITEMS = [
+  { name: 'General Consultation', price: '$5/mo', oldPrice: '$18/mo', points: '+40', icon: 'heart' },
+  { name: 'Specialist Visit', price: '$12/mo', oldPrice: '$18/mo', points: '+35', icon: 'heart' },
+  { name: 'Mental Health', price: '$9/mo', oldPrice: '$14/mo', points: '+25', icon: 'heart' },
+];
 
 export default function MarketplaceTabScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
-  const [activeCategory, setActiveCategory] = useState(0);
 
   return (
     <View style={styles.container}>
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.scrollContent, { paddingTop: topPad + space['4xl'] }]}
+        contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.screenTitle}>Marketplace</Text>
-        <Text style={styles.screenSubtitle}>Explore additional products available to you</Text>
+        <LinearGradient
+          colors={['#1B3A2A', '#0D2818', '#042614']}
+          style={[styles.heroBanner, { paddingTop: topPad + space['4xl'] }]}
+        >
+          <View style={styles.heroRow}>
+            <View>
+              <Text style={styles.heroTitle}>Marketplace</Text>
+              <Text style={styles.heroSub}>For You</Text>
+            </View>
+            <View style={styles.searchBtn}>
+              <Feather name="search" size={20} color={Colors.textPrimary as string} />
+            </View>
+          </View>
+        </LinearGradient>
 
-        <View style={styles.categoryRow}>
-          {CATEGORIES.map((cat, i) => (
-            <Pressable
-              key={cat}
-              onPress={() => setActiveCategory(i)}
-              style={[styles.chip, i === activeCategory && styles.chipActive]}
-            >
-              <Text style={[styles.chipText, i === activeCategory && styles.chipTextActive]}>{cat}</Text>
-            </Pressable>
-          ))}
-        </View>
+        <View style={styles.body}>
+          <Text style={styles.sectionTitle}>Protection & Coverage</Text>
+          <Text style={styles.sectionDesc}>Plans that protect you and your family when it matters most.</Text>
 
-        <View style={styles.productList}>
-          {marketplaceProducts.map((product) => (
-            <Pressable key={product.id} style={styles.productCard}>
-              <View style={styles.productRow}>
-                <View style={styles.productIcon}>
-                  <Feather name={product.icon as any} size={22} color={Colors.teal[700]} />
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.cardScroll} contentContainerStyle={styles.cardScrollContent}>
+            {PROTECTION_ITEMS.map((item) => (
+              <View key={item.name} style={styles.productCard}>
+                <View style={styles.pointsBadge}>
+                  <Text style={styles.pointsIcon}>{'\uD83C\uDF31'}</Text>
+                  <Text style={styles.pointsText}>{item.points}</Text>
                 </View>
-                <View style={styles.productInfo}>
-                  <Text style={styles.productName}>{product.name}</Text>
-                  <Text style={styles.productProvider}>{product.provider}</Text>
-                  <Text style={styles.productDesc}>{product.description}</Text>
+                <View style={styles.cardIconArea}>
+                  <Feather name={item.icon as any} size={28} color={Colors.neutral[300]} />
                 </View>
+                <Text style={styles.cardName}>{item.name}</Text>
+                <Text style={styles.cardPrice}>from {item.price}</Text>
+                <Text style={styles.cardOldPrice}>from {item.oldPrice}</Text>
               </View>
-              <View style={styles.productFooter}>
-                <Text style={styles.productPrice}>From {product.startingPrice}</Text>
-                <View style={styles.learnMore}>
-                  <Text style={styles.learnMoreText}>Learn more</Text>
-                  <Feather name="arrow-right" size={14} color={Colors.statusSuccessStrong as string} />
+            ))}
+          </ScrollView>
+
+          <View style={{ height: space['3xl'] }} />
+
+          <Text style={styles.sectionTitle}>Traditional Care Access</Text>
+          <Text style={styles.sectionDesc}>Connect with doctors and specialists on your schedule.</Text>
+
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.cardScroll} contentContainerStyle={styles.cardScrollContent}>
+            {CARE_ITEMS.map((item) => (
+              <View key={item.name} style={styles.productCard}>
+                <View style={styles.pointsBadge}>
+                  <Text style={styles.pointsIcon}>{'\uD83C\uDF31'}</Text>
+                  <Text style={styles.pointsText}>{item.points}</Text>
                 </View>
+                <View style={styles.cardIconArea}>
+                  <Feather name={item.icon as any} size={28} color={Colors.neutral[300]} />
+                </View>
+                <Text style={styles.cardName}>{item.name}</Text>
+                <Text style={styles.cardPrice}>from {item.price}</Text>
+                <Text style={styles.cardOldPrice}>from {item.oldPrice}</Text>
               </View>
-            </Pressable>
-          ))}
+            ))}
+          </ScrollView>
         </View>
 
         <View style={{ height: 120 }} />
@@ -71,106 +100,108 @@ export default function MarketplaceTabScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: space['3xl'] },
-  screenTitle: {
+  scrollContent: {},
+  heroBanner: {
+    paddingHorizontal: space['3xl'],
+    paddingBottom: space['3xl'],
+  },
+  heroRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  heroTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize['2xl'],
-    color: Colors.textPrimary as string,
+    fontSize: 28,
+    color: '#FFFFFF',
+    marginBottom: space.sm,
   },
-  screenSubtitle: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    color: Colors.textSecondary as string,
-    marginTop: space.md,
-    marginBottom: space['3xl'],
-  },
-  categoryRow: {
-    flexDirection: 'row',
-    gap: space.md,
-    marginBottom: space['3xl'],
-  },
-  chip: {
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space.md,
-    borderRadius: radius.full,
-    backgroundColor: Colors.surfaceDisabled as string,
-  },
-  chipActive: {
-    backgroundColor: Colors.surfaceInverse as string,
-  },
-  chipText: {
+  heroSub: {
     fontFamily: fontFamily.medium,
-    fontSize: fontSize.sm,
-    color: Colors.textSecondary as string,
+    fontSize: fontSize.base,
+    color: Colors.alpha.white55 as string,
   },
-  chipTextActive: {
-    color: Colors.interactivePrimaryOnDefault as string,
-  },
-  productList: {
-    gap: space['2xl'],
-  },
-  productCard: {
-    backgroundColor: Colors.surfaceRaised as string,
-    borderRadius: radius.base,
-    padding: space['3xl'],
-    borderWidth: 1,
-    borderColor: Colors.borderSubtle as string,
-    gap: space['2xl'],
-  },
-  productRow: {
-    flexDirection: 'row',
-    gap: space['2xl'],
-  },
-  productIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: radius.xl,
-    backgroundColor: Colors.teal[50],
+  searchBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  productInfo: {
-    flex: 1,
-    gap: space.xs,
+  body: {
+    paddingHorizontal: space['3xl'],
+    paddingTop: space['3xl'],
   },
-  productName: {
+  sectionTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize['2xl'],
+    color: Colors.textPrimary as string,
+    marginBottom: space.md,
+  },
+  sectionDesc: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+    marginBottom: space['2xl'],
+    lineHeight: fontSize.sm * 1.5,
+  },
+  cardScroll: {
+    marginHorizontal: -space['3xl'],
+  },
+  cardScrollContent: {
+    paddingHorizontal: space['3xl'],
+    gap: space.lg,
+  },
+  productCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
+    padding: space['2xl'],
+    width: 170,
+  },
+  pointsBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-end',
+    backgroundColor: '#F0F7F0',
+    borderRadius: radius.full,
+    paddingHorizontal: space.lg,
+    paddingVertical: 3,
+    gap: 4,
+    marginBottom: space.lg,
+  },
+  pointsIcon: {
+    fontSize: 12,
+  },
+  pointsText: {
     fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: Colors.green[700],
+  },
+  cardIconArea: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 60,
+    marginBottom: space['2xl'],
+  },
+  cardName: {
+    fontFamily: fontFamily.bold,
     fontSize: fontSize.base,
     color: Colors.textPrimary as string,
+    marginBottom: space.sm,
   },
-  productProvider: {
+  cardPrice: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.sm,
+    color: Colors.textPrimary as string,
+    marginBottom: 2,
+  },
+  cardOldPrice: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.xs,
-    color: Colors.textSecondary as string,
-  },
-  productDesc: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: 20,
-    color: Colors.textSecondary as string,
-    marginTop: space.xs,
-  },
-  productFooter: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderTopWidth: 1,
-    borderTopColor: Colors.borderSubtle as string,
-    paddingTop: space['2xl'],
-  },
-  productPrice: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.sm,
-    color: Colors.statusSuccessStrong as string,
-  },
-  learnMore: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.xs,
-  },
-  learnMoreText: {
-    fontFamily: fontFamily.medium,
-    fontSize: fontSize.sm,
-    color: Colors.statusSuccessStrong as string,
+    color: Colors.neutral[400],
+    textDecorationLine: 'line-through',
   },
 });
