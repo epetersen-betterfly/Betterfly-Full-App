@@ -47,15 +47,6 @@ export default function LifeInsuranceDetailScreen() {
           <Image source={require('@/assets/images/life-insurance-icon.png')} style={styles.heroCircle} resizeMode="contain" />
         </View>
 
-        <View style={styles.alertCard}>
-          <View style={styles.alertIcon}>
-            <Text style={styles.alertIconText}>i</Text>
-          </View>
-          <Text style={styles.alertText}>
-            You have 30 days to elect for these voluntary benefits.
-          </Text>
-        </View>
-
         <Text style={styles.sectionTitle}>Key Terms</Text>
         <View style={styles.termsCard}>
           {KEY_TERMS.map((r, i) => (
@@ -177,7 +168,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize['2xl'],
+    fontSize: fontSize.lg,
     color: Colors.textPrimary as string,
     marginBottom: space['2xl'],
   },
