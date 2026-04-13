@@ -54,16 +54,20 @@ export default function MarketplaceTabScreen() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.cardScroll} contentContainerStyle={styles.cardScrollContent}>
             {PROTECTION_ITEMS.map((item) => (
               <View key={item.name} style={styles.productCard}>
-                <View style={styles.pointsBadge}>
-                  <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
-                  <Text style={styles.pointsText}>{item.points}</Text>
+                <View style={styles.cardTopArea}>
+                  <Feather name={item.icon as any} size={32} color={Colors.neutral[400]} />
+                  <View style={styles.pointsBadge}>
+                    <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
+                    <Text style={styles.pointsText}>{item.points}</Text>
+                  </View>
                 </View>
-                <View style={styles.cardIconArea}>
-                  <Feather name={item.icon as any} size={28} color={Colors.neutral[300]} />
+                <View style={styles.cardBody}>
+                  <Text style={styles.cardName}>{item.name}</Text>
+                  <View style={styles.cardPriceRow}>
+                    <Text style={styles.cardPrice}>from {item.price}</Text>
+                    <Text style={styles.cardOldPrice}>from {item.oldPrice}</Text>
+                  </View>
                 </View>
-                <Text style={styles.cardName}>{item.name}</Text>
-                <Text style={styles.cardPrice}>from {item.price}</Text>
-                <Text style={styles.cardOldPrice}>from {item.oldPrice}</Text>
               </View>
             ))}
           </ScrollView>
@@ -76,16 +80,20 @@ export default function MarketplaceTabScreen() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.cardScroll} contentContainerStyle={styles.cardScrollContent}>
             {CARE_ITEMS.map((item) => (
               <View key={item.name} style={styles.productCard}>
-                <View style={styles.pointsBadge}>
-                  <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
-                  <Text style={styles.pointsText}>{item.points}</Text>
+                <View style={styles.cardTopArea}>
+                  <Feather name={item.icon as any} size={32} color={Colors.neutral[400]} />
+                  <View style={styles.pointsBadge}>
+                    <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
+                    <Text style={styles.pointsText}>{item.points}</Text>
+                  </View>
                 </View>
-                <View style={styles.cardIconArea}>
-                  <Feather name={item.icon as any} size={28} color={Colors.neutral[300]} />
+                <View style={styles.cardBody}>
+                  <Text style={styles.cardName}>{item.name}</Text>
+                  <View style={styles.cardPriceRow}>
+                    <Text style={styles.cardPrice}>from {item.price}</Text>
+                    <Text style={styles.cardOldPrice}>from {item.oldPrice}</Text>
+                  </View>
                 </View>
-                <Text style={styles.cardName}>{item.name}</Text>
-                <Text style={styles.cardPrice}>from {item.price}</Text>
-                <Text style={styles.cardOldPrice}>from {item.oldPrice}</Text>
               </View>
             ))}
           </ScrollView>
@@ -158,19 +166,29 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: Colors.neutral[200],
-    padding: space['2xl'],
     width: 170,
+    overflow: 'hidden',
+  },
+  cardTopArea: {
+    backgroundColor: Colors.neutral[200],
+    paddingTop: space.lg,
+    paddingHorizontal: space.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 130,
+    position: 'relative' as const,
   },
   pointsBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    alignSelf: 'flex-end',
-    backgroundColor: '#F0F7F0',
+    position: 'absolute' as const,
+    top: space.lg,
+    right: space.lg,
+    backgroundColor: '#FFFFFF',
     borderRadius: radius.full,
     paddingHorizontal: space.lg,
-    paddingVertical: 3,
+    paddingVertical: 4,
     gap: 4,
-    marginBottom: space.lg,
   },
   pointsIcon: {
     width: 18,
@@ -181,23 +199,25 @@ const styles = StyleSheet.create({
     fontSize: fontSize.xs,
     color: Colors.green[700],
   },
-  cardIconArea: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 60,
-    marginBottom: space['2xl'],
+  cardBody: {
+    padding: space['2xl'],
   },
   cardName: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize.base,
     color: Colors.textPrimary as string,
-    marginBottom: space.sm,
+    marginBottom: space.lg,
+  },
+  cardPriceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    flexWrap: 'wrap' as const,
   },
   cardPrice: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize.sm,
     color: Colors.textPrimary as string,
-    marginBottom: 2,
   },
   cardOldPrice: {
     fontFamily: fontFamily.regular,
