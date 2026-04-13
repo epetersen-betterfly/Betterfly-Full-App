@@ -128,16 +128,6 @@ export default function MarketplaceTabScreen() {
                   <Text style={styles.cardName}>{item.name}</Text>
                   <Text style={styles.glpSubtitle}>{item.subtitle}</Text>
                   <Text style={styles.cardPrice}>from {item.price}</Text>
-                  <View style={styles.glpDetailsRow}>
-                    <View style={styles.glpDetail}>
-                      <Text style={styles.glpDetailLabel}>FREQUENCY</Text>
-                      <Text style={styles.glpDetailValue}>{item.freq}</Text>
-                    </View>
-                    <View style={styles.glpDetail}>
-                      <Text style={styles.glpDetailLabel}>FORM</Text>
-                      <Text style={styles.glpDetailValue}>{item.form}</Text>
-                    </View>
-                  </View>
                 </View>
               </View>
             ))}
