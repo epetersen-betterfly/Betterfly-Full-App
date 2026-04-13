@@ -175,15 +175,15 @@ export default function BuddyStoriesScreen() {
       case 'challenge':
         return (
           <View style={s.challengeContent}>
+            <Text style={s.challengeHeadline}>{story.headline}</Text>
+            <Text style={s.challengeBody}>{story.body}</Text>
             <View style={s.challengeBuddyWrap}>
               <Image
                 source={require('@/assets/images/buddy-waving.png')}
                 style={s.challengeBuddyImg}
-                resizeMode="contain"
+                resizeMode="cover"
               />
             </View>
-            <Text style={s.challengeHeadline}>{story.headline}</Text>
-            <Text style={s.challengeBody}>{story.body}</Text>
           </View>
         );
 
@@ -524,16 +524,8 @@ const s = StyleSheet.create({
 
   challengeContent: {
     flex: 1,
-    justifyContent: 'center',
-  },
-  challengeBuddyWrap: {
-    alignItems: 'flex-end',
-    marginRight: -space['3xl'],
-    marginBottom: space['3xl'],
-  },
-  challengeBuddyImg: {
-    width: 380,
-    height: 430,
+    justifyContent: 'flex-start',
+    paddingTop: space['4xl'],
   },
   challengeHeadline: {
     fontFamily: fontFamily.display,
@@ -547,6 +539,19 @@ const s = StyleSheet.create({
     fontSize: fontSize.sm,
     color: 'rgba(255,255,255,0.7)',
     lineHeight: 22,
+    marginBottom: space['2xl'],
+  },
+  challengeBuddyWrap: {
+    flex: 1,
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
+    marginRight: -space['3xl'],
+    marginBottom: -space['4xl'],
+    overflow: 'hidden',
+  },
+  challengeBuddyImg: {
+    width: 500,
+    height: 560,
   },
 
   ctaCard: {
