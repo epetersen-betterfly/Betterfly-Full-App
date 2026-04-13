@@ -28,7 +28,7 @@ export default function TabLayout() {
       <Tabs.Screen name="benefits" options={{ title: 'Benefits' }} />
       <Tabs.Screen name="community" options={{ title: 'Community' }} />
       <Tabs.Screen name="marketplace" options={{ title: 'Marketplace' }} />
-      <Tabs.Screen name="buddy-drop" options={{ title: 'Buddy Drop' }} />
+      <Tabs.Screen name="buddy-drop" options={{ href: null }} />
       <Tabs.Screen name="rewards" options={{ href: null }} />
     </Tabs>
   );
