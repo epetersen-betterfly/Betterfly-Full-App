@@ -24,12 +24,12 @@ const heroButterfly = require('@/assets/images/butterfly-hero.png');
 const rewardButterfly = require('@/assets/images/butterfly-reward.png');
 
 const ACCENTS = [
-  { img: glowButterfly, sz: 70, x: SW * 0.1, y: SH * 0.12, fromX: -100, fromY: -60, delay: 1200, dur: 1400, rot: -20 },
-  { img: heroButterfly, sz: 50, x: SW * 0.78, y: SH * 0.18, fromX: 80, fromY: -70, delay: 1500, dur: 1600, rot: 15 },
-  { img: rewardButterfly, sz: 35, x: SW * 0.15, y: SH * 0.65, fromX: -80, fromY: 40, delay: 1800, dur: 1300, rot: -10 },
-  { img: glowButterfly, sz: 45, x: SW * 0.75, y: SH * 0.7, fromX: 90, fromY: 30, delay: 2000, dur: 1500, rot: 25 },
-  { img: rewardButterfly, sz: 28, x: SW * 0.4, y: SH * 0.08, fromX: 0, fromY: -80, delay: 1400, dur: 1200, rot: -30 },
-  { img: heroButterfly, sz: 38, x: SW * 0.55, y: SH * 0.8, fromX: 40, fromY: 80, delay: 2200, dur: 1400, rot: 12 },
+  { img: glowButterfly, sz: 65, x: SW * 0.82, y: SH * 0.08, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 18 },
+  { img: heroButterfly, sz: 45, x: SW * 0.12, y: SH * 0.22, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -12 },
+  { img: rewardButterfly, sz: 30, x: SW * 0.88, y: SH * 0.32, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 22 },
+  { img: glowButterfly, sz: 50, x: SW * 0.08, y: SH * 0.72, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -15 },
+  { img: heroButterfly, sz: 40, x: SW * 0.85, y: SH * 0.68, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 10 },
+  { img: rewardButterfly, sz: 28, x: SW * 0.5, y: SH * 0.88, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -25 },
 ];
 
 function FloatingButterfly({ cfg }: { cfg: typeof ACCENTS[0] }) {
