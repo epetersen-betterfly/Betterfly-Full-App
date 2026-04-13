@@ -20,7 +20,7 @@ export function HomeAppBar({ rewardCount = 789 }: HomeAppBarProps) {
   return (
     <View style={[styles.container, { paddingTop: topPad + space.md }]}>
       <View style={styles.bfCircle}>
-        <Text style={styles.bfText}>BF</Text>
+        <Text style={styles.bfText}>SJ</Text>
       </View>
 
       <Pressable
@@ -60,18 +60,19 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   bfCircle: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     borderWidth: 1.5,
-    borderColor: Colors.iconPrimary as string,
+    borderColor: Colors.neutral[300] as string,
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
   },
   bfText: {
-    fontFamily: fontFamily.bold,
+    fontFamily: fontFamily.semibold,
     fontSize: fontSize.sm,
-    color: Colors.textPrimary as string,
+    color: Colors.neutral[400] as string,
   },
   rewardPill: {
     flexDirection: 'row',
