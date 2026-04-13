@@ -2,7 +2,7 @@ import { Feather, MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Image, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { HomeAppBar } from '@/components/ds/HomeAppBar';
@@ -156,6 +156,70 @@ function ConnectCard({ title, iconName, bgColor }: { title: string; iconName: st
   );
 }
 
+const MISSION_PAGES = [
+  [
+    { type: 'score' as const, score: 66, title: 'Move your body', subtitle: '33 of 40 minutes', completed: false },
+    { type: 'score' as const, score: 50, title: 'Hydration', subtitle: 'Completed', completed: true },
+  ],
+  [
+    { type: 'connect' as const, title: 'Sleep', iconName: 'nightlight-round', bgColor: '#C5CAE9' },
+    { type: 'connect' as const, title: 'Mindfulness', iconName: 'self-improvement', bgColor: '#B2DFDB' },
+  ],
+];
+
+function MissionCarousel() {
+  const [activePage, setActivePage] = useState(0);
+  const { width: screenWidth } = useWindowDimensions();
+  const pageWidth = screenWidth;
+
+  return (
+    <View>
+      <ScrollView
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        onMomentumScrollEnd={(e) => {
+          const page = Math.round(e.nativeEvent.contentOffset.x / e.nativeEvent.layoutMeasurement.width);
+          setActivePage(page);
+        }}
+        style={carouselStyles.scroll}
+        decelerationRate="fast"
+        snapToInterval={pageWidth}
+      >
+        {MISSION_PAGES.map((page, pi) => (
+          <View key={pi} style={[carouselStyles.page, { width: pageWidth }]}>
+            {page.map((item, ci) =>
+              item.type === 'score' ? (
+                <MissionScoreCard
+                  key={ci}
+                  score={(item as any).score}
+                  title={item.title}
+                  subtitle={(item as any).subtitle}
+                  icon="activity"
+                  color={Colors.lime[300]}
+                  completed={(item as any).completed}
+                />
+              ) : (
+                <ConnectCard
+                  key={ci}
+                  title={item.title}
+                  iconName={(item as any).iconName}
+                  bgColor={(item as any).bgColor}
+                />
+              )
+            )}
+          </View>
+        ))}
+      </ScrollView>
+      <View style={carouselStyles.dots}>
+        {MISSION_PAGES.map((_, i) => (
+          <View key={i} style={[carouselStyles.dot, i === activePage && carouselStyles.dotActive]} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
 function InsuranceOfferCard() {
   const [timeLeft, setTimeLeft] = useState(7 * 3600 + 13 * 60 + 5);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -234,15 +298,7 @@ export default function HomeTabScreen() {
 
             <WeekTracker />
 
-            <View style={styles.scoreRow}>
-              <MissionScoreCard score={66} title="Move your body" subtitle="33 of 40 minutes" icon="activity" color={Colors.lime[300]} />
-              <MissionScoreCard score={50} title="Hydration" subtitle="Completed" icon="droplet" color={Colors.lime[300]} completed />
-            </View>
-
-            <View style={styles.scoreRow}>
-              <ConnectCard title="Sleep" iconName="nightlight-round" bgColor="#C5CAE9" />
-              <ConnectCard title="Mindfulness" iconName="self-improvement" bgColor="#B2DFDB" />
-            </View>
+            <MissionCarousel />
           </View>
 
           <View style={styles.offersSection}>
@@ -554,6 +610,35 @@ const scoreStyles = StyleSheet.create({
     fontSize: fontSize.sm,
     color: Colors.neutral[500] as string,
     marginTop: space.xs,
+  },
+});
+
+const carouselStyles = StyleSheet.create({
+  scroll: {
+    marginHorizontal: -space['3xl'],
+  },
+  page: {
+    flexDirection: 'row',
+    gap: space['2xl'],
+    paddingHorizontal: space['3xl'],
+  },
+  dots: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: space['2xl'],
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.neutral[300] as string,
+  },
+  dotActive: {
+    width: 24,
+    backgroundColor: Colors.surfaceInverse as string,
+    borderRadius: 4,
   },
 });
 
