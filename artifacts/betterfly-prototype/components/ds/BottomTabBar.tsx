@@ -130,14 +130,11 @@ const styles = StyleSheet.create({
     height: 72,
     borderRadius: 36,
     overflow: 'hidden',
-    backgroundColor: Colors.surfaceDarkAlt as string,
-    borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.08)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   buddyImage: {
-    width: 64,
-    height: 64,
+    width: 72,
+    height: 72,
   },
 });
