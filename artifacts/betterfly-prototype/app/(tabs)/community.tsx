@@ -1,6 +1,7 @@
 import { Feather, MaterialIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -78,7 +79,12 @@ export default function CommunityTabScreen() {
                 <Feather name="user" size={12} color={Colors.neutral[400]} />
               </View>
               <View style={styles.progressTrack}>
-                <View style={[styles.progressFill, { width: '65%' }]} />
+                <LinearGradient
+                  colors={['#F2C07D', '#E8967A', '#E07085']}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={[styles.progressFill, { width: '65%' }]}
+                />
               </View>
             </View>
             <View style={styles.challengeMeta}>
@@ -235,7 +241,7 @@ const styles = StyleSheet.create({
   progressFill: {
     height: 10,
     borderRadius: 5,
-    backgroundColor: '#D4776B',
+    
   },
   challengeMeta: {
     flexDirection: 'row',
