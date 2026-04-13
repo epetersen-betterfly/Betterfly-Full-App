@@ -37,9 +37,7 @@ export default function EnrolledConfirmScreen() {
       locations={darkGradient.locations}
       style={styles.container}
     >
-      <View style={[styles.progressHeader, { paddingTop: topPad + space.lg }]}>
-        <StepProgress current={5} total={5} />
-      </View>
+      <View style={{ height: topPad + space.lg }} />
 
       <ScrollView
         style={styles.scroll}
