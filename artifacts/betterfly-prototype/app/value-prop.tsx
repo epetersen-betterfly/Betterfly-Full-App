@@ -16,6 +16,11 @@ export default function ValuePropScreen() {
 
   return (
     <LinearGradient colors={darkGradient.colors} locations={darkGradient.locations} style={styles.container}>
+      <View style={[styles.skipRow, { paddingTop: topPad + space.md }]}>
+        <Pressable onPress={() => router.replace('/(tabs)')} hitSlop={12}>
+          <Text style={styles.skipText}>Skip</Text>
+        </Pressable>
+      </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <Image
           source={require('@/assets/images/value-prop-shield.png')}
@@ -45,6 +50,17 @@ export default function ValuePropScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  skipRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    paddingHorizontal: space['3xl'],
+    paddingBottom: space.sm,
+  },
+  skipText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: Colors.textInverse as string,
   },
   progressArea: {
     paddingHorizontal: space['2xl'],
