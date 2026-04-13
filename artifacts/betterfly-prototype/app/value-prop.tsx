@@ -1,5 +1,6 @@
-import { View, Text, Pressable, ScrollView, Image, StyleSheet, Platform, Dimensions } from 'react-native';
+import { View, Text, Pressable, ScrollView, Image, StyleSheet, Platform, Dimensions, Animated, Easing } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useRef, useEffect } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import Colors, { darkGradient } from '@/constants/colors';
@@ -14,6 +15,19 @@ export default function ValuePropScreen() {
   const topPad = isWeb ? 67 : Math.max(insets.top, 20);
   const bottomPad = isWeb ? 34 : Math.max(insets.bottom, 20);
 
+  const textFade = useRef(new Animated.Value(0)).current;
+  const textSlide = useRef(new Animated.Value(30)).current;
+
+  useEffect(() => {
+    Animated.sequence([
+      Animated.delay(300),
+      Animated.parallel([
+        Animated.timing(textFade, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+        Animated.timing(textSlide, { toValue: 0, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      ]),
+    ]).start();
+  }, []);
+
   return (
     <LinearGradient colors={darkGradient.colors} locations={darkGradient.locations} style={styles.container}>
       <View style={[styles.skipRow, { paddingTop: topPad + space.md }]}>
@@ -27,15 +41,17 @@ export default function ValuePropScreen() {
           resizeMode="contain"
           style={styles.heroImage}
         />
-        <Text style={styles.title}>
-          Here's how Betterfly works differently
-        </Text>
-        <Text style={styles.body}>
-          The healthier you get, the better your coverage, and the more we reward you for it with real rewards.*
-        </Text>
-        <Text style={styles.footnote}>
-          *Betterfly users have earned over a quarter of a billion dollars in life insurance through their healthy habits
-        </Text>
+        <Animated.View style={{ opacity: textFade, transform: [{ translateY: textSlide }] }}>
+          <Text style={styles.title}>
+            Here's how Betterfly works differently
+          </Text>
+          <Text style={styles.body}>
+            The healthier you get, the better your coverage, and the more we reward you for it with real rewards.*
+          </Text>
+          <Text style={styles.footnote}>
+            *Betterfly users have earned over a quarter of a billion dollars in life insurance through their healthy habits
+          </Text>
+        </Animated.View>
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
