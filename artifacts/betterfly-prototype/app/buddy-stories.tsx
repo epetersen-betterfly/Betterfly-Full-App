@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { darkGradient } from '@/constants/colors';
+import { useAppState } from '@/context/AppStateContext';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -90,6 +91,7 @@ export default function BuddyStoriesScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 20 : insets.top;
+  const { setRewardReady } = useAppState();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [pollAnswered, setPollAnswered] = useState<number | null>(null);
@@ -111,6 +113,7 @@ export default function BuddyStoriesScreen() {
       if (finished && index < STORIES.length - 1) {
         setCurrentIndex(index + 1);
       } else if (finished) {
+        setRewardReady(true);
         router.back();
       }
     });
@@ -130,6 +133,7 @@ export default function BuddyStoriesScreen() {
     if (currentIndex < STORIES.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
+      setRewardReady(true);
       router.back();
     }
   };
@@ -326,7 +330,7 @@ export default function BuddyStoriesScreen() {
               </View>
               <Text style={s.groupName}>{story.group}</Text>
             </View>
-            <Pressable onPress={() => router.back()} style={s.closeBtn} hitSlop={12}>
+            <Pressable onPress={() => { setRewardReady(true); router.back(); }} style={s.closeBtn} hitSlop={12}>
               <Feather name="x" size={22} color="#FFFFFF" />
             </Pressable>
           </View>

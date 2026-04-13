@@ -1,10 +1,12 @@
 import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
+import { useAppState } from '@/context/AppStateContext';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
@@ -16,6 +18,7 @@ export function HomeAppBar({ rewardCount = 789 }: HomeAppBarProps) {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
+  const { rewardReady } = useAppState();
 
   return (
     <View style={[styles.container, { paddingTop: topPad + space.md }]}>
@@ -23,20 +26,38 @@ export function HomeAppBar({ rewardCount = 789 }: HomeAppBarProps) {
         <Text style={styles.bfText}>SJ</Text>
       </View>
 
-      <Pressable
-        style={styles.rewardPill}
-        onPress={() => router.push('/(tabs)/rewards')}
-        accessibilityRole="button"
-        accessibilityLabel="Open rewards"
-      >
-        <Text style={styles.rewardLabel}>Next reward</Text>
-        <Image
-          source={require('@/assets/images/butterfly-reward.png')}
-          resizeMode="contain"
-          style={styles.rewardButterfly}
-        />
-        <Text style={styles.rewardCount}>{rewardCount}</Text>
-      </Pressable>
+      {rewardReady ? (
+        <Pressable
+          onPress={() => router.push('/(tabs)/rewards')}
+          accessibilityRole="button"
+          accessibilityLabel="Claim reward"
+        >
+          <LinearGradient
+            colors={['#2D8B4E', '#5CB85C', '#A8E06C', '#D4F542']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.claimPill}
+          >
+            <Feather name="gift" size={16} color="#1A3A1A" />
+            <Text style={styles.claimText}>Claim reward</Text>
+          </LinearGradient>
+        </Pressable>
+      ) : (
+        <Pressable
+          style={styles.rewardPill}
+          onPress={() => router.push('/(tabs)/rewards')}
+          accessibilityRole="button"
+          accessibilityLabel="Open rewards"
+        >
+          <Text style={styles.rewardLabel}>Next reward</Text>
+          <Image
+            source={require('@/assets/images/butterfly-reward.png')}
+            resizeMode="contain"
+            style={styles.rewardButterfly}
+          />
+          <Text style={styles.rewardCount}>{rewardCount}</Text>
+        </Pressable>
+      )}
 
       <View style={styles.bellWrapper}>
         <Feather name="bell" size={22} color={Colors.iconPrimary as string} />
@@ -98,6 +119,19 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.bold,
     fontSize: fontSize.base,
     color: Colors.textPrimary as string,
+  },
+  claimPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    paddingHorizontal: 22,
+    paddingVertical: 12,
+    borderRadius: 999,
+  },
+  claimText: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.sm,
+    color: '#1A3A1A',
   },
   bellWrapper: {
     width: 40,
