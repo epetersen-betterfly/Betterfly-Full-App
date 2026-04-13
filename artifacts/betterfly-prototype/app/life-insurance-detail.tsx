@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize.lg,
-    color: '#737168',
+    color: '#929087',
     marginBottom: space['2xl'],
   },
   termsCard: {
