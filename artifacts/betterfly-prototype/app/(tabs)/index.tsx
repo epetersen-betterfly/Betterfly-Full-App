@@ -377,10 +377,10 @@ const cardStyles = StyleSheet.create({
   },
   decorButterfly: {
     position: 'absolute',
-    right: -5,
-    bottom: 10,
-    width: 110,
-    height: 110,
+    right: -10,
+    bottom: 8,
+    width: 130,
+    height: 130,
   },
 });
 
