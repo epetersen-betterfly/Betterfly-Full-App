@@ -6,6 +6,7 @@ import { Animated, Image, Platform, Pressable, ScrollView, StyleSheet, Text, use
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { HomeAppBar } from '@/components/ds/HomeAppBar';
+import { useAppState } from '@/context/AppStateContext';
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
@@ -268,7 +269,8 @@ export default function HomeTabScreen() {
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const [statsTab, setStatsTab] = useState(0);
-  const statValues = ['296', '12'];
+  const { rewardReady } = useAppState();
+  const statValues = [rewardReady ? '789' : '296', '12'];
 
   return (
     <View style={styles.container}>
