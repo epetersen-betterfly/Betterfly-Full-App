@@ -193,8 +193,8 @@ const styles = StyleSheet.create({
     paddingVertical: space['2xl'],
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: space['2xl'],
+    alignItems: 'flex-start',
+    gap: space['3xl'],
   },
   termRowBorder: {
     borderBottomWidth: 1,
@@ -203,14 +203,14 @@ const styles = StyleSheet.create({
   termLabel: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
-    color: Colors.neutral[500],
-    flex: 1,
+    color: Colors.neutral[400],
+    flex: 0.4,
   },
   termValue: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize.base,
     color: Colors.textPrimary as string,
-    flex: 1,
+    flex: 0.6,
     textAlign: 'right',
   },
   footer: { paddingHorizontal: space['3xl'] },
