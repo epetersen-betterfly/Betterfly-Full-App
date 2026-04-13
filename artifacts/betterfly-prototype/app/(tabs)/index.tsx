@@ -128,7 +128,7 @@ function MissionScoreCard({ score, title, subtitle, icon, color, completed }: { 
           </View>
         ) : (
           <Image
-            source={require('@/assets/images/move-body-ring.png')}
+            source={require('@/assets/images/mission-status.png')}
             resizeMode="contain"
             style={scoreStyles.progressRingImg}
           />
