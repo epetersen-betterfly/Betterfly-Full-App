@@ -282,9 +282,9 @@ const optStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   radioInner: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
     backgroundColor: '#FFFFFF',
   },
 });

@@ -173,5 +173,5 @@ const optStyles = StyleSheet.create({
     width: 28, height: 28, borderRadius: 14, borderWidth: 2,
     borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center',
   },
-  radioInner: { width: 16, height: 16, borderRadius: 8, backgroundColor: '#FFFFFF' },
+  radioInner: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#FFFFFF' },
 });
