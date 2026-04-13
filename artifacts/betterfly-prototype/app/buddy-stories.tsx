@@ -410,6 +410,7 @@ const s = StyleSheet.create({
     flex: 1,
     paddingHorizontal: space['3xl'],
     justifyContent: 'center',
+    paddingBottom: space['4xl'],
   },
   tapZoneLeft: {
     position: 'absolute',
