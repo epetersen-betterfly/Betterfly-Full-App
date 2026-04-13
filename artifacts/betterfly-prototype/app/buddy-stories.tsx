@@ -514,12 +514,11 @@ const s = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     marginHorizontal: -space['3xl'],
-    marginBottom: -space['4xl'],
-    overflow: 'hidden',
   },
   heartsImg: {
     width: '100%',
-    height: 300,
+    height: 350,
+    marginBottom: -120,
   },
 
   buddyWrap: {
