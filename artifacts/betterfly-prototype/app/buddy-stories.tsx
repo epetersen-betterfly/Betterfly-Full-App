@@ -35,18 +35,18 @@ type StorySlide = {
 
 const STORIES: StorySlide[] = [
   {
+    group: 'Challenge is about to start',
+    type: 'challenge',
+    headline: "Let's get you ready for your first challenge",
+    body: 'Before you begin your challenge, take a moment here. Buddy has simple, encouraging steps to help you ease into the journey with confidence.',
+    points: 1,
+  },
+  {
     group: 'Semi-Annual Blood Tests',
     type: 'text',
     headline: 'Your body shifts in subtle ways every day',
     body: 'A Semi-Annual Blood Test catches those changes early and helps build a clear baseline to track how your habits are improving your health.',
     points: 61,
-  },
-  {
-    group: 'Challenge is about to start',
-    type: 'challenge',
-    headline: "Let's get you ready for your challenge",
-    body: 'Before you begin your challenge, take a moment here. Buddy has simple, encouraging steps to help you ease into the journey with confidence.',
-    points: 1,
   },
   {
     group: 'Semi-Annual Blood Tests',
