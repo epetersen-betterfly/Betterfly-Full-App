@@ -259,13 +259,25 @@ export default function BuddyStoriesScreen() {
 
       case 'quote':
         return (
-          <View style={s.contentCenter}>
-            <Text style={s.quoteMarks}>{'"'}</Text>
-            <Text style={s.quoteText}>{story.headline}</Text>
-            <Text style={s.quoteAuthor}>{story.quoteAuthor}</Text>
-            <View style={s.shareBtn}>
-              <Feather name="share" size={16} color="#FFFFFF" />
-              <Text style={s.shareBtnText}>Share</Text>
+          <View style={s.quoteContent}>
+            <View>
+              <Text style={s.quoteMarks}>{'\u201C\u201C'}</Text>
+              <Text style={s.quoteText}>{story.headline}</Text>
+              <Text style={s.quoteAuthor}>{story.quoteAuthor}</Text>
+            </View>
+            <View style={s.quoteBottomRow}>
+              <View style={s.shareBtn}>
+                <Feather name="share" size={16} color="#FFFFFF" />
+                <Text style={s.shareBtnText}>Share</Text>
+              </View>
+              <View style={s.ctaPointsBadge}>
+                <Image
+                  source={require('@/assets/images/butterfly-reward.png')}
+                  style={s.ctaPointsIcon}
+                  resizeMode="contain"
+                />
+                <Text style={s.ctaPointsText}>+10</Text>
+              </View>
             </View>
           </View>
         );
@@ -734,27 +746,36 @@ const s = StyleSheet.create({
     color: '#FFFFFF',
   },
 
+  quoteContent: {
+    flex: 1,
+    justifyContent: 'space-between',
+    paddingTop: space['3xl'],
+  },
   quoteMarks: {
-    fontFamily: fontFamily.bold,
+    fontFamily: fontFamily.display,
     fontSize: 60,
     color: 'rgba(255,255,255,0.3)',
-    alignSelf: 'flex-start',
     lineHeight: 70,
-    marginBottom: space['2xl'],
+    marginBottom: space.lg,
   },
   quoteText: {
     fontFamily: fontFamily.display,
     fontSize: fontSize['5xl'],
     color: '#FFFFFF',
-    lineHeight: 48,
-    marginBottom: space['3xl'],
+    lineHeight: 52,
+    marginBottom: space['2xl'],
   },
   quoteAuthor: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
     color: 'rgba(255,255,255,0.5)',
-    alignSelf: 'flex-start',
-    marginBottom: space['4xl'],
+  },
+  quoteBottomRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    justifyContent: 'center',
+    marginBottom: space.md,
   },
   shareBtn: {
     flexDirection: 'row',
@@ -762,9 +783,8 @@ const s = StyleSheet.create({
     gap: space.md,
     backgroundColor: 'rgba(255,255,255,0.15)',
     borderRadius: 999,
-    paddingHorizontal: 20,
+    paddingHorizontal: 24,
     paddingVertical: 12,
-    marginTop: space['4xl'],
   },
   shareBtnText: {
     fontFamily: fontFamily.semibold,
