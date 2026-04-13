@@ -110,8 +110,8 @@ const styles = StyleSheet.create({
   },
   heading: {
     fontFamily: fontFamily.display,
-    fontSize: 36,
-    lineHeight: 42,
+    fontSize: 42,
+    lineHeight: 48,
     color: Colors.textInverse as string,
     textAlign: 'center',
     marginBottom: space.lg,
