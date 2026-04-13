@@ -543,7 +543,7 @@ const s = StyleSheet.create({
   challengeBuddyWrap: {
     alignItems: 'flex-end',
     marginRight: -space['3xl'],
-    marginBottom: space.sm,
+    marginBottom: -space['4xl'],
   },
   challengeBuddyImg: {
     width: 500,
