@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.bold,
     fontSize: fontSize.lg,
     color: '#929087',
-    marginBottom: space.md,
+    marginBottom: space.xs,
   },
   sectionDesc: {
     fontFamily: fontFamily.regular,
