@@ -149,7 +149,7 @@ export default function ChoosePlanScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={({ pressed }) => [styles.continueBtn, pressed && styles.btnPressed]}
-          onPress={() => router.back()}
+          onPress={() => router.push('/health-checkup')}
         >
           <Text style={styles.continueBtnText}>Continue with {selected?.name}</Text>
         </Pressable>
