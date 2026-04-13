@@ -14,6 +14,12 @@ const PROTECTION_ITEMS = [
   { name: 'Critical Illness', price: '$10/mo', oldPrice: '$16/mo', points: '+30', icon: 'lock' },
 ];
 
+const WELLBEING_ITEMS = [
+  { name: 'Nutrition Plan', price: '$9/mo', oldPrice: '$14/mo', points: '+70', icon: 'heart' },
+  { name: 'Mental Wellness', price: '$7/mo', oldPrice: '$11/mo', points: '+55', icon: 'heart' },
+  { name: 'Sleep Support', price: '$6/mo', oldPrice: '$9/mo', points: '+45', icon: 'heart' },
+];
+
 const CARE_ITEMS = [
   { name: 'General Consultation', price: '$5/mo', oldPrice: '$18/mo', points: '+40', icon: 'heart' },
   { name: 'Specialist Visit', price: '$12/mo', oldPrice: '$18/mo', points: '+35', icon: 'heart' },
@@ -78,6 +84,31 @@ export default function MarketplaceTabScreen() {
 
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.cardScroll} contentContainerStyle={styles.cardScrollContent}>
             {CARE_ITEMS.map((item) => (
+              <View key={item.name} style={styles.productCard}>
+                <View style={styles.cardTopArea}>
+                  <Feather name={item.icon as any} size={32} color={Colors.neutral[400]} />
+                  <View style={styles.pointsBadge}>
+                    <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
+                    <Text style={styles.pointsText}>{item.points}</Text>
+                  </View>
+                </View>
+                <View style={styles.cardBody}>
+                  <Text style={styles.cardName}>{item.name}</Text>
+                  <View style={styles.cardPriceRow}>
+                    <Text style={styles.cardPrice}>from {item.price}</Text>
+                    <Text style={styles.cardOldPrice}>from {item.oldPrice}</Text>
+                  </View>
+                </View>
+              </View>
+            ))}
+          </ScrollView>
+          <View style={{ height: space['3xl'] }} />
+
+          <Text style={styles.sectionTitle}>Everyday Wellbeing</Text>
+          <Text style={styles.sectionDesc}>Small habits, big impact. Products for your daily health.</Text>
+
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.cardScroll} contentContainerStyle={styles.cardScrollContent}>
+            {WELLBEING_ITEMS.map((item) => (
               <View key={item.name} style={styles.productCard}>
                 <View style={styles.cardTopArea}>
                   <Feather name={item.icon as any} size={32} color={Colors.neutral[400]} />
