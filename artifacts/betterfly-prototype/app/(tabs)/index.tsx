@@ -321,6 +321,21 @@ export default function HomeTabScreen() {
         <View style={{ height: 120 }} />
       </ScrollView>
 
+      <Pressable
+        style={rewardPillStyles.container}
+        onPress={() => router.push('/(tabs)/rewards')}
+      >
+        <LinearGradient
+          colors={['#2D8B4E', '#5CB85C', '#A8E06C', '#D4F542']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={rewardPillStyles.pill}
+        >
+          <Feather name="gift" size={18} color="#1A3A1A" />
+          <Text style={rewardPillStyles.text}>Claim reward</Text>
+        </LinearGradient>
+      </Pressable>
+
       <HomeAppBar />
     </View>
   );
@@ -766,5 +781,27 @@ const offerStyles = StyleSheet.create({
     fontFamily: fontFamily.medium,
     fontSize: fontSize.xs,
     color: '#FFFFFF',
+  },
+});
+
+const rewardPillStyles = StyleSheet.create({
+  container: {
+    position: 'absolute',
+    bottom: 90,
+    alignSelf: 'center',
+    zIndex: 10,
+  },
+  pill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    paddingHorizontal: 28,
+    paddingVertical: 16,
+    borderRadius: 999,
+  },
+  text: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: '#1A3A1A',
   },
 });
