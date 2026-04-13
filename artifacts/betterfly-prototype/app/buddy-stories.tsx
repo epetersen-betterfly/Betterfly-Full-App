@@ -1,5 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { darkGradient } from '@/constants/colors';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -282,7 +283,8 @@ export default function BuddyStoriesScreen() {
   return (
     <View style={s.container}>
       <LinearGradient
-        colors={['#0A3D1F', '#0D4A26', '#0A3D1F']}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -457,19 +459,19 @@ const s = StyleSheet.create({
   },
 
   headline: {
-    fontFamily: fontFamily.bold,
-    fontSize: 30,
+    fontFamily: fontFamily.display,
+    fontSize: fontSize['5xl'],
     color: '#FFFFFF',
     textAlign: 'center',
     marginBottom: space['2xl'],
-    lineHeight: 38,
+    lineHeight: 48,
   },
   headlineSmall: {
-    fontFamily: fontFamily.bold,
-    fontSize: 22,
+    fontFamily: fontFamily.display,
+    fontSize: fontSize['4xl'],
     color: '#FFFFFF',
     marginBottom: space['3xl'],
-    lineHeight: 30,
+    lineHeight: 40,
   },
   bodyText: {
     fontFamily: fontFamily.regular,
@@ -665,10 +667,10 @@ const s = StyleSheet.create({
     marginBottom: space['2xl'],
   },
   quoteText: {
-    fontFamily: fontFamily.bold,
-    fontSize: 28,
+    fontFamily: fontFamily.display,
+    fontSize: fontSize['5xl'],
     color: '#FFFFFF',
-    lineHeight: 38,
+    lineHeight: 48,
     marginBottom: space['3xl'],
   },
   quoteAuthor: {
