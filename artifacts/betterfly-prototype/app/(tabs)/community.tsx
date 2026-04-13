@@ -152,9 +152,7 @@ export default function CommunityTabScreen() {
                 <Image source={require('@/assets/images/flame-icon.png')} style={styles.feedIcon} resizeMode="contain" />
               )}
               {item.icon === 'check' && (
-                <View style={styles.feedIconCheck}>
-                  <Feather name="check" size={16} color="#FFFFFF" />
-                </View>
+                <Image source={require('@/assets/images/check-icon.png')} style={styles.feedIcon} resizeMode="contain" />
               )}
             </View>
             <Text style={styles.feedAchievement}>{item.achievement}</Text>
