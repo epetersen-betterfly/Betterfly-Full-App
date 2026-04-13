@@ -56,20 +56,12 @@ export default function WelcomeScreen() {
 
   const textFade = useRef(new Animated.Value(0)).current;
   const textSlide = useRef(new Animated.Value(30)).current;
-  const btnFade = useRef(new Animated.Value(0)).current;
-  const btnSlide = useRef(new Animated.Value(20)).current;
-
   useEffect(() => {
     Animated.sequence([
       Animated.delay(300),
       Animated.parallel([
         Animated.timing(textFade, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
         Animated.timing(textSlide, { toValue: 0, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-      ]),
-      Animated.delay(200),
-      Animated.parallel([
-        Animated.timing(btnFade, { toValue: 1, duration: 600, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-        Animated.timing(btnSlide, { toValue: 0, duration: 600, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
       ]),
     ]).start();
   }, []);
@@ -92,7 +84,7 @@ export default function WelcomeScreen() {
         </View>
       </Animated.View>
 
-      <Animated.View style={[styles.footer, { paddingBottom: bottomPad + space.lg, opacity: btnFade, transform: [{ translateY: btnSlide }] }]}>
+      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
           onPress={() => router.push('/value-prop')}
@@ -101,7 +93,7 @@ export default function WelcomeScreen() {
         >
           <Text style={styles.solidBtnText}>Get started</Text>
         </Pressable>
-      </Animated.View>
+      </View>
     </View>
   );
 }
