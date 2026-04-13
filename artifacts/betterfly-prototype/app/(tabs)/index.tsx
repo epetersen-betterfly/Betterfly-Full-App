@@ -1,83 +1,33 @@
-import { Feather } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
-import { router } from "expo-router";
-import React, { useState } from "react";
-import {
-  Image,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
+import React, { useState } from 'react';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from "@/constants/colors";
-import { fontFamily, fontSize } from "@/constants/typography";
-import { space, radius } from "@/constants/spacing";
+import { HomeAppBar } from '@/components/ds/HomeAppBar';
+import Colors from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
 
-const DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-const DAY_STATUS = [
-  "missed",
-  "done",
-  "done",
-  "done",
-  "done",
-  "current",
-  "upcoming",
-] as const;
-
-function AppBar({ topPad }: { topPad: number }) {
-  return (
-    <View style={[appBarStyles.container, { paddingTop: topPad + space.md }]}>
-      <View style={appBarStyles.bfCircle}>
-        <Text style={appBarStyles.bfText}>BF</Text>
-      </View>
-
-      <View style={appBarStyles.rewardPill}>
-        <Text style={appBarStyles.rewardLabel}>Next reward</Text>
-        <Image
-          source={require("@/assets/images/butterfly-verified.png")}
-          resizeMode="contain"
-          style={appBarStyles.rewardButterfly}
-        />
-        <Text style={appBarStyles.rewardCount}>789</Text>
-      </View>
-
-      <View style={appBarStyles.bellWrapper}>
-        <Feather name="bell" size={22} color={Colors.green[950]} />
-        <View style={appBarStyles.bellDot} />
-      </View>
-    </View>
-  );
-}
+const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const DAY_STATUS = ['missed', 'done', 'done', 'done', 'done', 'current', 'upcoming'] as const;
 
 function HeroScore({ value }: { value: string }) {
   return (
     <View style={heroStyles.container}>
-      <View style={heroStyles.valueRow}>
-        <Text style={heroStyles.value}>{value}</Text>
-        <Image
-          source={require("@/assets/images/butterfly-verified.png")}
-          resizeMode="contain"
-          style={heroStyles.butterflyIcon}
-        />
-      </View>
+      <Image
+        source={require('@/assets/images/butterfly-hero.png')}
+        resizeMode="contain"
+        style={heroStyles.butterflyIcon}
+      />
+      <Text style={heroStyles.value}>{value}</Text>
       <Text style={heroStyles.label}>Betterflies</Text>
     </View>
   );
 }
 
-function TabToggle({
-  tabs,
-  selected,
-  onSelect,
-}: {
-  tabs: string[];
-  selected: number;
-  onSelect: (i: number) => void;
-}) {
+function TabToggle({ tabs, selected, onSelect }: { tabs: string[]; selected: number; onSelect: (i: number) => void }) {
   return (
     <View style={tabStyles.container}>
       {tabs.map((tab, i) => (
@@ -86,14 +36,7 @@ function TabToggle({
           onPress={() => onSelect(i)}
           style={[tabStyles.chip, selected === i && tabStyles.chipActive]}
         >
-          <Text
-            style={[
-              tabStyles.chipText,
-              selected === i && tabStyles.chipTextActive,
-            ]}
-          >
-            {tab}
-          </Text>
+          <Text style={[tabStyles.chipText, selected === i && tabStyles.chipTextActive]}>{tab}</Text>
         </Pressable>
       ))}
     </View>
@@ -107,7 +50,7 @@ function ProfileCard() {
         <Text style={cardStyles.getStarted}>Get Started</Text>
         <View style={cardStyles.rewardBadge}>
           <Image
-            source={require("@/assets/images/butterfly-verified.png")}
+            source={require('@/assets/images/butterfly-reward.png')}
             resizeMode="contain"
             style={cardStyles.rewardIcon}
           />
@@ -120,23 +63,20 @@ function ProfileCard() {
 
       <View style={cardStyles.progressTrack}>
         <LinearGradient
-          colors={[Colors.lime[400], "#FACC15"]}
+          colors={['#064E2B', '#0A7A3F', '#00E85C']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
-          style={[cardStyles.progressFill, { width: "45%" }]}
+          style={[cardStyles.progressFill, { width: '45%' }]}
         />
       </View>
 
-      <Pressable
-        style={cardStyles.continueBtn}
-        onPress={() => router.push("/signup")}
-      >
+      <Pressable style={cardStyles.continueBtn}>
         <Text style={cardStyles.continueBtnText}>Continue</Text>
-        <Feather name="chevron-right" size={14} color={Colors.green[950]} />
+        <Feather name="chevron-right" size={14} color="#FFFFFF" />
       </Pressable>
 
       <Image
-        source={require("@/assets/images/butterfly-verified.png")}
+        source={require('@/assets/images/butterfly-glow.png')}
         resizeMode="contain"
         style={cardStyles.decorButterfly}
       />
@@ -151,35 +91,18 @@ function WeekTracker() {
         const status = DAY_STATUS[i];
         return (
           <View key={day} style={weekStyles.dayCol}>
-            <View
-              style={[
-                weekStyles.circle,
-                status === "done" && weekStyles.circleDone,
-                status === "current" && weekStyles.circleCurrent,
-                status === "missed" && weekStyles.circleMissed,
-                status === "upcoming" && weekStyles.circleUpcoming,
-              ]}
-            >
-              {status === "done" && (
-                <Feather
-                  name="check"
-                  size={14}
-                  color={Colors.textInverse as string}
-                />
-              )}
-              {status === "missed" && (
-                <Feather name="x" size={14} color={Colors.neutral[400]} />
-              )}
-              {status === "current" && <View style={weekStyles.currentDot} />}
+            <View style={[
+              weekStyles.circle,
+              status === 'done' && weekStyles.circleDone,
+              status === 'current' && weekStyles.circleCurrent,
+              status === 'missed' && weekStyles.circleMissed,
+              status === 'upcoming' && weekStyles.circleUpcoming,
+            ]}>
+              {status === 'done' && <Feather name="check" size={14} color={Colors.textInverse as string} />}
+              {status === 'missed' && <Feather name="x" size={14} color={Colors.neutral[400]} />}
+              {status === 'current' && <View style={weekStyles.currentDot} />}
             </View>
-            <Text
-              style={[
-                weekStyles.dayLabel,
-                status === "current" && weekStyles.dayLabelActive,
-              ]}
-            >
-              {day}
-            </Text>
+            <Text style={[weekStyles.dayLabel, status === 'current' && weekStyles.dayLabelActive]}>{day}</Text>
           </View>
         );
       })}
@@ -187,87 +110,33 @@ function WeekTracker() {
   );
 }
 
-function MissionScoreCard({
-  score,
-  icon,
-  color,
-  completed,
-}: {
-  score: number;
-  icon: string;
-  color: string;
-  completed?: boolean;
-}) {
+function MissionScoreCard({ score, title, subtitle, icon, color, completed }: { score: number; title: string; subtitle: string; icon: string; color: string; completed?: boolean }) {
   return (
     <View style={scoreStyles.card}>
       <View style={scoreStyles.topRow}>
-        <View style={scoreStyles.badgeRow}>
+        <View style={scoreStyles.leftCol}>
           <Image
-            source={require("@/assets/images/butterfly-verified.png")}
+            source={require('@/assets/images/butterfly-reward.png')}
             resizeMode="contain"
             style={scoreStyles.badgeIcon}
           />
+          <Text style={scoreStyles.score}>{score}</Text>
         </View>
-        <Text style={scoreStyles.score}>{score}</Text>
-      </View>
-      <View style={scoreStyles.bottomRow}>
-        <View style={[scoreStyles.activityCircle, { backgroundColor: color }]}>
-          <Feather name={icon as any} size={20} color={Colors.green[950]} />
-        </View>
-        {completed && (
+        {completed ? (
           <View style={scoreStyles.checkCircle}>
-            <Feather
-              name="check"
-              size={18}
-              color={Colors.textInverse as string}
-            />
+            <Feather name="check" size={20} color={Colors.lime[400]} />
           </View>
+        ) : (
+          <Image
+            source={require('@/assets/images/move-body-ring.png')}
+            resizeMode="contain"
+            style={scoreStyles.progressRingImg}
+          />
         )}
       </View>
-    </View>
-  );
-}
-
-function BottomNavBar() {
-  const insets = useSafeAreaInsets();
-  const isWeb = Platform.OS === "web";
-  const bottomPad = isWeb ? 20 : Math.max(insets.bottom, 8);
-
-  return (
-    <View style={[navStyles.container, { paddingBottom: bottomPad }]}>
-      <View style={navStyles.bar}>
-        <View style={[navStyles.item, navStyles.itemActive]}>
-          <Feather name="home" size={20} color={Colors.textInverse as string} />
-          <Text style={[navStyles.label, navStyles.labelActive]}>Home</Text>
-        </View>
-
-        <View style={navStyles.item}>
-          <View style={navStyles.avatarWrapper}>
-            <View style={navStyles.avatarCircle}>
-              <Feather name="user" size={16} color={Colors.neutral[300]} />
-            </View>
-            <View style={navStyles.onlineDot} />
-          </View>
-          <Text style={navStyles.label}>You</Text>
-        </View>
-
-        <View style={navStyles.item}>
-          <Feather name="users" size={20} color={Colors.neutral[400]} />
-          <Text style={navStyles.label}>Community</Text>
-        </View>
-
-        <View style={navStyles.item}>
-          <Feather name="heart" size={20} color={Colors.neutral[400]} />
-          <Text style={navStyles.label}>Marketplace</Text>
-        </View>
-
-        <View style={navStyles.buddyBtn}>
-          <Image
-            source={require("@/assets/images/buddy-nav.png")}
-            resizeMode="cover"
-            style={navStyles.buddyImage}
-          />
-        </View>
+      <View style={scoreStyles.bottomSection}>
+        <Text style={scoreStyles.title}>{title}</Text>
+        <Text style={scoreStyles.subtitle}>{subtitle}</Text>
       </View>
     </View>
   );
@@ -275,10 +144,10 @@ function BottomNavBar() {
 
 export default function HomeTabScreen() {
   const insets = useSafeAreaInsets();
-  const isWeb = Platform.OS === "web";
+  const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const [statsTab, setStatsTab] = useState(0);
-  const statValues = ["296", "12"];
+  const statValues = ['296', '12'];
 
   return (
     <View style={styles.container}>
@@ -287,12 +156,12 @@ export default function HomeTabScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <View style={{ height: topPad + 60 }} />
+        <View style={{ height: topPad + 44 }} />
 
         <HeroScore value={statValues[statsTab]} />
 
         <TabToggle
-          tabs={["All Time", "Today"]}
+          tabs={['All Time', 'Today']}
           selected={statsTab}
           onSelect={setStatsTab}
         />
@@ -303,19 +172,25 @@ export default function HomeTabScreen() {
           <View style={styles.missionsSection}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Today's missions</Text>
-              <Feather name="chevron-right" size={20} color={Colors.green[950]} />
+              <Feather name="chevron-right" size={20} color={Colors.iconPrimary as string} />
             </View>
 
             <WeekTracker />
 
             <View style={styles.scoreRow}>
-              <MissionScoreCard score={66} icon="activity" color={Colors.lime[300]} />
-              <MissionScoreCard score={50} icon="droplet" color={Colors.lime[300]} completed />
+              <MissionScoreCard score={66} title="Move your body" subtitle="33 of 40 minutes" icon="activity" color={Colors.lime[300]} />
+              <MissionScoreCard score={50} title="Hydration" subtitle="Completed" icon="droplet" color={Colors.lime[300]} completed />
             </View>
           </View>
         </View>
 
-        <Pressable style={styles.restartBtn} onPress={() => router.replace("/")}>
+        <Pressable style={styles.restartBtn} onPress={() => {
+          if (Platform.OS === 'web') {
+            window.location.href = '/value-prop';
+          } else {
+            router.replace('/value-prop');
+          }
+        }}>
           <Feather name="rotate-ccw" size={16} color={Colors.neutral[500]} />
           <Text style={styles.restartText}>Restart Onboarding</Text>
         </Pressable>
@@ -323,8 +198,7 @@ export default function HomeTabScreen() {
         <View style={{ height: 120 }} />
       </ScrollView>
 
-      <AppBar topPad={topPad} />
-      <BottomNavBar />
+      <HomeAppBar />
     </View>
   );
 }
@@ -333,29 +207,29 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   scroll: { flex: 1 },
   scrollContent: { flexGrow: 1 },
-  contentArea: { paddingHorizontal: space["3xl"], gap: space["4xl"] },
-  missionsSection: { gap: space["2xl"] },
+  contentArea: { paddingHorizontal: space['3xl'], gap: space['4xl'] },
+  missionsSection: { gap: space['2xl'] },
   sectionHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   sectionTitle: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.xl,
-    color: Colors.green[950],
+    color: '#6F7772',
   },
   scoreRow: {
-    flexDirection: "row",
-    gap: space["2xl"],
+    flexDirection: 'row',
+    gap: space['2xl'],
   },
   restartBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: space.md,
-    marginTop: space["4xl"],
-    paddingVertical: space["2xl"],
+    marginTop: space['4xl'],
+    paddingVertical: space['2xl'],
   },
   restartText: {
     fontFamily: fontFamily.medium,
@@ -364,158 +238,77 @@ const styles = StyleSheet.create({
   },
 });
 
-const appBarStyles = StyleSheet.create({
-  container: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: space["3xl"],
-    paddingBottom: space.md,
-    zIndex: 10,
-  },
-  bfCircle: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    borderWidth: 1.5,
-    borderColor: Colors.green[950],
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  bfText: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.sm,
-    color: Colors.green[950],
-  },
-  rewardPill: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: space.sm,
-    borderWidth: 1.5,
-    borderColor: Colors.green[950],
-    paddingHorizontal: space["2xl"],
-    paddingVertical: space.md,
-    borderRadius: radius.xl,
-  },
-  rewardLabel: {
-    fontFamily: fontFamily.medium,
-    fontSize: fontSize.sm,
-    color: Colors.green[950],
-  },
-  rewardButterfly: {
-    width: 22,
-    height: 22,
-  },
-  rewardCount: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.sm,
-    color: Colors.green[950],
-  },
-  bellWrapper: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: Colors.neutral[200] as string,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  bellDot: {
-    position: "absolute",
-    top: 8,
-    right: 10,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: Colors.red[400] as string,
-    borderWidth: 1.5,
-    borderColor: Colors.surfaceDefault as string,
-  },
-});
-
 const heroStyles = StyleSheet.create({
   container: {
-    alignItems: "center",
-    paddingTop: space["4xl"],
-    paddingBottom: space["2xl"],
-  },
-  valueRow: {
-    flexDirection: "row",
-    alignItems: "flex-start",
+    alignItems: 'center',
+    paddingTop: space['2xl'],
+    paddingBottom: space['2xl'],
   },
   butterflyIcon: {
-    width: 34,
-    height: 34,
-    marginLeft: -4,
-    marginTop: space.md,
+    width: 40,
+    height: 40,
+    marginBottom: -space['3xl'],
+    alignSelf: 'center',
+    marginLeft: 120,
   },
   value: {
     fontFamily: fontFamily.display,
     fontSize: 110,
     lineHeight: 110,
-    color: Colors.green[950],
+    color: Colors.textPrimary as string,
   },
   label: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.lg,
-    color: Colors.neutral[500],
-    marginTop: space.sm,
+    color: Colors.textTertiary as string,
+    marginTop: -space.sm,
   },
 });
 
 const tabStyles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    alignItems: "center",
-    alignSelf: "center",
-    backgroundColor: Colors.neutral[200] as string,
-    borderRadius: radius.alert,
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 999,
     padding: 3,
-    marginBottom: space["4xl"],
+    marginBottom: space['4xl'],
     borderWidth: 1,
     borderColor: Colors.neutral[300] as string,
   },
   chip: {
-    paddingHorizontal: space["3xl"],
-    paddingVertical: space.lg,
-    borderRadius: radius.xl,
+    paddingHorizontal: space['3xl'],
+    paddingVertical: space.md,
+    borderRadius: 999,
   },
   chipActive: {
-    backgroundColor: Colors.surfaceRaised as string,
-    shadowColor: Colors.green[950] as string,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 2,
-    elevation: 1,
+    backgroundColor: Colors.neutral[200] as string,
   },
   chipText: {
     fontFamily: fontFamily.medium,
     fontSize: fontSize.sm,
-    color: Colors.neutral[400],
+    color: Colors.neutral[500] as string,
   },
   chipTextActive: {
-    color: Colors.green[950],
+    color: Colors.textPrimary as string,
     fontFamily: fontFamily.semibold,
   },
 });
 
 const cardStyles = StyleSheet.create({
   card: {
-    backgroundColor: Colors.green[950],
+    backgroundColor: Colors.surfaceInverse as string,
     borderRadius: radius.lg,
-    padding: space["3xl"],
-    paddingBottom: space["4xl"],
-    overflow: "hidden",
-    minHeight: 210,
+    padding: space['3xl'],
+    paddingBottom: space['4xl'],
+    overflow: 'hidden',
   },
   topRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: space["3xl"],
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: space['3xl'],
   },
   getStarted: {
     fontFamily: fontFamily.semibold,
@@ -523,17 +316,17 @@ const cardStyles = StyleSheet.create({
     color: Colors.lime[400],
   },
   rewardBadge: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: space.xs,
     backgroundColor: Colors.alpha.white10,
     paddingHorizontal: space.lg,
     paddingVertical: space.sm,
-    borderRadius: radius.base,
+    borderRadius: 999,
   },
   rewardIcon: {
-    width: 16,
-    height: 16,
+    width: 18,
+    height: 18,
   },
   rewardText: {
     fontFamily: fontFamily.bold,
@@ -555,83 +348,87 @@ const cardStyles = StyleSheet.create({
     height: 8,
     borderRadius: 4,
     backgroundColor: Colors.alpha.white12,
-    marginTop: 10,
-    overflow: "hidden",
+    marginTop: space.lg,
+    overflow: 'hidden',
+    alignSelf: 'flex-start',
+    width: '65%',
   },
   progressFill: {
     height: 8,
     borderRadius: 4,
   },
   continueBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: space.xs,
-    backgroundColor: Colors.surfaceDefault as string,
-    paddingHorizontal: space["3xl"],
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderColor: Colors.alpha.white55,
+    paddingHorizontal: space['3xl'],
     paddingVertical: space.lg,
-    borderRadius: radius.lg,
-    alignSelf: "flex-start",
-    marginTop: space["3xl"],
+    borderRadius: 999,
+    alignSelf: 'flex-start',
+    marginTop: space['3xl'],
   },
   continueBtnText: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.sm,
-    color: Colors.green[950],
+    color: '#FFFFFF',
   },
   decorButterfly: {
-    position: "absolute",
+    position: 'absolute',
     right: -5,
     bottom: -5,
-    width: 130,
-    height: 130,
+    width: 156,
+    height: 156,
   },
 });
 
 const weekStyles = StyleSheet.create({
   row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   dayCol: {
-    alignItems: "center",
+    alignItems: 'center',
     gap: space.sm,
   },
   circle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: Colors.neutral[200],
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.surfaceDisabled as string,
   },
   circleDone: {
-    backgroundColor: Colors.green[950],
+    backgroundColor: Colors.surfaceInverse as string,
   },
   circleCurrent: {
     backgroundColor: Colors.cream[400] as string,
     borderWidth: 2,
-    borderColor: Colors.green[950],
+    borderColor: Colors.surfaceInverse as string,
   },
   circleMissed: {
-    backgroundColor: Colors.neutral[200] as string,
+    backgroundColor: Colors.surfaceDisabled as string,
   },
   circleUpcoming: {
-    backgroundColor: Colors.neutral[200],
+    backgroundColor: Colors.surfaceDisabled as string,
   },
   currentDot: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: Colors.green[950],
+    backgroundColor: Colors.surfaceInverse as string,
   },
   dayLabel: {
     fontFamily: fontFamily.medium,
     fontSize: fontSize.xs,
-    color: Colors.neutral[500],
+    color: Colors.textTertiary as string,
   },
   dayLabelActive: {
-    color: Colors.green[950],
+    color: Colors.textPrimary as string,
     fontFamily: fontFamily.bold,
   },
 });
@@ -639,130 +436,53 @@ const weekStyles = StyleSheet.create({
 const scoreStyles = StyleSheet.create({
   card: {
     flex: 1,
-    backgroundColor: Colors.surfaceRaised as string,
-    borderRadius: radius.base,
-    padding: space["2xl"],
-    minHeight: 120,
-    justifyContent: "space-between",
+    backgroundColor: '#FFFFFF',
+    borderRadius: radius.lg,
+    padding: space['2xl'],
+    minHeight: 160,
   },
   topRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
   },
-  badgeRow: {
-    flexDirection: "row",
-    alignItems: "center",
+  leftCol: {
+    gap: space.xs,
   },
   badgeIcon: {
-    width: 20,
-    height: 20,
+    width: 22,
+    height: 22,
   },
   score: {
-    fontFamily: fontFamily.display,
-    fontSize: fontSize["3xl"],
-    lineHeight: 40,
-    color: Colors.green[950],
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize['2xl'],
+    color: Colors.textPrimary as string,
   },
-  bottomRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginTop: space["2xl"],
-  },
-  activityCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: "center",
-    justifyContent: "center",
+  progressRingImg: {
+    width: 67,
+    height: 67,
   },
   checkCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: Colors.green[950],
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
-
-const navStyles = StyleSheet.create({
-  container: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    paddingHorizontal: space.lg,
-  },
-  bar: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: Colors.green[950],
-    borderRadius: radius.alert,
-    paddingVertical: space.sm,
-    paddingLeft: space.sm,
-    paddingRight: space.sm,
-    height: 68,
-  },
-  item: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: space.xs,
-    paddingVertical: space.md,
-    borderRadius: 22,
-  },
-  itemActive: {
-    backgroundColor: Colors.alpha.white12,
-    paddingVertical: space.lg,
-    paddingHorizontal: space.xs,
-  },
-  label: {
-    fontFamily: fontFamily.medium,
-    fontSize: fontSize["2xs"],
-    color: Colors.neutral[400],
-  },
-  labelActive: {
-    color: Colors.textInverse as string,
-    fontFamily: fontFamily.semibold,
-  },
-  avatarWrapper: {
-    position: "relative",
-  },
-  avatarCircle: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: Colors.alpha.white30,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: Colors.alpha.white8,
-  },
-  onlineDot: {
-    position: "absolute",
-    top: -1,
-    right: -1,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: Colors.lime[400],
-    borderWidth: 1.5,
-    borderColor: Colors.green[950],
-  },
-  buddyBtn: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    overflow: "hidden",
-    backgroundColor: Colors.surfaceDarkAlt as string,
-    marginLeft: 4,
-    borderWidth: 2,
-    borderColor: Colors.alpha.white8,
-  },
-  buddyImage: {
     width: 48,
     height: 48,
+    borderRadius: 24,
+    backgroundColor: Colors.surfaceInverse as string,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bottomSection: {
+    marginTop: 'auto',
+    paddingTop: space['2xl'],
+  },
+  title: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.md,
+    color: Colors.textPrimary as string,
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[500] as string,
+    marginTop: space.xs,
   },
 });
