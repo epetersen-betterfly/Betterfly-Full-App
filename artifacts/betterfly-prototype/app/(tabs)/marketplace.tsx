@@ -1,6 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import React from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -55,7 +55,7 @@ export default function MarketplaceTabScreen() {
             {PROTECTION_ITEMS.map((item) => (
               <View key={item.name} style={styles.productCard}>
                 <View style={styles.pointsBadge}>
-                  <Text style={styles.pointsIcon}>{'\uD83C\uDF31'}</Text>
+                  <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
                   <Text style={styles.pointsText}>{item.points}</Text>
                 </View>
                 <View style={styles.cardIconArea}>
@@ -77,7 +77,7 @@ export default function MarketplaceTabScreen() {
             {CARE_ITEMS.map((item) => (
               <View key={item.name} style={styles.productCard}>
                 <View style={styles.pointsBadge}>
-                  <Text style={styles.pointsIcon}>{'\uD83C\uDF31'}</Text>
+                  <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
                   <Text style={styles.pointsText}>{item.points}</Text>
                 </View>
                 <View style={styles.cardIconArea}>
@@ -173,7 +173,8 @@ const styles = StyleSheet.create({
     marginBottom: space.lg,
   },
   pointsIcon: {
-    fontSize: 12,
+    width: 18,
+    height: 18,
   },
   pointsText: {
     fontFamily: fontFamily.semibold,
