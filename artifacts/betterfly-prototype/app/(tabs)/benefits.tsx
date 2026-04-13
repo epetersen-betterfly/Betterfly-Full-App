@@ -136,7 +136,7 @@ export default function BenefitsTabScreen() {
             <Text style={styles.enrollmentAlertTitle}>Enrollment window closing</Text>
             <View style={styles.enrollmentAlertRow}>
               <View style={styles.infoIcon}>
-                <Feather name="info" size={14} color="#FFFFFF" />
+                <Text style={styles.infoIconText}>i</Text>
               </View>
               <Text style={styles.enrollmentAlertText}>You have 30 days to elect for these voluntary benefits.</Text>
             </View>
@@ -228,6 +228,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 2,
+  },
+  infoIconText: {
+    fontFamily: fontFamily.bold,
+    fontSize: 15,
+    color: '#FFFFFF',
+    marginTop: -1,
   },
   enrollmentAlertText: {
     fontFamily: fontFamily.regular,
