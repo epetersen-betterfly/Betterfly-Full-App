@@ -116,29 +116,27 @@ export default function MarketplaceTabScreen() {
 
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.cardScroll} contentContainerStyle={styles.cardScrollContent}>
             {GLP1_ITEMS.map((item) => (
-              <View key={item.name} style={styles.glpCard}>
-                <View style={styles.glpCardTop}>
-                  <View>
-                    <Text style={styles.glpName}>{item.name}</Text>
-                    <Text style={styles.glpSubtitle}>{item.subtitle}</Text>
-                  </View>
+              <View key={item.name} style={styles.productCard}>
+                <View style={styles.cardTopArea}>
+                  <Feather name={item.icon as any} size={32} color={Colors.neutral[400]} />
                   <View style={styles.pointsBadge}>
                     <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
                     <Text style={styles.pointsText}>{item.points}</Text>
                   </View>
                 </View>
-                <View style={styles.glpPriceRow}>
-                  <Text style={styles.glpPriceLabel}>MEDICATION{'\n'}STARTING AT</Text>
-                  <Text style={styles.glpPrice}>{item.price}</Text>
-                </View>
-                <View style={styles.glpDetailsRow}>
-                  <View style={styles.glpDetail}>
-                    <Text style={styles.glpDetailLabel}>FREQUENCY</Text>
-                    <Text style={styles.glpDetailValue}>{item.freq}</Text>
-                  </View>
-                  <View style={styles.glpDetail}>
-                    <Text style={styles.glpDetailLabel}>FORM</Text>
-                    <Text style={styles.glpDetailValue}>{item.form}</Text>
+                <View style={styles.cardBody}>
+                  <Text style={styles.cardName}>{item.name}</Text>
+                  <Text style={styles.glpSubtitle}>{item.subtitle}</Text>
+                  <Text style={styles.cardPrice}>from {item.price}</Text>
+                  <View style={styles.glpDetailsRow}>
+                    <View style={styles.glpDetail}>
+                      <Text style={styles.glpDetailLabel}>FREQUENCY</Text>
+                      <Text style={styles.glpDetailValue}>{item.freq}</Text>
+                    </View>
+                    <View style={styles.glpDetail}>
+                      <Text style={styles.glpDetailLabel}>FORM</Text>
+                      <Text style={styles.glpDetailValue}>{item.form}</Text>
+                    </View>
                   </View>
                 </View>
               </View>
@@ -292,52 +290,16 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     color: Colors.textPrimary as string,
   },
-  glpCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: Colors.neutral[200],
-    padding: space['2xl'],
-    width: 200,
-  },
-  glpCardTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: space['2xl'],
-  },
-  glpName: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.base,
-    color: Colors.textPrimary as string,
-  },
   glpSubtitle: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.xs,
     color: Colors.neutral[400],
-    marginTop: 2,
-  },
-  glpPriceRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.lg,
-    marginBottom: space['2xl'],
-  },
-  glpPriceLabel: {
-    fontFamily: fontFamily.medium,
-    fontSize: 9,
-    color: Colors.neutral[400],
-    textTransform: 'uppercase' as const,
-    letterSpacing: 0.5,
-  },
-  glpPrice: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize['2xl'],
-    color: Colors.textPrimary as string,
+    marginBottom: space.sm,
   },
   glpDetailsRow: {
     flexDirection: 'row',
     gap: space.lg,
+    marginTop: space.lg,
   },
   glpDetail: {
     flex: 1,
