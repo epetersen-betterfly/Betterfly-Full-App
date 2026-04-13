@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     color: Colors.textTertiary as string,
   },
   enrollmentAlert: {
-    backgroundColor: Colors.neutral[100],
+    backgroundColor: Colors.surfaceDefault as string,
     borderRadius: radius.lg,
     padding: space['3xl'],
     marginBottom: space['2xl'],
