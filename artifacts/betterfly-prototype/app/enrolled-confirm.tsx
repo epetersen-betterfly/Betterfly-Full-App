@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   buddyImage: {
     width: 200,
     height: 160,
-    marginBottom: space['2xl'],
+    marginBottom: space.sm,
   },
   heading: {
     fontFamily: fontFamily.display,
