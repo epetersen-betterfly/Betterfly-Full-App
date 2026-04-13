@@ -26,8 +26,10 @@ export default function LifeInsuranceDetailScreen() {
     <View style={styles.container}>
       <View style={[styles.header, { paddingTop: topPad + space['3xl'] }]}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Feather name="chevron-left" size={24} color={Colors.textPrimary as string} />
+          <Feather name="chevron-left" size={22} color={Colors.textPrimary as string} />
         </Pressable>
+        <Text style={styles.headerTitle}>Details</Text>
+        <View style={{ width: 44 }} />
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -84,10 +86,25 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: space['2xl'],
-    paddingBottom: space.lg,
+    justifyContent: 'space-between',
+    paddingHorizontal: space['3xl'],
+    paddingBottom: space['2xl'],
   },
-  backBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  backBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
+  },
+  headerTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.lg,
+    color: Colors.textPrimary as string,
+  },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['3xl'] },
   availableBadge: {
