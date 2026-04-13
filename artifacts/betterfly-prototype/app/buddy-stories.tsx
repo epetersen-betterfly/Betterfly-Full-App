@@ -162,13 +162,13 @@ export default function BuddyStoriesScreen() {
     switch (story.type) {
       case 'text':
         return (
-          <View style={s.contentCenter}>
+          <View style={s.textContent}>
+            <Text style={s.textHeadline}>{story.headline}</Text>
+            <Text style={s.textBody}>{story.body}</Text>
             <View style={s.heartsContainer}>
               <View style={[s.heartShape, s.heartLeft]} />
               <View style={[s.heartShape, s.heartRight]} />
             </View>
-            <Text style={s.headline}>{story.headline}</Text>
-            <Text style={s.bodyText}>{story.body}</Text>
           </View>
         );
 
@@ -488,27 +488,49 @@ const s = StyleSheet.create({
     marginBottom: space.md,
   },
 
-  heartsContainer: {
-    width: 200,
-    height: 200,
+  textContent: {
+    flex: 1,
+    justifyContent: 'flex-start',
+    paddingTop: space['3xl'],
+  },
+  textHeadline: {
+    fontFamily: fontFamily.display,
+    fontSize: fontSize['5xl'],
+    color: '#FFFFFF',
+    lineHeight: 48,
+    marginBottom: space['2xl'],
+  },
+  textBody: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: 'rgba(255,255,255,0.7)',
+    lineHeight: 22,
     marginBottom: space['3xl'],
-    position: 'relative',
+  },
+  heartsContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    marginBottom: -space['4xl'],
   },
   heartShape: {
     position: 'absolute',
-    width: 140,
-    height: 140,
-    borderRadius: 70,
-    backgroundColor: '#7BC67E',
-    opacity: 0.4,
+    width: 200,
+    height: 240,
+    borderRadius: 100,
+    opacity: 0.85,
   },
   heartLeft: {
-    left: 0,
-    top: 30,
+    left: '15%',
+    bottom: 0,
+    backgroundColor: '#8FD44F',
+    borderBottomLeftRadius: 20,
   },
   heartRight: {
-    right: 0,
-    top: 10,
+    right: '15%',
+    bottom: 0,
+    backgroundColor: '#C8F542',
+    borderBottomRightRadius: 20,
   },
 
   buddyWrap: {
