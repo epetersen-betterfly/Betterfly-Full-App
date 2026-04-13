@@ -4,134 +4,92 @@ import React from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Badge } from '@/components/ds/Badge';
-import { Button } from '@/components/ds/Button';
-import { Card } from '@/components/ds/Card';
 import { Header } from '@/components/ds/Header';
 import { useRewardsFlow } from '@/context/RewardsFlowContext';
-import { REWARD_CATEGORY_LABELS, type RewardCategoryId } from '@/data/rewards_flow';
 import Colors from '@/constants/colors';
-import { textStyles } from '@/constants/typography';
-import { space, radius, shadow, iconSize, borderWidth } from '@/constants/spacing';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
 
-const CATEGORY_ICONS: Record<RewardCategoryId, keyof typeof Feather.glyphMap> = {
-  gift_cards: 'gift',
-  wellness: 'heart',
-  experiences: 'star',
-  giving_back: 'globe',
-};
+const AVAILABLE_REWARDS = [
+  { id: 'plant-tree', title: 'Plant a Tree', subtitle: 'Reforestation initiative', tag: 'Donation' },
+  { id: 'yoga', title: 'Yoga Class', subtitle: 'Wellness session', tag: 'Wellness' },
+];
 
-const RECENT_EARNINGS = [
-  { label: '10,000 Steps', amount: '+66', icon: 'trending-up' as const, time: 'Today' },
-  { label: 'Hydration Goal', amount: '+50', icon: 'droplet' as const, time: 'Today' },
-  { label: 'Meditation Session', amount: '+30', icon: 'sun' as const, time: 'Yesterday' },
-  { label: 'Sleep Goal Met', amount: '+25', icon: 'moon' as const, time: 'Yesterday' },
+const CLAIMED_GROUPS = [
+  {
+    category: 'Gift',
+    count: 2,
+    recent: { title: 'Movie Tickets', time: 'Claimed 2 days ago' },
+  },
+  {
+    category: 'Donation',
+    count: 3,
+    recent: { title: 'Plant a Tree', time: 'Claimed 1 week ago' },
+  },
 ];
 
 export default function RewardsLandingScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
-  const { pointBalance, catalog } = useRewardsFlow();
-
-  const countsByCategory = React.useMemo(() => {
-    const m: Record<RewardCategoryId, number> = {
-      gift_cards: 0,
-      wellness: 0,
-      experiences: 0,
-      giving_back: 0,
-    };
-    for (const r of catalog) {
-      m[r.category] += 1;
-    }
-    return m;
-  }, [catalog]);
-
-  const nextRewardDelta = Math.max(0, 2000 - (pointBalance % 2000));
 
   return (
-    <View style={styles.root}>
+    <View style={s.root}>
       <Header title="Rewards" showBack />
       <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={[styles.scrollContent, { paddingTop: topPad + space['7xl'] + space['2xl'] }]}
+        style={s.scroll}
+        contentContainerStyle={[s.scrollContent, { paddingTop: topPad + space['7xl'] + space['2xl'] }]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.balanceCard}>
-          <Text style={[textStyles.labelMd, styles.balanceLabel]}>Your balance</Text>
-          <View style={styles.balanceRow}>
-            <Text style={[textStyles.numberDisplaySm, styles.balanceValue]}>{pointBalance.toLocaleString()}</Text>
-            <Image
-              source={require('@/assets/images/butterfly-verified.png')}
-              resizeMode="contain"
-              style={styles.balanceIcon}
-            />
-          </View>
-          <Text style={[textStyles.caption, styles.balanceSubtext]}>
-            {nextRewardDelta.toLocaleString()} pts to the next milestone
-          </Text>
+        <View style={s.sectionHeader}>
+          <Text style={s.sectionTitle}>Available Rewards</Text>
+          <Text style={s.sectionCount}>{AVAILABLE_REWARDS.length}</Text>
         </View>
 
-        <View style={styles.navRow}>
-          <Button title="Browse rewards" onPress={() => router.push('/(tabs)/rewards/available')} />
-          <Button
-            title="Claimed rewards"
-            variant="secondary"
-            onPress={() => router.push('/(tabs)/rewards/claimed')}
-          />
-        </View>
-
-        <View style={styles.linkRow}>
-          <Pressable onPress={() => router.push('/(tabs)/rewards/history')} style={styles.textLinkRow}>
-            <Text style={[textStyles.labelMdStrong, styles.linkText]}>Reward history by category</Text>
-            <Feather name="chevron-right" size={iconSize.sm} color={Colors.textLink as string} />
-          </Pressable>
-          <Pressable onPress={() => router.push('/(tabs)/rewards/donations')} style={styles.textLinkRow}>
-            <Text style={[textStyles.labelMdStrong, styles.linkText]}>Donate your points</Text>
-            <Feather name="chevron-right" size={iconSize.sm} color={Colors.textLink as string} />
-          </Pressable>
-        </View>
-
-        <Text style={[textStyles.h2, styles.sectionTitle]}>Redeem</Text>
-        <View style={styles.categoryGrid}>
-          {(Object.keys(REWARD_CATEGORY_LABELS) as RewardCategoryId[]).map((cat) => (
-            <Card
-              key={cat}
-              padding="md"
-              onPress={() =>
-                router.push({
-                  pathname: '/(tabs)/rewards/available',
-                  params: { category: cat },
-                })
-              }
-            >
-              <View style={styles.categoryIconBg}>
-                <Feather name={CATEGORY_ICONS[cat]} size={iconSize.smMd} color={Colors.green[700] as string} />
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={s.carouselContent}
+          style={s.carousel}
+        >
+          {AVAILABLE_REWARDS.map((reward) => (
+            <View key={reward.id} style={s.rewardCard}>
+              <View style={s.rewardImgPlaceholder}>
+                <View style={s.rewardTag}>
+                  <Text style={s.rewardTagText}>{reward.tag}</Text>
+                </View>
               </View>
-              <Text style={[textStyles.labelMdStrong, styles.categoryLabel]}>{REWARD_CATEGORY_LABELS[cat]}</Text>
-              <Text style={[textStyles.caption, styles.categoryCount]}>{countsByCategory[cat]} available</Text>
-            </Card>
-          ))}
-        </View>
-
-        <Text style={[textStyles.h2, styles.sectionTitle]}>Recent earnings</Text>
-        <View style={styles.activityList}>
-          {RECENT_EARNINGS.map((item, i) => (
-            <View
-              key={item.label}
-              style={[styles.activityRow, i === RECENT_EARNINGS.length - 1 && styles.activityRowLast]}
-            >
-              <View style={styles.activityIconBg}>
-                <Feather name={item.icon} size={iconSize.sm} color={Colors.green[600] as string} />
-              </View>
-              <View style={styles.activityInfo}>
-                <Text style={[textStyles.labelMd, styles.activityLabel]}>{item.label}</Text>
-                <Text style={[textStyles.small, styles.activityTime]}>{item.time}</Text>
-              </View>
-              <Badge label={item.amount} variant="success" />
+              <Text style={s.rewardTitle}>{reward.title}</Text>
+              <Text style={s.rewardSubtitle}>{reward.subtitle}</Text>
+              <Pressable style={s.claimBtn}>
+                <Text style={s.claimBtnText}>Claim</Text>
+              </Pressable>
             </View>
           ))}
-        </View>
+        </ScrollView>
+
+        <Text style={s.claimedTitle}>Claimed Rewards</Text>
+
+        {CLAIMED_GROUPS.map((group) => (
+          <View key={group.category} style={s.claimedCard}>
+            <View style={s.claimedCardHeader}>
+              <View>
+                <Text style={s.claimedCategory}>{group.category}</Text>
+                <Text style={s.claimedSubLabel}>Recent unlock</Text>
+              </View>
+              <View style={s.claimedBadge}>
+                <Text style={s.claimedBadgeText}>{group.count} claimed</Text>
+              </View>
+            </View>
+            <View style={s.claimedItem}>
+              <View style={s.claimedItemImg} />
+              <View style={s.claimedItemInfo}>
+                <Text style={s.claimedItemTitle}>{group.recent.title}</Text>
+                <Text style={s.claimedItemTime}>{group.recent.time}</Text>
+              </View>
+            </View>
+          </View>
+        ))}
 
         <View style={{ height: space['8xl'] }} />
       </ScrollView>
@@ -139,70 +97,145 @@ export default function RewardsLandingScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['3xl'] },
-  balanceCard: {
-    backgroundColor: Colors.surfaceInverse as string,
-    borderRadius: radius.lg,
-    padding: space['4xl'],
-    alignItems: 'center',
-    gap: space.md,
-    marginBottom: space['4xl'],
-  },
-  balanceLabel: { color: Colors.alpha.white55 as string },
-  balanceRow: { flexDirection: 'row', alignItems: 'flex-start' },
-  balanceValue: { color: Colors.textInverse as string },
-  balanceIcon: { width: 24, height: 24, marginLeft: -2, marginTop: space.sm },
-  balanceSubtext: { color: Colors.alpha.white55 as string, textAlign: 'center' },
-  navRow: { gap: space['2xl'], marginBottom: space['3xl'] },
-  linkRow: { gap: space.lg, marginBottom: space['4xl'] },
-  textLinkRow: {
+
+  sectionHeader: {
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: space.md,
+    alignItems: 'baseline',
+    marginBottom: space['2xl'],
   },
-  linkText: { color: Colors.textLink as string },
-  sectionTitle: { color: Colors.textPrimary as string, marginBottom: space['2xl'] },
-  categoryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.lg, marginBottom: space['4xl'] },
-  categoryIconBg: {
-    width: 40,
-    height: 40,
+  sectionTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.xl,
+    color: Colors.textPrimary as string,
+  },
+  sectionCount: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xl,
+    color: Colors.neutral[400],
+  },
+
+  carousel: { marginHorizontal: -space['3xl'], marginBottom: space['4xl'] },
+  carouselContent: { paddingHorizontal: space['3xl'], gap: space['2xl'] },
+
+  rewardCard: {
+    width: 300,
+  },
+  rewardImgPlaceholder: {
+    width: '100%',
+    height: 180,
     borderRadius: radius.lg,
-    backgroundColor: Colors.green[50] as string,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: space.md,
-  },
-  categoryLabel: { color: Colors.textPrimary as string },
-  categoryCount: { color: Colors.textTertiary as string, marginTop: space.xs },
-  activityList: {
-    backgroundColor: Colors.surfaceRaised as string,
-    borderRadius: radius.base,
+    backgroundColor: '#3A3F35',
+    marginBottom: space.lg,
     overflow: 'hidden',
-    ...shadow.small,
-    marginBottom: space['4xl'],
+    justifyContent: 'flex-start',
+    alignItems: 'flex-end',
+    padding: space.lg,
   },
-  activityRow: {
+  rewardTag: {
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+  },
+  rewardTagText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: '#FFFFFF',
+  },
+  rewardTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.textPrimary as string,
+    marginBottom: 2,
+  },
+  rewardSubtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[500],
+    marginBottom: space['2xl'],
+  },
+  claimBtn: {
+    backgroundColor: Colors.surfaceInverse as string,
+    borderRadius: 999,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  claimBtnText: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: '#FFFFFF',
+  },
+
+  claimedTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.xl,
+    color: Colors.textPrimary as string,
+    marginBottom: space['2xl'],
+  },
+
+  claimedCard: {
+    backgroundColor: Colors.surfaceRaised as string,
+    borderRadius: radius.lg,
+    padding: space['3xl'],
+    marginBottom: space['2xl'],
+  },
+  claimedCardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: space['2xl'],
+  },
+  claimedCategory: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.textPrimary as string,
+  },
+  claimedSubLabel: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[500],
+    marginTop: 2,
+  },
+  claimedBadge: {
+    backgroundColor: '#E8F0E8',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  claimedBadgeText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: Colors.green[700] as string,
+  },
+  claimedItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space['2xl'],
+    backgroundColor: Colors.surfaceDefault as string,
+    borderRadius: radius.base,
     padding: space['2xl'],
-    borderBottomWidth: borderWidth.default,
-    borderBottomColor: Colors.borderSubtle as string,
+    gap: space['2xl'],
   },
-  activityRowLast: { borderBottomWidth: 0 },
-  activityIconBg: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: Colors.statusSuccessSurface as string,
-    alignItems: 'center',
-    justifyContent: 'center',
+  claimedItemImg: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.base,
+    backgroundColor: '#D5CEB5',
   },
-  activityInfo: { flex: 1, gap: space['2xs'] },
-  activityLabel: { color: Colors.textPrimary as string },
-  activityTime: { color: Colors.textTertiary as string },
+  claimedItemInfo: { flex: 1 },
+  claimedItemTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.sm,
+    color: Colors.textPrimary as string,
+  },
+  claimedItemTime: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: Colors.neutral[500],
+    marginTop: 2,
+  },
 });
