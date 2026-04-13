@@ -31,7 +31,7 @@ export function HomeAppBar({ rewardCount = 789 }: HomeAppBarProps) {
       >
         <Text style={styles.rewardLabel}>Next reward</Text>
         <Image
-          source={require('@/assets/images/butterfly-hero.png')}
+          source={require('@/assets/images/butterfly-reward.png')}
           resizeMode="contain"
           style={styles.rewardButterfly}
         />
