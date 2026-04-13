@@ -17,7 +17,7 @@ const PROTECTION_ITEMS = [
 const CARE_ITEMS = [
   { name: 'General Consultation', price: '$5/mo', oldPrice: '$18/mo', points: '+40', icon: 'heart' },
   { name: 'Specialist Visit', price: '$12/mo', oldPrice: '$18/mo', points: '+35', icon: 'heart' },
-  { name: 'Mental Health', price: '$9/mo', oldPrice: '$14/mo', points: '+25', icon: 'heart' },
+  { name: 'Urgent Care', price: '$8/mo', oldPrice: '$12/mo', points: '+65', icon: 'heart' },
 ];
 
 export default function MarketplaceTabScreen() {
