@@ -22,6 +22,7 @@ const FEED_ITEMS = [
     achievement: 'Set a Personal Best: Walking',
     icon: 'star',
     action: 'kudos',
+    avatar: 'https://i.pravatar.cc/80?img=5',
   },
   {
     name: 'Alex M',
@@ -29,6 +30,7 @@ const FEED_ITEMS = [
     achievement: 'Joined the Fall Weekend Challenge',
     icon: 'mountain',
     action: 'join',
+    avatar: 'https://i.pravatar.cc/80?img=12',
   },
   {
     name: 'Sophia L',
@@ -36,6 +38,7 @@ const FEED_ITEMS = [
     achievement: 'Completed their first challenge',
     icon: 'flame-pink',
     action: 'kudos',
+    avatar: 'https://i.pravatar.cc/80?img=9',
   },
   {
     name: 'Sam S',
@@ -43,6 +46,7 @@ const FEED_ITEMS = [
     achievement: 'Personal Highest Streak: 8 days',
     icon: 'check',
     action: 'kudos',
+    avatar: 'https://i.pravatar.cc/80?img=33',
   },
   {
     name: 'John S',
@@ -50,6 +54,7 @@ const FEED_ITEMS = [
     achievement: 'Completed the Roll the Hills: 20K Challenge',
     icon: 'flame-pink',
     action: 'kudos',
+    avatar: 'https://i.pravatar.cc/80?img=15',
   },
 ];
 
@@ -143,9 +148,7 @@ export default function CommunityTabScreen() {
         {FEED_ITEMS.map((item, i) => (
           <View key={i} style={styles.feedCard}>
             <View style={styles.feedCardHeader}>
-              <View style={styles.feedAvatar}>
-                <Feather name="user" size={16} color={Colors.neutral[400]} />
-              </View>
+              <Image source={{ uri: item.avatar }} style={styles.feedAvatar} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.feedName}>{item.name}</Text>
                 <Text style={styles.feedTime}>{item.time}</Text>
