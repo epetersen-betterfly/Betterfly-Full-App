@@ -39,7 +39,6 @@ export default function MarketplaceTabScreen() {
           <View style={styles.heroRow}>
             <View>
               <Text style={styles.heroTitle}>Marketplace</Text>
-              <Text style={styles.heroSub}>For You</Text>
             </View>
             <View style={styles.searchBtn}>
               <Feather name="search" size={20} color={Colors.textPrimary as string} />
