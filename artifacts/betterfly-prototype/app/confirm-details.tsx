@@ -132,7 +132,7 @@ export default function ConfirmDetailsScreen() {
           style={styles.button}
           onPress={() => router.push('/signup')}
         >
-          <Text style={styles.buttonText}>Continue</Text>
+          <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
     </View>

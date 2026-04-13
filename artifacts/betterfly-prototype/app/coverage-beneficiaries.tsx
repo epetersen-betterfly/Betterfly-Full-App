@@ -203,7 +203,7 @@ export default function CoverageBeneficiariesScreen() {
           style={[styles.button, totalPercent !== 100 && styles.buttonDisabled]}
           onPress={() => totalPercent === 100 && router.push('/insurance-addons')}
         >
-          <Text style={[styles.buttonText, totalPercent !== 100 && styles.buttonTextDisabled]}>Continue</Text>
+          <Text style={[styles.buttonText, totalPercent !== 100 && styles.buttonTextDisabled]}>Next</Text>
         </Pressable>
       </View>
     </View>

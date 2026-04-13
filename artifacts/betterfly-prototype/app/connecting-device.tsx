@@ -88,7 +88,7 @@ export default function ConnectingDeviceScreen() {
           style={styles.button}
           onPress={() => router.push('/notifications-permission')}
         >
-          <Text style={styles.buttonText}>Continue</Text>
+          <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
     </View>

@@ -71,7 +71,7 @@ function ProfileCard() {
       </View>
 
       <Pressable style={cardStyles.continueBtn}>
-        <Text style={cardStyles.continueBtnText}>Continue</Text>
+        <Text style={cardStyles.continueBtnText}>Next</Text>
         <Feather name="chevron-right" size={14} color="#FFFFFF" />
       </Pressable>
 
