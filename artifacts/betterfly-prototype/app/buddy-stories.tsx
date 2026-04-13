@@ -289,7 +289,7 @@ export default function BuddyStoriesScreen() {
       />
 
       <View style={StyleSheet.absoluteFill}>
-        <View style={[s.topBar, { paddingTop: topPad + 16 }]}>
+        <View style={[s.topBar, { paddingTop: topPad + 28 }]}>
           <View style={s.progressRow}>
             {STORIES.map((_, i) => (
               <View key={i} style={s.progressTrack}>
