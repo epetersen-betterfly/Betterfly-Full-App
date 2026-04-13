@@ -47,7 +47,7 @@ function ProfileCard() {
   return (
     <View style={cardStyles.card}>
       <View style={cardStyles.topRow}>
-        <Text style={cardStyles.getStarted}>Continue</Text>
+        <Text style={cardStyles.getStarted}>Get Started</Text>
         <View style={cardStyles.rewardBadge}>
           <Image
             source={require('@/assets/images/butterfly-reward.png')}
