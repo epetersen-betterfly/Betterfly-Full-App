@@ -114,7 +114,7 @@ export default function ChoosePlanScreen() {
             <Text style={styles.stepTitle}>Choose your plan</Text>
           </View>
           <Image
-            source={require('@/assets/images/buddy-mascot.png')}
+            source={require('@/assets/images/buddy-nav.png')}
             style={styles.buddyIcon}
             resizeMode="contain"
           />
