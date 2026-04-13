@@ -301,8 +301,8 @@ const styles = StyleSheet.create({
   },
   feedTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize['2xl'],
-    color: Colors.textPrimary as string,
+    fontSize: fontSize.lg,
+    color: '#929087',
   },
   circlesBadge: {
     flexDirection: 'row',
