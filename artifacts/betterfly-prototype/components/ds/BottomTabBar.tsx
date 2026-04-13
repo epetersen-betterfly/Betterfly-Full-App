@@ -5,20 +5,21 @@ import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
-import { fontFamily, fontSize } from '@/constants/typography';
+import { fontFamily } from '@/constants/typography';
 import { space } from '@/constants/spacing';
 
 type TabItem = {
   name: string;
   label: string;
   icon: keyof typeof Feather.glyphMap;
+  type: 'icon' | 'avatar';
 };
 
 const TABS: TabItem[] = [
-  { name: 'index', label: 'Home', icon: 'home' },
-  { name: 'benefits', label: 'Benefits', icon: 'shield' },
-  { name: 'community', label: 'Community', icon: 'users' },
-  { name: 'marketplace', label: 'Marketplace', icon: 'shopping-bag' },
+  { name: 'index', label: 'Home', icon: 'home', type: 'icon' },
+  { name: 'benefits', label: 'You', icon: 'user', type: 'avatar' },
+  { name: 'community', label: 'Community', icon: 'users', type: 'icon' },
+  { name: 'marketplace', label: 'Marketplace', icon: 'heart', type: 'icon' },
 ];
 
 interface BottomTabBarProps {
@@ -51,11 +52,17 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
                 accessibilityState={{ selected: isActive }}
                 accessibilityLabel={tab.label}
               >
-                <Feather
-                  name={tab.icon}
-                  size={22}
-                  color={isActive ? (Colors.textInverse as string) : Colors.neutral[500]}
-                />
+                {tab.type === 'avatar' ? (
+                  <View style={styles.avatarCircle}>
+                    <Feather name="user" size={16} color={Colors.neutral[400]} />
+                  </View>
+                ) : (
+                  <Feather
+                    name={tab.icon}
+                    size={22}
+                    color={isActive ? (Colors.textInverse as string) : 'rgba(255,255,255,0.45)'}
+                  />
+                )}
                 <Text style={[styles.label, isActive && styles.labelActive]}>
                   {tab.label}
                 </Text>
@@ -114,16 +121,28 @@ const styles = StyleSheet.create({
     height: 52,
   },
   itemActive: {
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.18)',
   },
   label: {
     fontFamily: fontFamily.medium,
     fontSize: 10,
-    color: Colors.neutral[500],
+    color: 'rgba(255,255,255,0.45)',
   },
   labelActive: {
     color: Colors.textInverse as string,
     fontFamily: fontFamily.semibold,
+  },
+  avatarCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: Colors.neutral[300] as string,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.25)',
   },
   buddyBtn: {
     width: 72,
