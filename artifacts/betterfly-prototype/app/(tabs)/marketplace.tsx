@@ -143,8 +143,8 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize['2xl'],
-    color: Colors.textPrimary as string,
+    fontSize: fontSize.lg,
+    color: '#929087',
     marginBottom: space.md,
   },
   sectionDesc: {
