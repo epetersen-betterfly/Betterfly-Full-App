@@ -1,25 +1,19 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
-import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
-const COVERAGE_ROWS = [
-  { label: 'Coverage type', value: 'Group Term Life' },
-  { label: 'Coverage amount', value: '$50,000' },
-  { label: 'Premium', value: 'Employer-paid' },
-  { label: 'Effective date', value: 'Jan 1, 2026' },
-  { label: 'Beneficiary', value: 'Sarah Johnson' },
-];
-
-const DETAILS_ITEMS = [
-  { icon: 'shield', title: "What's covered", desc: 'Death benefit paid to your named beneficiary in the event of your passing while employed.' },
-  { icon: 'heart', title: 'AD&D included', desc: 'Accidental Death & Dismemberment coverage is included at no extra cost, matching your life insurance amount.' },
-  { icon: 'clock', title: 'When it starts', desc: 'Coverage begins on your first day of employment. No waiting period or medical exam required.' },
+const KEY_TERMS = [
+  { label: 'Coverage Type', value: 'Life protection' },
+  { label: 'Payout', value: 'Lump-sum payment to dependents' },
+  { label: 'Premium', value: '$000 paid annually' },
+  { label: 'Availability', value: 'Active membership required' },
+  { label: 'Health Requirements', value: 'None, guaranteed coverage' },
 ];
 
 export default function LifeInsuranceDetailScreen() {
@@ -34,60 +28,40 @@ export default function LifeInsuranceDetailScreen() {
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
           <Feather name="chevron-left" size={24} color={Colors.textPrimary as string} />
         </Pressable>
-        <Text style={styles.headerTitle}>Life Insurance</Text>
-        <View style={styles.backBtn} />
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <View style={styles.heroCard}>
-          <View style={styles.heroTop}>
-            <Image
-              source={require('@/assets/images/policy-info-icon.png')}
-              style={styles.heroIcon}
-              resizeMode="contain"
-            />
-            <View style={styles.activeBadge}>
-              <Text style={styles.activeBadgeText}>Active</Text>
-            </View>
-          </View>
-          <Text style={styles.heroTitle}>Life Insurance</Text>
-          <Text style={styles.heroSubtitle}>Employer-provided base coverage</Text>
-          <View style={styles.heroAmountRow}>
-            <Text style={styles.heroAmountLabel}>Coverage amount</Text>
-            <Text style={styles.heroAmount}>$50,000</Text>
-          </View>
+        <View style={styles.availableBadge}>
+          <Text style={styles.availableBadgeText}>Available</Text>
         </View>
 
-        <Text style={styles.sectionTitle}>Coverage details</Text>
-        <View style={styles.card}>
-          {COVERAGE_ROWS.map((r, i) => (
-            <View key={r.label} style={[styles.row, i < COVERAGE_ROWS.length - 1 && styles.rowBorder]}>
-              <Text style={styles.rowLabel}>{r.label}</Text>
-              <Text style={styles.rowValue}>{r.value}</Text>
+        <View style={styles.heroRow}>
+          <View style={styles.heroText}>
+            <Text style={styles.heroTitle}>Life Insurance</Text>
+            <Text style={styles.heroSubtitle}>
+              Your family protection is active and growing with your habits.
+            </Text>
+          </View>
+          <View style={styles.heroCircle} />
+        </View>
+
+        <View style={styles.alertCard}>
+          <View style={styles.alertIcon}>
+            <Text style={styles.alertIconText}>i</Text>
+          </View>
+          <Text style={styles.alertText}>
+            You have 30 days to elect for these voluntary benefits.
+          </Text>
+        </View>
+
+        <Text style={styles.sectionTitle}>Key Terms</Text>
+        <View style={styles.termsCard}>
+          {KEY_TERMS.map((r, i) => (
+            <View key={r.label} style={[styles.termRow, i < KEY_TERMS.length - 1 && styles.termRowBorder]}>
+              <Text style={styles.termLabel}>{r.label}</Text>
+              <Text style={styles.termValue}>{r.value}</Text>
             </View>
           ))}
-        </View>
-
-        <Text style={styles.sectionTitle}>What you should know</Text>
-        {DETAILS_ITEMS.map((item) => (
-          <View key={item.title} style={styles.infoCard}>
-            <View style={styles.infoIconWrap}>
-              <Feather name={item.icon as any} size={18} color={Colors.green[700]} />
-            </View>
-            <View style={styles.infoContent}>
-              <Text style={styles.infoTitle}>{item.title}</Text>
-              <Text style={styles.infoDesc}>{item.desc}</Text>
-            </View>
-          </View>
-        ))}
-
-        <View style={styles.noticeCard}>
-          <View style={styles.noticeIcon}>
-            <Text style={styles.noticeIconText}>i</Text>
-          </View>
-          <Text style={styles.noticeText}>
-            This is employer-provided coverage at no cost to you. To increase your life insurance coverage, explore voluntary options in Benefits.
-          </Text>
         </View>
 
         <View style={{ height: 40 }} />
@@ -110,144 +84,61 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     paddingHorizontal: space['2xl'],
     paddingBottom: space.lg,
   },
   backBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  headerTitle: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.lg,
-    color: Colors.textPrimary as string,
-  },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['3xl'] },
-  heroCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: radius.lg,
-    padding: space['3xl'],
-    marginBottom: space['3xl'],
-    borderWidth: 1,
-    borderColor: Colors.neutral[200],
-  },
-  heroTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: space['2xl'],
-  },
-  heroIcon: { width: 48, height: 48 },
-  activeBadge: {
+  availableBadge: {
+    alignSelf: 'flex-start',
     backgroundColor: Colors.green[50],
     borderRadius: radius.full,
     paddingHorizontal: space['2xl'],
     paddingVertical: space.sm,
+    marginBottom: space['2xl'],
   },
-  activeBadgeText: {
+  availableBadgeText: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.xs,
     color: Colors.green[700],
   },
+  heroRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: space['3xl'],
+  },
+  heroText: { flex: 1, paddingRight: space['2xl'] },
   heroTitle: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize['2xl'],
+    fontFamily: fontFamily.display,
+    fontSize: 36,
+    lineHeight: 42,
     color: Colors.textPrimary as string,
-    marginBottom: space.xs,
+    marginBottom: space.lg,
   },
   heroSubtitle: {
     fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    color: Colors.neutral[500],
-    marginBottom: space['2xl'],
-  },
-  heroAmountRow: {
-    backgroundColor: Colors.neutral[50],
-    borderRadius: radius.md,
-    padding: space['2xl'],
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  heroAmountLabel: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    color: Colors.neutral[500],
-  },
-  heroAmount: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.xl,
-    color: Colors.textPrimary as string,
-  },
-  sectionTitle: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.lg,
-    color: Colors.textPrimary as string,
-    marginBottom: space['2xl'],
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: Colors.neutral[200],
-    overflow: 'hidden',
-    marginBottom: space['3xl'],
-  },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: space['3xl'],
-    paddingVertical: space['2xl'],
-  },
-  rowBorder: {
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.neutral[100],
-  },
-  rowLabel: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    color: Colors.neutral[500],
-  },
-  rowValue: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.sm,
-    color: Colors.textPrimary as string,
-  },
-  infoCard: {
-    flexDirection: 'row',
-    gap: space.lg,
-    marginBottom: space['2xl'],
-  },
-  infoIconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: Colors.green[50],
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 2,
-  },
-  infoContent: { flex: 1, gap: space.xs },
-  infoTitle: {
-    fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
-    color: Colors.textPrimary as string,
-  },
-  infoDesc: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: fontSize.sm * 1.5,
+    lineHeight: fontSize.base * 1.5,
     color: Colors.neutral[500],
   },
-  noticeCard: {
+  heroCircle: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    backgroundColor: Colors.neutral[200],
+    marginTop: space.md,
+  },
+  alertCard: {
     backgroundColor: '#EEECE2',
     borderRadius: radius.lg,
     padding: space['3xl'],
     flexDirection: 'row',
     gap: space.lg,
-    marginTop: space['2xl'],
+    marginBottom: space['3xl'],
   },
-  noticeIcon: {
+  alertIcon: {
     width: 24,
     height: 24,
     borderRadius: 12,
@@ -256,18 +147,56 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 2,
   },
-  noticeIconText: {
+  alertIconText: {
     fontFamily: fontFamily.bold,
     fontSize: 13,
     color: '#FFFFFF',
     marginTop: -1,
   },
-  noticeText: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: fontSize.sm * 1.5,
-    color: Colors.neutral[600],
+  alertText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    lineHeight: fontSize.base * 1.5,
+    color: Colors.textPrimary as string,
     flex: 1,
+  },
+  sectionTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize['2xl'],
+    color: Colors.textPrimary as string,
+    marginBottom: space['2xl'],
+  },
+  termsCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
+    overflow: 'hidden',
+  },
+  termRow: {
+    paddingHorizontal: space['3xl'],
+    paddingVertical: space['2xl'],
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: space['2xl'],
+  },
+  termRowBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.neutral[100],
+  },
+  termLabel: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    color: Colors.neutral[500],
+    flex: 1,
+  },
+  termValue: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.textPrimary as string,
+    flex: 1,
+    textAlign: 'right',
   },
   footer: { paddingHorizontal: space['3xl'] },
   returnBtn: {
