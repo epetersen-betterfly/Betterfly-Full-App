@@ -3,6 +3,7 @@ import React, { useRef, useState } from 'react';
 import {
   Dimensions,
   FlatList,
+  Image,
   NativeScrollEvent,
   NativeSyntheticEvent,
   Platform,
@@ -44,9 +45,11 @@ function LifeInsuranceCard() {
   return (
     <View style={cardStyles.wrap}>
       <View style={cardStyles.topRow}>
-        <View style={cardStyles.shieldIcon}>
-          <Feather name="users" size={22} color={Colors.surfaceInverse as string} />
-        </View>
+        <Image
+          source={require('@/assets/images/policy-info-icon.png')}
+          style={cardStyles.shieldIcon}
+          resizeMode="contain"
+        />
         <View style={cardStyles.activeBadge}>
           <Text style={cardStyles.activeBadgeText}>Active</Text>
         </View>
@@ -282,10 +285,6 @@ const cardStyles = StyleSheet.create({
   shieldIcon: {
     width: 56,
     height: 56,
-    borderRadius: 16,
-    backgroundColor: Colors.teal[200],
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   activeBadge: {
     backgroundColor: Colors.statusSuccessSurface as string,
