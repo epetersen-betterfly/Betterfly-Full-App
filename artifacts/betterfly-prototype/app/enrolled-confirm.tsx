@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
   heroSection: {
     alignItems: 'center',
     marginBottom: space['3xl'],
-    paddingTop: space['5xl'],
+    paddingTop: 80,
   },
   buddyImage: {
     width: 200,
