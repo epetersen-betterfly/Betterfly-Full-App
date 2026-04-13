@@ -1,7 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -44,7 +44,7 @@ export default function LifeInsuranceDetailScreen() {
               Your family protection is active and growing with your habits.
             </Text>
           </View>
-          <View style={styles.heroCircle} />
+          <Image source={require('@/assets/images/life-insurance-icon.png')} style={styles.heroCircle} resizeMode="contain" />
         </View>
 
         <View style={styles.alertCard}>
@@ -141,10 +141,8 @@ const styles = StyleSheet.create({
     color: Colors.neutral[500],
   },
   heroCircle: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: Colors.neutral[200],
+    width: 80,
+    height: 80,
     marginTop: space.md,
   },
   alertCard: {
