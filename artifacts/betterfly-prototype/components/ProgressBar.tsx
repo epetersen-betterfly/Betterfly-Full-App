@@ -3,7 +3,6 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import Colors from '@/constants/colors';
-import { space } from '@/constants/spacing';
 
 const FLOW_SCREENS = [
   'confirm-details',
@@ -27,37 +26,57 @@ interface ProgressBarProps {
 
 export default function ProgressBar({ screenName }: ProgressBarProps) {
   const currentIndex = FLOW_SCREENS.indexOf(screenName);
-  const progress = currentIndex >= 0
-    ? ((currentIndex + 1) / FLOW_SCREENS.length) * 100
-    : 0;
+  const total = FLOW_SCREENS.length;
 
   return (
-    <View style={styles.track}>
-      <View style={[styles.fillWrapper, { width: `${progress}%` }]}>
-        <LinearGradient
-          colors={[Colors.green[900] as string, Colors.green[700] as string, Colors.emerald[600] as string]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.fill}
-        />
-      </View>
+    <View style={styles.row}>
+      {FLOW_SCREENS.map((_, i) => {
+        const completed = i < currentIndex;
+        const active = i === currentIndex;
+
+        return (
+          <View key={i} style={[styles.step, i < total - 1 && styles.stepGap]}>
+            {completed || active ? (
+              <LinearGradient
+                colors={[Colors.green[900] as string, Colors.green[700] as string, Colors.emerald[600] as string]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={[styles.fill, active && styles.activeFill]}
+              />
+            ) : (
+              <View style={styles.inactive} />
+            )}
+          </View>
+        );
+      })}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  track: {
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  step: {
+    flex: 1,
     height: 4,
     borderRadius: 2,
-    backgroundColor: Colors.alpha.white15,
     overflow: 'hidden',
   },
-  fillWrapper: {
-    height: 4,
-    borderRadius: 2,
-    overflow: 'hidden',
+  stepGap: {
+    marginRight: 4,
   },
   fill: {
     flex: 1,
+    borderRadius: 2,
+  },
+  activeFill: {
+    opacity: 1,
+  },
+  inactive: {
+    flex: 1,
+    borderRadius: 2,
+    backgroundColor: Colors.alpha.white15,
   },
 });
