@@ -166,8 +166,11 @@ export default function BuddyStoriesScreen() {
             <Text style={s.textHeadline}>{story.headline}</Text>
             <Text style={s.textBody}>{story.body}</Text>
             <View style={s.heartsContainer}>
-              <View style={[s.heartShape, s.heartLeft]} />
-              <View style={[s.heartShape, s.heartRight]} />
+              <Image
+                source={require('@/assets/images/hearts-green.png')}
+                style={s.heartsImg}
+                resizeMode="cover"
+              />
             </View>
           </View>
         );
@@ -509,28 +512,14 @@ const s = StyleSheet.create({
   },
   heartsContainer: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'flex-end',
+    marginHorizontal: -space['3xl'],
     marginBottom: -space['4xl'],
+    overflow: 'hidden',
   },
-  heartShape: {
-    position: 'absolute',
-    width: 200,
-    height: 240,
-    borderRadius: 100,
-    opacity: 0.85,
-  },
-  heartLeft: {
-    left: '15%',
-    bottom: 0,
-    backgroundColor: '#8FD44F',
-    borderBottomLeftRadius: 20,
-  },
-  heartRight: {
-    right: '15%',
-    bottom: 0,
-    backgroundColor: '#C8F542',
-    borderBottomRightRadius: 20,
+  heartsImg: {
+    width: '100%',
+    height: 300,
   },
 
   buddyWrap: {
