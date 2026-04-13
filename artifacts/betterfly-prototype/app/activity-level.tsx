@@ -27,15 +27,33 @@ function StepProgress({ current, total }: { current: number; total: number }) {
 }
 
 function OptionCard({ option, selected, onSelect }: { option: typeof OPTIONS[0]; selected: boolean; onSelect: () => void }) {
+  if (selected) {
+    return (
+      <Pressable onPress={onSelect}>
+        <LinearGradient
+          colors={[Colors.green[400], Colors.lime[400], Colors.green[300]]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={optStyles.card}
+        >
+          <View style={optStyles.content}>
+            <Text style={[optStyles.label, optStyles.labelSelected]}>{option.label}</Text>
+            <Text style={[optStyles.desc, optStyles.descSelected]}>{option.desc}</Text>
+          </View>
+          <View style={optStyles.radioSelected}>
+            <View style={optStyles.radioInner} />
+          </View>
+        </LinearGradient>
+      </Pressable>
+    );
+  }
   return (
     <Pressable style={optStyles.card} onPress={onSelect}>
       <View style={optStyles.content}>
         <Text style={optStyles.label}>{option.label}</Text>
         <Text style={optStyles.desc}>{option.desc}</Text>
       </View>
-      <View style={selected ? optStyles.radioSelected : optStyles.radio}>
-        {selected && <View style={optStyles.radioInner} />}
-      </View>
+      <View style={optStyles.radio} />
     </Pressable>
   );
 }
@@ -168,10 +186,12 @@ const optStyles = StyleSheet.create({
   content: { flex: 1, gap: space.sm },
   label: { fontFamily: fontFamily.bold, fontSize: fontSize.base, color: Colors.textInverse as string },
   desc: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: fontSize.sm * 1.5, color: Colors.alpha.white55 },
+  labelSelected: { color: Colors.surfaceInverse as string },
+  descSelected: { color: 'rgba(4,41,20,0.6)' },
   radio: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: 'rgba(255,255,255,0.25)' },
   radioSelected: {
     width: 28, height: 28, borderRadius: 14, borderWidth: 2,
-    borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center',
+    borderColor: Colors.surfaceInverse as string, alignItems: 'center', justifyContent: 'center',
   },
-  radioInner: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#FFFFFF' },
+  radioInner: { width: 10, height: 10, borderRadius: 5, backgroundColor: Colors.surfaceInverse as string },
 });
