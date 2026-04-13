@@ -34,10 +34,10 @@ export function Header({ title, showBack = true, rightAction, transparent = fals
       <View style={styles.row}>
         {showBack ? (
           <Pressable onPress={handleBack} style={styles.iconButton} hitSlop={8}>
-            <Feather name="arrow-left" size={24} color={Colors.iconPrimary as string} />
+            <Feather name="chevron-left" size={24} color={Colors.iconPrimary as string} />
           </Pressable>
         ) : (
-          <View style={styles.iconButton} />
+          <View style={styles.iconSpacer} />
         )}
         {title && <Text style={styles.title} numberOfLines={1}>{title}</Text>}
         {rightAction ? (
@@ -45,7 +45,7 @@ export function Header({ title, showBack = true, rightAction, transparent = fals
             <Feather name={rightAction.icon} size={24} color={Colors.iconPrimary as string} />
           </Pressable>
         ) : (
-          <View style={styles.iconButton} />
+          <View style={styles.iconSpacer} />
         )}
       </View>
     </View>
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   solid: {
-    backgroundColor: Colors.surfaceRaised as string,
+    backgroundColor: Colors.surfaceDefault as string,
   },
   row: {
     flexDirection: 'row',
@@ -67,15 +67,21 @@ const styles = StyleSheet.create({
     height: componentHeight.md,
   },
   iconButton: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
+    borderRadius: 22,
+    backgroundColor: '#FFFFFF',
+  },
+  iconSpacer: {
+    width: 44,
+    height: 44,
   },
   title: {
     flex: 1,
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.lg,
     color: Colors.textPrimary as string,
     textAlign: 'center',
     marginHorizontal: space.md,
