@@ -108,16 +108,17 @@ export default function ChoosePlanScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.stepCard}>
-          <Text style={styles.stepLabel}>Step 1 of 5</Text>
-          <Text style={styles.stepTitle}>Choose your plan</Text>
+        <View style={styles.stepCardWrap}>
+          <View style={styles.stepCard}>
+            <Text style={styles.stepLabel}>Step 1 of 5</Text>
+            <Text style={styles.stepTitle}>Choose your plan</Text>
+          </View>
+          <Image
+            source={require('@/assets/images/buddy-mascot.png')}
+            style={styles.buddyIcon}
+            resizeMode="contain"
+          />
         </View>
-
-        <Image
-          source={require('@/assets/images/buddy-mascot.png')}
-          style={styles.buddyIcon}
-          resizeMode="contain"
-        />
 
         <View style={styles.planList}>
           {PLANS.map((plan) => (
@@ -184,12 +185,15 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: space['3xl'],
   },
+  stepCardWrap: {
+    marginBottom: space['3xl'],
+  },
   stepCard: {
     backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: radius.lg,
     padding: space['3xl'],
     gap: space.md,
-    marginBottom: space['2xl'],
+    marginBottom: 0,
   },
   stepLabel: {
     fontFamily: fontFamily.regular,
@@ -204,7 +208,8 @@ const styles = StyleSheet.create({
   buddyIcon: {
     width: 40,
     height: 40,
-    marginBottom: space['3xl'],
+    marginTop: -12,
+    marginLeft: space['2xl'],
   },
   planList: {
     gap: space['2xl'],
