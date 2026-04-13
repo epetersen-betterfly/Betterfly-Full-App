@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React from 'react';
-import { Platform, Pressable, StyleSheet, Text, View, Image } from 'react-native';
+import React, { useRef, useEffect } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View, Image, Animated, Easing } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -20,6 +20,19 @@ export default function StayingHealthyScreen() {
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
+
+  const textFade = useRef(new Animated.Value(0)).current;
+  const textSlide = useRef(new Animated.Value(30)).current;
+
+  useEffect(() => {
+    Animated.sequence([
+      Animated.delay(300),
+      Animated.parallel([
+        Animated.timing(textFade, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+        Animated.timing(textSlide, { toValue: 0, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      ]),
+    ]).start();
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -52,14 +65,14 @@ export default function StayingHealthyScreen() {
           ))}
         </View>
 
-        <View style={styles.titleBlock}>
+        <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
           <Text style={styles.title}>
             Now, let's talk about staying healthy.
           </Text>
           <Text style={styles.subtitle}>
             Covering you for life's rainy days is just the start. Your employer also set you up with tools to help you never get there.
           </Text>
-        </View>
+        </Animated.View>
       </View>
 
       <Image
@@ -83,8 +96,9 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     paddingHorizontal: space['4xl'],
+    paddingBottom: space['3xl'],
   },
   limeGlow: {
     position: 'absolute',
