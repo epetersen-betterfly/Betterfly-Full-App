@@ -524,16 +524,16 @@ const s = StyleSheet.create({
 
   challengeContent: {
     flex: 1,
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
   },
   challengeBuddyWrap: {
     alignItems: 'flex-end',
     marginRight: -space['3xl'],
-    marginBottom: space['2xl'],
+    marginBottom: space['3xl'],
   },
   challengeBuddyImg: {
-    width: 300,
-    height: 340,
+    width: 380,
+    height: 430,
   },
   challengeHeadline: {
     fontFamily: fontFamily.display,
