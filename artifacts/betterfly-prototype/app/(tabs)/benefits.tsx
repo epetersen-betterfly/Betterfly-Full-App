@@ -251,9 +251,11 @@ const styles = StyleSheet.create({
 const toggleStyles = StyleSheet.create({
   wrap: {
     flexDirection: 'row',
-    backgroundColor: '#EEECE2',
+    backgroundColor: '#FFFFFF',
     borderRadius: radius.full,
     padding: 4,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
   },
   tab: {
     paddingHorizontal: space['3xl'],
@@ -261,7 +263,7 @@ const toggleStyles = StyleSheet.create({
     borderRadius: radius.full,
   },
   tabActive: {
-    backgroundColor: Colors.surfaceInverse as string,
+    backgroundColor: '#EEECE2',
   },
   tabText: {
     fontFamily: fontFamily.medium,
@@ -269,7 +271,7 @@ const toggleStyles = StyleSheet.create({
     color: Colors.textSecondary as string,
   },
   tabTextActive: {
-    color: Colors.textInverse as string,
+    color: Colors.textPrimary as string,
   },
 });
 
