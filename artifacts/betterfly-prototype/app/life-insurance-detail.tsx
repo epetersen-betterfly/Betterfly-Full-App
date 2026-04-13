@@ -72,6 +72,7 @@ export default function LifeInsuranceDetailScreen() {
         </View>
 
         {/* Coverage */}
+        <View style={{ height: space['2xl'] }} />
         <Text style={styles.sectionTitle}>Coverage</Text>
         <View style={styles.coverageCard}>
           <View style={styles.coverageIcon} />
