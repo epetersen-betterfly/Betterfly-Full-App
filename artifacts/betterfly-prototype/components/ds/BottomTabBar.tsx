@@ -126,15 +126,15 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.semibold,
   },
   buddyBtn: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 72,
+    height: 72,
+    borderRadius: 36,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },
   buddyImage: {
-    width: 64,
-    height: 64,
+    width: 72,
+    height: 72,
   },
 });
