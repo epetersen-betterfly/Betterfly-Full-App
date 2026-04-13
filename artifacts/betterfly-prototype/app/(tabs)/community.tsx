@@ -146,9 +146,7 @@ export default function CommunityTabScreen() {
                 <Image source={require('@/assets/images/star-icon.png')} style={styles.feedIcon} resizeMode="contain" />
               )}
               {item.icon === 'mountain' && (
-                <View style={styles.feedIconMountain}>
-                  <Feather name="triangle" size={20} color={Colors.green[700]} />
-                </View>
+                <Image source={require('@/assets/images/mountain-icon.png')} style={styles.feedIcon} resizeMode="contain" />
               )}
               {item.icon === 'flame-pink' && (
                 <Text style={{ fontSize: 24 }}>{'\uD83D\uDD25'}</Text>
