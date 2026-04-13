@@ -16,7 +16,7 @@ const PROTECTION_ITEMS = [
 
 const GLP1_ITEMS = [
   { name: 'Zepbound Vial', subtitle: 'Tirzepatide', price: '$299/mo', freq: 'Weekly', form: 'Injection (vial)', points: '+80', icon: 'lock' },
-  { name: 'Zepbound KwikPen', subtitle: 'Tirzepatide', price: '$299/mo', freq: 'Weekly', form: 'Injection (pen)', points: '+80', icon: 'lock' },
+
   { name: 'Wegovy Pill', subtitle: 'Semaglutide', price: '$149/mo', freq: 'Daily', form: 'Oral Pill', points: '+70', icon: 'lock' },
   { name: 'Wegovy Pen', subtitle: 'Semaglutide', price: '$199/mo', freq: 'Weekly', form: 'Injection (pen)', points: '+70', icon: 'lock' },
 ];
