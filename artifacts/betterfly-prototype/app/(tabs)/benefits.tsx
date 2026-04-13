@@ -295,7 +295,7 @@ const cardStyles = StyleSheet.create({
   },
   activeBadge: {
     backgroundColor: Colors.green[300],
-    paddingHorizontal: space['2xl'],
+    paddingHorizontal: space.lg,
     paddingVertical: space.sm,
     borderRadius: 8,
   },
