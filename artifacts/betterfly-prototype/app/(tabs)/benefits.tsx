@@ -20,7 +20,7 @@ import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
 const { width: SCREEN_W } = Dimensions.get('window');
-const CARD_W = SCREEN_W * 0.7;
+const CARD_W = SCREEN_W * 0.8;
 const CARD_GAP = 12;
 
 const VOLUNTARY_PRODUCTS = [
