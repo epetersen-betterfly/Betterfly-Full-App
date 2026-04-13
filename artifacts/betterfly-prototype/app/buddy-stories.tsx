@@ -331,7 +331,7 @@ export default function BuddyStoriesScreen() {
           {renderContent()}
         </View>
 
-        <View style={[s.bottomBar, { paddingBottom: (isWeb ? 16 : Math.max(insets.bottom, 16)) + 8 }]}>
+        <View style={[s.bottomBar, { paddingBottom: (isWeb ? 16 : Math.max(insets.bottom, 16)) + 24 }]}>
           <View style={s.pointsPill}>
             <Image
               source={require('@/assets/images/butterfly-reward.png')}
