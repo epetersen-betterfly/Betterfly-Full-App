@@ -12,17 +12,21 @@ export default function TabLayout() {
         headerShown: false,
         tabBarStyle: { display: 'none' },
       }}
-      tabBar={({ state, navigation }) => (
-        <BottomTabBar
-          activeTab={state.routes[state.index].name}
-          onTabPress={(tabName) => {
-            const route = state.routes.find((r) => r.name === tabName);
-            if (route) {
-              navigation.navigate(tabName);
-            }
-          }}
-        />
-      )}
+      tabBar={({ state, navigation }) => {
+        const activeRoute = state.routes[state.index].name;
+        if (activeRoute === 'rewards') return null;
+        return (
+          <BottomTabBar
+            activeTab={activeRoute}
+            onTabPress={(tabName) => {
+              const route = state.routes.find((r) => r.name === tabName);
+              if (route) {
+                navigation.navigate(tabName);
+              }
+            }}
+          />
+        );
+      }}
     >
       <Tabs.Screen name="index" options={{ title: 'Home' }} />
       <Tabs.Screen name="benefits" options={{ title: 'Benefits' }} />
