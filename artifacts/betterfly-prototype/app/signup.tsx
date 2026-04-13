@@ -97,6 +97,12 @@ export default function SignupScreen() {
             <Text style={styles.checkLabel}>I authorize Betterfly to access my health data</Text>
           </Pressable>
         </View>
+
+        <View style={styles.linksSection}>
+          <Pressable onPress={() => {}}>
+            <Text style={styles.linkText}>Health Data Policy</Text>
+          </Pressable>
+        </View>
       </ScrollView>
 
       <Image
