@@ -177,7 +177,7 @@ export default function BuddyStoriesScreen() {
           <View style={s.contentCenter}>
             <View style={s.buddyWrap}>
               <Image
-                source={require('@/assets/images/buddy-meditating.png')}
+                source={require('@/assets/images/buddy-waving.png')}
                 style={s.buddyImg}
                 resizeMode="contain"
               />
