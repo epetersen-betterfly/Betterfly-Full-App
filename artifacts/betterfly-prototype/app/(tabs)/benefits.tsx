@@ -251,11 +251,9 @@ const styles = StyleSheet.create({
 const toggleStyles = StyleSheet.create({
   wrap: {
     flexDirection: 'row',
-    backgroundColor: Colors.surfaceRaised as string,
+    backgroundColor: '#EEECE2',
     borderRadius: radius.full,
     padding: 4,
-    borderWidth: 1,
-    borderColor: Colors.neutral[200],
   },
   tab: {
     paddingHorizontal: space['3xl'],
