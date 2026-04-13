@@ -14,6 +14,13 @@ const PROTECTION_ITEMS = [
   { name: 'Critical Illness', price: '$10/mo', oldPrice: '$16/mo', points: '+30', icon: 'lock' },
 ];
 
+const GLP1_ITEMS = [
+  { name: 'Zepbound Vial', subtitle: 'Tirzepatide', price: '$299/mo', freq: 'Weekly', form: 'Injection (vial)', points: '+80', icon: 'lock' },
+  { name: 'Zepbound KwikPen', subtitle: 'Tirzepatide', price: '$299/mo', freq: 'Weekly', form: 'Injection (pen)', points: '+80', icon: 'lock' },
+  { name: 'Wegovy Pill', subtitle: 'Semaglutide', price: '$149/mo', freq: 'Daily', form: 'Oral Pill', points: '+70', icon: 'lock' },
+  { name: 'Wegovy Pen', subtitle: 'Semaglutide', price: '$199/mo', freq: 'Weekly', form: 'Injection (pen)', points: '+70', icon: 'lock' },
+];
+
 const WELLBEING_ITEMS = [
   { name: 'Nutrition Plan', price: '$9/mo', oldPrice: '$14/mo', points: '+70', icon: 'heart' },
   { name: 'Mental Wellness', price: '$7/mo', oldPrice: '$11/mo', points: '+55', icon: 'heart' },
@@ -102,6 +109,42 @@ export default function MarketplaceTabScreen() {
               </View>
             ))}
           </ScrollView>
+          <View style={{ height: space['3xl'] }} />
+
+          <Text style={styles.sectionTitle}>GLP-1 Medications</Text>
+          <Text style={styles.sectionDesc}>Weight care for every goal. Medication starting at $149/mo.</Text>
+
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.cardScroll} contentContainerStyle={styles.cardScrollContent}>
+            {GLP1_ITEMS.map((item) => (
+              <View key={item.name} style={styles.glpCard}>
+                <View style={styles.glpCardTop}>
+                  <View>
+                    <Text style={styles.glpName}>{item.name}</Text>
+                    <Text style={styles.glpSubtitle}>{item.subtitle}</Text>
+                  </View>
+                  <View style={styles.pointsBadge}>
+                    <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
+                    <Text style={styles.pointsText}>{item.points}</Text>
+                  </View>
+                </View>
+                <View style={styles.glpPriceRow}>
+                  <Text style={styles.glpPriceLabel}>MEDICATION{'\n'}STARTING AT</Text>
+                  <Text style={styles.glpPrice}>{item.price}</Text>
+                </View>
+                <View style={styles.glpDetailsRow}>
+                  <View style={styles.glpDetail}>
+                    <Text style={styles.glpDetailLabel}>FREQUENCY</Text>
+                    <Text style={styles.glpDetailValue}>{item.freq}</Text>
+                  </View>
+                  <View style={styles.glpDetail}>
+                    <Text style={styles.glpDetailLabel}>FORM</Text>
+                    <Text style={styles.glpDetailValue}>{item.form}</Text>
+                  </View>
+                </View>
+              </View>
+            ))}
+          </ScrollView>
+
           <View style={{ height: space['3xl'] }} />
 
           <Text style={styles.sectionTitle}>Everyday Wellbeing</Text>
@@ -247,6 +290,73 @@ const styles = StyleSheet.create({
   cardPrice: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize.sm,
+    color: Colors.textPrimary as string,
+  },
+  glpCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
+    padding: space['2xl'],
+    width: 200,
+  },
+  glpCardTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: space['2xl'],
+  },
+  glpName: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.textPrimary as string,
+  },
+  glpSubtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: Colors.neutral[400],
+    marginTop: 2,
+  },
+  glpPriceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    marginBottom: space['2xl'],
+  },
+  glpPriceLabel: {
+    fontFamily: fontFamily.medium,
+    fontSize: 9,
+    color: Colors.neutral[400],
+    textTransform: 'uppercase' as const,
+    letterSpacing: 0.5,
+  },
+  glpPrice: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize['2xl'],
+    color: Colors.textPrimary as string,
+  },
+  glpDetailsRow: {
+    flexDirection: 'row',
+    gap: space.lg,
+  },
+  glpDetail: {
+    flex: 1,
+    backgroundColor: '#F0EDE3',
+    borderRadius: 8,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.lg,
+  },
+  glpDetailLabel: {
+    fontFamily: fontFamily.medium,
+    fontSize: 8,
+    color: Colors.neutral[400],
+    textTransform: 'uppercase' as const,
+    letterSpacing: 0.5,
+    marginBottom: 2,
+  },
+  glpDetailValue: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.xs,
     color: Colors.textPrimary as string,
   },
   cardOldPrice: {
