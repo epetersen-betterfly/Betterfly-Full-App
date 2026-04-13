@@ -17,12 +17,14 @@ const DAY_STATUS = ['missed', 'done', 'done', 'done', 'done', 'current', 'upcomi
 function HeroScore({ value }: { value: string }) {
   return (
     <View style={heroStyles.container}>
-      <Image
-        source={require('@/assets/images/butterfly-hero.png')}
-        resizeMode="contain"
-        style={heroStyles.butterflyIcon}
-      />
-      <Text style={heroStyles.value}>{value}</Text>
+      <View style={heroStyles.valueWrapper}>
+        <Text style={heroStyles.value}>{value}</Text>
+        <Image
+          source={require('@/assets/images/butterfly-hero.png')}
+          resizeMode="contain"
+          style={heroStyles.butterflyIcon}
+        />
+      </View>
       <Text style={heroStyles.label}>Betterflies</Text>
     </View>
   );
@@ -372,12 +374,15 @@ const heroStyles = StyleSheet.create({
     paddingTop: space['2xl'],
     paddingBottom: space['2xl'],
   },
+  valueWrapper: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
   butterflyIcon: {
     width: 40,
     height: 40,
-    marginBottom: -space['3xl'],
-    alignSelf: 'center',
-    marginLeft: 120,
+    marginLeft: -30,
+    marginTop: -4,
   },
   value: {
     fontFamily: fontFamily.display,
