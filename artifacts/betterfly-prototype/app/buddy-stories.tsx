@@ -475,11 +475,11 @@ const s = StyleSheet.create({
     lineHeight: 48,
   },
   headlineSmall: {
-    fontFamily: fontFamily.display,
-    fontSize: fontSize['4xl'],
-    color: '#FFFFFF',
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.xl,
+    color: 'rgba(255,255,255,0.55)',
     marginBottom: space['3xl'],
-    lineHeight: 40,
+    lineHeight: 30,
   },
   bodyText: {
     fontFamily: fontFamily.regular,
