@@ -136,7 +136,7 @@ export default function BenefitsTabScreen() {
             <Text style={styles.enrollmentAlertTitle}>Enrollment window closing</Text>
             <View style={styles.enrollmentAlertRow}>
               <View style={styles.infoIcon}>
-                <Feather name="info" size={14} color={Colors.textTertiary as string} />
+                <Feather name="info" size={14} color="#FFFFFF" />
               </View>
               <Text style={styles.enrollmentAlertText}>You have 30 days to elect for these voluntary benefits.</Text>
             </View>
@@ -200,15 +200,13 @@ const styles = StyleSheet.create({
     color: Colors.textTertiary as string,
   },
   enrollmentAlert: {
-    backgroundColor: Colors.surfaceRaised as string,
+    backgroundColor: Colors.neutral[100],
     borderRadius: radius.lg,
     padding: space['3xl'],
     marginBottom: space['2xl'],
-    borderWidth: 1,
-    borderColor: Colors.neutral[200],
   },
   enrollmentAlertLeft: {
-    gap: space.md,
+    gap: space.lg,
   },
   enrollmentAlertTitle: {
     fontFamily: fontFamily.bold,
@@ -217,21 +215,22 @@ const styles = StyleSheet.create({
   },
   enrollmentAlertRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
+    alignItems: 'flex-start',
+    gap: space.lg,
   },
   infoIcon: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: Colors.textTertiary as string,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: Colors.teal[700],
     alignItems: 'center',
     justifyContent: 'center',
+    marginTop: 2,
   },
   enrollmentAlertText: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
+    lineHeight: fontSize.sm * 1.5,
     color: Colors.textSecondary as string,
     flex: 1,
   },
