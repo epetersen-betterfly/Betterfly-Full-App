@@ -543,11 +543,14 @@ const s = StyleSheet.create({
   challengeBuddyWrap: {
     alignItems: 'flex-end',
     marginRight: -space['3xl'],
-    marginBottom: -space['4xl'],
+    marginBottom: -120,
+    height: 350,
+    overflow: 'hidden',
   },
   challengeBuddyImg: {
     width: 500,
     height: 560,
+    marginTop: -80,
   },
 
   ctaCard: {
