@@ -593,12 +593,14 @@ const s = StyleSheet.create({
   ctaBuddyRow: {
     alignItems: 'flex-end',
     marginRight: -space['3xl'],
-    marginBottom: -40,
+    marginBottom: -50,
     zIndex: 1,
+    overflow: 'hidden',
   },
   ctaBuddyImg: {
-    width: 220,
-    height: 220,
+    width: 320,
+    height: 320,
+    marginRight: -80,
   },
   ctaCard: {
     backgroundColor: 'rgba(255,255,255,0.1)',
