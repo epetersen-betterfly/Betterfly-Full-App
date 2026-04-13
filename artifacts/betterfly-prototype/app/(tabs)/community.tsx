@@ -112,7 +112,7 @@ export default function CommunityTabScreen() {
                 <Text style={styles.feedName}>{item.name}</Text>
                 <Text style={styles.feedTime}>{item.time}</Text>
               </View>
-              <Text style={{ fontSize: 24 }}>{'\u2B50'}</Text>
+              <Image source={require('@/assets/images/star-icon.png')} style={{ width: 28, height: 28 }} resizeMode="contain" />
             </View>
             <Text style={styles.feedAchievement}>{item.achievement}</Text>
             <Pressable style={styles.kudosBtn}>
