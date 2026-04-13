@@ -175,8 +175,6 @@ export default function BuddyStoriesScreen() {
       case 'challenge':
         return (
           <View style={s.challengeContent}>
-            <Text style={s.challengeHeadline}>{story.headline}</Text>
-            <Text style={s.challengeBody}>{story.body}</Text>
             <View style={s.challengeBuddyWrap}>
               <Image
                 source={require('@/assets/images/buddy-waving.png')}
@@ -184,6 +182,8 @@ export default function BuddyStoriesScreen() {
                 resizeMode="cover"
               />
             </View>
+            <Text style={s.challengeHeadline}>{story.headline}</Text>
+            <Text style={s.challengeBody}>{story.body}</Text>
           </View>
         );
 
@@ -524,8 +524,7 @@ const s = StyleSheet.create({
 
   challengeContent: {
     flex: 1,
-    justifyContent: 'flex-start',
-    paddingTop: space['4xl'],
+    justifyContent: 'flex-end',
   },
   challengeHeadline: {
     fontFamily: fontFamily.display,
@@ -542,12 +541,9 @@ const s = StyleSheet.create({
     marginBottom: space['2xl'],
   },
   challengeBuddyWrap: {
-    flex: 1,
     alignItems: 'flex-end',
-    justifyContent: 'flex-end',
     marginRight: -space['3xl'],
-    marginBottom: -space['4xl'],
-    overflow: 'hidden',
+    marginBottom: space['2xl'],
   },
   challengeBuddyImg: {
     width: 500,
