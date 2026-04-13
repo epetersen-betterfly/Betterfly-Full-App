@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
-    marginTop: -40,
+    marginTop: 60,
     zIndex: 10,
   },
   titleBlock: {
