@@ -204,6 +204,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     padding: space['3xl'],
     marginBottom: space['2xl'],
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
   },
   enrollmentAlertLeft: {
     gap: space.lg,
