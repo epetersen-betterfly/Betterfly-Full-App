@@ -57,7 +57,7 @@ function LifeInsuranceCard() {
       </View>
       <Text style={cardStyles.title}>Life Insurance</Text>
       <Text style={cardStyles.desc}>Employer-provided base coverage of $50,000</Text>
-      <Pressable style={cardStyles.detailsBtn}>
+      <Pressable style={cardStyles.detailsBtn} onPress={() => router.push('/life-insurance-detail')}>
         <Text style={cardStyles.detailsBtnText}>See details</Text>
         <Feather name="chevron-right" size={16} color={Colors.textPrimary as string} />
       </Pressable>
