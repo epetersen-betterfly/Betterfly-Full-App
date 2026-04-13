@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
   },
   stepTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize['2xl'],
+    fontSize: fontSize.xl,
     color: Colors.textInverse as string,
   },
   buddyIcon: {
