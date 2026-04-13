@@ -38,8 +38,8 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
 
   return (
     <View style={[styles.container, { paddingBottom: bottomPad }]}>
-      <View style={styles.bar}>
-        <View style={styles.tabsRow}>
+      <View style={styles.row}>
+        <View style={styles.bar}>
           {TABS.map((tab) => {
             const isActive = activeTab === tab.name;
             return (
@@ -88,7 +88,13 @@ const styles = StyleSheet.create({
     right: 0,
     paddingHorizontal: space.lg,
   },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   bar: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.surfaceInverse as string,
@@ -97,11 +103,6 @@ const styles = StyleSheet.create({
     paddingLeft: 6,
     paddingRight: 6,
     height: 72,
-  },
-  tabsRow: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
   },
   item: {
     flex: 1,
@@ -125,12 +126,11 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.semibold,
   },
   buddyBtn: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
     overflow: 'hidden',
     backgroundColor: Colors.surfaceDarkAlt as string,
-    marginLeft: 4,
     borderWidth: 2,
     borderColor: 'rgba(255,255,255,0.08)',
     alignItems: 'center',
