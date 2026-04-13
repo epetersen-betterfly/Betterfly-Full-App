@@ -1,29 +1,32 @@
-import { Feather } from '@expo/vector-icons';
-import React from 'react';
-import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Feather, MaterialIcons } from '@expo/vector-icons';
+import React, { useState } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
-import { space, radius, shadow } from '@/constants/spacing';
+import { space, radius } from '@/constants/spacing';
 
-const LEADERBOARD = [
-  { rank: 1, name: 'Maria G.', score: '2,450', trend: 'up' },
-  { rank: 2, name: 'James T.', score: '2,280', trend: 'up' },
-  { rank: 3, name: 'Sarah J.', score: '1,296', trend: 'same', isYou: true },
-  { rank: 4, name: 'Alex K.', score: '1,180', trend: 'down' },
-  { rank: 5, name: 'Priya S.', score: '980', trend: 'up' },
+const CIRCLES = [
+  { label: 'Harbor & ...', letter: 'H', bg: Colors.surfaceInverse as string },
+  { label: 'Besties', icon: true, bg: '#6B705C' },
+  { label: 'Design Dpt', icon: true, bg: '#7B6F3E' },
+  { label: 'Runners', icon: true, bg: '#5C6B5C' },
 ];
 
-const TEAM_CHALLENGES = [
-  { title: 'Steps Marathon', participants: 48, daysLeft: 3, progress: 0.72 },
-  { title: 'Hydration Week', participants: 32, daysLeft: 5, progress: 0.45 },
+const FEED_ITEMS = [
+  {
+    name: 'Emily R',
+    time: 'Today',
+    achievement: 'Set a Personal Best: Walking',
+  },
 ];
 
 export default function CommunityTabScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
+  const [activeTab, setActiveTab] = useState<'active' | 'join'>('active');
 
   return (
     <View style={styles.container}>
@@ -32,59 +35,89 @@ export default function CommunityTabScreen() {
         contentContainerStyle={[styles.scrollContent, { paddingTop: topPad + space['4xl'] }]}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.screenTitle}>Community</Text>
+        <View style={styles.headerRow}>
+          <Text style={styles.screenTitle}>My Circles</Text>
+          <Feather name="settings" size={22} color={Colors.textPrimary as string} />
+        </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Active Challenges</Text>
-          <View style={styles.challengeList}>
-            {TEAM_CHALLENGES.map((challenge, i) => (
-              <View key={i} style={styles.challengeCard}>
-                <View style={styles.challengeHeader}>
-                  <Text style={styles.challengeTitle}>{challenge.title}</Text>
-                  <View style={styles.daysLeftBadge}>
-                    <Text style={styles.daysLeftText}>{challenge.daysLeft}d left</Text>
-                  </View>
-                </View>
-                <View style={styles.challengeMeta}>
-                  <Feather name="users" size={14} color={Colors.textTertiary as string} />
-                  <Text style={styles.challengeMetaText}>{challenge.participants} participants</Text>
-                </View>
-                <View style={styles.progressTrack}>
-                  <View style={[styles.progressFill, { width: `${challenge.progress * 100}%` }]} />
-                </View>
-                <Text style={styles.progressLabel}>{Math.round(challenge.progress * 100)}% complete</Text>
+        <View style={styles.circlesRow}>
+          {CIRCLES.map((c) => (
+            <View key={c.label} style={styles.circleItem}>
+              <View style={[styles.circleAvatar, { backgroundColor: c.bg }]}>
+                {c.icon ? (
+                  <MaterialIcons name="groups" size={22} color="#FFFFFF" />
+                ) : (
+                  <Text style={styles.circleLetter}>{c.letter}</Text>
+                )}
               </View>
-            ))}
+              <Text style={styles.circleLabel} numberOfLines={1}>{c.label}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.tabRow}>
+          <Pressable
+            style={[styles.tab, activeTab === 'active' && styles.tabActive]}
+            onPress={() => setActiveTab('active')}
+          >
+            <Text style={[styles.tabText, activeTab === 'active' && styles.tabTextActive]}>Active Challenges</Text>
+          </Pressable>
+          <Pressable
+            style={[styles.tab, activeTab === 'join' && styles.tabActive]}
+            onPress={() => setActiveTab('join')}
+          >
+            <Text style={[styles.tabText, activeTab === 'join' && styles.tabTextActive]}>Join a Challenge</Text>
+          </Pressable>
+        </View>
+
+        <View style={styles.challengeCard}>
+          <View style={styles.challengeBanner}>
+            <Text style={styles.bannerText}>5K</Text>
+          </View>
+          <View style={styles.challengeBody}>
+            <Text style={styles.challengeTitle}>Sweater Weather 5K Stroll</Text>
+            <View style={styles.progressRow}>
+              <View style={styles.progressAvatar}>
+                <Feather name="user" size={12} color={Colors.neutral[400]} />
+              </View>
+              <View style={styles.progressTrack}>
+                <View style={[styles.progressFill, { width: '65%' }]} />
+              </View>
+            </View>
+            <View style={styles.challengeMeta}>
+              <Feather name="zap" size={14} color={Colors.neutral[400]} />
+              <Text style={styles.challengeMetaText}>  65% complete  ·  12 days to go</Text>
+            </View>
           </View>
         </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Leaderboard</Text>
-          <View style={styles.leaderboardCard}>
-            {LEADERBOARD.map((entry) => (
-              <View
-                key={entry.rank}
-                style={[styles.leaderboardRow, entry.isYou && styles.leaderboardRowHighlight]}
-              >
-                <Text style={styles.rankText}>#{entry.rank}</Text>
-                <View style={styles.leaderboardAvatar}>
-                  <Feather name="user" size={14} color={Colors.neutral[400]} />
-                </View>
-                <View style={styles.leaderboardInfo}>
-                  <Text style={[styles.leaderboardName, entry.isYou && styles.leaderboardNameYou]}>
-                    {entry.name} {entry.isYou && '(You)'}
-                  </Text>
-                </View>
-                <Text style={styles.leaderboardScore}>{entry.score}</Text>
-                <Feather
-                  name={entry.trend === 'up' ? 'trending-up' : entry.trend === 'down' ? 'trending-down' : 'minus'}
-                  size={14}
-                  color={entry.trend === 'up' ? Colors.statusSuccessStrong as string : entry.trend === 'down' ? Colors.statusErrorDefault as string : Colors.textTertiary as string}
-                />
-              </View>
-            ))}
+        <View style={styles.feedHeaderRow}>
+          <Text style={styles.feedTitle}>Feed</Text>
+          <View style={styles.circlesBadge}>
+            <Feather name="globe" size={14} color={Colors.textPrimary as string} />
+            <Text style={styles.circlesBadgeText}>2 circles</Text>
           </View>
         </View>
+
+        {FEED_ITEMS.map((item, i) => (
+          <View key={i} style={styles.feedCard}>
+            <View style={styles.feedCardHeader}>
+              <View style={styles.feedAvatar}>
+                <Feather name="user" size={16} color={Colors.neutral[400]} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.feedName}>{item.name}</Text>
+                <Text style={styles.feedTime}>{item.time}</Text>
+              </View>
+              <Text style={{ fontSize: 24 }}>{'\u2B50'}</Text>
+            </View>
+            <Text style={styles.feedAchievement}>{item.achievement}</Text>
+            <Pressable style={styles.kudosBtn}>
+              <Feather name="thumbs-up" size={14} color={Colors.textPrimary as string} />
+              <Text style={styles.kudosText}>Give Kudos</Text>
+            </Pressable>
+          </View>
+        ))}
 
         <View style={{ height: 120 }} />
       </ScrollView>
@@ -96,124 +129,209 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceDefault as string },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['3xl'] },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: space['3xl'],
+  },
   screenTitle: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize['2xl'],
     color: Colors.textPrimary as string,
-    marginBottom: space['4xl'],
   },
-  section: {
-    marginBottom: space['4xl'],
-  },
-  sectionTitle: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.xl,
-    color: Colors.textPrimary as string,
-    marginBottom: space['2xl'],
-  },
-  challengeList: {
-    gap: space['2xl'],
-  },
-  challengeCard: {
-    backgroundColor: Colors.surfaceRaised as string,
-    borderRadius: radius.base,
-    padding: space['3xl'],
-    gap: space.lg,
-    ...shadow.small,
-  },
-  challengeHeader: {
+  circlesRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    gap: space['2xl'],
+    marginBottom: space['3xl'],
+  },
+  circleItem: {
     alignItems: 'center',
+    width: 64,
   },
-  challengeTitle: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
+  circleAvatar: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: space.sm,
+  },
+  circleLetter: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.lg,
+    color: '#FFFFFF',
+  },
+  circleLabel: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
     color: Colors.textPrimary as string,
+    textAlign: 'center',
   },
-  daysLeftBadge: {
-    backgroundColor: Colors.statusWarningSurface as string,
-    paddingHorizontal: space.lg,
-    paddingVertical: space.xs,
+  tabRow: {
+    flexDirection: 'row',
+    alignSelf: 'center',
+    backgroundColor: '#EEECE2',
+    borderRadius: radius.full,
+    padding: 4,
+    marginBottom: space['3xl'],
+  },
+  tab: {
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space.lg,
     borderRadius: radius.full,
   },
-  daysLeftText: {
+  tabActive: {
+    backgroundColor: Colors.surfaceInverse as string,
+  },
+  tabText: {
     fontFamily: fontFamily.medium,
-    fontSize: fontSize.xs,
-    color: Colors.statusWarningStrong as string,
+    fontSize: fontSize.sm,
+    color: Colors.textPrimary as string,
+  },
+  tabTextActive: {
+    color: '#FFFFFF',
+  },
+  challengeCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
+    overflow: 'hidden',
+    marginBottom: space['4xl'],
+  },
+  challengeBanner: {
+    height: 120,
+    backgroundColor: '#E8F5E9',
+    justifyContent: 'center',
+    paddingHorizontal: space['3xl'],
+  },
+  bannerText: {
+    fontFamily: fontFamily.bold,
+    fontSize: 56,
+    color: '#C5A44E',
+    opacity: 0.8,
+  },
+  challengeBody: {
+    padding: space['2xl'],
+  },
+  challengeTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.lg,
+    color: Colors.textPrimary as string,
+    marginBottom: space.lg,
+  },
+  progressRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    marginBottom: space.lg,
+  },
+  progressAvatar: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: Colors.neutral[100],
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  progressTrack: {
+    flex: 1,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: Colors.neutral[200],
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: '#D4776B',
   },
   challengeMeta: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.sm,
   },
   challengeMetaText: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
-    color: Colors.textTertiary as string,
+    color: Colors.neutral[400],
   },
-  progressTrack: {
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: Colors.surfaceDisabled as string,
-    overflow: 'hidden',
+  feedHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: space['2xl'],
   },
-  progressFill: {
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: Colors.statusSuccessDefault as string,
+  feedTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize['2xl'],
+    color: Colors.textPrimary as string,
   },
-  progressLabel: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.xs,
-    color: Colors.textTertiary as string,
-  },
-  leaderboardCard: {
-    backgroundColor: Colors.surfaceRaised as string,
-    borderRadius: radius.base,
-    overflow: 'hidden',
-    ...shadow.small,
-  },
-  leaderboardRow: {
+  circlesBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.lg,
+    gap: space.sm,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
+    borderRadius: radius.full,
     paddingHorizontal: space['2xl'],
-    paddingVertical: space['2xl'],
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.borderSubtle as string,
+    paddingVertical: space.lg,
+    backgroundColor: '#FFFFFF',
   },
-  leaderboardRowHighlight: {
-    backgroundColor: Colors.surfaceSelected as string,
-  },
-  rankText: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.sm,
-    color: Colors.textSecondary as string,
-    width: 28,
-  },
-  leaderboardAvatar: {
-    width: 32,
-    height: 32,
-    borderRadius: radius.base,
-    backgroundColor: Colors.surfaceDisabled as string,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  leaderboardInfo: {
-    flex: 1,
-  },
-  leaderboardName: {
+  circlesBadgeText: {
     fontFamily: fontFamily.medium,
     fontSize: fontSize.sm,
     color: Colors.textPrimary as string,
   },
-  leaderboardNameYou: {
-    fontFamily: fontFamily.semibold,
-    color: Colors.statusSuccessStrong as string,
+  feedCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.neutral[200],
+    padding: space['2xl'],
+    marginBottom: space['2xl'],
   },
-  leaderboardScore: {
+  feedCardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    marginBottom: space['2xl'],
+  },
+  feedAvatar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: Colors.neutral[100],
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  feedName: {
     fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: Colors.textPrimary as string,
+  },
+  feedTime: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: Colors.neutral[400],
+  },
+  feedAchievement: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.lg,
+    color: Colors.textPrimary as string,
+    marginBottom: space['2xl'],
+  },
+  kudosBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space.sm,
+    backgroundColor: '#F5F0DC',
+    borderRadius: radius.full,
+    paddingVertical: space['2xl'],
+  },
+  kudosText: {
+    fontFamily: fontFamily.medium,
     fontSize: fontSize.sm,
     color: Colors.textPrimary as string,
   },
