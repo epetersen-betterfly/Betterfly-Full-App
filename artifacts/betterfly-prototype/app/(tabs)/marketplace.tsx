@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   sectionDesc: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
-    color: Colors.neutral[400],
+    color: Colors.neutral[600],
     marginBottom: space['2xl'],
     lineHeight: fontSize.sm * 1.5,
   },
