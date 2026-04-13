@@ -112,29 +112,77 @@ function WeekTracker() {
   );
 }
 
-function MissionScoreCard({ score, icon, color, completed }: { score: number; icon: string; color: string; completed?: boolean }) {
+function ProgressRing({ progress, size = 56 }: { progress: number; size?: number }) {
+  const strokeWidth = 5;
+  const r = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * r;
+  const filled = circumference * progress;
+  const remaining = circumference - filled;
+
+  return (
+    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        borderWidth: strokeWidth,
+        borderColor: Colors.neutral[200],
+        position: 'absolute',
+      }} />
+      <View style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        borderWidth: strokeWidth,
+        borderColor: Colors.lime[400],
+        borderTopColor: progress >= 0.75 ? Colors.lime[400] : Colors.neutral[200],
+        borderRightColor: progress >= 0.5 ? Colors.lime[400] : Colors.neutral[200],
+        borderBottomColor: progress >= 0.25 ? Colors.lime[400] : Colors.neutral[200],
+        position: 'absolute',
+        transform: [{ rotate: '-90deg' }],
+      }} />
+      <View style={{
+        width: size - strokeWidth * 4,
+        height: size - strokeWidth * 4,
+        borderRadius: (size - strokeWidth * 4) / 2,
+        backgroundColor: Colors.lime[100],
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}>
+        <Feather name="activity" size={20} color={Colors.textPrimary as string} />
+      </View>
+    </View>
+  );
+}
+
+function MissionScoreCard({ score, title, subtitle, completed, progress }: {
+  score: number;
+  title: string;
+  subtitle: string;
+  completed?: boolean;
+  progress?: number;
+}) {
   return (
     <View style={scoreStyles.card}>
       <View style={scoreStyles.topRow}>
-        <View style={scoreStyles.badgeRow}>
-          <Image
-            source={require('@/assets/images/butterfly-verified.png')}
-            resizeMode="contain"
-            style={scoreStyles.badgeIcon}
-          />
-        </View>
+        <Image
+          source={require('@/assets/images/butterfly-verified.png')}
+          resizeMode="contain"
+          style={scoreStyles.badgeIcon}
+        />
         <Text style={scoreStyles.score}>{score}</Text>
       </View>
-      <View style={scoreStyles.bottomRow}>
-        <View style={[scoreStyles.activityCircle, { backgroundColor: color }]}>
-          <Feather name={icon as any} size={20} color={Colors.textPrimary as string} />
-        </View>
-        {completed && (
+      <View style={scoreStyles.middleRow}>
+        {completed ? (
           <View style={scoreStyles.checkCircle}>
-            <Feather name="check" size={18} color={Colors.textInverse as string} />
+            <Feather name="check" size={22} color={Colors.lime[400]} />
           </View>
+        ) : (
+          <ProgressRing progress={progress ?? 0} />
         )}
       </View>
+      <Text style={scoreStyles.title}>{title}</Text>
+      <Text style={scoreStyles.subtitle}>{subtitle}</Text>
     </View>
   );
 }
@@ -175,8 +223,8 @@ export default function HomeTabScreen() {
             <WeekTracker />
 
             <View style={styles.scoreRow}>
-              <MissionScoreCard score={66} icon="activity" color={Colors.lime[300]} />
-              <MissionScoreCard score={50} icon="droplet" color={Colors.lime[300]} completed />
+              <MissionScoreCard score={66} title="Move your body" subtitle="33 of 40 minutes" progress={0.82} />
+              <MissionScoreCard score={50} title="Hydration" subtitle="Completed" completed />
             </View>
           </View>
         </View>
@@ -435,17 +483,13 @@ const scoreStyles = StyleSheet.create({
     backgroundColor: Colors.surfaceRaised as string,
     borderRadius: radius.base,
     padding: space['2xl'],
-    minHeight: 120,
-    justifyContent: 'space-between',
+    minHeight: 160,
   },
   topRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-  },
-  badgeRow: {
-    flexDirection: 'row',
     alignItems: 'center',
+    marginBottom: space.lg,
   },
   badgeIcon: {
     width: 20,
@@ -457,25 +501,27 @@ const scoreStyles = StyleSheet.create({
     lineHeight: 40,
     color: Colors.textPrimary as string,
   },
-  bottomRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: space['2xl'],
-  },
-  activityCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
+  middleRow: {
+    alignItems: 'flex-end',
+    marginBottom: space['2xl'],
   },
   checkCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     backgroundColor: Colors.surfaceInverse as string,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  title: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: Colors.textPrimary as string,
+    marginBottom: space.xs,
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.textTertiary as string,
   },
 });
