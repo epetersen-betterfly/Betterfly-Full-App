@@ -1,6 +1,6 @@
 import { Feather, MaterialIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
@@ -69,7 +69,7 @@ export default function CommunityTabScreen() {
 
         <View style={styles.challengeCard}>
           <View style={styles.challengeBanner}>
-            <Text style={styles.bannerText}>5K</Text>
+            <Image source={require('@/assets/images/5k-banner.png')} style={styles.bannerImage} resizeMode="contain" />
           </View>
           <View style={styles.challengeBody}>
             <Text style={styles.challengeTitle}>Sweater Weather 5K Stroll</Text>
@@ -198,11 +198,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: space['3xl'],
   },
-  bannerText: {
-    fontFamily: fontFamily.bold,
-    fontSize: 56,
-    color: '#C5A44E',
-    opacity: 0.8,
+  bannerImage: {
+    width: 100,
+    height: 80,
   },
   challengeBody: {
     padding: space['2xl'],
