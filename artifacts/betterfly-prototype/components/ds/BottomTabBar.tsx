@@ -1,5 +1,6 @@
 import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import { useRouter } from 'expo-router';
 import React from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -29,6 +30,7 @@ interface BottomTabBarProps {
 
 export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const isWeb = Platform.OS === 'web';
   const bottomPad = isWeb ? 16 : Math.max(insets.bottom, 8);
 
@@ -73,8 +75,8 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
 
         <Pressable
           style={styles.buddyBtn}
-          onPress={() => {}}
-          accessibilityLabel="Chat with Buddy"
+          onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); router.push('/buddy-stories'); }}
+          accessibilityLabel="Buddy Drops"
         >
           <Image
             source={require('@/assets/images/buddy-nav.png')}

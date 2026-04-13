@@ -1,0 +1,696 @@
+import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Animated,
+  Image,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space } from '@/constants/spacing';
+
+const STORY_DURATION = 8000;
+
+type StorySlide = {
+  group: string;
+  headline: string;
+  body: string;
+  points: number;
+  type: 'text' | 'challenge' | 'cta' | 'poll-results' | 'quote' | 'poll-unanswered';
+  label?: string;
+  ctaLabel?: string;
+  ctaTitle?: string;
+  ctaPoints?: string;
+  quoteAuthor?: string;
+  pollQuestion?: string;
+  pollOptions?: { label: string; pct?: number }[];
+};
+
+const STORIES: StorySlide[] = [
+  {
+    group: 'Semi-Annual Blood Tests',
+    type: 'text',
+    headline: 'Your body shifts in subtle ways every day',
+    body: 'A Semi-Annual Blood Test catches those changes early and helps build a clear baseline to track how your habits are improving your health.',
+    points: 61,
+  },
+  {
+    group: 'Challenge is about to start',
+    type: 'challenge',
+    headline: "Let's get you ready for your challenge",
+    body: 'Before you begin your challenge, take a moment here. Buddy has simple, encouraging steps to help you ease into the journey with confidence.',
+    points: 1,
+  },
+  {
+    group: 'Semi-Annual Blood Tests',
+    type: 'cta',
+    headline: 'A simple check can make a big difference',
+    body: 'A Semi-Annual Blood Test gives you a reliable baseline and helps you spot positive trends (and potential issues) early -- so your healthy habits keep paying off.',
+    points: 78,
+    ctaLabel: 'Book a Test',
+    ctaTitle: 'Semi-Annual Blood Test',
+    ctaPoints: '+125',
+  },
+  {
+    group: 'Semi-Annual Blood Tests',
+    type: 'poll-results',
+    label: 'Did You Know?',
+    headline: 'Most key markers -- like cholesterol, inflammation, and vitamin levels -- can change within just a few months',
+    body: '',
+    points: 77,
+    pollQuestion: 'Which of these can a blood test actually reveal?',
+    pollOptions: [
+      { label: 'How well you recover', pct: 7 },
+      { label: 'Your muscle inflammation levels', pct: 5 },
+      { label: 'Early signs of nutrient deficiencies', pct: 23 },
+      { label: 'All of the above', pct: 65 },
+    ],
+  },
+  {
+    group: 'Instant earn',
+    type: 'quote',
+    headline: 'Well-being is attained by little and little, and yet it is no little thing itself.',
+    body: '',
+    points: 60,
+    quoteAuthor: 'Zeno of Citium',
+  },
+  {
+    group: 'Semi-Annual Blood Tests',
+    type: 'poll-unanswered',
+    label: 'Did You Know?',
+    headline: 'Most key markers -- like cholesterol, inflammation, and vitamin levels -- can change within just a few months',
+    body: '',
+    points: 62,
+    ctaPoints: '+15',
+    pollQuestion: 'Which of these can a blood test actually reveal?',
+    pollOptions: [
+      { label: 'How well you recover' },
+      { label: 'Your muscle inflammation levels' },
+      { label: 'Early signs of nutrient deficiencies' },
+      { label: 'All of the above' },
+    ],
+  },
+];
+
+export default function BuddyStoriesScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 20 : insets.top;
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const progressAnims = useRef(STORIES.map(() => new Animated.Value(0))).current;
+  const timerRef = useRef<Animated.CompositeAnimation | null>(null);
+
+  const story = STORIES[currentIndex];
+
+  const startTimer = useCallback((index: number) => {
+    if (timerRef.current) timerRef.current.stop();
+    progressAnims[index].setValue(0);
+    const anim = Animated.timing(progressAnims[index], {
+      toValue: 1,
+      duration: STORY_DURATION,
+      useNativeDriver: false,
+    });
+    timerRef.current = anim;
+    anim.start(({ finished }) => {
+      if (finished && index < STORIES.length - 1) {
+        setCurrentIndex(index + 1);
+      } else if (finished) {
+        router.back();
+      }
+    });
+  }, [progressAnims, router]);
+
+  useEffect(() => {
+    for (let i = 0; i < currentIndex; i++) progressAnims[i].setValue(1);
+    for (let i = currentIndex + 1; i < STORIES.length; i++) progressAnims[i].setValue(0);
+    startTimer(currentIndex);
+    return () => { if (timerRef.current) timerRef.current.stop(); };
+  }, [currentIndex]);
+
+  const goNext = () => {
+    if (timerRef.current) timerRef.current.stop();
+    progressAnims[currentIndex].setValue(1);
+    if (currentIndex < STORIES.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+    } else {
+      router.back();
+    }
+  };
+
+  const goPrev = () => {
+    if (timerRef.current) timerRef.current.stop();
+    progressAnims[currentIndex].setValue(0);
+    if (currentIndex > 0) {
+      progressAnims[currentIndex - 1].setValue(0);
+      setCurrentIndex(currentIndex - 1);
+    } else {
+      startTimer(0);
+    }
+  };
+
+  const renderContent = () => {
+    switch (story.type) {
+      case 'text':
+        return (
+          <View style={s.contentCenter}>
+            <View style={s.heartsContainer}>
+              <View style={[s.heartShape, s.heartLeft]} />
+              <View style={[s.heartShape, s.heartRight]} />
+            </View>
+            <Text style={s.headline}>{story.headline}</Text>
+            <Text style={s.bodyText}>{story.body}</Text>
+          </View>
+        );
+
+      case 'challenge':
+        return (
+          <View style={s.contentCenter}>
+            <View style={s.buddyWrap}>
+              <Image
+                source={require('@/assets/images/buddy-meditating.png')}
+                style={s.buddyImg}
+                resizeMode="contain"
+              />
+            </View>
+            <Text style={s.headline}>{story.headline}</Text>
+            <Text style={s.bodyText}>{story.body}</Text>
+          </View>
+        );
+
+      case 'cta':
+        return (
+          <View style={s.contentCenter}>
+            <Text style={s.headline}>{story.headline}</Text>
+            <Text style={s.bodyText}>{story.body}</Text>
+            <View style={s.ctaCard}>
+              <View style={s.ctaCardHeader}>
+                <View>
+                  <Text style={s.ctaLabel}>{story.ctaLabel}</Text>
+                  <Text style={s.ctaTitle}>{story.ctaTitle}</Text>
+                </View>
+                <View style={s.ctaPointsBadge}>
+                  <Image
+                    source={require('@/assets/images/butterfly-reward.png')}
+                    style={s.ctaPointsIcon}
+                    resizeMode="contain"
+                  />
+                  <Text style={s.ctaPointsText}>{story.ctaPoints}</Text>
+                </View>
+              </View>
+              <View style={s.ctaBtn}>
+                <Text style={s.ctaBtnText}>Learn More</Text>
+              </View>
+            </View>
+          </View>
+        );
+
+      case 'poll-results':
+        return (
+          <View style={s.contentTop}>
+            {story.label && <Text style={s.storyLabel}>{story.label}</Text>}
+            <Text style={s.headlineSmall}>{story.headline}</Text>
+            <View style={s.pollCard}>
+              <Text style={s.pollCardLabel}>Poll</Text>
+              <Text style={s.pollQuestion}>{story.pollQuestion}</Text>
+              {story.pollOptions?.map((opt, i) => (
+                <View key={i} style={s.pollOptionRow}>
+                  <View style={s.pollBarBg}>
+                    <View style={[s.pollBarFill, { width: `${opt.pct}%` }, i === (story.pollOptions!.length - 1) && s.pollBarFillHighlight]} />
+                    <Text style={s.pollOptionLabel}>{opt.label}</Text>
+                  </View>
+                  <Text style={s.pollPct}>{opt.pct}%</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        );
+
+      case 'quote':
+        return (
+          <View style={s.contentCenter}>
+            <Text style={s.quoteMarks}>{'"'}</Text>
+            <Text style={s.quoteText}>{story.headline}</Text>
+            <Text style={s.quoteAuthor}>{story.quoteAuthor}</Text>
+            <View style={s.shareBtn}>
+              <Feather name="share" size={16} color="#FFFFFF" />
+              <Text style={s.shareBtnText}>Share</Text>
+            </View>
+          </View>
+        );
+
+      case 'poll-unanswered':
+        return (
+          <View style={s.contentTop}>
+            {story.label && <Text style={s.storyLabel}>{story.label}</Text>}
+            <Text style={s.headlineSmall}>{story.headline}</Text>
+            <View style={s.pollCard}>
+              <View style={s.pollCardHeaderRow}>
+                <Text style={s.pollCardLabel}>Poll</Text>
+                <View style={s.ctaPointsBadge}>
+                  <Image
+                    source={require('@/assets/images/butterfly-reward.png')}
+                    style={s.ctaPointsIcon}
+                    resizeMode="contain"
+                  />
+                  <Text style={s.ctaPointsText}>{story.ctaPoints}</Text>
+                </View>
+              </View>
+              <Text style={s.pollQuestion}>{story.pollQuestion}</Text>
+              {story.pollOptions?.map((opt, i) => (
+                <View key={i} style={s.pollOptionUnanswered}>
+                  <Text style={s.pollOptionLabelUnanswered}>{opt.label}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        );
+
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <View style={s.container}>
+      <LinearGradient
+        colors={['#0A3D1F', '#0D4A26', '#0A3D1F']}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={StyleSheet.absoluteFill}>
+        <View style={[s.topBar, { paddingTop: topPad + 8 }]}>
+          <View style={s.progressRow}>
+            {STORIES.map((_, i) => (
+              <View key={i} style={s.progressTrack}>
+                <Animated.View
+                  style={[
+                    s.progressFill,
+                    {
+                      width: progressAnims[i].interpolate({
+                        inputRange: [0, 1],
+                        outputRange: ['0%', '100%'],
+                      }),
+                    },
+                  ]}
+                />
+              </View>
+            ))}
+          </View>
+
+          <View style={s.headerRow}>
+            <View style={s.headerLeft}>
+              <View style={s.avatarCircle}>
+                <Image
+                  source={require('@/assets/images/buddy-nav.png')}
+                  style={s.avatarImg}
+                  resizeMode="cover"
+                />
+              </View>
+              <Text style={s.groupName}>{story.group}</Text>
+            </View>
+            <Pressable onPress={() => router.back()} style={s.closeBtn} hitSlop={12}>
+              <Feather name="x" size={22} color="#FFFFFF" />
+            </Pressable>
+          </View>
+        </View>
+
+        <View style={s.body}>
+          <Pressable style={s.tapZoneLeft} onPress={goPrev} />
+          <Pressable style={s.tapZoneRight} onPress={goNext} />
+          {renderContent()}
+        </View>
+
+        <View style={[s.bottomBar, { paddingBottom: (isWeb ? 16 : Math.max(insets.bottom, 16)) + 8 }]}>
+          <View style={s.pointsPill}>
+            <Image
+              source={require('@/assets/images/butterfly-reward.png')}
+              style={s.pointsIcon}
+              resizeMode="contain"
+            />
+            <Text style={s.pointsText}>{story.points}</Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#042614',
+  },
+  topBar: {
+    paddingHorizontal: space['2xl'],
+    zIndex: 10,
+  },
+  progressRow: {
+    flexDirection: 'row',
+    gap: 4,
+    marginBottom: space.lg,
+  },
+  progressTrack: {
+    flex: 1,
+    height: 3,
+    backgroundColor: 'rgba(255,255,255,0.25)',
+    borderRadius: 2,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 2,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  headerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+  },
+  avatarCircle: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    overflow: 'hidden',
+    backgroundColor: '#1A5C33',
+  },
+  avatarImg: {
+    width: 36,
+    height: 36,
+  },
+  groupName: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: '#FFFFFF',
+  },
+  closeBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(0,0,0,0.35)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  body: {
+    flex: 1,
+    paddingHorizontal: space['3xl'],
+    justifyContent: 'center',
+  },
+  tapZoneLeft: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: '35%',
+    zIndex: 5,
+  },
+  tapZoneRight: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    bottom: 0,
+    width: '65%',
+    zIndex: 5,
+  },
+  bottomBar: {
+    alignItems: 'center',
+    paddingTop: space.lg,
+  },
+  pointsPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+  },
+  pointsIcon: {
+    width: 18,
+    height: 18,
+  },
+  pointsText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: '#1A1A1A',
+  },
+
+  contentCenter: {
+    alignItems: 'center',
+  },
+  contentTop: {
+    flex: 1,
+    paddingTop: space['2xl'],
+  },
+
+  headline: {
+    fontFamily: fontFamily.bold,
+    fontSize: 30,
+    color: '#FFFFFF',
+    textAlign: 'center',
+    marginBottom: space['2xl'],
+    lineHeight: 38,
+  },
+  headlineSmall: {
+    fontFamily: fontFamily.bold,
+    fontSize: 22,
+    color: '#FFFFFF',
+    marginBottom: space['3xl'],
+    lineHeight: 30,
+  },
+  bodyText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: 'rgba(255,255,255,0.7)',
+    textAlign: 'center',
+    lineHeight: 22,
+  },
+  storyLabel: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: 'rgba(255,255,255,0.6)',
+    marginBottom: space.md,
+  },
+
+  heartsContainer: {
+    width: 200,
+    height: 200,
+    marginBottom: space['3xl'],
+    position: 'relative',
+  },
+  heartShape: {
+    position: 'absolute',
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    backgroundColor: '#7BC67E',
+    opacity: 0.4,
+  },
+  heartLeft: {
+    left: 0,
+    top: 30,
+  },
+  heartRight: {
+    right: 0,
+    top: 10,
+  },
+
+  buddyWrap: {
+    width: 180,
+    height: 180,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: space['2xl'],
+  },
+  buddyImg: {
+    width: 160,
+    height: 160,
+  },
+
+  ctaCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: space['3xl'],
+    marginTop: space['3xl'],
+    width: '100%',
+  },
+  ctaCardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: space['2xl'],
+  },
+  ctaLabel: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: '#666666',
+    marginBottom: 4,
+  },
+  ctaTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: '#1A1A1A',
+  },
+  ctaPointsBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#F0F7F1',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  ctaPointsIcon: {
+    width: 16,
+    height: 16,
+  },
+  ctaPointsText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: '#2D7A3A',
+  },
+  ctaBtn: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    borderRadius: 999,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  ctaBtnText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: '#1A1A1A',
+  },
+
+  pollCard: {
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderRadius: 16,
+    padding: space['3xl'],
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.1)',
+  },
+  pollCardHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: space.md,
+  },
+  pollCardLabel: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: 'rgba(255,255,255,0.5)',
+    marginBottom: space.md,
+  },
+  pollQuestion: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: '#FFFFFF',
+    marginBottom: space['2xl'],
+    lineHeight: 22,
+  },
+  pollOptionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: space.lg,
+    gap: space.lg,
+  },
+  pollBarBg: {
+    flex: 1,
+    height: 44,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderRadius: 8,
+    overflow: 'hidden',
+    justifyContent: 'center',
+  },
+  pollBarFill: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    borderRadius: 8,
+  },
+  pollBarFillHighlight: {
+    backgroundColor: 'rgba(180,210,80,0.45)',
+  },
+  pollOptionLabel: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: '#FFFFFF',
+    paddingHorizontal: space['2xl'],
+  },
+  pollPct: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: '#FFFFFF',
+    width: 40,
+    textAlign: 'right',
+  },
+  pollOptionUnanswered: {
+    height: 48,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.15)',
+    justifyContent: 'center',
+    paddingHorizontal: space['2xl'],
+    marginBottom: space.lg,
+  },
+  pollOptionLabelUnanswered: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: '#FFFFFF',
+  },
+
+  quoteMarks: {
+    fontFamily: fontFamily.bold,
+    fontSize: 60,
+    color: 'rgba(255,255,255,0.3)',
+    alignSelf: 'flex-start',
+    lineHeight: 70,
+    marginBottom: space['2xl'],
+  },
+  quoteText: {
+    fontFamily: fontFamily.bold,
+    fontSize: 28,
+    color: '#FFFFFF',
+    lineHeight: 38,
+    marginBottom: space['3xl'],
+  },
+  quoteAuthor: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: 'rgba(255,255,255,0.5)',
+    alignSelf: 'flex-start',
+    marginBottom: space['4xl'],
+  },
+  shareBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    borderRadius: 999,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    marginTop: space['4xl'],
+  },
+  shareBtnText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: '#FFFFFF',
+  },
+});
