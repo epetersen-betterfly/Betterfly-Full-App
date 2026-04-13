@@ -379,8 +379,8 @@ const cardStyles = StyleSheet.create({
     position: 'absolute',
     right: -5,
     bottom: -5,
-    width: 156,
-    height: 156,
+    width: 110,
+    height: 110,
   },
 });
 
