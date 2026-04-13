@@ -33,28 +33,15 @@ const ACCENTS = [
 ];
 
 function FloatingButterfly({ cfg }: { cfg: typeof ACCENTS[0] }) {
-  const flyIn = useRef(new Animated.Value(0)).current;
   const bob = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    const t1 = setTimeout(() => {
-      Animated.timing(flyIn, {
-        toValue: 1,
-        duration: cfg.dur,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: false,
-      }).start();
-    }, cfg.delay);
-
-    const bobLoop = Animated.loop(
+    Animated.loop(
       Animated.sequence([
         Animated.timing(bob, { toValue: 1, duration: 2200 + Math.random() * 1000, easing: Easing.inOut(Easing.sin), useNativeDriver: false }),
         Animated.timing(bob, { toValue: -1, duration: 2200 + Math.random() * 1000, easing: Easing.inOut(Easing.sin), useNativeDriver: false }),
       ])
-    );
-
-    const t2 = setTimeout(() => bobLoop.start(), cfg.delay + cfg.dur);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    ).start();
   }, []);
 
   return (
@@ -65,15 +52,9 @@ function FloatingButterfly({ cfg }: { cfg: typeof ACCENTS[0] }) {
         top: cfg.y - cfg.sz / 2,
         width: cfg.sz,
         height: cfg.sz,
-        opacity: flyIn.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 0.5, 1] }),
         transform: [
-          { translateX: flyIn.interpolate({ inputRange: [0, 1], outputRange: [cfg.fromX, 0] }) },
-          { translateY: Animated.add(
-            flyIn.interpolate({ inputRange: [0, 1], outputRange: [cfg.fromY, 0] }),
-            bob.interpolate({ inputRange: [-1, 1], outputRange: [-10, 10] })
-          ) as any },
-          { scale: flyIn.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] }) },
-          { rotate: flyIn.interpolate({ inputRange: [0, 1], outputRange: [`${cfg.rot * 2}deg`, `${cfg.rot}deg`] }) },
+          { translateY: bob.interpolate({ inputRange: [-1, 1], outputRange: [-10, 10] }) },
+          { rotate: `${cfg.rot}deg` },
         ],
       }}
     >
@@ -87,21 +68,14 @@ export default function WelcomeScreen() {
   const isWeb = Platform.OS === 'web';
   const bottomPad = isWeb ? 34 : insets.bottom;
 
-  const bgScale = useRef(new Animated.Value(1.15)).current;
-  const bgOpacity = useRef(new Animated.Value(0)).current;
   const textFade = useRef(new Animated.Value(0)).current;
   const textSlide = useRef(new Animated.Value(30)).current;
   const btnFade = useRef(new Animated.Value(0)).current;
   const btnSlide = useRef(new Animated.Value(20)).current;
 
   useEffect(() => {
-    Animated.parallel([
-      Animated.timing(bgOpacity, { toValue: 1, duration: 1800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-      Animated.timing(bgScale, { toValue: 1, duration: 2500, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-    ]).start();
-
     Animated.sequence([
-      Animated.delay(600),
+      Animated.delay(300),
       Animated.parallel([
         Animated.timing(textFade, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
         Animated.timing(textSlide, { toValue: 0, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
@@ -116,9 +90,9 @@ export default function WelcomeScreen() {
 
   return (
     <View style={styles.container}>
-      <Animated.View style={[styles.bgWrap, { opacity: bgOpacity, transform: [{ scale: bgScale }] }]}>
+      <View style={styles.bgWrap}>
         <Image source={bgButterflies} style={styles.bgImage} resizeMode="cover" />
-      </Animated.View>
+      </View>
 
       {ACCENTS.map((cfg, i) => (
         <FloatingButterfly key={i} cfg={cfg} />
