@@ -192,14 +192,28 @@ export default function BuddyStoriesScreen() {
 
       case 'cta':
         return (
-          <View style={s.contentCenter}>
-            <Text style={s.headline}>{story.headline}</Text>
-            <Text style={s.bodyText}>{story.body}</Text>
+          <View style={s.ctaContent}>
+            <View>
+              <Text style={s.ctaHeadline}>{story.headline}</Text>
+              <Text style={s.ctaBody}>{story.body}</Text>
+            </View>
+            <View style={s.ctaBuddyRow}>
+              <Image
+                source={require('@/assets/images/buddy-thumbs-up.png')}
+                style={s.ctaBuddyImg}
+                resizeMode="contain"
+              />
+            </View>
             <View style={s.ctaCard}>
               <View style={s.ctaCardHeader}>
-                <View>
-                  <Text style={s.ctaLabel}>{story.ctaLabel}</Text>
-                  <Text style={s.ctaTitle}>{story.ctaTitle}</Text>
+                <View style={s.ctaCardLeft}>
+                  <View style={s.ctaDropIcon}>
+                    <Text style={s.ctaDropEmoji}>{'\uD83D\uDCA7'}</Text>
+                  </View>
+                  <View>
+                    <Text style={s.ctaLabel}>{story.ctaLabel}</Text>
+                    <Text style={s.ctaTitle}>{story.ctaTitle}</Text>
+                  </View>
                 </View>
                 <View style={s.ctaPointsBadge}>
                   <Image
@@ -558,35 +572,81 @@ const s = StyleSheet.create({
     height: 560,
   },
 
+  ctaContent: {
+    flex: 1,
+    justifyContent: 'space-between',
+    paddingTop: space['2xl'],
+  },
+  ctaHeadline: {
+    fontFamily: fontFamily.display,
+    fontSize: fontSize['5xl'],
+    color: '#FFFFFF',
+    lineHeight: 48,
+    marginBottom: space['2xl'],
+  },
+  ctaBody: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: 'rgba(255,255,255,0.7)',
+    lineHeight: 22,
+  },
+  ctaBuddyRow: {
+    alignItems: 'flex-end',
+    marginRight: -space['3xl'],
+    marginBottom: -40,
+    zIndex: 1,
+  },
+  ctaBuddyImg: {
+    width: 220,
+    height: 220,
+  },
   ctaCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255,255,255,0.1)',
     borderRadius: 16,
-    padding: space['3xl'],
-    marginTop: space['3xl'],
+    padding: space['2xl'],
     width: '100%',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.15)',
   },
   ctaCardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     marginBottom: space['2xl'],
+  },
+  ctaCardLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+    flex: 1,
+  },
+  ctaDropIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(0,150,136,0.3)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ctaDropEmoji: {
+    fontSize: 18,
   },
   ctaLabel: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.xs,
-    color: '#666666',
-    marginBottom: 4,
+    color: 'rgba(255,255,255,0.6)',
+    marginBottom: 2,
   },
   ctaTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize.base,
-    color: '#1A1A1A',
+    fontSize: fontSize.sm,
+    color: '#FFFFFF',
   },
   ctaPointsBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#F0F7F1',
+    backgroundColor: 'rgba(255,255,255,0.12)',
     borderRadius: 999,
     paddingHorizontal: 10,
     paddingVertical: 5,
@@ -598,12 +658,12 @@ const s = StyleSheet.create({
   ctaPointsText: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.xs,
-    color: '#2D7A3A',
+    color: '#A8E06C',
   },
   ctaBtn: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255,255,255,0.12)',
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: 'rgba(255,255,255,0.2)',
     borderRadius: 999,
     paddingVertical: 14,
     alignItems: 'center',
@@ -611,7 +671,7 @@ const s = StyleSheet.create({
   ctaBtnText: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.sm,
-    color: '#1A1A1A',
+    color: '#FFFFFF',
   },
 
   pollCard: {
