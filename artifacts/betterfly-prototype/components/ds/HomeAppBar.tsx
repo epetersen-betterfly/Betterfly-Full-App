@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   bfText: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.sm,
-    color: Colors.neutral[400] as string,
+    color: Colors.neutral[600] as string,
   },
   rewardPill: {
     flexDirection: 'row',
