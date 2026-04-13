@@ -61,11 +61,12 @@ const STORIES: StorySlide[] = [
   },
   {
     group: 'Semi-Annual Blood Tests',
-    type: 'poll-results',
+    type: 'poll-interactive',
     label: 'Did You Know?',
-    headline: 'Most key markers -- like cholesterol, inflammation, and vitamin levels -- can change within just a few months',
+    headline: 'Most key markers \u2014 like cholesterol, inflammation, and vitamin levels \u2014 can change within just a few months',
     body: '',
-    points: 77,
+    points: 62,
+    ctaPoints: '+15',
     pollQuestion: 'Which of these can a blood test actually reveal?',
     pollOptions: [
       { label: 'How well you recover', pct: 7 },
@@ -82,22 +83,6 @@ const STORIES: StorySlide[] = [
     points: 60,
     quoteAuthor: 'Zeno of Citium',
   },
-  {
-    group: 'Semi-Annual Blood Tests',
-    type: 'poll-unanswered',
-    label: 'Did You Know?',
-    headline: 'Most key markers -- like cholesterol, inflammation, and vitamin levels -- can change within just a few months',
-    body: '',
-    points: 62,
-    ctaPoints: '+15',
-    pollQuestion: 'Which of these can a blood test actually reveal?',
-    pollOptions: [
-      { label: 'How well you recover' },
-      { label: 'Your muscle inflammation levels' },
-      { label: 'Early signs of nutrient deficiencies' },
-      { label: 'All of the above' },
-    ],
-  },
 ];
 
 export default function BuddyStoriesScreen() {
@@ -107,6 +92,7 @@ export default function BuddyStoriesScreen() {
   const topPad = isWeb ? 20 : insets.top;
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [pollAnswered, setPollAnswered] = useState<number | null>(null);
   const progressAnims = useRef(STORIES.map(() => new Animated.Value(0))).current;
   const timerRef = useRef<Animated.CompositeAnimation | null>(null);
 
@@ -131,6 +117,7 @@ export default function BuddyStoriesScreen() {
   }, [progressAnims, router]);
 
   useEffect(() => {
+    setPollAnswered(null);
     for (let i = 0; i < currentIndex; i++) progressAnims[i].setValue(1);
     for (let i = currentIndex + 1; i < STORIES.length; i++) progressAnims[i].setValue(0);
     startTimer(currentIndex);
@@ -231,22 +218,40 @@ export default function BuddyStoriesScreen() {
           </View>
         );
 
-      case 'poll-results':
+      case 'poll-interactive':
         return (
           <View style={s.contentTop}>
             {story.label && <Text style={s.storyLabel}>{story.label}</Text>}
             <Text style={s.headlineSmall}>{story.headline}</Text>
             <View style={s.pollCard}>
-              <Text style={s.pollCardLabel}>Poll</Text>
+              <View style={s.pollCardHeaderRow}>
+                <Text style={s.pollCardLabel}>Poll</Text>
+                {pollAnswered === null && (
+                  <View style={s.ctaPointsBadge}>
+                    <Image
+                      source={require('@/assets/images/butterfly-reward.png')}
+                      style={s.ctaPointsIcon}
+                      resizeMode="contain"
+                    />
+                    <Text style={s.ctaPointsText}>{story.ctaPoints}</Text>
+                  </View>
+                )}
+              </View>
               <Text style={s.pollQuestion}>{story.pollQuestion}</Text>
               {story.pollOptions?.map((opt, i) => (
-                <View key={i} style={s.pollOptionRow}>
-                  <View style={s.pollBarBg}>
-                    <View style={[s.pollBarFill, { width: `${opt.pct}%` }, i === (story.pollOptions!.length - 1) && s.pollBarFillHighlight]} />
-                    <Text style={s.pollOptionLabel}>{opt.label}</Text>
+                pollAnswered !== null ? (
+                  <View key={i} style={s.pollOptionRow}>
+                    <View style={s.pollBarBg}>
+                      <View style={[s.pollBarFill, { width: `${opt.pct}%` }, i === (story.pollOptions!.length - 1) && s.pollBarFillHighlight]} />
+                      <Text style={s.pollOptionLabel}>{opt.label}</Text>
+                    </View>
+                    <Text style={s.pollPct}>{opt.pct}%</Text>
                   </View>
-                  <Text style={s.pollPct}>{opt.pct}%</Text>
-                </View>
+                ) : (
+                  <Pressable key={i} style={s.pollOptionUnanswered} onPress={() => setPollAnswered(i)}>
+                    <Text style={s.pollOptionLabelUnanswered}>{opt.label}</Text>
+                  </Pressable>
+                )
               ))}
             </View>
           </View>
@@ -261,33 +266,6 @@ export default function BuddyStoriesScreen() {
             <View style={s.shareBtn}>
               <Feather name="share" size={16} color="#FFFFFF" />
               <Text style={s.shareBtnText}>Share</Text>
-            </View>
-          </View>
-        );
-
-      case 'poll-unanswered':
-        return (
-          <View style={s.contentTop}>
-            {story.label && <Text style={s.storyLabel}>{story.label}</Text>}
-            <Text style={s.headlineSmall}>{story.headline}</Text>
-            <View style={s.pollCard}>
-              <View style={s.pollCardHeaderRow}>
-                <Text style={s.pollCardLabel}>Poll</Text>
-                <View style={s.ctaPointsBadge}>
-                  <Image
-                    source={require('@/assets/images/butterfly-reward.png')}
-                    style={s.ctaPointsIcon}
-                    resizeMode="contain"
-                  />
-                  <Text style={s.ctaPointsText}>{story.ctaPoints}</Text>
-                </View>
-              </View>
-              <Text style={s.pollQuestion}>{story.pollQuestion}</Text>
-              {story.pollOptions?.map((opt, i) => (
-                <View key={i} style={s.pollOptionUnanswered}>
-                  <Text style={s.pollOptionLabelUnanswered}>{opt.label}</Text>
-                </View>
-              ))}
             </View>
           </View>
         );
