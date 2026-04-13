@@ -52,7 +52,7 @@ function LifeInsuranceCard() {
         </View>
       </View>
       <Text style={cardStyles.title}>Life Insurance</Text>
-      <Text style={cardStyles.desc}>A simple description of 96 characters max, could be in two lines.</Text>
+      <Text style={cardStyles.desc}>Employer-provided base coverage of $50,000</Text>
       <Pressable style={cardStyles.detailsBtn}>
         <Text style={cardStyles.detailsBtnText}>See details</Text>
         <Feather name="chevron-right" size={16} color={Colors.textPrimary as string} />
