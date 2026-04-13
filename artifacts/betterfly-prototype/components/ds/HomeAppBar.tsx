@@ -33,7 +33,7 @@ export function HomeAppBar({ rewardCount = 789 }: HomeAppBarProps) {
           accessibilityLabel="Claim reward"
         >
           <LinearGradient
-            colors={['#2D8B4E', '#5CB85C', '#A8E06C', '#D4F542']}
+            colors={['#C8E636', '#7BC67E', '#4DB86A']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
             style={styles.claimPill}
