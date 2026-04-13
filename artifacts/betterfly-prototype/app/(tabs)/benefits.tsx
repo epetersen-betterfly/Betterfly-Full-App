@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
   scrollContent: { paddingHorizontal: space['3xl'] },
   screenTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize['3xl'],
+    fontSize: fontSize['2xl'],
     color: Colors.textPrimary as string,
     marginBottom: space['3xl'],
   },
