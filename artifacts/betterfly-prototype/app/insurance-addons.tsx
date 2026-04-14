@@ -19,6 +19,7 @@ const BOOST_OPTIONS = [
     originalPrice: 12,
     iconBg: ['#F5E6C8', '#E8C896'] as const,
     iconName: 'shield' as const,
+    iconImage: require('@/assets/images/policy-info-icon.png'),
   },
   {
     id: 'critical',
@@ -94,12 +95,16 @@ export default function InsuranceAddonsScreen() {
                     style={styles.card}
                   >
                     <View style={styles.cardInner}>
-                      <LinearGradient
-                        colors={[opt.iconBg[0], opt.iconBg[1]]}
-                        style={styles.iconCircle}
-                      >
-                        <Feather name={opt.iconName} size={18} color="#3A3F35" />
-                      </LinearGradient>
+                      {opt.iconImage ? (
+                        <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
+                      ) : (
+                        <LinearGradient
+                          colors={[opt.iconBg[0], opt.iconBg[1]]}
+                          style={styles.iconCircle}
+                        >
+                          <Feather name={opt.iconName} size={18} color="#3A3F35" />
+                        </LinearGradient>
+                      )}
                       <View style={styles.cardContent}>
                         <Text style={styles.cardTitleSelected}>{opt.title}</Text>
                         <View style={styles.priceRow}>
@@ -119,12 +124,16 @@ export default function InsuranceAddonsScreen() {
                 ) : (
                   <View style={styles.card}>
                     <View style={styles.cardInner}>
-                      <LinearGradient
-                        colors={[opt.iconBg[0], opt.iconBg[1]]}
-                        style={styles.iconCircle}
-                      >
-                        <Feather name={opt.iconName} size={18} color="#3A3F35" />
-                      </LinearGradient>
+                      {opt.iconImage ? (
+                        <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
+                      ) : (
+                        <LinearGradient
+                          colors={[opt.iconBg[0], opt.iconBg[1]]}
+                          style={styles.iconCircle}
+                        >
+                          <Feather name={opt.iconName} size={18} color="#3A3F35" />
+                        </LinearGradient>
+                      )}
                       <View style={styles.cardContent}>
                         <Text style={styles.cardTitle}>{opt.title}</Text>
                         <View style={styles.priceRow}>
@@ -213,6 +222,11 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  iconImage: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
   },
   cardContent: {
     flex: 1,
