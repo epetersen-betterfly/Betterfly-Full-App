@@ -13,15 +13,6 @@ import ProgressBar from '@/components/ProgressBar';
 
 const BOOST_OPTIONS = [
   {
-    id: 'life',
-    title: 'Life Insurance',
-    price: 8,
-    originalPrice: 12,
-    iconBg: ['#F5E6C8', '#E8C896'] as const,
-    iconName: 'shield' as const,
-    iconImage: require('@/assets/images/life-insurance-icon.png'),
-  },
-  {
     id: 'critical',
     title: 'Critical Illness Insurance',
     price: 8,
@@ -82,6 +73,31 @@ export default function InsuranceAddonsScreen() {
         <Text style={styles.title}>Add Insurance boosts for less</Text>
 
         <View style={styles.cardList}>
+          <View style={styles.lifeCard}>
+            <LinearGradient
+              colors={['#A8E6CF', '#7DD3B0', '#56C6A0']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.lifeCardImage}
+            >
+              <View style={styles.includedBadge}>
+                <Text style={styles.includedBadgeText}>Included</Text>
+              </View>
+              <Image
+                source={require('@/assets/images/life-insurance-icon.png')}
+                style={styles.lifeCardIcon}
+                resizeMode="contain"
+              />
+            </LinearGradient>
+            <View style={styles.lifeCardInfo}>
+              <Text style={styles.lifeCardTitle}>Life Insurance</Text>
+              <View style={styles.lifeCardPriceRow}>
+                <Text style={styles.lifeCardPayout}>$50k payout </Text>
+                <Text style={styles.lifeCardIncluded}>included (on us)</Text>
+              </View>
+            </View>
+          </View>
+
           {BOOST_OPTIONS.map((opt) => {
             const isSelected = selected.includes(opt.id);
             return (
@@ -97,16 +113,7 @@ export default function InsuranceAddonsScreen() {
                     style={styles.card}
                   >
                     <View style={styles.cardInner}>
-                      {opt.iconImage && opt.overlayIcon ? (
-                        <View style={styles.iconWrapper}>
-                          <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
-                          <Image source={opt.overlayIcon} style={styles.overlayIcon} resizeMode="contain" />
-                        </View>
-                      ) : opt.iconImage && opt.showGradientBg ? (
-                        <LinearGradient colors={[opt.iconBg[0], opt.iconBg[1]]} style={styles.iconCircle}>
-                          <Image source={opt.iconImage} style={styles.iconImageInner} resizeMode="contain" />
-                        </LinearGradient>
-                      ) : opt.iconImage ? (
+                      {opt.iconImage ? (
                         <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
                       ) : (
                         <LinearGradient
@@ -135,16 +142,7 @@ export default function InsuranceAddonsScreen() {
                 ) : (
                   <View style={styles.card}>
                     <View style={styles.cardInner}>
-                      {opt.iconImage && opt.overlayIcon ? (
-                        <View style={styles.iconWrapper}>
-                          <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
-                          <Image source={opt.overlayIcon} style={styles.overlayIcon} resizeMode="contain" />
-                        </View>
-                      ) : opt.iconImage && opt.showGradientBg ? (
-                        <LinearGradient colors={[opt.iconBg[0], opt.iconBg[1]]} style={styles.iconCircle}>
-                          <Image source={opt.iconImage} style={styles.iconImageInner} resizeMode="contain" />
-                        </LinearGradient>
-                      ) : opt.iconImage ? (
+                      {opt.iconImage ? (
                         <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
                       ) : (
                         <LinearGradient
@@ -223,6 +221,58 @@ const styles = StyleSheet.create({
     marginBottom: space['4xl'],
   },
   cardList: { gap: space['2xl'] },
+  lifeCard: {
+    gap: space['2xl'],
+    marginBottom: space.md,
+  },
+  lifeCardImage: {
+    borderRadius: radius.lg,
+    height: 160,
+    padding: space['3xl'],
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  includedBadge: {
+    alignSelf: 'flex-end',
+    backgroundColor: 'rgba(255,255,255,0.3)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.4)',
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+  },
+  includedBadgeText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: '#1A3A1A',
+  },
+  lifeCardIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+  },
+  lifeCardInfo: {
+    gap: 4,
+  },
+  lifeCardTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.lg,
+    color: Colors.textInverse as string,
+  },
+  lifeCardPriceRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+  },
+  lifeCardPayout: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.textInverse as string,
+  },
+  lifeCardIncluded: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    color: Colors.neutral[400],
+  },
   card: {
     backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
@@ -243,25 +293,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  iconWrapper: {
-    width: 72,
-    height: 72,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   iconImage: {
     width: 72,
     height: 72,
     borderRadius: 36,
-  },
-  overlayIcon: {
-    position: 'absolute',
-    width: 14,
-    height: 14,
-  },
-  iconImageInner: {
-    width: 48,
-    height: 48,
   },
   cardContent: {
     flex: 1,
