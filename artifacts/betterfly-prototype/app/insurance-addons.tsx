@@ -30,13 +30,14 @@ const BOOST_OPTIONS = [
     iconName: 'plus-circle' as const,
   },
   {
-    id: 'bike',
-    title: 'Bike Insurance',
+    id: 'dental',
+    title: 'Dental Insurance',
     price: 8,
     originalPrice: 12,
     iconBg: ['#E8C8F5', '#C896E8'] as const,
     iconName: 'shield' as const,
     iconImage: require('@/assets/images/bike-insurance-icon.png'),
+    showGradientBg: true,
   },
 ];
 
@@ -96,7 +97,11 @@ export default function InsuranceAddonsScreen() {
                     style={styles.card}
                   >
                     <View style={styles.cardInner}>
-                      {opt.iconImage ? (
+                      {opt.iconImage && opt.showGradientBg ? (
+                        <LinearGradient colors={[opt.iconBg[0], opt.iconBg[1]]} style={styles.iconCircle}>
+                          <Image source={opt.iconImage} style={styles.iconImageInner} resizeMode="contain" />
+                        </LinearGradient>
+                      ) : opt.iconImage ? (
                         <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
                       ) : (
                         <LinearGradient
@@ -125,7 +130,11 @@ export default function InsuranceAddonsScreen() {
                 ) : (
                   <View style={styles.card}>
                     <View style={styles.cardInner}>
-                      {opt.iconImage ? (
+                      {opt.iconImage && opt.showGradientBg ? (
+                        <LinearGradient colors={[opt.iconBg[0], opt.iconBg[1]]} style={styles.iconCircle}>
+                          <Image source={opt.iconImage} style={styles.iconImageInner} resizeMode="contain" />
+                        </LinearGradient>
+                      ) : opt.iconImage ? (
                         <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
                       ) : (
                         <LinearGradient
@@ -228,6 +237,10 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
+  },
+  iconImageInner: {
+    width: 48,
+    height: 48,
   },
   cardContent: {
     flex: 1,
