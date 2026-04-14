@@ -10,7 +10,6 @@ const FLOW_SCREENS = [
   'biomarker-intro',
   'boring-stuff',
   'confirm-details',
-  'signup',
   'review-insurance',
   'coverage-amount',
   'coverage-confirm',
