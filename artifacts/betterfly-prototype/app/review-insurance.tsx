@@ -130,19 +130,6 @@ export default function ReviewInsuranceScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.speechRow}>
-          <View style={styles.buddyCircle}>
-            <Image
-              source={require('@/assets/images/buddy-nav.png')}
-              resizeMode="cover"
-              style={styles.buddyImg}
-            />
-          </View>
-          <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>Here's a summary of your coverage</Text>
-          </View>
-        </View>
-
         <Text style={styles.title}>Let's look at what's already yours</Text>
         <Text style={styles.subtitle}>
           Your employer already set you up with the basics.
@@ -196,7 +183,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 120 },
+  scrollContent: { paddingBottom: 120, paddingTop: space['4xl'] },
   speechRow: {
     flexDirection: 'row',
     alignItems: 'center',
