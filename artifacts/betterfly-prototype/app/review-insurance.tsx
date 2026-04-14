@@ -130,6 +130,10 @@ export default function ReviewInsuranceScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+        <View style={styles.tagBadge}>
+          <Text style={styles.tagBadgeText}>Net new screen / Design in progress</Text>
+        </View>
+
         <Text style={styles.title}>Let's look at what's already yours</Text>
         <Text style={styles.subtitle}>
           Your employer already set you up with the basics.
@@ -184,6 +188,19 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingBottom: 120, paddingTop: space['4xl'] },
+  tagBadge: {
+    alignSelf: 'center',
+    backgroundColor: Colors.amber[400],
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+    marginBottom: space['2xl'],
+  },
+  tagBadgeText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: '#1A1A00',
+  },
   speechRow: {
     flexDirection: 'row',
     alignItems: 'center',
