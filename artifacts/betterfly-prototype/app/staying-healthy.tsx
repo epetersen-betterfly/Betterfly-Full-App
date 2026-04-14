@@ -89,7 +89,7 @@ export default function StayingHealthyScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/confirm-details')}>
+        <Pressable style={styles.button} onPress={() => router.push('/biomarker-intro')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
