@@ -313,9 +313,9 @@ export default function HomeTabScreen() {
 
         <Pressable style={styles.restartBtn} onPress={() => {
           if (Platform.OS === 'web') {
-            window.location.href = '/value-prop';
+            window.location.href = '/welcome';
           } else {
-            router.replace('/value-prop');
+            router.replace('/welcome');
           }
         }}>
           <Feather name="rotate-ccw" size={16} color={Colors.neutral[500]} />
