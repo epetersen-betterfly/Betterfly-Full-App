@@ -10,9 +10,9 @@ import { space, radius } from '@/constants/spacing';
 
 
 const PILLS = [
-  { label: 'Telemedicine', faded: true },
-  { label: 'Biomarker Lab Testing', faded: false },
-  { label: 'Preventive Care', faded: true },
+  { label: 'Telemedicine', faded: true, tag: null },
+  { label: 'Biomarker Lab Testing', faded: false, tag: 'Free' },
+  { label: 'Preventive Care', faded: true, tag: null },
 ];
 
 export default function StayingHealthyScreen() {
@@ -51,16 +51,22 @@ export default function StayingHealthyScreen() {
         />
         <View style={styles.pillsContainer}>
           {PILLS.map((pill, i) => (
-            <View
-              key={i}
-              style={[
-                styles.pill,
-                pill.faded && styles.pillFaded,
-              ]}
-            >
-              <Text style={[styles.pillText, pill.faded && styles.pillTextFaded]}>
-                {pill.label}
-              </Text>
+            <View key={i} style={styles.pillWrapper}>
+              {pill.tag && (
+                <View style={styles.freeTag}>
+                  <Text style={styles.freeTagText}>{pill.tag}</Text>
+                </View>
+              )}
+              <View
+                style={[
+                  styles.pill,
+                  pill.faded && styles.pillFaded,
+                ]}
+              >
+                <Text style={[styles.pillText, pill.faded && styles.pillTextFaded]}>
+                  {pill.label}
+                </Text>
+              </View>
             </View>
           ))}
         </View>
@@ -112,6 +118,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.xl,
     marginBottom: space['4xl'],
+  },
+  pillWrapper: {
+    alignItems: 'center',
+  },
+  freeTag: {
+    backgroundColor: Colors.green[500],
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 2,
+    marginBottom: -8,
+    zIndex: 1,
+  },
+  freeTagText: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.xs,
+    color: '#FFFFFF',
+    textTransform: 'uppercase',
+    letterSpacing: 1,
   },
   pill: {
     backgroundColor: Colors.alpha.white12,
