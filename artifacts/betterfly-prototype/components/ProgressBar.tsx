@@ -12,7 +12,6 @@ const FLOW_SCREENS = [
   'confirm-details',
   'review-insurance',
   'coverage-amount',
-  'coverage-beneficiaries',
   'insurance-addons',
   'prevention-info',
   'health-connect',

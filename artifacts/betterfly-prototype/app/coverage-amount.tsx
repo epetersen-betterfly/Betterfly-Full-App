@@ -88,13 +88,7 @@ export default function CoverageAmountScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={styles.button}
-          onPress={() => {
-            if (amount > 50000) {
-              router.push(`/coverage-beneficiaries?amount=${amount}`);
-            } else {
-              router.push('/insurance-addons');
-            }
-          }}
+          onPress={() => router.push('/insurance-addons')}
         >
           <Text style={styles.buttonText}>This works for me</Text>
         </Pressable>
