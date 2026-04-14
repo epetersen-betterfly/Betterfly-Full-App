@@ -28,8 +28,7 @@ const BOOST_OPTIONS = [
     originalPrice: 12,
     iconBg: ['#A8E6CF', '#56C6A0'] as const,
     iconName: 'plus-circle' as const,
-    iconImage: require('@/assets/images/critical-illness-shield.png'),
-    showGradientBg: true,
+    iconImage: require('@/assets/images/insurance-globe-icon.png'),
   },
   {
     id: 'dental',
@@ -38,8 +37,7 @@ const BOOST_OPTIONS = [
     originalPrice: 12,
     iconBg: ['#E8C8F5', '#C896E8'] as const,
     iconName: 'shield' as const,
-    iconImage: require('@/assets/images/bike-insurance-icon.png'),
-    showGradientBg: true,
+    iconImage: require('@/assets/images/insurance-globe-icon.png'),
   },
 ];
 
