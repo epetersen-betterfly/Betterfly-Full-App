@@ -1,8 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React, { useState, useRef, useEffect } from 'react';
-import { Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -11,26 +11,30 @@ import { space, radius } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 
-const PILLS = [
-  { label: 'Accident', faded: true },
-  { label: 'Critical Illness', faded: false },
-];
-
-const addOnOptions = [
+const BOOST_OPTIONS = [
   {
     id: 'life',
-    title: 'Accident Insurance',
-    desc: 'Covers unexpected injuries \u2014 hospital visits, broken bones, that kind of thing. Money goes straight to you.',
+    title: 'Life Insurance',
+    price: 8,
+    originalPrice: 12,
+    iconBg: ['#F5E6C8', '#E8C896'] as const,
+    iconName: 'shield' as const,
   },
   {
-    id: 'add',
-    title: 'Critical Illness & Cancer Coverage',
-    desc: 'A lump sum if you\u2019re ever diagnosed with something serious. Helps cover what regular insurance doesn\u2019t touch.',
+    id: 'critical',
+    title: 'Critical Illness Insurance',
+    price: 8,
+    originalPrice: 12,
+    iconBg: ['#B8E986', '#7BC67E'] as const,
+    iconName: 'plus-circle' as const,
   },
   {
-    id: 'dental',
-    title: 'Dental and Vision',
-    desc: 'Routine checkups, cleanings, eye exams, and glasses or contacts. Preventive care that keeps you feeling your best.',
+    id: 'bike',
+    title: 'Bike Insurance',
+    price: 8,
+    originalPrice: 12,
+    iconBg: ['#E8C8F5', '#C896E8'] as const,
+    iconName: 'shield' as const,
   },
 ];
 
@@ -40,19 +44,6 @@ export default function InsuranceAddonsScreen() {
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
-
-  const textFade = useRef(new Animated.Value(0)).current;
-  const textSlide = useRef(new Animated.Value(30)).current;
-
-  useEffect(() => {
-    Animated.sequence([
-      Animated.delay(300),
-      Animated.parallel([
-        Animated.timing(textFade, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-        Animated.timing(textSlide, { toValue: 0, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-      ]),
-    ]).start();
-  }, []);
 
   const toggle = (id: string) => {
     setSelected((prev) =>
@@ -81,53 +72,81 @@ export default function InsuranceAddonsScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <Image
-          source={require('@/assets/images/glow-ellipse-lime.png')}
-          resizeMode="contain"
-          style={styles.limeGlow}
-          pointerEvents="none"
-        />
-
-        <View style={styles.pillsContainer}>
-          {PILLS.map((pill, i) => (
-            <View
-              key={i}
-              style={[styles.pill, pill.faded && styles.pillFaded]}
-            >
-              <Text style={[styles.pillText, pill.faded && styles.pillTextFaded]}>
-                {pill.label}
-              </Text>
-            </View>
-          ))}
+        <View style={styles.expiresBadge}>
+          <Text style={styles.expiresBadgeText}>Offer expires in 7 days!</Text>
         </View>
 
-        <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
-          <Text style={styles.title}>Not all rainy days are equal.</Text>
-          <Text style={styles.subtitle}>
-            Select coverage you might be interested in.
-          </Text>
-        </Animated.View>
+        <Text style={styles.title}>Add Insurance boosts for less</Text>
 
         <View style={styles.cardList}>
-          {addOnOptions.map((opt) => {
+          {BOOST_OPTIONS.map((opt) => {
             const isSelected = selected.includes(opt.id);
             return (
               <Pressable
                 key={opt.id}
-                style={[styles.card, isSelected && styles.cardSelected]}
                 onPress={() => toggle(opt.id)}
               >
-                <View style={styles.cardHeader}>
-                  <Text style={[styles.cardTitle, isSelected && styles.cardTitleSelected]}>{opt.title}</Text>
-                  <View style={[styles.radioOuter, isSelected && styles.radioOuterSelected]}>
-                    {isSelected && <View style={styles.radioInner} />}
+                {isSelected ? (
+                  <LinearGradient
+                    colors={['#7BC67E', '#C8E636']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    style={styles.card}
+                  >
+                    <View style={styles.cardInner}>
+                      <LinearGradient
+                        colors={[opt.iconBg[0], opt.iconBg[1]]}
+                        style={styles.iconCircle}
+                      >
+                        <Feather name={opt.iconName} size={18} color="#3A3F35" />
+                      </LinearGradient>
+                      <View style={styles.cardContent}>
+                        <Text style={styles.cardTitleSelected}>{opt.title}</Text>
+                        <View style={styles.priceRow}>
+                          <Text style={styles.priceLabelSelected}>As low as </Text>
+                          <Text style={styles.priceSelected}>${opt.price}/month</Text>
+                          <Text style={styles.originalPriceSelected}> ${opt.originalPrice}</Text>
+                        </View>
+                        <View style={styles.boostBadgeSelected}>
+                          <Text style={styles.boostTextSelected}>+1X Boost</Text>
+                        </View>
+                      </View>
+                      <View style={styles.checkCircle}>
+                        <Feather name="check" size={16} color="#1A3A1A" />
+                      </View>
+                    </View>
+                  </LinearGradient>
+                ) : (
+                  <View style={styles.card}>
+                    <View style={styles.cardInner}>
+                      <LinearGradient
+                        colors={[opt.iconBg[0], opt.iconBg[1]]}
+                        style={styles.iconCircle}
+                      >
+                        <Feather name={opt.iconName} size={18} color="#3A3F35" />
+                      </LinearGradient>
+                      <View style={styles.cardContent}>
+                        <Text style={styles.cardTitle}>{opt.title}</Text>
+                        <View style={styles.priceRow}>
+                          <Text style={styles.priceLabel}>As low as </Text>
+                          <Text style={styles.price}>${opt.price}/month</Text>
+                          <Text style={styles.originalPrice}> ${opt.originalPrice}</Text>
+                        </View>
+                        <View style={styles.boostBadge}>
+                          <Text style={styles.boostText}>+1X Boost</Text>
+                        </View>
+                      </View>
+                    </View>
                   </View>
-                </View>
-                <Text style={styles.cardDesc}>{opt.desc}</Text>
+                )}
               </Pressable>
             );
           })}
         </View>
+
+        <Text style={styles.footerNote}>
+          You can finalize these later, but claim the offers you're interested now while they're still here!
+        </Text>
       </ScrollView>
 
       <Image
@@ -139,9 +158,7 @@ export default function InsuranceAddonsScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={handleNext}>
-          <Text style={styles.buttonText}>
-            {selected.length > 0 ? 'Select Coverage' : 'Skip for now'}
-          </Text>
+          <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
     </View>
@@ -153,42 +170,20 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 140 },
-  limeGlow: {
-    position: 'absolute',
+  expiresBadge: {
     alignSelf: 'center',
-    width: 600,
-    height: 600,
-    opacity: 0.6,
-    top: '5%',
-  },
-  pillsContainer: {
-    alignItems: 'center',
-    gap: space.xl,
-    marginBottom: space['4xl'],
-  },
-  pill: {
     backgroundColor: Colors.alpha.white12,
     borderWidth: 1,
     borderColor: Colors.alpha.white20,
-    borderRadius: radius.alert,
-    paddingHorizontal: radius.alert,
-    paddingVertical: space.xl,
+    borderRadius: 999,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    marginBottom: space['3xl'],
   },
-  pillFaded: {
-    opacity: 0.4,
-  },
-  pillText: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.lg,
-    color: Colors.textInverse as string,
-  },
-  pillTextFaded: {
+  expiresBadgeText: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
     color: Colors.neutral[300],
-  },
-  titleBlock: {
-    marginTop: space['2xl'],
-    gap: space.lg,
-    marginBottom: space['4xl'],
   },
   title: {
     fontFamily: fontFamily.display,
@@ -196,70 +191,121 @@ const styles = StyleSheet.create({
     lineHeight: 50,
     color: Colors.textInverse as string,
     textAlign: 'center',
-  },
-  subtitle: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.base,
-    lineHeight: 24,
-    color: Colors.neutral[300],
-    textAlign: 'center',
+    marginBottom: space['4xl'],
   },
   cardList: { gap: space['2xl'] },
   card: {
     backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: Colors.alpha.white10,
     padding: space['3xl'],
+    overflow: 'hidden',
+  },
+  cardInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: space['2xl'],
   },
-  cardSelected: {
-    borderColor: Colors.green[500],
-    backgroundColor: Colors.surfaceDarkAlt as string,
-  },
-  cardHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    gap: space.lg,
-  },
-  cardTitle: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
-    color: Colors.textInverse as string,
-    flex: 1,
-  },
-  cardTitleSelected: {
-    color: Colors.green[400],
-  },
-  radioOuter: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    borderWidth: 2,
-    borderColor: Colors.alpha.white30,
+  iconCircle: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: space['2xs'],
   },
-  radioOuterSelected: { borderColor: Colors.green[500] },
-  radioInner: { width: 12, height: 12, borderRadius: 6, backgroundColor: Colors.green[500] },
-  cardDesc: {
+  cardContent: {
+    flex: 1,
+    gap: 4,
+  },
+  cardTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.sm,
+    color: Colors.textInverse as string,
+  },
+  cardTitleSelected: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.sm,
+    color: '#1A3A1A',
+  },
+  priceRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+  },
+  priceLabel: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: Colors.neutral[400],
+  },
+  priceLabelSelected: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: 'rgba(26,58,26,0.6)',
+  },
+  price: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.sm,
+    color: Colors.textInverse as string,
+  },
+  priceSelected: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.sm,
+    color: '#1A3A1A',
+  },
+  originalPrice: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: Colors.neutral[500],
+    textDecorationLine: 'line-through',
+  },
+  originalPriceSelected: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    color: 'rgba(26,58,26,0.4)',
+    textDecorationLine: 'line-through',
+  },
+  boostBadge: {
+    alignSelf: 'flex-start',
+    backgroundColor: Colors.alpha.white12,
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    marginTop: 2,
+  },
+  boostBadgeSelected: {
+    alignSelf: 'flex-start',
+    backgroundColor: 'rgba(26,58,26,0.15)',
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    marginTop: 2,
+  },
+  boostText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: Colors.neutral[300],
+  },
+  boostTextSelected: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: '#1A3A1A',
+  },
+  checkCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: 'rgba(26,58,26,0.2)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  footerNote: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
     lineHeight: 20,
     color: Colors.neutral[400],
+    textAlign: 'center',
+    marginTop: space['4xl'],
   },
-  cardMeta: {
-    borderTopWidth: 1,
-    borderTopColor: Colors.alpha.white10,
-    paddingTop: space['2xl'],
-    gap: space.md,
-  },
-  metaRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  metaLabel: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.neutral[400] },
-  metaValue: { fontFamily: fontFamily.semibold, fontSize: fontSize.sm, color: Colors.textInverse as string },
-  metaValueHighlight: { color: Colors.green[400] },
   glowEllipse: {
     position: 'absolute',
     bottom: 0,
