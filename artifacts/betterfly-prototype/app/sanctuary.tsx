@@ -30,7 +30,7 @@ export default function SanctuaryScreen() {
       <View style={styles.body}>
         <View style={styles.topSection}>
           <Text style={styles.bigNumber}>1</Text>
-          <Text style={styles.sinceText}>Since February 2024</Text>
+          <Text style={styles.sinceText}>Since April 2026</Text>
         </View>
 
         <View style={styles.butterflySection}>
