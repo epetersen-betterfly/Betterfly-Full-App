@@ -70,7 +70,7 @@ export default function StayingHealthyScreen() {
             Let's talk about staying healthy.
           </Text>
           <Text style={styles.subtitle}>
-            Covering you for life's rainy days is just the start. Your employer also set you up with tools to help you never get there.
+            Covering you for life's rainy days is just the start. We offer a free health check that tests 90+ biomarkers to give you a personalized plan that actually works.
           </Text>
         </Animated.View>
       </View>
