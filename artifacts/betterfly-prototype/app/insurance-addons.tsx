@@ -29,7 +29,6 @@ const BOOST_OPTIONS = [
     iconBg: ['#A8E6CF', '#56C6A0'] as const,
     iconName: 'plus-circle' as const,
     iconImage: require('@/assets/images/critical-illness-shield.png'),
-    showGradientBg: true,
   },
   {
     id: 'dental',
