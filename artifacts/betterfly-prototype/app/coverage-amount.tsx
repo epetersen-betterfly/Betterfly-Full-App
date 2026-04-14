@@ -11,6 +11,7 @@ import ProgressBar from '@/components/ProgressBar';
 import AuraSlider from '@/components/AuraSlider';
 
 const INCREMENTS = [50000, 100000, 200000, 500000];
+const MONTHLY_COSTS = [0, 8.50, 18.75, 42.00];
 const MONTHLY_EXPENSES = 4500;
 
 function formatK(val: number) {
@@ -20,6 +21,7 @@ function formatK(val: number) {
 export default function CoverageAmountScreen() {
   const [sliderIndex, setSliderIndex] = useState(0);
   const amount = INCREMENTS[sliderIndex];
+  const monthlyCost = MONTHLY_COSTS[sliderIndex];
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
@@ -80,6 +82,20 @@ export default function CoverageAmountScreen() {
               ))}
             </View>
           </View>
+
+          {monthlyCost > 0 && (
+            <View style={styles.costCard}>
+              <View style={styles.costRow}>
+                <Text style={styles.costLabel}>Additional coverage</Text>
+                <Text style={styles.costValue}>{formatK(amount - 50000)}</Text>
+              </View>
+              <View style={styles.costDivider} />
+              <View style={styles.costRow}>
+                <Text style={styles.costLabel}>Monthly cost</Text>
+                <Text style={styles.costHighlight}>${monthlyCost.toFixed(2)}/mo</Text>
+              </View>
+            </View>
+          )}
 
           <View style={styles.dynamicCopyContainer}>
             <Text style={styles.dynamicCopySmall}>That's about</Text>
@@ -189,6 +205,38 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.regular,
     fontSize: fontSize.xs,
     color: Colors.neutral[400],
+  },
+  costCard: {
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    padding: space['3xl'],
+  },
+  costRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  costDivider: {
+    height: 1,
+    backgroundColor: Colors.alpha.white10,
+    marginVertical: space.xl,
+  },
+  costLabel: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+  },
+  costValue: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: Colors.textInverse as string,
+  },
+  costHighlight: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.green[400],
   },
   dynamicCopyContainer: {
     alignItems: 'center',
