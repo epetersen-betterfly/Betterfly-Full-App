@@ -109,9 +109,7 @@ export default function ReviewInsuranceScreen() {
     { title: 'Preventive Care', value: '$0 copay' },
   ];
 
-  const insuranceCards: CoverageCard[] = [
-    { title: 'Life Insurance', value: '$50k Payout', highlight: true, description: 'Already included (on us) Group Life Insurance\nIf something happens to you, your family receives $50,000. Already active, no action needed.' },
-  ];
+  const insuranceCards: CoverageCard[] = [];
 
   const addonCards: CoverageCard[] = [
     { title: 'Supplemental Life', value: 'As low as $12/month', small: true },
@@ -151,10 +149,29 @@ export default function ReviewInsuranceScreen() {
         </Text>
 
         <View style={styles.sectionBlock}>
-          <View style={styles.cardsStack}>
-            {insuranceCards.map((c, i) => (
-              <CoverageCardItem key={i} {...c} />
-            ))}
+          <View style={styles.lifeCard}>
+            <LinearGradient
+              colors={['#A8E6CF', '#7DD3B0', '#56C6A0']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.lifeCardImage}
+            >
+              <View style={styles.includedBadge}>
+                <Text style={styles.includedBadgeText}>Included</Text>
+              </View>
+              <Image
+                source={require('@/assets/images/life-insurance-icon.png')}
+                style={styles.lifeCardIcon}
+                resizeMode="contain"
+              />
+            </LinearGradient>
+            <View style={styles.lifeCardInfo}>
+              <Text style={styles.lifeCardTitle}>Life Insurance</Text>
+              <View style={styles.lifeCardPriceRow}>
+                <Text style={styles.lifeCardPayout}>$50k payout </Text>
+                <Text style={styles.lifeCardIncluded}>included (on us)</Text>
+              </View>
+            </View>
           </View>
         </View>
 
@@ -242,6 +259,58 @@ const styles = StyleSheet.create({
   cardsStack: {
     paddingHorizontal: space['4xl'],
     gap: space.lg,
+  },
+  lifeCard: {
+    paddingHorizontal: space['4xl'],
+    gap: space['2xl'],
+  },
+  lifeCardImage: {
+    borderRadius: radius.lg,
+    height: 160,
+    padding: space['3xl'],
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  includedBadge: {
+    alignSelf: 'flex-end',
+    backgroundColor: 'rgba(255,255,255,0.3)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.4)',
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+  },
+  includedBadgeText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: '#1A3A1A',
+  },
+  lifeCardIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+  },
+  lifeCardInfo: {
+    gap: 4,
+  },
+  lifeCardTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.lg,
+    color: Colors.textInverse as string,
+  },
+  lifeCardPriceRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+  },
+  lifeCardPayout: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.textInverse as string,
+  },
+  lifeCardIncluded: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    color: Colors.neutral[400],
   },
   glowEllipse: {
     position: 'absolute',
