@@ -34,6 +34,10 @@ export default function CoverageBeneficiariesScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+        <View style={styles.tagBadge}>
+          <Text style={styles.tagBadgeText}>Net new screen / Design in progress</Text>
+        </View>
+
         <Text style={styles.title}>Add your dependents</Text>
         <Text style={styles.subtitle}>
           Activating your insurance requires that we confirm this is correct.
@@ -87,6 +91,19 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: 140 },
+  tagBadge: {
+    alignSelf: 'center',
+    backgroundColor: Colors.amber[400],
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+    marginBottom: space['2xl'],
+  },
+  tagBadgeText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: '#1A1A00',
+  },
   title: {
     fontFamily: fontFamily.display,
     fontSize: fontSize['5xl'],
