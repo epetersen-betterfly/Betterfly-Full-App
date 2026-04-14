@@ -41,19 +41,6 @@ export default function CoverageAmountScreen() {
       </View>
 
       <View style={styles.content}>
-        <View style={styles.speechRow}>
-          <View style={styles.buddyCircle}>
-            <Image
-              source={require('@/assets/images/buddy-nav.png')}
-              resizeMode="cover"
-              style={styles.buddyImg}
-            />
-          </View>
-          <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>Let's figure out the right amount of coverage for you</Text>
-          </View>
-        </View>
-
         <Text style={styles.title}>How much is enough?</Text>
         <Text style={styles.subtitle}>
           You already have $50,000 in life coverage. Let's make sure it's enough.
@@ -118,7 +105,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     paddingHorizontal: space['4xl'],
-    paddingTop: space['3xl'],
+    paddingTop: space['4xl'],
   },
   speechRow: {
     flexDirection: 'row',
