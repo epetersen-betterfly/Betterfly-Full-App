@@ -135,6 +135,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.lg,
     marginBottom: space['5xl'],
+    paddingTop: space['4xl'],
   },
   title: {
     fontFamily: fontFamily.display,
