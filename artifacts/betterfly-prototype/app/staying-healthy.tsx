@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   },
   pillsContainer: {
     alignItems: 'center',
-    gap: space.xl,
+    gap: space.md,
     marginBottom: space['4xl'],
   },
   pillWrapper: {
