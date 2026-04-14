@@ -130,7 +130,7 @@ export default function ConfirmDetailsScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={styles.button}
-          onPress={() => router.push('/review-insurance')}
+          onPress={() => router.push('/signup')}
         >
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
