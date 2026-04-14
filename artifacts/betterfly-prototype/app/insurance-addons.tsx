@@ -52,11 +52,7 @@ export default function InsuranceAddonsScreen() {
   };
 
   const handleNext = () => {
-    if (selected.length > 0) {
-      router.push({ pathname: '/addon-confirm', params: { selected: selected.join(',') } });
-    } else {
-      router.push('/prevention-info');
-    }
+    router.push('/prevention-info');
   };
 
   return (

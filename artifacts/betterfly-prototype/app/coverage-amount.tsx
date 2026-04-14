@@ -90,7 +90,7 @@ export default function CoverageAmountScreen() {
           style={styles.button}
           onPress={() => {
             if (amount > 50000) {
-              router.push(`/coverage-confirm?amount=${amount}`);
+              router.push(`/coverage-beneficiaries?amount=${amount}`);
             } else {
               router.push('/insurance-addons');
             }
