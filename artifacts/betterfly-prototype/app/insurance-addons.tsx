@@ -105,7 +105,7 @@ export default function InsuranceAddonsScreen() {
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
           <Text style={styles.title}>Not all rainy days are equal.</Text>
           <Text style={styles.subtitle}>
-            Select all you might be interested in.
+            Select coverage you might be interested in.
           </Text>
         </Animated.View>
 
