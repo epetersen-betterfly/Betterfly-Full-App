@@ -1,8 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React, { useState } from 'react';
-import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useState, useRef, useEffect } from 'react';
+import { Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -10,16 +10,23 @@ import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
+
+const PILLS = [
+  { label: 'Accident', faded: true },
+  { label: 'Critical Illness', faded: false },
+  { label: 'Dental & Vision', faded: true },
+];
+
 const addOnOptions = [
   {
     id: 'life',
     title: 'Accident Insurance',
-    desc: 'Covers unexpected injuries — hospital visits, broken bones, that kind of thing. Money goes straight to you.',
+    desc: 'Covers unexpected injuries \u2014 hospital visits, broken bones, that kind of thing. Money goes straight to you.',
   },
   {
     id: 'add',
     title: 'Critical Illness & Cancer Coverage',
-    desc: 'A lump sum if you\'re ever diagnosed with something serious. Helps cover what regular insurance doesn\'t touch.',
+    desc: 'A lump sum if you\u2019re ever diagnosed with something serious. Helps cover what regular insurance doesn\u2019t touch.',
   },
   {
     id: 'dental',
@@ -34,6 +41,19 @@ export default function InsuranceAddonsScreen() {
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
+
+  const textFade = useRef(new Animated.Value(0)).current;
+  const textSlide = useRef(new Animated.Value(30)).current;
+
+  useEffect(() => {
+    Animated.sequence([
+      Animated.delay(300),
+      Animated.parallel([
+        Animated.timing(textFade, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+        Animated.timing(textSlide, { toValue: 0, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      ]),
+    ]).start();
+  }, []);
 
   const toggle = (id: string) => {
     setSelected((prev) =>
@@ -62,23 +82,32 @@ export default function InsuranceAddonsScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.speechRow}>
-          <View style={styles.buddyCircle}>
-            <Image
-              source={require('@/assets/images/buddy-nav.png')}
-              resizeMode="cover"
-              style={styles.buddyImg}
-            />
-          </View>
-          <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>Here are some extras worth a look</Text>
-          </View>
+        <Image
+          source={require('@/assets/images/glow-ellipse-lime.png')}
+          resizeMode="contain"
+          style={styles.limeGlow}
+          pointerEvents="none"
+        />
+
+        <View style={styles.pillsContainer}>
+          {PILLS.map((pill, i) => (
+            <View
+              key={i}
+              style={[styles.pill, pill.faded && styles.pillFaded]}
+            >
+              <Text style={[styles.pillText, pill.faded && styles.pillTextFaded]}>
+                {pill.label}
+              </Text>
+            </View>
+          ))}
         </View>
 
-        <Text style={styles.title}>Insurance options</Text>
-        <Text style={styles.subtitle}>
-          Select all you might be interested in.
-        </Text>
+        <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
+          <Text style={styles.title}>Insurance options</Text>
+          <Text style={styles.subtitle}>
+            Select all you might be interested in.
+          </Text>
+        </Animated.View>
 
         <View style={styles.cardList}>
           {addOnOptions.map((opt) => {
@@ -125,41 +154,48 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['3xl'], paddingBottom: 140 },
-  speechRow: {
-    flexDirection: 'row',
+  limeGlow: {
+    position: 'absolute',
+    alignSelf: 'center',
+    width: 600,
+    height: 600,
+    opacity: 0.6,
+    top: '5%',
+  },
+  pillsContainer: {
     alignItems: 'center',
+    gap: space.xl,
+    marginBottom: space['4xl'],
+  },
+  pill: {
+    backgroundColor: Colors.alpha.white12,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white20,
+    borderRadius: radius.alert,
+    paddingHorizontal: radius.alert,
+    paddingVertical: space.xl,
+  },
+  pillFaded: {
+    opacity: 0.4,
+  },
+  pillText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.lg,
+    color: Colors.textInverse as string,
+  },
+  pillTextFaded: {
+    color: Colors.neutral[300],
+  },
+  titleBlock: {
+    marginTop: space['2xl'],
     gap: space.lg,
     marginBottom: space['4xl'],
   },
-  buddyCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    overflow: 'hidden',
-    backgroundColor: Colors.green[900],
-  },
-  buddyImg: { width: 52, height: 52 },
-  speechBubble: {
-    flex: 1,
-    backgroundColor: Colors.alpha.white8,
-    borderRadius: radius.lg,
-    paddingVertical: space.lg,
-    paddingHorizontal: space.xl,
-    borderWidth: 1,
-    borderColor: Colors.alpha.white10,
-  },
-  speechText: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: 20,
-    color: Colors.neutral[200],
-  },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: fontSize['5xl'],
-    lineHeight: 50,
+    fontSize: fontSize['4xl'],
+    lineHeight: 48,
     color: Colors.textInverse as string,
-    marginBottom: space['2xl'],
     textAlign: 'center',
   },
   subtitle: {
@@ -167,7 +203,6 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[300],
-    marginBottom: space['5xl'],
     textAlign: 'center',
   },
   cardList: { gap: space['2xl'] },
