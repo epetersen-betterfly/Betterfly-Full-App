@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: fontSize['4xl'],
+    fontSize: fontSize['5xl'],
     lineHeight: 52,
     color: Colors.textInverse as string,
     textAlign: 'center',

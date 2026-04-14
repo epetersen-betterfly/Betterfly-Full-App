@@ -180,7 +180,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.display,
-    fontSize: fontSize['4xl'],
+    fontSize: fontSize['5xl'],
     lineHeight: 43,
     color: Colors.textInverse as string,
     marginBottom: space['2xl'],
