@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "_jI62SmbQ-vXST-dHZdxl"
+uri = "file://artifacts/betterfly-prototype/assets/images/critical-illness-icon.png"
+type = "image"
+title = "generated_image"

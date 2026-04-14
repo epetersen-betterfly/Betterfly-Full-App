@@ -28,6 +28,7 @@ const BOOST_OPTIONS = [
     originalPrice: 12,
     iconBg: ['#B8E986', '#7BC67E'] as const,
     iconName: 'plus-circle' as const,
+    iconImage: require('@/assets/images/critical-illness-icon.png'),
   },
   {
     id: 'bike',
