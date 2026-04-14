@@ -19,7 +19,7 @@ const BOOST_OPTIONS = [
     originalPrice: 12,
     iconBg: ['#F5E6C8', '#E8C896'] as const,
     iconName: 'shield' as const,
-    iconImage: require('@/assets/images/policy-info-icon.png'),
+    iconImage: require('@/assets/images/life-insurance-icon.png'),
   },
   {
     id: 'critical',
