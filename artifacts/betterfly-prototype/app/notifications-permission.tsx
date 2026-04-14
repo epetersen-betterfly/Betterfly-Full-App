@@ -18,7 +18,7 @@ export default function NotificationsPermissionScreen() {
 
   const handleDialogResponse = () => {
     setShowDialog(false);
-    router.push('/good-business');
+    router.push('/sanctuary');
   };
 
   return (
