@@ -32,12 +32,6 @@ export default function ValuePropScreen() {
   return (
     <LinearGradient colors={darkGradient.colors} locations={darkGradient.locations} style={styles.container}>
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <View style={styles.skipRow}>
-          <View style={{ flex: 1 }} />
-          <Pressable onPress={() => router.replace('/(tabs)')} hitSlop={12}>
-            <Text style={styles.skipText}>Skip</Text>
-          </Pressable>
-        </View>
         <ProgressBar screenName="value-prop" />
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
