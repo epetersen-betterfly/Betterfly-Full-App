@@ -83,19 +83,17 @@ export default function CoverageAmountScreen() {
             </View>
           </View>
 
-          {monthlyCost > 0 && (
-            <View style={styles.costCard}>
-              <View style={styles.costRow}>
-                <Text style={styles.costLabel}>Additional coverage</Text>
-                <Text style={styles.costValue}>{formatK(amount - 50000)}</Text>
-              </View>
-              <View style={styles.costDivider} />
-              <View style={styles.costRow}>
-                <Text style={styles.costLabel}>Monthly cost</Text>
-                <Text style={styles.costHighlight}>${monthlyCost.toFixed(2)}/mo</Text>
-              </View>
+          <View style={styles.costCard}>
+            <View style={styles.costRow}>
+              <Text style={styles.costLabel}>{monthlyCost > 0 ? 'Additional coverage' : 'Employer-paid coverage'}</Text>
+              <Text style={styles.costValue}>{monthlyCost > 0 ? formatK(amount - 50000) : formatK(amount)}</Text>
             </View>
-          )}
+            <View style={styles.costDivider} />
+            <View style={styles.costRow}>
+              <Text style={styles.costLabel}>Monthly cost</Text>
+              <Text style={styles.costHighlight}>{monthlyCost > 0 ? `$${monthlyCost.toFixed(2)}/mo` : '$0 \u2014 covered by employer'}</Text>
+            </View>
+          </View>
 
           <View style={styles.dynamicCopyContainer}>
             <Text style={styles.dynamicCopySmall}>That's about</Text>
