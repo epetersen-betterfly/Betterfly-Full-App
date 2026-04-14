@@ -26,9 +26,8 @@ const BOOST_OPTIONS = [
     title: 'Critical Illness Insurance',
     price: 8,
     originalPrice: 12,
-    iconBg: ['#B8E986', '#7BC67E'] as const,
+    iconBg: ['#A8E6CF', '#56C6A0'] as const,
     iconName: 'plus-circle' as const,
-    iconImage: require('@/assets/images/critical-illness-icon.png'),
   },
   {
     id: 'bike',
@@ -218,9 +217,9 @@ const styles = StyleSheet.create({
     gap: space['2xl'],
   },
   iconCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 72,
+    height: 72,
+    borderRadius: 36,
     alignItems: 'center',
     justifyContent: 'center',
   },
