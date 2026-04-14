@@ -36,6 +36,7 @@ const BOOST_OPTIONS = [
     originalPrice: 12,
     iconBg: ['#E8C8F5', '#C896E8'] as const,
     iconName: 'shield' as const,
+    iconImage: require('@/assets/images/bike-insurance-icon.png'),
   },
 ];
 
