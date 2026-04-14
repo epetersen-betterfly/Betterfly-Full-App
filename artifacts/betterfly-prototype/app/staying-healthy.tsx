@@ -67,7 +67,7 @@ export default function StayingHealthyScreen() {
 
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
           <Text style={styles.title}>
-            Let's talk about staying healthy.
+            Staying healthy with our biomarker lab testing
           </Text>
           <Text style={styles.subtitle}>
             Covering you for life's rainy days is just the start. We offer a free health check that tests 90+ biomarkers to give you a personalized plan that actually works.
