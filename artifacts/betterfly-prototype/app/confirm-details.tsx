@@ -87,19 +87,6 @@ export default function ConfirmDetailsScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.speechRow}>
-          <View style={styles.buddyCircle}>
-            <Image
-              source={require('@/assets/images/buddy-nav.png')}
-              resizeMode="cover"
-              style={styles.buddyImg}
-            />
-          </View>
-          <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>Here's what your employer shared with us</Text>
-          </View>
-        </View>
-
         <Text style={styles.title}>Look familiar?</Text>
         <Text style={styles.subtitle}>
           We pulled this from your employer's records. If something's off, just hit Edit.
