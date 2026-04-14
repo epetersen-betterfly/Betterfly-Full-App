@@ -48,9 +48,7 @@ function RootLayoutNav() {
       <Stack.Screen name="review-insurance" />
       <Stack.Screen name="change-request" />
       <Stack.Screen name="insurance-addons" />
-      <Stack.Screen name="addon-confirm" />
       <Stack.Screen name="coverage-amount" />
-      <Stack.Screen name="coverage-confirm" />
       <Stack.Screen name="coverage-beneficiaries" />
       <Stack.Screen name="select-premium" />
       <Stack.Screen name="non-eligible" options={{ animation: "fade" }} />
