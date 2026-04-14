@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
   freeTagText: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize.xs,
-    color: '#FFFFFF',
+    color: '#1A3A1A',
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
