@@ -14,7 +14,6 @@ import ProgressBar from '@/components/ProgressBar';
 const PILLS = [
   { label: 'Accident', faded: true },
   { label: 'Critical Illness', faded: false },
-  { label: 'Dental & Vision', faded: true },
 ];
 
 const addOnOptions = [
