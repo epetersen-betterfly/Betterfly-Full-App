@@ -29,7 +29,7 @@ export default function SanctuaryScreen() {
 
       <View style={styles.body}>
         <View style={styles.topSection}>
-          <Text style={styles.bigNumber}>1</Text>
+          <Text style={styles.bigNumber}>296</Text>
           <Text style={styles.sinceText}>Since April 2026</Text>
         </View>
 
@@ -42,7 +42,7 @@ export default function SanctuaryScreen() {
         </View>
 
         <View style={styles.bottomSection}>
-          <Text style={styles.title}>You've earned{'\n'}1 Betterfly</Text>
+          <Text style={styles.title}>You've earned{'\n'}296 Betterflies</Text>
           <Text style={styles.subtitle}>
             Earn Betterflies as you complete healthy habits and take care of yourself. Here's one Betterfly to start.
           </Text>
