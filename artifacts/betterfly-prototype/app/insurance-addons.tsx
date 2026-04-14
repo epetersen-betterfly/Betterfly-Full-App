@@ -29,6 +29,7 @@ const BOOST_OPTIONS = [
     iconBg: ['#A8E6CF', '#56C6A0'] as const,
     iconName: 'plus-circle' as const,
     iconImage: require('@/assets/images/insurance-globe-icon.png'),
+    overlayIcon: require('@/assets/images/cross-icon.png'),
   },
   {
     id: 'dental',
@@ -97,7 +98,12 @@ export default function InsuranceAddonsScreen() {
                     style={styles.card}
                   >
                     <View style={styles.cardInner}>
-                      {opt.iconImage && opt.showGradientBg ? (
+                      {opt.iconImage && opt.overlayIcon ? (
+                        <View style={styles.iconWrapper}>
+                          <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
+                          <Image source={opt.overlayIcon} style={styles.overlayIcon} resizeMode="contain" />
+                        </View>
+                      ) : opt.iconImage && opt.showGradientBg ? (
                         <LinearGradient colors={[opt.iconBg[0], opt.iconBg[1]]} style={styles.iconCircle}>
                           <Image source={opt.iconImage} style={styles.iconImageInner} resizeMode="contain" />
                         </LinearGradient>
@@ -130,7 +136,12 @@ export default function InsuranceAddonsScreen() {
                 ) : (
                   <View style={styles.card}>
                     <View style={styles.cardInner}>
-                      {opt.iconImage && opt.showGradientBg ? (
+                      {opt.iconImage && opt.overlayIcon ? (
+                        <View style={styles.iconWrapper}>
+                          <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
+                          <Image source={opt.overlayIcon} style={styles.overlayIcon} resizeMode="contain" />
+                        </View>
+                      ) : opt.iconImage && opt.showGradientBg ? (
                         <LinearGradient colors={[opt.iconBg[0], opt.iconBg[1]]} style={styles.iconCircle}>
                           <Image source={opt.iconImage} style={styles.iconImageInner} resizeMode="contain" />
                         </LinearGradient>
@@ -233,10 +244,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  iconWrapper: {
+    width: 72,
+    height: 72,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   iconImage: {
     width: 72,
     height: 72,
     borderRadius: 36,
+  },
+  overlayIcon: {
+    position: 'absolute',
+    width: 28,
+    height: 28,
   },
   iconImageInner: {
     width: 48,
