@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
+import ProgressBar from '@/components/ProgressBar';
 
 const BIOMARKERS = [
   { label: 'Cholesterol', value: '186 mg/dL' },
@@ -51,6 +52,10 @@ export default function BiomarkerIntroScreen() {
         locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
+
+      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
+        <ProgressBar screenName="biomarker-intro" />
+      </View>
 
       <Image
         source={require('@/assets/images/glow-ellipse-lime.png')}
@@ -104,6 +109,7 @@ export default function BiomarkerIntroScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
+  topBar: { paddingHorizontal: space['4xl'] },
   limeGlow: {
     position: 'absolute',
     alignSelf: 'center',

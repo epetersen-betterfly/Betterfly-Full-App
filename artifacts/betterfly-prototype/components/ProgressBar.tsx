@@ -5,6 +5,10 @@ import { StyleSheet, View } from 'react-native';
 import Colors from '@/constants/colors';
 
 const FLOW_SCREENS = [
+  'value-prop',
+  'staying-healthy',
+  'biomarker-intro',
+  'boring-stuff',
   'confirm-details',
   'signup',
   'review-insurance',

@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
+import ProgressBar from '@/components/ProgressBar';
 
 export default function BoringStuffScreen() {
   const insets = useSafeAreaInsets();
@@ -40,6 +41,10 @@ export default function BoringStuffScreen() {
         locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
+
+      <View style={[styles.topBar, { paddingTop: (isWeb ? 67 : insets.top) + space.md }]}>
+        <ProgressBar screenName="boring-stuff" />
+      </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
@@ -117,6 +122,7 @@ export default function BoringStuffScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
+  topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: {
     paddingHorizontal: space['4xl'],

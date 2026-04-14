@@ -6,6 +6,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize, textStyles } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
+import ProgressBar from '@/components/ProgressBar';
 
 
 export default function ValuePropScreen() {
@@ -30,10 +31,14 @@ export default function ValuePropScreen() {
 
   return (
     <LinearGradient colors={darkGradient.colors} locations={darkGradient.locations} style={styles.container}>
-      <View style={[styles.skipRow, { paddingTop: topPad + space.md }]}>
-        <Pressable onPress={() => router.replace('/(tabs)')} hitSlop={12}>
-          <Text style={styles.skipText}>Skip</Text>
-        </Pressable>
+      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
+        <View style={styles.skipRow}>
+          <View style={{ flex: 1 }} />
+          <Pressable onPress={() => router.replace('/(tabs)')} hitSlop={12}>
+            <Text style={styles.skipText}>Skip</Text>
+          </Pressable>
+        </View>
+        <ProgressBar screenName="value-prop" />
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <Image
@@ -67,10 +72,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  topBar: { paddingHorizontal: space['4xl'] },
   skipRow: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    paddingHorizontal: space['3xl'],
     paddingBottom: space.sm,
   },
   skipText: {
