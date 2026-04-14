@@ -67,7 +67,7 @@ export default function StayingHealthyScreen() {
 
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
           <Text style={styles.title}>
-            Now, let's talk about staying healthy.
+            Let's talk about staying healthy.
           </Text>
           <Text style={styles.subtitle}>
             Covering you for life's rainy days is just the start. Your employer also set you up with tools to help you never get there.
