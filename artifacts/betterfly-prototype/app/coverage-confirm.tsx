@@ -5,12 +5,16 @@ import React from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors, { darkGradientAlt } from '@/constants/colors';
+import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
 
-const MONTHLY_EXPENSES = 4500;
+const COST_MAP: Record<number, number> = {
+  100000: 8.50,
+  200000: 18.75,
+  500000: 42.00,
+};
 
 function formatCurrency(val: number) {
   return `$${(val / 1000).toLocaleString()}k`;
@@ -20,21 +24,17 @@ export default function CoverageConfirmScreen() {
   const { amount } = useLocalSearchParams<{ amount: string }>();
   const coverageAmount = Number(amount) || 100000;
   const additionalAmount = coverageAmount - 50000;
+  const monthlyCost = COST_MAP[coverageAmount] || 0;
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
-  const totalMonths = Math.round(coverageAmount / MONTHLY_EXPENSES);
-  const timeLabel = totalMonths > 11
-    ? `${Math.round(totalMonths / 12)} years`
-    : `${totalMonths} months`;
-
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={darkGradientAlt.colors}
-        locations={darkGradientAlt.locations}
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -43,41 +43,38 @@ export default function CoverageConfirmScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.speechRow}>
-          <View style={styles.buddyCircle}>
-            <Image
-              source={require('@/assets/images/buddy-nav.png')}
-              resizeMode="cover"
-              style={styles.buddyImg}
-            />
-          </View>
-          <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>Nice — you're taking a big step to protect your loved ones</Text>
-          </View>
-        </View>
-
         <Text style={styles.title}>Great choice!</Text>
         <Text style={styles.subtitle}>
-          You're interested in additional coverage.
+          Here's a summary of your coverage selection.
         </Text>
 
-        <View style={styles.selectionsList}>
-          <View style={styles.selectionCard}>
-            <Text style={styles.selectionTitle}>Additional Life Coverage</Text>
-            <Text style={styles.selectionDesc}>
-              +{formatCurrency(additionalAmount)} on top of your included $50k base coverage, for a total of {formatCurrency(coverageAmount)}.
-            </Text>
+        <View style={styles.cardList}>
+          <View style={styles.card}>
+            <View style={styles.cardRow}>
+              <Text style={styles.cardLabel}>Base coverage</Text>
+              <Text style={styles.cardValue}>$50k</Text>
+            </View>
+            <View style={styles.cardDivider} />
+            <View style={styles.cardRow}>
+              <Text style={styles.cardLabel}>Additional coverage</Text>
+              <Text style={styles.cardValue}>+{formatCurrency(additionalAmount)}</Text>
+            </View>
+            <View style={styles.cardDivider} />
+            <View style={styles.cardRow}>
+              <Text style={styles.cardLabel}>Total coverage</Text>
+              <Text style={styles.cardValueHighlight}>{formatCurrency(coverageAmount)}</Text>
+            </View>
           </View>
 
-          <View style={styles.summaryCard}>
-            <View style={styles.summaryRow}>
-              <Text style={styles.summaryLabel}>Total coverage</Text>
-              <Text style={styles.summaryValue}>{formatCurrency(coverageAmount)}</Text>
+          <View style={styles.costCard}>
+            <View style={styles.costRow}>
+              <Text style={styles.costLabel}>Employer-paid</Text>
+              <Text style={styles.costValue}>$0</Text>
             </View>
-            <View style={styles.summaryDivider} />
-            <View style={styles.summaryRow}>
-              <Text style={styles.summaryLabel}>That covers about</Text>
-              <Text style={styles.summaryValue}>{timeLabel}</Text>
+            <View style={styles.cardDivider} />
+            <View style={styles.costRow}>
+              <Text style={styles.costLabel}>Additional cost</Text>
+              <Text style={styles.costHighlight}>${monthlyCost.toFixed(2)}/mo</Text>
             </View>
           </View>
         </View>
@@ -87,6 +84,7 @@ export default function CoverageConfirmScreen() {
         source={require('@/assets/images/glow-ellipse-teal.png')}
         resizeMode="cover"
         style={styles.glowEllipse}
+        pointerEvents="none"
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
@@ -106,36 +104,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
     paddingTop: space['3xl'],
     paddingBottom: 140,
-    alignItems: 'center',
-    gap: space['2xl'],
-  },
-  speechRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.lg,
-    alignSelf: 'stretch',
-    marginBottom: space.md,
-  },
-  buddyCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    overflow: 'hidden',
-    backgroundColor: Colors.green[900],
-  },
-  buddyImg: { width: 52, height: 52 },
-  speechBubble: {
-    flex: 1,
-    backgroundColor: Colors.alpha.white12,
-    borderRadius: radius.lg,
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space.lg,
-  },
-  speechText: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: 20,
-    color: Colors.neutral[200],
   },
   title: {
     fontFamily: fontFamily.display,
@@ -143,6 +111,7 @@ const styles = StyleSheet.create({
     lineHeight: 50,
     color: Colors.textInverse as string,
     textAlign: 'center',
+    marginBottom: space['2xl'],
   },
   subtitle: {
     fontFamily: fontFamily.regular,
@@ -150,72 +119,69 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: Colors.neutral[300],
     textAlign: 'center',
-    maxWidth: 300,
+    marginBottom: space['5xl'],
   },
-  selectionsList: {
-    width: '100%',
-    gap: space.lg,
-    marginTop: space.lg,
+  cardList: {
+    gap: space['2xl'],
   },
-  selectionCard: {
-    backgroundColor: Colors.surfaceDarkAlt as string,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: Colors.alpha.white10,
-    padding: space['3xl'],
-    gap: space.lg,
-  },
-  selectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.lg,
-  },
-  checkBadge: {
-    width: 24,
-    height: 24,
-    borderRadius: radius.md,
-    backgroundColor: Colors.green[500],
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  selectionTitle: {
-    flex: 1,
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
-    color: Colors.green[400],
-  },
-  selectionDesc: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: 20,
-    color: Colors.neutral[400],
-  },
-  summaryCard: {
+  card: {
     backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: Colors.alpha.white10,
     padding: space['3xl'],
   },
-  summaryRow: {
+  cardRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  summaryLabel: {
+  cardDivider: {
+    height: 1,
+    backgroundColor: Colors.alpha.white10,
+    marginVertical: space.xl,
+  },
+  cardLabel: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
     color: Colors.neutral[400],
   },
-  summaryValue: {
+  cardValue: {
     fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
+    fontSize: fontSize.sm,
     color: Colors.textInverse as string,
   },
-  summaryDivider: {
-    height: 1,
-    backgroundColor: Colors.alpha.white10,
-    marginVertical: space['2xl'],
+  cardValueHighlight: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.green[400],
+  },
+  costCard: {
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    padding: space['3xl'],
+  },
+  costRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  costLabel: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+  },
+  costValue: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: Colors.textInverse as string,
+  },
+  costHighlight: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.green[400],
   },
   glowEllipse: {
     position: 'absolute',
