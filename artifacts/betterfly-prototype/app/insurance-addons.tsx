@@ -28,8 +28,8 @@ const BOOST_OPTIONS = [
     originalPrice: 12,
     iconBg: ['#A8E6CF', '#56C6A0'] as const,
     iconName: 'plus-circle' as const,
-    iconImage: require('@/assets/images/insurance-globe-icon.png'),
-    overlayIcon: require('@/assets/images/cross-icon.png'),
+    iconImage: require('@/assets/images/cross-icon.png'),
+    showGradientBg: true,
   },
   {
     id: 'dental',
