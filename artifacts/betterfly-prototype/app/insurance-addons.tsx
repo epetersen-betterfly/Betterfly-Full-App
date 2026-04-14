@@ -257,8 +257,8 @@ const styles = StyleSheet.create({
   },
   overlayIcon: {
     position: 'absolute',
-    width: 28,
-    height: 28,
+    width: 14,
+    height: 14,
   },
   iconImageInner: {
     width: 48,
