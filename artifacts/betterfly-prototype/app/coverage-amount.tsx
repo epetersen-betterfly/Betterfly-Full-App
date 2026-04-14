@@ -41,6 +41,10 @@ export default function CoverageAmountScreen() {
       </View>
 
       <View style={styles.content}>
+        <View style={styles.tagBadge}>
+          <Text style={styles.tagBadgeText}>Net new screen / Design in progress</Text>
+        </View>
+
         <Text style={styles.title}>How much is enough?</Text>
         <Text style={styles.subtitle}>
           You already have $50,000 in life coverage. Let's make sure it's enough.
@@ -106,6 +110,19 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: space['4xl'],
     paddingTop: space['4xl'],
+  },
+  tagBadge: {
+    alignSelf: 'center',
+    backgroundColor: Colors.amber[400],
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+    marginBottom: space['2xl'],
+  },
+  tagBadgeText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: '#1A1A00',
   },
   speechRow: {
     flexDirection: 'row',
