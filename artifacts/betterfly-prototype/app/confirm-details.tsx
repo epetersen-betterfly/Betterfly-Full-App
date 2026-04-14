@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -86,27 +86,29 @@ export default function ConfirmDetailsScreen() {
         <ProgressBar screenName="confirm-details" />
       </View>
 
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.title}>Look familiar?</Text>
-        <Text style={styles.subtitle}>
-          We pulled this from your employer's records. If something's off, just hit Edit.
-        </Text>
+      <View style={styles.body}>
+        <View style={styles.contentBlock}>
+          <Text style={styles.title}>Look familiar?</Text>
+          <Text style={styles.subtitle}>
+            We pulled this from your employer's records. If something's off, just hit Edit.
+          </Text>
 
-        <View style={styles.card}>
-          <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>Personal Information</Text>
-            <Pressable onPress={() => setEditing(!editing)}>
-              <Text style={styles.editLink}>{editing ? 'Done' : 'Edit'}</Text>
-            </Pressable>
-          </View>
+          <View style={styles.card}>
+            <View style={styles.cardHeader}>
+              <Text style={styles.cardTitle}>Personal Information</Text>
+              <Pressable onPress={() => setEditing(!editing)}>
+                <Text style={styles.editLink}>{editing ? 'Done' : 'Edit'}</Text>
+              </Pressable>
+            </View>
 
-          <View style={styles.fields}>
-            <FieldRow label="First Name" value={firstName} editing={editing} onChangeText={setFirstName} />
-            <FieldRow label="Last Name" value={lastName} editing={editing} onChangeText={setLastName} />
-            <FieldRow label="Date of Birth" value={dob} editing={editing} onChangeText={setDob} />
+            <View style={styles.fields}>
+              <FieldRow label="First Name" value={firstName} editing={editing} onChangeText={setFirstName} />
+              <FieldRow label="Last Name" value={lastName} editing={editing} onChangeText={setLastName} />
+              <FieldRow label="Date of Birth" value={dob} editing={editing} onChangeText={setDob} />
+            </View>
           </View>
         </View>
-      </ScrollView>
+      </View>
 
       <Image
         source={require('@/assets/images/glow-ellipse-teal.png')}
@@ -129,8 +131,13 @@ export default function ConfirmDetailsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
-  scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: 140 },
+  body: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    paddingHorizontal: space['4xl'],
+    paddingBottom: space['4xl'],
+  },
+  contentBlock: {},
   speechRow: {
     flexDirection: 'row',
     alignItems: 'center',
