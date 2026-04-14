@@ -87,7 +87,7 @@ export default function CoverageAmountScreen() {
             <View style={styles.costDivider} />
             <View style={styles.costRow}>
               <Text style={styles.costLabel}>Monthly cost</Text>
-              <Text style={styles.costHighlight}>{monthlyCost > 0 ? `$${monthlyCost.toFixed(2)}/mo` : '$0 \u2014 covered by employer'}</Text>
+              <Text style={styles.costHighlight}>{monthlyCost > 0 ? `$${monthlyCost.toFixed(2)}/mo` : '$0'}</Text>
             </View>
           </View>
 
