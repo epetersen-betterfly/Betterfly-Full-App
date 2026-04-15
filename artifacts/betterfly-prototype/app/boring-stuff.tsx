@@ -110,14 +110,14 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: space['4xl'],
     paddingTop: space['5xl'],
-    paddingBottom: 120,
+    paddingBottom: 40,
     flexGrow: 1,
+    justifyContent: 'flex-end',
   },
   titleBlock: {
     alignItems: 'center',
     gap: space.lg,
     marginBottom: space['5xl'],
-    paddingTop: 80,
   },
   title: {
     fontFamily: fontFamily.display,
