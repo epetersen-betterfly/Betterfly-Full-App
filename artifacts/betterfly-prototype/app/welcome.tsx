@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useRef } from 'react';
 import {
   Animated,
@@ -18,18 +19,21 @@ import { space, radius, componentHeight } from '@/constants/spacing';
 
 const { width: SW, height: SH } = Dimensions.get('window');
 
-const bgButterflies = require('@/assets/images/bg-butterflies-colorful.png');
 const glowButterfly = require('@/assets/images/butterfly-glow.png');
 const heroButterfly = require('@/assets/images/butterfly-hero.png');
 const rewardButterfly = require('@/assets/images/butterfly-reward.png');
 
 const ACCENTS = [
-  { img: glowButterfly, sz: 65, x: SW * 0.82, y: SH * 0.08, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 18 },
-  { img: heroButterfly, sz: 45, x: SW * 0.12, y: SH * 0.22, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -12 },
-  { img: rewardButterfly, sz: 30, x: SW * 0.88, y: SH * 0.32, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 22 },
-  { img: glowButterfly, sz: 50, x: SW * 0.08, y: SH * 0.88, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -15 },
-  { img: heroButterfly, sz: 40, x: SW * 0.85, y: SH * 0.68, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 10 },
-  { img: rewardButterfly, sz: 28, x: SW * 0.5, y: SH * 0.95, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -25 },
+  { img: glowButterfly, sz: 70, x: SW * 0.25, y: SH * 0.06, rot: 15 },
+  { img: heroButterfly, sz: 50, x: SW * 0.78, y: SH * 0.04, rot: -18 },
+  { img: rewardButterfly, sz: 28, x: SW * 0.55, y: SH * 0.10, rot: 22 },
+  { img: heroButterfly, sz: 35, x: SW * 0.10, y: SH * 0.14, rot: -8 },
+  { img: rewardButterfly, sz: 24, x: SW * 0.90, y: SH * 0.18, rot: 30 },
+  { img: glowButterfly, sz: 45, x: SW * 0.08, y: SH * 0.85, rot: -15 },
+  { img: heroButterfly, sz: 55, x: SW * 0.35, y: SH * 0.88, rot: 12 },
+  { img: rewardButterfly, sz: 30, x: SW * 0.70, y: SH * 0.82, rot: -20 },
+  { img: glowButterfly, sz: 35, x: SW * 0.92, y: SH * 0.78, rot: 25 },
+  { img: heroButterfly, sz: 22, x: SW * 0.50, y: SH * 0.93, rot: -10 },
 ];
 
 function FloatingButterfly({ cfg }: { cfg: typeof ACCENTS[0] }) {
@@ -68,9 +72,11 @@ export default function WelcomeScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.bgWrap}>
-        <Image source={bgButterflies} style={[styles.bgImage, { top: -80 }]} resizeMode="cover" />
-      </View>
+      <LinearGradient
+        colors={['#0a2e1a', '#0d4a28', '#0a3d20', '#0a2e1a']}
+        locations={[0, 0.35, 0.7, 1]}
+        style={StyleSheet.absoluteFillObject}
+      />
 
       {ACCENTS.map((cfg, i) => (
         <FloatingButterfly key={i} cfg={cfg} />
@@ -103,14 +109,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.surfaceInverse as string,
-    overflow: 'hidden',
-  },
-  bgWrap: {
-    ...StyleSheet.absoluteFillObject,
-  },
-  bgImage: {
-    width: '100%',
-    height: '100%',
   },
   content: {
     flex: 1,
