@@ -60,15 +60,15 @@ export default function ReviewInsuranceScreen() {
           <View style={styles.lifeCardInner}>
             <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
             <View style={styles.lifeContent}>
-              <View style={styles.lifeIncludedBadge}>
-                <Text style={styles.lifeIncludedText}>Already active</Text>
-              </View>
               <Text style={styles.lifeTitle}>Group Life Insurance</Text>
               <View style={styles.lifePriceRow}>
                 <Text style={styles.lifePriceLabel}>$50,000 coverage </Text>
                 <Text style={styles.lifeFree}>included</Text>
               </View>
               <Text style={styles.lifeDesc}>If something happens to you, your family receives $50,000. Already active, no action needed.</Text>
+            </View>
+            <View style={styles.lifeIncludedBadge}>
+              <Text style={styles.lifeIncludedText}>Active</Text>
             </View>
           </View>
         </View>
