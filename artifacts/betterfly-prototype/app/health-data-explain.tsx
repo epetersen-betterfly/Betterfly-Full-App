@@ -36,16 +36,20 @@ export default function HealthDataExplainScreen() {
           {"We know — \"health data\" sounds intense.\n\nBut here's the truth: we use it to make Betterfly work for you. To personalize your experience, power your insights, and reward you for your healthy habits.\n\nWe never sell it. We never share it with your employer. HIPAA protected. Full stop."}
         </Text>
 
-        <Pressable style={styles.checkRow} onPress={() => setAuthorized(!authorized)}>
-          <View style={[styles.checkbox, authorized && styles.checkboxChecked]}>
-            {authorized && <Feather name="check" size={14} color={Colors.surfaceInverse as string} />}
-          </View>
-          <Text style={styles.checkLabel}>I authorize Betterfly to collect and use my health data</Text>
-        </Pressable>
+        <View style={styles.termsSection}>
+          <Pressable style={[styles.checkRow, authorized && styles.checkRowActive]} onPress={() => setAuthorized(!authorized)}>
+            <View style={[styles.checkbox, authorized && styles.checkboxChecked]}>
+              {authorized && <Feather name="check" size={14} color={Colors.textInverse as string} />}
+            </View>
+            <Text style={styles.checkLabel}>I authorize Betterfly to collect and use my health data</Text>
+          </Pressable>
+        </View>
 
-        <Pressable onPress={() => {}}>
-          <Text style={styles.learnMore}>Learn more about how we protect your data</Text>
-        </Pressable>
+        <View style={styles.linksSection}>
+          <Pressable onPress={() => {}}>
+            <Text style={styles.linkText}>Learn more about how we protect your data</Text>
+          </Pressable>
+        </View>
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
@@ -82,42 +86,55 @@ const styles = StyleSheet.create({
     marginBottom: space['5xl'],
     textAlign: 'center',
   },
+  termsSection: {
+    gap: space.lg,
+  },
   checkRow: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     gap: space['2xl'],
     backgroundColor: Colors.alpha.white8,
-    borderRadius: radius.lg,
-    borderWidth: 1.5,
+    borderRadius: radius.full,
+    borderWidth: 1,
     borderColor: Colors.alpha.white10,
-    padding: space['3xl'],
-    marginBottom: space['3xl'],
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space['2xl'],
+  },
+  checkRowActive: {
+    backgroundColor: 'rgba(25,134,74,0.25)',
+    borderColor: 'rgba(25,134,74,0.4)',
   },
   checkbox: {
-    width: 24,
-    height: 24,
-    borderRadius: 6,
-    borderWidth: 2,
-    borderColor: Colors.alpha.white55,
+    width: 28,
+    height: 28,
+    borderRadius: radius.sm,
+    borderWidth: 1.5,
+    borderColor: Colors.alpha.white30,
+    backgroundColor: Colors.alpha.white5,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 2,
   },
   checkboxChecked: {
-    backgroundColor: Colors.interactivePrimaryDefault as string,
-    borderColor: Colors.interactivePrimaryDefault as string,
+    backgroundColor: Colors.green[600],
+    borderColor: Colors.green[600],
   },
   checkLabel: {
     flex: 1,
-    fontFamily: fontFamily.semibold,
+    fontFamily: fontFamily.medium,
     fontSize: fontSize.base,
     color: Colors.textInverse as string,
-    lineHeight: 22,
   },
-  learnMore: {
-    fontFamily: fontFamily.medium,
+  linksSection: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: space.lg,
+    marginTop: space['3xl'],
+  },
+  linkText: {
+    fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
-    color: Colors.interactivePrimaryDefault as string,
+    color: Colors.neutral[300],
     textDecorationLine: 'underline',
   },
   footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
