@@ -11,63 +11,22 @@ import { space, radius } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 
-function CheckboxOption({ title, description, checked, onToggle }: { title: string; description: string; checked: boolean; onToggle: () => void }) {
-  return (
-    <Pressable style={checkStyles.container} onPress={onToggle}>
-      <View style={[checkStyles.checkbox, checked && checkStyles.checkboxChecked]}>
-        {checked && <Feather name="check" size={14} color={Colors.surfaceInverse as string} />}
-      </View>
-      <View style={checkStyles.textWrap}>
-        <Text style={checkStyles.title}>{title}</Text>
-        <Text style={checkStyles.desc}>{description}</Text>
-      </View>
-    </Pressable>
-  );
-}
-
-const checkStyles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: space['2xl'],
-    backgroundColor: Colors.alpha.white8,
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: Colors.alpha.white10,
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space['2xl'],
+const ADDON_OPTIONS = [
+  {
+    id: 'accident',
+    title: 'Accident Insurance',
+    description: 'Covers unexpected injuries — hospital visits, broken bones, that kind of thing. Money goes straight to you.',
+    iconImage: require('@/assets/images/life-insurance-icon.png'),
+    iconBg: ['#F5E6C8', '#E8C896'] as const,
   },
-  checkbox: {
-    width: 28,
-    height: 28,
-    borderRadius: radius.sm,
-    borderWidth: 1.5,
-    borderColor: Colors.alpha.white30,
-    backgroundColor: Colors.alpha.white5,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 2,
+  {
+    id: 'critical',
+    title: 'Critical Illness & Cancer Coverage',
+    description: 'A lump sum if you\'re ever diagnosed with something serious. Helps cover what regular insurance doesn\'t touch.',
+    iconImage: require('@/assets/images/critical-illness-circle.png'),
+    iconBg: ['#A8E6CF', '#56C6A0'] as const,
   },
-  checkboxChecked: {
-    backgroundColor: Colors.green[600],
-    borderColor: Colors.green[600],
-  },
-  textWrap: {
-    flex: 1,
-    gap: space.sm,
-  },
-  title: {
-    fontFamily: fontFamily.medium,
-    fontSize: fontSize.base,
-    color: Colors.textInverse as string,
-  },
-  desc: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: 20,
-    color: Colors.neutral[400],
-  },
-});
+];
 
 export default function ReviewInsuranceScreen() {
   const insets = useSafeAreaInsets();
@@ -75,8 +34,12 @@ export default function ReviewInsuranceScreen() {
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
-  const [accidentChecked, setAccidentChecked] = useState(false);
-  const [criticalChecked, setCriticalChecked] = useState(false);
+  const [selected, setSelected] = useState<string[]>([]);
+  const toggle = (id: string) => {
+    setSelected((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -111,18 +74,27 @@ export default function ReviewInsuranceScreen() {
         </Text>
 
         <View style={styles.optionsStack}>
-          <CheckboxOption
-            title="Accident Insurance"
-            description="Covers unexpected injuries — hospital visits, broken bones, that kind of thing. Money goes straight to you."
-            checked={accidentChecked}
-            onToggle={() => setAccidentChecked(!accidentChecked)}
-          />
-          <CheckboxOption
-            title="Critical Illness & Cancer Coverage"
-            description="A lump sum if you're ever diagnosed with something serious. Helps cover what regular insurance doesn't touch."
-            checked={criticalChecked}
-            onToggle={() => setCriticalChecked(!criticalChecked)}
-          />
+          {ADDON_OPTIONS.map((opt) => {
+            const isSelected = selected.includes(opt.id);
+            return (
+              <Pressable key={opt.id} onPress={() => toggle(opt.id)}>
+                <View style={[styles.addonCard, isSelected && styles.addonCardSelected]}>
+                  <View style={styles.addonCardInner}>
+                    <Image source={opt.iconImage} style={styles.addonIcon} resizeMode="contain" />
+                    <View style={styles.addonContent}>
+                      <Text style={[styles.addonTitle, isSelected && styles.addonTitleSelected]}>{opt.title}</Text>
+                      <Text style={[styles.addonDesc, isSelected && styles.addonDescSelected]}>{opt.description}</Text>
+                    </View>
+                    {isSelected && (
+                      <View style={styles.addonCheck}>
+                        <Feather name="check" size={16} color="#1A3A1A" />
+                      </View>
+                    )}
+                  </View>
+                </View>
+              </Pressable>
+            );
+          })}
         </View>
       </ScrollView>
 
@@ -205,6 +177,56 @@ const styles = StyleSheet.create({
   },
   optionsStack: {
     gap: space.lg,
+  },
+  addonCard: {
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    padding: space['2xl'],
+  },
+  addonCardSelected: {
+    backgroundColor: 'rgba(25,134,74,0.25)',
+    borderColor: 'rgba(25,134,74,0.4)',
+  },
+  addonCardInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space['2xl'],
+  },
+  addonIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+  },
+  addonContent: {
+    flex: 1,
+    gap: space.sm,
+  },
+  addonTitle: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.base,
+    color: Colors.textInverse as string,
+  },
+  addonTitleSelected: {
+    color: Colors.textInverse as string,
+  },
+  addonDesc: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.xs,
+    lineHeight: 18,
+    color: Colors.neutral[400],
+  },
+  addonDescSelected: {
+    color: Colors.neutral[300],
+  },
+  addonCheck: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#A8E6CF',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   glowEllipse: {
     position: 'absolute',
