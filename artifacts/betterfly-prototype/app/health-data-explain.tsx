@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -26,12 +26,13 @@ export default function HealthDataExplainScreen() {
         style={StyleSheet.absoluteFill}
       />
 
+      <Image source={require('@/assets/images/health-data-mascot.png')} style={styles.mascotBg} resizeMode="contain" />
+
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <ProgressBar screenName="health-data-explain" />
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <Image source={require('@/assets/images/health-data-mascot.png')} style={styles.mascotImage} resizeMode="contain" />
         <Text style={styles.title}>Your health data makes this all work.</Text>
         <Text style={styles.subtitle}>
           {"We know — \"health data\" sounds intense.\n\nBut here's the truth: we use it to make Betterfly work for you. To personalize your experience, power your insights, and reward you for your healthy habits.\n\nWe never sell it. We never share it with your employer. HIPAA protected. Full stop."}
@@ -71,11 +72,15 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 40, flexGrow: 1, justifyContent: 'flex-end' },
-  mascotImage: {
-    width: 160,
-    height: 160,
+  mascotBg: {
+    position: 'absolute',
+    width: Dimensions.get('window').width * 1.4,
+    height: Dimensions.get('window').width * 1.4,
     alignSelf: 'center',
-    marginBottom: space['3xl'],
+    top: -Dimensions.get('window').width * 0.25,
+    left: (Dimensions.get('window').width - Dimensions.get('window').width * 1.4) / 2,
+    opacity: 0.85,
+    zIndex: 0,
   },
   title: {
     fontFamily: fontFamily.display,
