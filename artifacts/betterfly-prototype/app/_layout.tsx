@@ -45,6 +45,7 @@ function RootLayoutNav() {
 
       <Stack.Screen name="sanctuary" />
       <Stack.Screen name="good-business" />
+      <Stack.Screen name="health-data-explain" />
       <Stack.Screen name="review-insurance" />
       <Stack.Screen name="change-request" />
       <Stack.Screen name="insurance-addons" />

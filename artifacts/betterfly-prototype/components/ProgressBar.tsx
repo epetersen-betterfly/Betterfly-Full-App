@@ -9,6 +9,7 @@ const FLOW_SCREENS = [
   'staying-healthy',
   'biomarker-intro',
   'boring-stuff',
+  'health-data-explain',
   'review-insurance',
   'coverage-amount',
   'insurance-addons',

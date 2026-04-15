@@ -1,0 +1,139 @@
+import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
+import React, { useState } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import Colors, { darkGradient } from '@/constants/colors';
+import { fontFamily, fontSize } from '@/constants/typography';
+import { space, radius } from '@/constants/spacing';
+import ProgressBar from '@/components/ProgressBar';
+
+export default function HealthDataExplainScreen() {
+  const insets = useSafeAreaInsets();
+  const isWeb = Platform.OS === 'web';
+  const topPad = isWeb ? 67 : insets.top;
+  const bottomPad = isWeb ? 34 : insets.bottom;
+
+  const [authorized, setAuthorized] = useState(false);
+
+  return (
+    <View style={styles.container}>
+      <LinearGradient
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
+        <ProgressBar screenName="health-data-explain" />
+      </View>
+
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+        <Text style={styles.title}>Your health data makes this all work.</Text>
+        <Text style={styles.subtitle}>
+          {"We know — \"health data\" sounds intense.\n\nBut here's the truth: we use it to make Betterfly work for you. To personalize your experience, power your insights, and reward you for your healthy habits.\n\nWe never sell it. We never share it with your employer. HIPAA protected. Full stop."}
+        </Text>
+
+        <Pressable style={styles.checkRow} onPress={() => setAuthorized(!authorized)}>
+          <View style={[styles.checkbox, authorized && styles.checkboxChecked]}>
+            {authorized && <Feather name="check" size={14} color={Colors.surfaceInverse as string} />}
+          </View>
+          <Text style={styles.checkLabel}>I authorize Betterfly to collect and use my health data</Text>
+        </Pressable>
+
+        <Pressable onPress={() => {}}>
+          <Text style={styles.learnMore}>Learn more about how we protect your data</Text>
+        </Pressable>
+      </ScrollView>
+
+      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Pressable
+          style={[styles.button, !authorized && styles.buttonDisabled]}
+          onPress={() => router.push('/review-insurance')}
+          disabled={!authorized}
+        >
+          <Text style={[styles.buttonText, !authorized && styles.buttonTextDisabled]}>Continue</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
+  topBar: { paddingHorizontal: space['4xl'] },
+  scroll: { flex: 1 },
+  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['4xl'], paddingBottom: 120 },
+  title: {
+    fontFamily: fontFamily.display,
+    fontSize: fontSize['5xl'],
+    lineHeight: 50,
+    color: Colors.textInverse as string,
+    marginBottom: space['3xl'],
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: 24,
+    color: Colors.neutral[300],
+    marginBottom: space['5xl'],
+  },
+  checkRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space['2xl'],
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1.5,
+    borderColor: Colors.alpha.white10,
+    padding: space['3xl'],
+    marginBottom: space['3xl'],
+  },
+  checkbox: {
+    width: 24,
+    height: 24,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: Colors.alpha.white55,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 2,
+  },
+  checkboxChecked: {
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderColor: Colors.interactivePrimaryDefault as string,
+  },
+  checkLabel: {
+    flex: 1,
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: Colors.textInverse as string,
+    lineHeight: 22,
+  },
+  learnMore: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
+    color: Colors.interactivePrimaryDefault as string,
+    textDecorationLine: 'underline',
+  },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
+  button: {
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
+    alignItems: 'center',
+  },
+  buttonDisabled: {
+    opacity: 0.4,
+  },
+  buttonText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
+  },
+  buttonTextDisabled: {
+    opacity: 0.6,
+  },
+});
