@@ -27,7 +27,7 @@ export default function MagicLinkScreen() {
     loop.start();
 
     const timer = setTimeout(() => {
-      router.replace('/verify');
+      router.replace('/welcome');
     }, 5000);
 
     return () => {
