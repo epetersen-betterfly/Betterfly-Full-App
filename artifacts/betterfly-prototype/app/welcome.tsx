@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useRef } from 'react';
 import {
   Animated,
@@ -19,27 +18,18 @@ import { space, radius, componentHeight } from '@/constants/spacing';
 
 const { width: SW, height: SH } = Dimensions.get('window');
 
-const cyan1 = require('@/assets/images/butterflies/cyan-1.png');
-const cyan2 = require('@/assets/images/butterflies/cyan-2.png');
-const pink1 = require('@/assets/images/butterflies/pink-1.png');
-const pink2 = require('@/assets/images/butterflies/pink-2.png');
-const purple1 = require('@/assets/images/butterflies/purple-1.png');
-const purple2 = require('@/assets/images/butterflies/purple-2.png');
-const green1 = require('@/assets/images/butterflies/green-1.png');
-const green2 = require('@/assets/images/butterflies/green-2.png');
-const green3 = require('@/assets/images/butterflies/green-3.png');
+const bgButterflies = require('@/assets/images/bg-butterflies-colorful.png');
+const glowButterfly = require('@/assets/images/butterfly-glow.png');
+const heroButterfly = require('@/assets/images/butterfly-hero.png');
+const rewardButterfly = require('@/assets/images/butterfly-reward.png');
 
 const ACCENTS = [
-  { img: green1, sz: 75, x: SW * 0.22, y: SH * 0.05, rot: 12 },
-  { img: cyan1, sz: 50, x: SW * 0.80, y: SH * 0.04, rot: -15 },
-  { img: pink1, sz: 30, x: SW * 0.55, y: SH * 0.11, rot: 20 },
-  { img: purple1, sz: 40, x: SW * 0.08, y: SH * 0.15, rot: -10 },
-  { img: cyan2, sz: 28, x: SW * 0.92, y: SH * 0.20, rot: 25 },
-  { img: green2, sz: 55, x: SW * 0.06, y: SH * 0.82, rot: -12 },
-  { img: purple2, sz: 60, x: SW * 0.30, y: SH * 0.86, rot: 15 },
-  { img: pink2, sz: 35, x: SW * 0.65, y: SH * 0.80, rot: -22 },
-  { img: cyan1, sz: 45, x: SW * 0.90, y: SH * 0.76, rot: 18 },
-  { img: green3, sz: 25, x: SW * 0.50, y: SH * 0.93, rot: -8 },
+  { img: glowButterfly, sz: 65, x: SW * 0.82, y: SH * 0.08, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 18 },
+  { img: heroButterfly, sz: 45, x: SW * 0.12, y: SH * 0.22, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -12 },
+  { img: rewardButterfly, sz: 30, x: SW * 0.88, y: SH * 0.32, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 22 },
+  { img: glowButterfly, sz: 50, x: SW * 0.08, y: SH * 0.72, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -15 },
+  { img: heroButterfly, sz: 40, x: SW * 0.85, y: SH * 0.68, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 10 },
+  { img: rewardButterfly, sz: 28, x: SW * 0.5, y: SH * 0.88, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -25 },
 ];
 
 function FloatingButterfly({ cfg }: { cfg: typeof ACCENTS[0] }) {
@@ -78,11 +68,9 @@ export default function WelcomeScreen() {
 
   return (
     <View style={styles.container}>
-      <LinearGradient
-        colors={['#0a2e1a', '#0d4a28', '#0a3d20', '#0a2e1a']}
-        locations={[0, 0.35, 0.7, 1]}
-        style={StyleSheet.absoluteFillObject}
-      />
+      <View style={styles.bgWrap}>
+        <Image source={bgButterflies} style={styles.bgImage} resizeMode="cover" />
+      </View>
 
       {ACCENTS.map((cfg, i) => (
         <FloatingButterfly key={i} cfg={cfg} />
@@ -91,9 +79,8 @@ export default function WelcomeScreen() {
       <Animated.View style={[styles.content, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
         <View style={styles.titleBlock}>
           <Text style={styles.title}>{'We\'re Betterfly'}</Text>
-          <Text style={styles.subtitle}>You're probably here because your employer asked you to be. And you're probably expecting to forget this app exists until something goes wrong.</Text>
-          <Text style={styles.tagline}>That's fair.{'\n'}Most insurance works that way.</Text>
-          <Text style={styles.tagline}>Betterfly works better.</Text>
+          <Text style={styles.subtitle}>We give you access to better health.</Text>
+          <Text style={styles.tagline}>Most insurance waits for something to go wrong. We actually want you to stay healthy.</Text>
         </View>
       </Animated.View>
 
@@ -115,6 +102,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.surfaceInverse as string,
+    overflow: 'hidden',
+  },
+  bgWrap: {
+    ...StyleSheet.absoluteFillObject,
+  },
+  bgImage: {
+    width: '100%',
+    height: '100%',
   },
   content: {
     flex: 1,
