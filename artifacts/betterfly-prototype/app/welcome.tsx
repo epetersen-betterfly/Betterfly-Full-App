@@ -18,7 +18,7 @@ import { space, radius, componentHeight } from '@/constants/spacing';
 
 const { width: SW, height: SH } = Dimensions.get('window');
 
-const bgButterflies = require('@/assets/images/bg-onboarding.jpg');
+const bgButterflies = require('@/assets/images/bg-butterflies-colorful.png');
 const glowButterfly = require('@/assets/images/butterfly-glow.png');
 const heroButterfly = require('@/assets/images/butterfly-hero.png');
 const rewardButterfly = require('@/assets/images/butterfly-reward.png');
@@ -27,7 +27,7 @@ const ACCENTS = [
   { img: glowButterfly, sz: 65, x: SW * 0.82, y: SH * 0.08, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 18 },
   { img: heroButterfly, sz: 45, x: SW * 0.12, y: SH * 0.22, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -12 },
   { img: rewardButterfly, sz: 30, x: SW * 0.88, y: SH * 0.32, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 22 },
-  { img: glowButterfly, sz: 50, x: SW * 0.08, y: SH * 0.85, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -15 },
+  { img: glowButterfly, sz: 50, x: SW * 0.5, y: SH * 0.8, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -15 },
   { img: heroButterfly, sz: 40, x: SW * 0.85, y: SH * 0.68, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 10 },
   { img: rewardButterfly, sz: 28, x: SW * 0.5, y: SH * 0.88, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -25 },
 ];
@@ -137,9 +137,6 @@ const styles = StyleSheet.create({
     lineHeight: fontSize.base * 1.5,
     color: Colors.alpha.white55,
     textAlign: 'center',
-    textShadowColor: 'rgba(0, 0, 0, 0.7)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 8,
   },
   footer: {
     paddingHorizontal: space['5xl'],
