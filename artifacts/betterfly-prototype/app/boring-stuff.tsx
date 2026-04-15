@@ -110,7 +110,7 @@ export default function BoringStuffScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={[styles.button, !allReady && styles.buttonDisabled]}
-          onPress={() => router.push('/confirm-details')}
+          onPress={() => router.push('/review-insurance')}
           disabled={!allReady}
         >
           <Text style={[styles.buttonText, !allReady && styles.buttonTextDisabled]}>Accept and Continue</Text>
