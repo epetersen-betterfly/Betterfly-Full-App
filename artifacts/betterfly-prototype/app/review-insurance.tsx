@@ -1,99 +1,69 @@
 import { Feather } from '@expo/vector-icons';
-import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
-import { userProfile } from '@/data/mock_data';
 
 import ProgressBar from '@/components/ProgressBar';
-type CoverageCard = {
-  title: string;
-  value: string;
-  highlight?: boolean;
-  small?: boolean;
-  description?: string;
-};
 
-function CoverageCardItem({ title, value, highlight, small, description }: CoverageCard) {
-  if (highlight) {
-    return (
-      <View style={[cardStyles.card, cardStyles.cardHighlight]}>
-        <Text style={[cardStyles.cardTitle, cardStyles.cardTitleHighlight]}>{title}</Text>
-        <Text style={cardStyles.cardValueLarge}>{value}</Text>
-        {description && <Text style={[cardStyles.cardDesc, cardStyles.cardDescHighlight]}>{description}</Text>}
-      </View>
-    );
-  }
-
+function CheckboxOption({ title, description, checked, onToggle }: { title: string; description: string; checked: boolean; onToggle: () => void }) {
   return (
-    <View style={cardStyles.card}>
-      <View style={cardStyles.cardHeader}>
-        <Text style={cardStyles.cardTitle}>{title}</Text>
-        <Text style={[cardStyles.cardValue, small && cardStyles.cardValueSmall]}>{value}</Text>
+    <Pressable style={checkStyles.container} onPress={onToggle}>
+      <View style={[checkStyles.checkbox, checked && checkStyles.checkboxChecked]}>
+        {checked && <Feather name="check" size={14} color={Colors.surfaceInverse as string} />}
       </View>
-      {description && <Text style={cardStyles.cardDesc}>{description}</Text>}
-    </View>
+      <View style={checkStyles.textWrap}>
+        <Text style={checkStyles.title}>{title}</Text>
+        <Text style={checkStyles.desc}>{description}</Text>
+      </View>
+    </Pressable>
   );
 }
 
-const cardStyles = StyleSheet.create({
-  card: {
-    width: '100%',
+const checkStyles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space['2xl'],
     backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
     borderWidth: 1.5,
     borderColor: Colors.alpha.white10,
     padding: space['3xl'],
-    gap: space['2xl'],
   },
-  cardHighlight: {
-    backgroundColor: Colors.alpha.white8,
-    borderColor: Colors.alpha.white10,
-    overflow: 'hidden',
+  checkbox: {
+    width: 24,
+    height: 24,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: Colors.alpha.white55,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 2,
   },
-  cardHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    gap: space.lg,
+  checkboxChecked: {
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderColor: Colors.interactivePrimaryDefault as string,
   },
-  cardTitle: {
+  textWrap: {
+    flex: 1,
+    gap: space.md,
+  },
+  title: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
     color: Colors.textInverse as string,
-    flex: 1,
   },
-  cardTitleHighlight: {
-    color: Colors.textInverse as string,
-  },
-  cardDesc: {
+  desc: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
     lineHeight: 20,
     color: Colors.neutral[400],
-  },
-  cardDescHighlight: {
-    color: Colors.alpha.white80,
-  },
-  cardValue: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.sm,
-    color: Colors.textInverse as string,
-  },
-  cardValueLarge: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize['2xl'],
-    color: Colors.textInverse as string,
-  },
-  cardValueSmall: {
-    fontSize: fontSize.sm,
-    fontFamily: fontFamily.regular,
   },
 });
 
@@ -103,19 +73,8 @@ export default function ReviewInsuranceScreen() {
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
-  const healthcareCards: CoverageCard[] = [
-    { title: 'Primary Care Visits', value: '$25 copay' },
-    { title: 'Prescription Drugs', value: '$10-15 per fill' },
-    { title: 'Preventive Care', value: '$0 copay' },
-  ];
-
-  const insuranceCards: CoverageCard[] = [];
-
-  const addonCards: CoverageCard[] = [
-    { title: 'Supplemental Life', value: 'As low as $12/month', small: true },
-    { title: 'Supplemental Accident', value: 'As low as $6/month', small: true },
-    { title: 'Critical Illness', value: 'As low as $8/month', small: true },
-  ];
+  const [accidentChecked, setAccidentChecked] = useState(false);
+  const [criticalChecked, setCriticalChecked] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -130,42 +89,39 @@ export default function ReviewInsuranceScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.tagBadge}>
-          <Text style={styles.tagBadgeText}>Net new screen / Design in progress</Text>
+        <Text style={styles.title}>Let's look at what's already yours</Text>
+
+        <View style={styles.includedSection}>
+          <View style={styles.includedHeader}>
+            <View style={styles.checkCircle}>
+              <Feather name="check" size={16} color="#1A3A1A" />
+            </View>
+            <Text style={styles.includedLabel}>Already included (on us)</Text>
+          </View>
+          <Text style={styles.includedTitle}>Group Life Insurance</Text>
+          <Text style={styles.includedDesc}>
+            If something happens to you, your family receives $50,000. Already active, no action needed.
+          </Text>
         </View>
 
-        <Text style={styles.title}>Let's look at what's already yours</Text>
-        <Text style={styles.subtitle}>
-          Your employer already set you up with the basics.
+        <Text style={styles.sectionPrompt}>
+          Not all rainy days are created equal. Select all you might be interested in.
         </Text>
 
-        <View style={styles.sectionBlock}>
-          <View style={styles.lifeCard}>
-            <LinearGradient
-              colors={['#A8E6CF', '#7DD3B0', '#56C6A0']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.lifeCardImage}
-            >
-              <View style={styles.includedBadge}>
-                <Text style={styles.includedBadgeText}>Included</Text>
-              </View>
-              <Image
-                source={require('@/assets/images/life-insurance-icon.png')}
-                style={styles.lifeCardIcon}
-                resizeMode="contain"
-              />
-            </LinearGradient>
-            <View style={styles.lifeCardInfo}>
-              <Text style={styles.lifeCardTitle}>Life Insurance</Text>
-              <View style={styles.lifeCardPriceRow}>
-                <Text style={styles.lifeCardPayout}>$50k payout </Text>
-                <Text style={styles.lifeCardIncluded}>included (on us)</Text>
-              </View>
-            </View>
-          </View>
+        <View style={styles.optionsStack}>
+          <CheckboxOption
+            title="Accident Insurance"
+            description="Covers unexpected injuries — hospital visits, broken bones, that kind of thing. Money goes straight to you."
+            checked={accidentChecked}
+            onToggle={() => setAccidentChecked(!accidentChecked)}
+          />
+          <CheckboxOption
+            title="Critical Illness & Cancer Coverage"
+            description="A lump sum if you're ever diagnosed with something serious. Helps cover what regular insurance doesn't touch."
+            checked={criticalChecked}
+            onToggle={() => setCriticalChecked(!criticalChecked)}
+          />
         </View>
-
       </ScrollView>
 
       <Image
@@ -187,134 +143,61 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 120, paddingTop: space['4xl'] },
-  tagBadge: {
-    alignSelf: 'center',
-    backgroundColor: Colors.amber[400],
-    borderRadius: 999,
-    paddingHorizontal: 14,
-    paddingVertical: 5,
-    marginBottom: space['2xl'],
-  },
-  tagBadgeText: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.xs,
-    color: '#1A1A00',
-  },
-  speechRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: space['4xl'],
-    gap: space.lg,
-    marginTop: space['3xl'],
-    marginBottom: space['4xl'],
-  },
-  buddyCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    overflow: 'hidden',
-    backgroundColor: Colors.green[900],
-  },
-  buddyImg: { width: 52, height: 52 },
-  speechBubble: {
-    backgroundColor: Colors.alpha.white12,
-    borderRadius: radius.lg,
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space.lg,
-  },
-  speechText: {
-    fontFamily: fontFamily.medium,
-    fontSize: fontSize.sm,
-    color: Colors.neutral[200],
-  },
+  scrollContent: { paddingBottom: 120, paddingTop: space['4xl'], paddingHorizontal: space['4xl'] },
   title: {
     fontFamily: fontFamily.display,
     fontSize: fontSize['5xl'],
     lineHeight: 50,
     color: Colors.textInverse as string,
-    paddingHorizontal: space['4xl'],
-    marginBottom: space['2xl'],
-    textAlign: 'center',
-  },
-  subtitle: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.base,
-    lineHeight: 24,
-    color: Colors.neutral[300],
-    paddingHorizontal: space['4xl'],
-    marginBottom: space['5xl'],
-    textAlign: 'center',
-  },
-  sectionBlock: {
     marginBottom: space['4xl'],
   },
-  sectionTitle: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
-    color: Colors.neutral[200],
-    paddingHorizontal: space['4xl'],
-    marginBottom: space['2xl'],
-  },
-  cardsRow: {
-    paddingHorizontal: space['4xl'],
-    gap: space.lg,
-  },
-  cardsStack: {
-    paddingHorizontal: space['4xl'],
-    gap: space.lg,
-  },
-  lifeCard: {
-    paddingHorizontal: space['4xl'],
-    gap: space['2xl'],
-  },
-  lifeCardImage: {
+  includedSection: {
+    backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
-    height: 160,
+    borderWidth: 1.5,
+    borderColor: Colors.alpha.white10,
     padding: space['3xl'],
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    gap: space['2xl'],
+    marginBottom: space['5xl'],
   },
-  includedBadge: {
-    alignSelf: 'flex-end',
-    backgroundColor: 'rgba(255,255,255,0.3)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.4)',
-    borderRadius: 999,
-    paddingHorizontal: 14,
-    paddingVertical: 5,
+  includedHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
   },
-  includedBadgeText: {
+  checkCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#A8E6CF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  includedLabel: {
     fontFamily: fontFamily.semibold,
-    fontSize: fontSize.xs,
-    color: '#1A3A1A',
+    fontSize: fontSize.sm,
+    color: '#A8E6CF',
   },
-  lifeCardIcon: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-  },
-  lifeCardInfo: {
-    gap: 4,
-  },
-  lifeCardTitle: {
+  includedTitle: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize.lg,
     color: Colors.textInverse as string,
   },
-  lifeCardPriceRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
+  includedDesc: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[400],
   },
-  lifeCardPayout: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.base,
-    color: Colors.textInverse as string,
-  },
-  lifeCardIncluded: {
+  sectionPrompt: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
-    color: Colors.neutral[400],
+    lineHeight: 24,
+    color: Colors.neutral[300],
+    marginBottom: space['3xl'],
+  },
+  optionsStack: {
+    gap: space.lg,
   },
   glowEllipse: {
     position: 'absolute',
