@@ -4,6 +4,7 @@ import {
   Animated,
   Dimensions,
   Easing,
+  Image,
   Platform,
   Pressable,
   StyleSheet,
@@ -17,31 +18,35 @@ import { space, radius, componentHeight } from '@/constants/spacing';
 
 const { width: SW, height: SH } = Dimensions.get('window');
 
-let RiveComponent: React.ComponentType<any> | null = null;
-if (Platform.OS === 'web') {
-  try {
-    const RiveModule = require('@rive-app/react-canvas');
-    RiveComponent = RiveModule.default || RiveModule.RiveComponent || null;
-  } catch (e) {
-    RiveComponent = null;
-  }
-}
+const bgButterflies = require('@/assets/images/bg-butterflies-colorful.png');
+const glowButterfly = require('@/assets/images/butterfly-glow.png');
+const heroButterfly = require('@/assets/images/butterfly-hero.png');
+const rewardButterfly = require('@/assets/images/butterfly-reward.png');
 
-function RiveAnimation() {
-  if (Platform.OS === 'web' && RiveComponent) {
-    const Rive = RiveComponent;
-    return (
-      <View style={styles.riveContainer}>
-        <Rive
-          src="/betterfly-motion.riv"
-          style={{ width: '100%', height: '100%' }}
-          automaticallyHandleEvents
-        />
-      </View>
-    );
-  }
+const ACCENTS = [
+  { img: glowButterfly, sz: 65, x: SW * 0.82, y: SH * 0.08, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 18 },
+  { img: heroButterfly, sz: 45, x: SW * 0.12, y: SH * 0.22, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -12 },
+  { img: rewardButterfly, sz: 30, x: SW * 0.88, y: SH * 0.32, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 22 },
+  { img: glowButterfly, sz: 50, x: SW * 0.08, y: SH * 0.72, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -15 },
+  { img: heroButterfly, sz: 40, x: SW * 0.85, y: SH * 0.68, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 10 },
+  { img: rewardButterfly, sz: 28, x: SW * 0.5, y: SH * 0.88, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -25 },
+];
 
-  return null;
+function FloatingButterfly({ cfg }: { cfg: typeof ACCENTS[0] }) {
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        left: cfg.x - cfg.sz / 2,
+        top: cfg.y - cfg.sz / 2,
+        width: cfg.sz,
+        height: cfg.sz,
+        transform: [{ rotate: `${cfg.rot}deg` }],
+      }}
+    >
+      <Image source={cfg.img} style={{ width: cfg.sz, height: cfg.sz }} resizeMode="contain" />
+    </View>
+  );
 }
 
 export default function WelcomeScreen() {
@@ -63,7 +68,13 @@ export default function WelcomeScreen() {
 
   return (
     <View style={styles.container}>
-      <RiveAnimation />
+      <View style={styles.bgWrap}>
+        <Image source={bgButterflies} style={styles.bgImage} resizeMode="cover" />
+      </View>
+
+      {ACCENTS.map((cfg, i) => (
+        <FloatingButterfly key={i} cfg={cfg} />
+      ))}
 
       <Animated.View style={[styles.content, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
         <View style={styles.titleBlock}>
@@ -93,9 +104,12 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surfaceInverse as string,
     overflow: 'hidden',
   },
-  riveContainer: {
+  bgWrap: {
     ...StyleSheet.absoluteFillObject,
-    zIndex: 0,
+  },
+  bgImage: {
+    width: '100%',
+    height: '100%',
   },
   content: {
     flex: 1,
