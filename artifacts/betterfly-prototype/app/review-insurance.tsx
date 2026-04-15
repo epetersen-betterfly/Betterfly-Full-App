@@ -91,17 +91,17 @@ export default function ReviewInsuranceScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.title}>Let's look at what's already yours</Text>
 
-        <View style={styles.includedSection}>
-          <View style={styles.includedHeader}>
-            <View style={styles.checkCircle}>
-              <Feather name="check" size={16} color="#1A3A1A" />
-            </View>
-            <Text style={styles.includedLabel}>Already included (on us)</Text>
+        <View style={styles.includedRow}>
+          <View style={styles.includedCheckbox}>
+            <Feather name="check" size={14} color={Colors.textInverse as string} />
           </View>
-          <Text style={styles.includedTitle}>Group Life Insurance</Text>
-          <Text style={styles.includedDesc}>
-            If something happens to you, your family receives $50,000. Already active, no action needed.
-          </Text>
+          <View style={styles.includedTextWrap}>
+            <Text style={styles.includedLabel}>Already included (on us)</Text>
+            <Text style={styles.includedTitle}>Group Life Insurance</Text>
+            <Text style={styles.includedDesc}>
+              If something happens to you, your family receives $50,000. Already active, no action needed.
+            </Text>
+          </View>
         </View>
 
         <Text style={styles.sectionPrompt}>
@@ -152,36 +152,40 @@ const styles = StyleSheet.create({
     marginBottom: space['4xl'],
     textAlign: 'center',
   },
-  includedSection: {
-    backgroundColor: Colors.alpha.white8,
-    borderRadius: radius.lg,
-    borderWidth: 1.5,
-    borderColor: Colors.alpha.white10,
-    padding: space['3xl'],
+  includedRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     gap: space['2xl'],
+    backgroundColor: 'rgba(25,134,74,0.25)',
+    borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: 'rgba(25,134,74,0.4)',
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space['2xl'],
     marginBottom: space['5xl'],
   },
-  includedHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.lg,
-  },
-  checkCircle: {
+  includedCheckbox: {
     width: 28,
     height: 28,
-    borderRadius: 14,
-    backgroundColor: '#A8E6CF',
+    borderRadius: radius.sm,
+    backgroundColor: Colors.green[600],
+    borderWidth: 1.5,
+    borderColor: Colors.green[600],
     alignItems: 'center',
     justifyContent: 'center',
   },
+  includedTextWrap: {
+    flex: 1,
+    gap: space.sm,
+  },
   includedLabel: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.sm,
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.xs,
     color: '#A8E6CF',
   },
   includedTitle: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.lg,
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.base,
     color: Colors.textInverse as string,
   },
   includedDesc: {
