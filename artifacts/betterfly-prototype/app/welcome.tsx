@@ -29,7 +29,7 @@ const ACCENTS = [
   { img: rewardButterfly, sz: 30, x: SW * 0.88, y: SH * 0.32, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 22 },
   { img: glowButterfly, sz: 50, x: SW * 0.08, y: SH * 0.72, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -15 },
   { img: heroButterfly, sz: 40, x: SW * 0.85, y: SH * 0.68, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: 10 },
-  { img: rewardButterfly, sz: 28, x: SW * 0.5, y: SH * 0.88, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -25 },
+  { img: rewardButterfly, sz: 28, x: SW * 0.5, y: SH * 0.78, fromX: 0, fromY: 0, delay: 0, dur: 0, rot: -25 },
 ];
 
 function FloatingButterfly({ cfg }: { cfg: typeof ACCENTS[0] }) {
