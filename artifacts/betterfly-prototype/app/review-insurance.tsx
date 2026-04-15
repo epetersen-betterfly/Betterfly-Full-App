@@ -56,9 +56,9 @@ export default function ReviewInsuranceScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.title}>Let's look at what's already yours</Text>
 
-        <View style={styles.lifeCard}>
-          <View style={styles.lifeCardInner}>
-            <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
+        <View style={styles.lifeCardWrapper}>
+          <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
+          <View style={styles.lifeCard}>
             <View style={styles.lifeContent}>
               <View style={styles.lifeIncludedBadge}>
                 <Text style={styles.lifeIncludedText}>Already active</Text>
@@ -130,26 +130,29 @@ const styles = StyleSheet.create({
     marginBottom: space['4xl'],
     textAlign: 'center',
   },
+  lifeCardWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: space['5xl'],
+  },
+  lifeIcon: {
+    width: 80,
+    height: 80,
+    borderRadius: 16,
+    zIndex: 2,
+    marginRight: -16,
+  },
   lifeCard: {
+    flex: 1,
     backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: Colors.alpha.white10,
-    padding: space['2xl'],
-    marginBottom: space['5xl'],
-  },
-  lifeCardInner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space['2xl'],
-  },
-  lifeIcon: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    paddingLeft: space['4xl'],
+    paddingRight: space['2xl'],
+    paddingVertical: space['2xl'],
   },
   lifeContent: {
-    flex: 1,
     gap: space.sm,
   },
   lifeTitle: {
