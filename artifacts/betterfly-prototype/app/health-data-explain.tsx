@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 40, flexGrow: 1, justifyContent: 'flex-end', marginTop: 40 },
+  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 40, flexGrow: 1, justifyContent: 'flex-end' },
   mascotBg: {
     position: 'absolute',
     width: Dimensions.get('window').width * 1.4,
@@ -87,6 +87,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize['5xl'],
     lineHeight: 50,
     color: Colors.textInverse as string,
+    marginTop: 60,
     marginBottom: space['3xl'],
     textAlign: 'center',
   },
