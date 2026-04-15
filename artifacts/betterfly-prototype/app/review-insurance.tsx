@@ -69,9 +69,6 @@ export default function ReviewInsuranceScreen() {
                 <Text style={styles.lifeIncludedText}>Already active</Text>
               </View>
             </View>
-            <View style={styles.lifeCheck}>
-              <Feather name="check" size={16} color="#1A3A1A" />
-            </View>
           </View>
         </View>
 
