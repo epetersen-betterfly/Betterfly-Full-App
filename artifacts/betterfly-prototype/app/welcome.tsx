@@ -18,7 +18,7 @@ import { space, radius, componentHeight } from '@/constants/spacing';
 
 const { width: SW, height: SH } = Dimensions.get('window');
 
-const bgButterflies = require('@/assets/images/bg-butterflies-colorful.png');
+const bgButterflies = require('@/assets/images/bg-onboarding.jpg');
 const glowButterfly = require('@/assets/images/butterfly-glow.png');
 const heroButterfly = require('@/assets/images/butterfly-hero.png');
 const rewardButterfly = require('@/assets/images/butterfly-reward.png');
