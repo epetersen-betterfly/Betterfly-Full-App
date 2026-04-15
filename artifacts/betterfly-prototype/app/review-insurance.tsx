@@ -57,6 +57,9 @@ export default function ReviewInsuranceScreen() {
         <Text style={styles.title}>Let's look at what's already yours</Text>
 
         <View style={styles.lifeCard}>
+          <View style={styles.lifeIncludedBadge}>
+            <Text style={styles.lifeIncludedText}>Already active</Text>
+          </View>
           <View style={styles.lifeCardInner}>
             <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
             <View style={styles.lifeContent}>
@@ -64,9 +67,6 @@ export default function ReviewInsuranceScreen() {
               <View style={styles.lifePriceRow}>
                 <Text style={styles.lifePriceLabel}>$50,000 coverage </Text>
                 <Text style={styles.lifeFree}>included</Text>
-              </View>
-              <View style={styles.lifeIncludedBadge}>
-                <Text style={styles.lifeIncludedText}>Already active</Text>
               </View>
             </View>
           </View>
@@ -176,6 +176,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     paddingHorizontal: 10,
     paddingVertical: 3,
+    marginBottom: space.lg,
   },
   lifeIncludedText: {
     fontFamily: fontFamily.medium,
