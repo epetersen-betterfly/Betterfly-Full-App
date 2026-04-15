@@ -68,6 +68,7 @@ export default function ReviewInsuranceScreen() {
                 <Text style={styles.lifePriceLabel}>$50,000 coverage </Text>
                 <Text style={styles.lifeFree}>included</Text>
               </View>
+              <Text style={styles.lifeDesc}>If something happens to you, your family receives $50,000. Already active, no action needed.</Text>
             </View>
           </View>
         </View>
@@ -169,6 +170,12 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.sm,
     color: '#A8E6CF',
+  },
+  lifeDesc: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[400],
   },
   lifeIncludedBadge: {
     alignSelf: 'flex-start',
