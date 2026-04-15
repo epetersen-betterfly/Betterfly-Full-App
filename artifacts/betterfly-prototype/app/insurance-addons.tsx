@@ -14,7 +14,7 @@ import ProgressBar from '@/components/ProgressBar';
 const BOOST_OPTIONS = [
   {
     id: 'life',
-    title: 'Life Insurance',
+    title: 'Accident Insurance',
     price: 8,
     originalPrice: 12,
     iconBg: ['#F5E6C8', '#E8C896'] as const,
@@ -22,8 +22,8 @@ const BOOST_OPTIONS = [
   },
   {
     id: 'critical',
-    title: 'Critical Illness Insurance',
-    price: 8,
+    title: 'Hospital Indemnity',
+    price: 10,
     originalPrice: 12,
     iconBg: ['#A8E6CF', '#56C6A0'] as const,
     iconImage: require('@/assets/images/critical-illness-circle.png'),
