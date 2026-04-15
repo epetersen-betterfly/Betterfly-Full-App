@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize['5xl'],
     lineHeight: 50,
     color: Colors.textInverse as string,
-    marginTop: 60,
+    marginTop: 120,
     marginBottom: space['3xl'],
     textAlign: 'center',
   },
