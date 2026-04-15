@@ -19,21 +19,27 @@ import { space, radius, componentHeight } from '@/constants/spacing';
 
 const { width: SW, height: SH } = Dimensions.get('window');
 
-const glowButterfly = require('@/assets/images/butterfly-glow.png');
-const heroButterfly = require('@/assets/images/butterfly-hero.png');
-const rewardButterfly = require('@/assets/images/butterfly-reward.png');
+const cyan1 = require('@/assets/images/butterflies/cyan-1.png');
+const cyan2 = require('@/assets/images/butterflies/cyan-2.png');
+const pink1 = require('@/assets/images/butterflies/pink-1.png');
+const pink2 = require('@/assets/images/butterflies/pink-2.png');
+const purple1 = require('@/assets/images/butterflies/purple-1.png');
+const purple2 = require('@/assets/images/butterflies/purple-2.png');
+const green1 = require('@/assets/images/butterflies/green-1.png');
+const green2 = require('@/assets/images/butterflies/green-2.png');
+const green3 = require('@/assets/images/butterflies/green-3.png');
 
 const ACCENTS = [
-  { img: glowButterfly, sz: 70, x: SW * 0.25, y: SH * 0.06, rot: 15 },
-  { img: heroButterfly, sz: 50, x: SW * 0.78, y: SH * 0.04, rot: -18 },
-  { img: rewardButterfly, sz: 28, x: SW * 0.55, y: SH * 0.10, rot: 22 },
-  { img: heroButterfly, sz: 35, x: SW * 0.10, y: SH * 0.14, rot: -8 },
-  { img: rewardButterfly, sz: 24, x: SW * 0.90, y: SH * 0.18, rot: 30 },
-  { img: glowButterfly, sz: 45, x: SW * 0.08, y: SH * 0.85, rot: -15 },
-  { img: heroButterfly, sz: 55, x: SW * 0.35, y: SH * 0.88, rot: 12 },
-  { img: rewardButterfly, sz: 30, x: SW * 0.70, y: SH * 0.82, rot: -20 },
-  { img: glowButterfly, sz: 35, x: SW * 0.92, y: SH * 0.78, rot: 25 },
-  { img: heroButterfly, sz: 22, x: SW * 0.50, y: SH * 0.93, rot: -10 },
+  { img: green1, sz: 75, x: SW * 0.22, y: SH * 0.05, rot: 12 },
+  { img: cyan1, sz: 50, x: SW * 0.80, y: SH * 0.04, rot: -15 },
+  { img: pink1, sz: 30, x: SW * 0.55, y: SH * 0.11, rot: 20 },
+  { img: purple1, sz: 40, x: SW * 0.08, y: SH * 0.15, rot: -10 },
+  { img: cyan2, sz: 28, x: SW * 0.92, y: SH * 0.20, rot: 25 },
+  { img: green2, sz: 55, x: SW * 0.06, y: SH * 0.82, rot: -12 },
+  { img: purple2, sz: 60, x: SW * 0.30, y: SH * 0.86, rot: 15 },
+  { img: pink2, sz: 35, x: SW * 0.65, y: SH * 0.80, rot: -22 },
+  { img: cyan1, sz: 45, x: SW * 0.90, y: SH * 0.76, rot: 18 },
+  { img: green3, sz: 25, x: SW * 0.50, y: SH * 0.93, rot: -8 },
 ];
 
 function FloatingButterfly({ cfg }: { cfg: typeof ACCENTS[0] }) {
