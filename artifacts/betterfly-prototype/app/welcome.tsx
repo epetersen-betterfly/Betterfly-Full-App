@@ -69,7 +69,7 @@ export default function WelcomeScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.bgWrap}>
-        <Image source={bgButterflies} style={styles.bgImage} resizeMode="cover" />
+        <Image source={bgButterflies} style={[styles.bgImage, { top: -80 }]} resizeMode="cover" />
       </View>
 
       {ACCENTS.map((cfg, i) => (
