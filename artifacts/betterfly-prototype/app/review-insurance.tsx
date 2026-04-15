@@ -150,6 +150,7 @@ const styles = StyleSheet.create({
     lineHeight: 50,
     color: Colors.textInverse as string,
     marginBottom: space['4xl'],
+    textAlign: 'center',
   },
   includedSection: {
     backgroundColor: Colors.alpha.white8,
