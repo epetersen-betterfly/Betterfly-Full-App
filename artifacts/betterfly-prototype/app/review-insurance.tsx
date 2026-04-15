@@ -58,7 +58,7 @@ export default function ReviewInsuranceScreen() {
 
         <View style={styles.lifeCard}>
           <View style={styles.lifeCardInner}>
-            <Image source={require('@/assets/images/life-insurance-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
+            <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
             <View style={styles.lifeContent}>
               <Text style={styles.lifeTitle}>Group Life Insurance</Text>
               <View style={styles.lifePriceRow}>
