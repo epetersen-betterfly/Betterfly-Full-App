@@ -41,9 +41,6 @@ export default function CoverageAmountScreen() {
       </View>
 
       <View style={styles.content}>
-        <View style={styles.tagBadge}>
-          <Text style={styles.tagBadgeText}>Net new screen / Design in progress</Text>
-        </View>
 
         <Text style={styles.title}>How much is enough?</Text>
         <Text style={styles.subtitle}>
