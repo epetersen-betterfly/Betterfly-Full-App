@@ -17,8 +17,6 @@ export default function BoringStuffScreen() {
 
   const [termsAgreed, setTermsAgreed] = useState(false);
   const [privacyAgreed, setPrivacyAgreed] = useState(false);
-  const [healthDataAgreed, setHealthDataAgreed] = useState(false);
-
   const allReady = termsAgreed && privacyAgreed;
 
   const textFade = useRef(new Animated.Value(0)).current;
@@ -83,21 +81,6 @@ export default function BoringStuffScreen() {
           </Pressable>
         </View>
 
-        <Text style={[styles.sectionLabel, { marginTop: space['5xl'] }]}>Health Data Authorization</Text>
-        <View style={styles.termsSection}>
-          <Pressable style={[styles.checkRow, healthDataAgreed && styles.checkRowActive]} onPress={() => setHealthDataAgreed(!healthDataAgreed)}>
-            <View style={[styles.checkbox, healthDataAgreed && styles.checkboxChecked]}>
-              {healthDataAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
-            </View>
-            <Text style={styles.checkLabel}>I authorize Betterfly to access my health data</Text>
-          </Pressable>
-        </View>
-
-        <View style={styles.linksSection}>
-          <Pressable onPress={() => {}}>
-            <Text style={styles.linkText}>Health Data Policy</Text>
-          </Pressable>
-        </View>
       </ScrollView>
 
       <Image

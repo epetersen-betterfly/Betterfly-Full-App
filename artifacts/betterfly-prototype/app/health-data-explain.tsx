@@ -72,6 +72,7 @@ const styles = StyleSheet.create({
     lineHeight: 50,
     color: Colors.textInverse as string,
     marginBottom: space['3xl'],
+    textAlign: 'center',
   },
   subtitle: {
     fontFamily: fontFamily.regular,
@@ -79,6 +80,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: Colors.neutral[300],
     marginBottom: space['5xl'],
+    textAlign: 'center',
   },
   checkRow: {
     flexDirection: 'row',
