@@ -36,14 +36,7 @@ export default function SanctuaryScreen() {
 
       <View style={styles.body}>
         <View style={styles.topSection}>
-          <View style={styles.numberWrap}>
-            <Image
-              source={require('@/assets/images/butterfly-hero.png')}
-              style={styles.butterflyImage}
-              resizeMode="contain"
-            />
-            <Text style={styles.bigNumber}>296</Text>
-          </View>
+          <Text style={styles.bigNumber}>296</Text>
           <Text style={styles.sinceText}>Since April 2026</Text>
         </View>
 
@@ -96,17 +89,6 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     color: Colors.neutral[400],
     marginTop: space.sm,
-  },
-  numberWrap: {
-    position: 'relative',
-    alignItems: 'flex-end',
-  },
-  butterflyImage: {
-    width: 50,
-    height: 50,
-    position: 'absolute',
-    top: -40,
-    right: -5,
   },
   bottomSection: {
     alignItems: 'center',
