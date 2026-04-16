@@ -140,8 +140,9 @@ const styles = StyleSheet.create({
   },
   lifeCardInner: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: space['2xl'],
+    marginTop: space['4xl'],
   },
   lifeIcon: {
     width: 64,
