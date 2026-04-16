@@ -3,7 +3,6 @@ import React, { useEffect, useRef } from 'react';
 import {
   Animated,
   Easing,
-  Image,
   StyleSheet,
   Text,
   View,
@@ -45,11 +44,9 @@ export default function MagicLinkScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <Image
-          source={require('@/assets/images/loading-buddy.png')}
-          style={styles.loadingImage}
-          resizeMode="contain"
-        />
+        <Animated.View style={[styles.spinnerWrap, { transform: [{ rotate: spin }] }]}>
+          <View style={styles.spinnerTrack} />
+        </Animated.View>
 
         <Text style={styles.title}>Signing you in...</Text>
         <Text style={styles.subtitle}>Verifying your identity automatically.</Text>
