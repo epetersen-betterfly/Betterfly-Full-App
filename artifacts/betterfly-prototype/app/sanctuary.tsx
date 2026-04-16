@@ -65,6 +65,7 @@ const styles = StyleSheet.create({
     height: Dimensions.get('window').height,
     top: 0,
     left: 0,
+    zIndex: -1,
   },
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
