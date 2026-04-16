@@ -26,7 +26,7 @@ const BOOST_OPTIONS = [
     price: 10,
     originalPrice: 12,
     iconBg: ['#A8E6CF', '#56C6A0'] as const,
-    iconImage: require('@/assets/images/critical-illness-circle.png'),
+    iconImage: require('@/assets/images/hospital-indemnity-icon.png'),
   },
   {
     id: 'dental',
