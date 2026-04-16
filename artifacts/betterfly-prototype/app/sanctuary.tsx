@@ -59,7 +59,7 @@ export default function SanctuaryScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/whats-next')}>
-          <Text style={styles.buttonText}>Next</Text>
+          <Text style={styles.buttonText}>Continue</Text>
         </Pressable>
       </View>
     </View>
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   butterflyIcon: {
     width: 60,
     height: 60,
-    marginBottom: space.md,
+    marginBottom: -10,
   },
   bigNumber: {
     fontFamily: fontFamily.display,
