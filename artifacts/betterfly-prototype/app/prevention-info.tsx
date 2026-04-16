@@ -59,7 +59,7 @@ export default function PreventionInfoScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/boring-stuff')}>
+        <Pressable style={styles.button} onPress={() => router.replace('/(tabs)')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>

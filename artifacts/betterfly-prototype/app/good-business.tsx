@@ -62,7 +62,7 @@ export default function GoodBusinessScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.replace('/(tabs)')}>
+        <Pressable style={styles.button} onPress={() => router.push('/prevention-info')}>
           <Text style={styles.buttonText}>Continue</Text>
         </Pressable>
       </View>

@@ -12,7 +12,6 @@ const FLOW_SCREENS = [
   'review-insurance',
   'coverage-amount',
   'insurance-addons',
-  'prevention-info',
   'boring-stuff',
   'health-data-explain',
   'health-connect',
@@ -21,6 +20,7 @@ const FLOW_SCREENS = [
   'sanctuary',
   'whats-next',
   'good-business',
+  'prevention-info',
 ];
 
 interface ProgressBarProps {
