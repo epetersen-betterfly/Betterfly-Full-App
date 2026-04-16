@@ -41,6 +41,11 @@ export default function ValuePropScreen() {
           style={styles.heroImage}
         />
         <Animated.View style={{ opacity: textFade, transform: [{ translateY: textSlide }] }}>
+          <Image
+            source={require('@/assets/images/butterfly-large.png')}
+            resizeMode="contain"
+            style={styles.butterflyAbove}
+          />
           <Text style={styles.title}>
             Here's how Betterfly works differently
           </Text>
@@ -93,6 +98,12 @@ const styles = StyleSheet.create({
     width: Dimensions.get('window').width * 0.936,
     height: Dimensions.get('window').width * 0.936,
     marginBottom: -50,
+  },
+  butterflyAbove: {
+    width: 80,
+    height: 80,
+    alignSelf: 'center',
+    marginBottom: space.lg,
   },
   title: {
     fontFamily: fontFamily.display,
