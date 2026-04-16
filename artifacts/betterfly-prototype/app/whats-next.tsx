@@ -94,8 +94,10 @@ const styles = StyleSheet.create({
     marginBottom: space['5xl'],
   },
   card: {
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    borderRadius: radius.lg,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.2)',
     paddingVertical: space['3xl'],
     paddingHorizontal: space['3xl'],
     width: '100%',
