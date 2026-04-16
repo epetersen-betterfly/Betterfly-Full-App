@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     height: Dimensions.get('window').width * 0.9,
     alignSelf: 'center',
     top: -40,
-    opacity: 0.25,
+    opacity: 1,
   },
   title: {
     fontFamily: fontFamily.display,
