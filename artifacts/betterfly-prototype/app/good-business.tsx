@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React from 'react';
-import { Platform, Pressable, StyleSheet, Text, View, Image } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -15,6 +15,16 @@ export default function GoodBusinessScreen() {
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(30)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(fadeAnim, { toValue: 1, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      Animated.timing(slideAnim, { toValue: 0, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+    ]).start();
+  }, []);
+
   return (
     <View style={styles.container}>
       <LinearGradient
@@ -27,7 +37,7 @@ export default function GoodBusinessScreen() {
         <ProgressBar screenName="good-business" />
       </View>
 
-      <View style={styles.body}>
+      <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <View style={styles.textBlock}>
           <Text style={styles.title}>One last thing</Text>
           <Text style={styles.subtitle}>
@@ -42,7 +52,7 @@ export default function GoodBusinessScreen() {
             style={styles.buddyImage}
           />
         </View>
-      </View>
+      </Animated.View>
 
       <Image
         source={require('@/assets/images/glow-ellipse-teal.png')}
