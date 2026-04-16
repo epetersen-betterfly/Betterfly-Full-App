@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 120, paddingTop: space['4xl'], paddingHorizontal: space['4xl'] },
+  scrollContent: { paddingBottom: 40, paddingTop: space['4xl'], paddingHorizontal: space['4xl'] },
   title: {
     fontFamily: fontFamily.display,
     fontSize: fontSize['5xl'],
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.2)',
     padding: space['2xl'],
-    marginBottom: space['5xl'],
+    marginBottom: space['3xl'],
   },
   lifeCardInner: {
     flexDirection: 'row',
