@@ -61,7 +61,6 @@ export default function ReviewInsuranceScreen() {
             <Text style={styles.lifeIncludedText}>Included</Text>
           </View>
           <View style={styles.lifeCardInner}>
-            <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
             <View style={styles.lifeContent}>
               <Text style={styles.lifeTitle}>Group Life Insurance</Text>
               <View style={styles.lifePriceRow}>
@@ -70,6 +69,7 @@ export default function ReviewInsuranceScreen() {
               </View>
               <Text style={styles.lifeDesc}>If something happens to you, your family receives $50,000. Already active, no action needed.</Text>
             </View>
+            <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
           </View>
         </View>
 
@@ -135,18 +135,22 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: Colors.alpha.white10,
-    padding: space['2xl'],
+    padding: space['3xl'],
+    paddingTop: space['4xl'],
     marginBottom: space['5xl'],
+    overflow: 'hidden',
   },
   lifeCardInner: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     gap: space['2xl'],
   },
   lifeIcon: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 90,
+    height: 90,
+    borderRadius: 45,
+    marginBottom: -space['3xl'],
+    marginRight: -space.lg,
   },
   lifeContent: {
     flex: 1,
