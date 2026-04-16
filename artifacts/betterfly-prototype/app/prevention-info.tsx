@@ -39,7 +39,6 @@ export default function PreventionInfoScreen() {
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <View style={styles.speechBubble}>
-          <Text style={styles.speechHeading}>Your insurance is all set up!</Text>
           <Text style={styles.speechText}>
             I'm Buddy. I've been here the whole time. I'm your guide to all things Betterfly. I'll help you with your coverage, your rewards, and your health. Whenever you have a question, I'm one tap away.
           </Text>
