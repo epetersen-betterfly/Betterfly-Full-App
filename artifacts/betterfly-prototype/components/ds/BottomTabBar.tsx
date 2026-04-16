@@ -90,7 +90,7 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
                     source={require('@/assets/images/marketplace-icon.png')}
                     resizeMode="contain"
                     style={[
-                      styles.homeIcon,
+                      styles.benefitsIcon,
                       { opacity: isActive ? 1 : 0.45 },
                     ]}
                   />
