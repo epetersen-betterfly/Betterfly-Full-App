@@ -72,7 +72,7 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
                     source={require('@/assets/images/benefits-icon.png')}
                     resizeMode="contain"
                     style={[
-                      styles.benefitsIcon,
+                      styles.homeIcon,
                       { opacity: isActive ? 1 : 0.45 },
                     ]}
                   />
@@ -179,9 +179,5 @@ const styles = StyleSheet.create({
   homeIcon: {
     width: 22,
     height: 22,
-  },
-  benefitsIcon: {
-    width: 32,
-    height: 32,
   },
 });
