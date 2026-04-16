@@ -59,10 +59,13 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
                     <Feather name="user" size={16} color={Colors.neutral[400]} />
                   </View>
                 ) : tab.name === 'index' ? (
-                  <MaterialIcons
-                    name="home"
-                    size={24}
-                    color={isActive ? (Colors.textInverse as string) : 'rgba(255,255,255,0.45)'}
+                  <Image
+                    source={require('@/assets/images/home-icon.jpg')}
+                    resizeMode="contain"
+                    style={[
+                      styles.homeIcon,
+                      { opacity: isActive ? 1 : 0.45 },
+                    ]}
                   />
                 ) : (
                   <Feather
@@ -163,5 +166,9 @@ const styles = StyleSheet.create({
   buddyImage: {
     width: 72,
     height: 72,
+  },
+  homeIcon: {
+    width: 22,
+    height: 22,
   },
 });
