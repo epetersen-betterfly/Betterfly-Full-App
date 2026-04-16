@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     lineHeight: 50,
     color: Colors.textInverse as string,
     textAlign: 'center',
-    marginBottom: space['5xl'],
+    marginBottom: space.lg,
   },
   card: {
     backgroundColor: 'rgba(255,255,255,0.12)',
