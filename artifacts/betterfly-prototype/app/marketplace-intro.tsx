@@ -43,7 +43,7 @@ export default function MarketplaceIntroScreen() {
           resizeMode="contain"
           style={styles.heroImage}
         />
-        <Text style={styles.title}>And there's even more waiting for you.</Text>
+        <Text style={styles.title}>And there's more waiting for you.</Text>
 
         <Text style={styles.paragraph}>
           The Betterfly marketplace gives you exclusive access to preventive health services — at rates most people never get.
