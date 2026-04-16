@@ -71,10 +71,18 @@ export default function AssignBeneficiariesScreen() {
           <View style={styles.list}>
             {DEPENDENTS.map((d) => (
               <View key={d.name} style={styles.card}>
-                <View style={styles.avatar}>
-                  <View style={styles.avatarGlow} />
-                  <Text style={styles.avatarInitial}>{d.initial}</Text>
-                </View>
+                {d.initial === 'S' ? (
+                  <Image
+                    source={require('@/assets/images/dependent-avatar.png')}
+                    resizeMode="contain"
+                    style={styles.avatarImage}
+                  />
+                ) : (
+                  <View style={styles.avatar}>
+                    <View style={styles.avatarGlow} />
+                    <Text style={styles.avatarInitial}>{d.initial}</Text>
+                  </View>
+                )}
                 <View style={styles.cardText}>
                   <Text style={styles.cardName}>{d.name}</Text>
                   <Text style={styles.cardRelation}>{d.relation}</Text>
@@ -186,6 +194,10 @@ const styles = StyleSheet.create({
     height: 64,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  avatarImage: {
+    width: 64,
+    height: 64,
   },
   avatar: {
     width: 64,
