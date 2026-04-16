@@ -71,7 +71,7 @@ export default function ReviewInsuranceScreen() {
         </View>
 
         <Text style={styles.sectionPrompt}>
-          Not all rainy days are created equal. Select all you might be interested in.
+          We recommend these add-ons.
         </Text>
 
         <View style={styles.optionsStack}>
