@@ -89,9 +89,9 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   scrollContent: {
     flexGrow: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     paddingHorizontal: space['4xl'],
-    paddingBottom: space['3xl'],
+    paddingBottom: space.lg,
   },
   body: {
     alignItems: 'center',
