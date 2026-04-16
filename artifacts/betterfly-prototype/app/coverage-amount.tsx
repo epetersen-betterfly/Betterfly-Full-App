@@ -182,7 +182,6 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: Colors.alpha.white10,
     padding: space['3xl'],
-    marginHorizontal: space.lg,
     gap: space.lg,
   },
   sliderValue: {
