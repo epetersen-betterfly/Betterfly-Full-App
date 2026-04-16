@@ -45,9 +45,9 @@ export default function WhatsNextScreen() {
           />
           <Text style={styles.title}>That was easy.{'\n'}Here's what's next.</Text>
 
-          <View style={styles.card}>
-            <Text style={styles.intro}>A few things to do when you're ready:</Text>
+          <Text style={styles.intro}>A few things to do when you're ready:</Text>
 
+          <View style={styles.card}>
             <View style={styles.todoItem}>
               <Text style={styles.todoBold}>Add your beneficiaries</Text>
               <Text style={styles.todoSub}>— takes 2 minutes</Text>
