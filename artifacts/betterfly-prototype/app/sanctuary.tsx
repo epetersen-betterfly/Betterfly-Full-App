@@ -23,12 +23,6 @@ export default function SanctuaryScreen() {
         style={styles.glowBg}
         pointerEvents="none"
       />
-      <Image
-        source={require('@/assets/images/butterflies-glow-bg.png')}
-        resizeMode="contain"
-        style={styles.glowOverlay}
-        pointerEvents="none"
-      />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <ProgressBar screenName="sanctuary" />
@@ -65,14 +59,6 @@ const styles = StyleSheet.create({
     height: Dimensions.get('window').height,
     top: 0,
     left: 0,
-    zIndex: -2,
-  },
-  glowOverlay: {
-    position: 'absolute',
-    width: Dimensions.get('window').width * 1.4,
-    height: Dimensions.get('window').width * 1.4,
-    left: -(Dimensions.get('window').width * 0.2),
-    top: Dimensions.get('window').height * 0.1,
     zIndex: -1,
   },
   topBar: { paddingHorizontal: space['4xl'] },
