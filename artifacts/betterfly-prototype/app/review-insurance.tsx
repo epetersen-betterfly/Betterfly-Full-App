@@ -139,7 +139,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: space['2xl'],
-    marginTop: space['4xl'],
   },
   lifeIcon: {
     width: 64,
