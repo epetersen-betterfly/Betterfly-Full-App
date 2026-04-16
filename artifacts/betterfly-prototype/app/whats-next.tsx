@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -38,6 +38,11 @@ export default function WhatsNextScreen() {
         showsVerticalScrollIndicator={false}
       >
         <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+          <Image
+            source={require('@/assets/images/buddy-butterflies.png')}
+            resizeMode="contain"
+            style={styles.heroImage}
+          />
           <Text style={styles.title}>That was easy.{'\n'}Here's what's next.</Text>
 
           <View style={styles.card}>
@@ -80,6 +85,11 @@ const styles = StyleSheet.create({
   },
   body: {
     alignItems: 'center',
+  },
+  heroImage: {
+    width: 200,
+    height: 200,
+    marginBottom: space['3xl'],
   },
   title: {
     fontFamily: fontFamily.display,
