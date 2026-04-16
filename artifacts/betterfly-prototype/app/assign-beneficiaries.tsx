@@ -84,7 +84,7 @@ export default function AssignBeneficiariesScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.back()}>
+        <Pressable style={styles.button} onPress={() => router.push('/questionnaire-intro')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
