@@ -73,7 +73,7 @@ function ProfileCard() {
         />
       </View>
 
-      <Pressable style={cardStyles.continueBtn}>
+      <Pressable style={cardStyles.continueBtn} onPress={() => router.push('/assign-beneficiaries')}>
         <Text style={cardStyles.continueBtnText}>Continue</Text>
         <Feather name="chevron-right" size={14} color="#FFFFFF" />
       </Pressable>
