@@ -41,10 +41,10 @@ export default function SanctuaryScreen() {
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <View style={styles.topSection}>
           <View style={styles.glowWrap}>
-            <LinearGradient
-              colors={['transparent', 'rgba(0,0,0,0.5)', 'transparent']}
-              style={styles.darkGlow}
-            />
+            <View style={styles.darkGlow}>
+              <View style={styles.glowInner} />
+              <View style={styles.glowOuter} />
+            </View>
             <Image
               source={require('@/assets/images/betterfly-icon.png')}
               resizeMode="contain"
@@ -105,9 +105,24 @@ const styles = StyleSheet.create({
   },
   darkGlow: {
     position: 'absolute',
-    width: 260,
-    height: 200,
-    borderRadius: 130,
+    width: 280,
+    height: 220,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  glowInner: {
+    position: 'absolute',
+    width: 160,
+    height: 130,
+    borderRadius: 80,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
+  glowOuter: {
+    position: 'absolute',
+    width: 280,
+    height: 220,
+    borderRadius: 140,
+    backgroundColor: 'rgba(0,0,0,0.2)',
   },
   bigNumber: {
     fontFamily: fontFamily.display,
