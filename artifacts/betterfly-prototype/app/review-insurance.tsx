@@ -57,9 +57,6 @@ export default function ReviewInsuranceScreen() {
         <Text style={styles.title}>Let's look at what's already yours</Text>
 
         <View style={styles.lifeCard}>
-          <View style={styles.lifeIncludedBadge}>
-            <Text style={styles.lifeIncludedText}>Included</Text>
-          </View>
           <View style={styles.lifeCardInner}>
             <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
             <View style={styles.lifeContent}>
