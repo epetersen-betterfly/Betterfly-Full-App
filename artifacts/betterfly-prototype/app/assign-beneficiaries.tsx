@@ -71,18 +71,15 @@ export default function AssignBeneficiariesScreen() {
           <View style={styles.list}>
             {DEPENDENTS.map((d) => (
               <View key={d.name} style={styles.card}>
-                {d.initial === 'S' ? (
-                  <Image
-                    source={require('@/assets/images/dependent-avatar.png')}
-                    resizeMode="contain"
-                    style={styles.avatarImage}
-                  />
-                ) : (
-                  <View style={styles.avatar}>
-                    <View style={styles.avatarGlow} />
-                    <Text style={styles.avatarInitial}>{d.initial}</Text>
-                  </View>
-                )}
+                <Image
+                  source={
+                    d.initial === 'S'
+                      ? require('@/assets/images/dependent-avatar.png')
+                      : require('@/assets/images/dependent-avatar-m.png')
+                  }
+                  resizeMode="contain"
+                  style={styles.avatarImage}
+                />
                 <View style={styles.cardText}>
                   <Text style={styles.cardName}>{d.name}</Text>
                   <Text style={styles.cardRelation}>{d.relation}</Text>
