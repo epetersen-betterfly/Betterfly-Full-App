@@ -19,7 +19,6 @@ const FLOW_SCREENS = [
   'notifications-permission',
   'sanctuary',
   'whats-next',
-  'good-business',
   'prevention-info',
 ];
 
