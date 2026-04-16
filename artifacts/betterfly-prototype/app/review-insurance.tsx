@@ -23,7 +23,7 @@ const ADDON_OPTIONS = [
     id: 'critical',
     title: 'Critical Illness & Cancer Coverage',
     description: 'A lump sum if you\'re ever diagnosed with something serious. Helps cover what regular insurance doesn\'t touch.',
-    iconImage: require('@/assets/images/critical-illness-circle.png'),
+    iconImage: require('@/assets/images/critical-illness-icon.png'),
     iconBg: ['#A8E6CF', '#56C6A0'] as const,
   },
 ];
