@@ -1,11 +1,10 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useRef } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 
 import Colors from '@/constants/colors';
 
-const TRACK_HEIGHT = 40;
-const THUMB_SIZE = 44;
+const TRACK_HEIGHT = 16;
+const THUMB_SIZE = 32;
 
 interface AuraSliderProps {
   value: number;
@@ -27,7 +26,9 @@ export default function AuraSlider({
   const containerRef = useRef<View>(null);
   const layoutWidth = useRef(0);
 
-  const inactiveColor = onDark ? 'rgba(255,255,255,0.06)' : Colors.alpha.black10;
+  const activeColor = onDark ? (Colors.green[400] as string) : (Colors.green[500] as string);
+  const inactiveColor = onDark ? Colors.alpha.white8 : Colors.alpha.black10;
+  const thumbBorder = onDark ? Colors.alpha.white5 : Colors.alpha.black5;
 
   const fraction = max > min ? (value - min) / (max - min) : 0;
 
@@ -69,12 +70,7 @@ export default function AuraSlider({
     >
       <View style={styles.trackContainer}>
         <View style={[styles.track, { backgroundColor: inactiveColor }]} />
-        <LinearGradient
-          colors={['#4ADE80', '#22C55E', '#166534']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={[styles.trackActive, { width: `${Math.max(fraction * 100, 1)}%` }]}
-        />
+        <View style={[styles.trackActive, { width: `${fraction * 100}%`, backgroundColor: activeColor }]} />
       </View>
 
       <View
@@ -83,10 +79,11 @@ export default function AuraSlider({
           {
             left: `${fraction * 100}%`,
             marginLeft: -(THUMB_SIZE / 2),
+            borderColor: thumbBorder,
           },
         ]}
       >
-        <View style={styles.thumbInner} />
+        <View style={[styles.thumbRing, { borderColor: activeColor }]} />
       </View>
     </View>
   );
@@ -94,10 +91,9 @@ export default function AuraSlider({
 
 const styles = StyleSheet.create({
   container: {
-    height: THUMB_SIZE + 8,
+    height: THUMB_SIZE + 16,
     justifyContent: 'center',
     position: 'relative',
-    paddingHorizontal: THUMB_SIZE / 2,
   },
   trackContainer: {
     height: TRACK_HEIGHT,
@@ -121,22 +117,21 @@ const styles = StyleSheet.create({
     width: THUMB_SIZE,
     height: THUMB_SIZE,
     borderRadius: THUMB_SIZE / 2,
-    backgroundColor: '#1a1a2e',
-    borderWidth: 3,
-    borderColor: '#4ADE80',
+    backgroundColor: Colors.surfaceRaised as string,
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
+    shadowColor: Colors.green[950] as string,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.2,
     shadowRadius: 6,
     elevation: 6,
   },
-  thumbInner: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    backgroundColor: '#4ADE80',
-    opacity: 0.4,
+  thumbRing: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    borderWidth: 3,
+    backgroundColor: 'transparent',
   },
 });
