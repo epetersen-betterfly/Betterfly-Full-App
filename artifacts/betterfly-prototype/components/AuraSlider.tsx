@@ -3,7 +3,7 @@ import { PanResponder, StyleSheet, View } from 'react-native';
 
 import Colors from '@/constants/colors';
 
-const TRACK_HEIGHT = 8;
+const TRACK_HEIGHT = 16;
 const THUMB_SIZE = 32;
 
 interface AuraSliderProps {
