@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React from 'react';
-import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -15,6 +15,16 @@ export default function PreventionInfoScreen() {
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(30)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(fadeAnim, { toValue: 1, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      Animated.timing(slideAnim, { toValue: 0, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+    ]).start();
+  }, []);
+
   return (
     <View style={styles.container}>
       <LinearGradient
@@ -27,7 +37,7 @@ export default function PreventionInfoScreen() {
         <ProgressBar screenName="prevention-info" />
       </View>
 
-      <View style={styles.body}>
+      <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <View style={styles.speechBubble}>
           <Text style={styles.speechHeading}>Your insurance is all set up!</Text>
           <Text style={styles.speechText}>
@@ -40,7 +50,7 @@ export default function PreventionInfoScreen() {
           resizeMode="contain"
           style={styles.buddyImage}
         />
-      </View>
+      </Animated.View>
 
       <Image
         source={require('@/assets/images/glow-ellipse-teal.png')}
