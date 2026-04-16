@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   },
   lifeTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize.base,
+    fontSize: fontSize.xl,
     color: Colors.textInverse as string,
   },
   lifePriceRow: {
