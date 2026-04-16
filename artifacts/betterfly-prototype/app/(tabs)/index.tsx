@@ -47,6 +47,13 @@ function TabToggle({ tabs, selected, onSelect }: { tabs: string[]; selected: num
 }
 
 function ProfileCard() {
+  const { beneficiariesAssigned } = useAppState();
+  const completed = beneficiariesAssigned;
+  const title = completed ? 'Complete your profile' : 'Assign Beneficiaries';
+  const progress = completed ? '45%' : '25%';
+  const onContinue = () =>
+    router.push(completed ? '/questionnaire-intro' : '/assign-beneficiaries');
+
   return (
     <View style={cardStyles.card}>
       <View style={cardStyles.topRow}>
@@ -61,19 +68,25 @@ function ProfileCard() {
         </View>
       </View>
 
-      <Text style={cardStyles.title}>Assign Beneficiaries</Text>
-      <Text style={cardStyles.subtitle}>Takes about 2 minutes</Text>
+      <Text style={cardStyles.title}>{title}</Text>
+      {completed ? (
+        <Text style={cardStyles.subtitle}>
+          You&rsquo;re already <Text style={cardStyles.subtitleStrong}>45%</Text> complete
+        </Text>
+      ) : (
+        <Text style={cardStyles.subtitle}>Takes about 2 minutes</Text>
+      )}
 
       <View style={cardStyles.progressTrack}>
         <LinearGradient
           colors={['#064E2B', '#0A7A3F', '#00E85C']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
-          style={[cardStyles.progressFill, { width: '45%' }]}
+          style={[cardStyles.progressFill, { width: progress }]}
         />
       </View>
 
-      <Pressable style={cardStyles.continueBtn} onPress={() => router.push('/assign-beneficiaries')}>
+      <Pressable style={cardStyles.continueBtn} onPress={onContinue}>
         <Text style={cardStyles.continueBtnText}>Continue</Text>
         <Feather name="chevron-right" size={14} color="#FFFFFF" />
       </Pressable>
@@ -476,6 +489,10 @@ const cardStyles = StyleSheet.create({
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
     color: Colors.alpha.white55,
+  },
+  subtitleStrong: {
+    fontFamily: fontFamily.bold,
+    color: Colors.textInverse as string,
   },
   progressTrack: {
     height: 8,

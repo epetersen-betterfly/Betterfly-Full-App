@@ -6,6 +6,7 @@ import { Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, T
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
+import { useAppState } from '@/context/AppStateContext';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 
@@ -15,6 +16,7 @@ const DEPENDENTS = [
 ];
 
 export default function AssignBeneficiariesScreen() {
+  const { setBeneficiariesAssigned } = useAppState();
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
@@ -84,7 +86,7 @@ export default function AssignBeneficiariesScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/questionnaire-intro')}>
+        <Pressable style={styles.button} onPress={() => { setBeneficiariesAssigned(true); router.push('/(tabs)'); }}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
