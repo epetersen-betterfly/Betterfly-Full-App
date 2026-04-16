@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
   lifeIncludedBadge: {
     position: 'absolute',
     top: space['2xl'],
-    right: space['2xl'],
+    left: space['3xl'],
     backgroundColor: 'rgba(255,255,255,0.85)',
     borderRadius: 999,
     paddingHorizontal: 14,
