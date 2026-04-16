@@ -35,7 +35,7 @@ export default function HealthDataExplainScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.title}>Your health data makes this all work.</Text>
         <Text style={styles.subtitle}>
-          {"We know — \"health data\" sounds intense.\n\nBut here's the truth: we use it to make Betterfly work for you. To personalize your experience, power your insights, and reward you for your healthy habits.\n\nWe never sell it. We never share it with your employer. HIPAA protected. Full stop."}
+          {"We know — \"health data\" sounds intense. But here's the truth: we use it to make Betterfly work for you. To personalize your experience, power your insights, and reward you for your healthy habits.\n\nWe never sell it. We never share it with your employer. HIPAA protected. Full stop."}
         </Text>
 
         <View style={styles.termsSection}>
