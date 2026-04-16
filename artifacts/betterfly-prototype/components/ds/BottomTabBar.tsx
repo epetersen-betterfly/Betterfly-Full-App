@@ -76,6 +76,15 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
                       { opacity: isActive ? 1 : 0.45 },
                     ]}
                   />
+                ) : tab.name === 'community' ? (
+                  <Image
+                    source={require('@/assets/images/community-icon.png')}
+                    resizeMode="contain"
+                    style={[
+                      styles.benefitsIcon,
+                      { opacity: isActive ? 1 : 0.45 },
+                    ]}
+                  />
                 ) : (
                   <Feather
                     name={tab.icon}
