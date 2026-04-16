@@ -45,9 +45,6 @@ export default function NotificationsPermissionScreen() {
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <Text style={styles.title}>Stay in the loop</Text>
-        <Text style={styles.subtitle}>
-          Get notified about your daily goals, insurance updates, rewards earned, and personalized health insights.
-        </Text>
 
       </Animated.View>
 
