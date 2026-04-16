@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import { Feather, MaterialIcons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import React from 'react';
@@ -58,6 +58,12 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
                   <View style={styles.avatarCircle}>
                     <Feather name="user" size={16} color={Colors.neutral[400]} />
                   </View>
+                ) : tab.name === 'index' ? (
+                  <MaterialIcons
+                    name="home"
+                    size={24}
+                    color={isActive ? (Colors.textInverse as string) : 'rgba(255,255,255,0.45)'}
+                  />
                 ) : (
                   <Feather
                     name={tab.icon}
