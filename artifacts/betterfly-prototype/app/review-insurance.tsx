@@ -57,12 +57,12 @@ export default function ReviewInsuranceScreen() {
         <Text style={styles.title}>Let's look at what's already yours</Text>
 
         <View style={styles.lifeCard}>
+          <View style={styles.lifeIncludedBadge}>
+            <Text style={styles.lifeIncludedText}>Included</Text>
+          </View>
           <View style={styles.lifeCardInner}>
             <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
             <View style={styles.lifeContent}>
-              <View style={styles.lifeIncludedBadge}>
-                <Text style={styles.lifeIncludedText}>Active</Text>
-              </View>
               <Text style={styles.lifeTitle}>Group Life Insurance</Text>
               <View style={styles.lifePriceRow}>
                 <Text style={styles.lifePriceLabel}>$50,000 coverage </Text>
@@ -178,16 +178,19 @@ const styles = StyleSheet.create({
     color: Colors.neutral[400],
   },
   lifeIncludedBadge: {
-    alignSelf: 'flex-start',
-    backgroundColor: 'rgba(168,230,207,0.15)',
+    position: 'absolute',
+    top: space['2xl'],
+    right: space['2xl'],
+    backgroundColor: 'rgba(255,255,255,0.85)',
     borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 3,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+    zIndex: 1,
   },
   lifeIncludedText: {
-    fontFamily: fontFamily.medium,
+    fontFamily: fontFamily.semibold,
     fontSize: fontSize.xs,
-    color: '#A8E6CF',
+    color: '#1A3A1A',
   },
   lifeCheck: {
     width: 28,
