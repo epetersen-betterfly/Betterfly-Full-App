@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
-import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -21,6 +21,13 @@ export default function SanctuaryScreen() {
         colors={darkGradient.colors}
         locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
+      />
+
+      <Image
+        source={require('@/assets/images/butterflies-glow-bg.png')}
+        resizeMode="cover"
+        style={styles.glowBg}
+        pointerEvents="none"
       />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
@@ -60,6 +67,13 @@ export default function SanctuaryScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
+  glowBg: {
+    position: 'absolute',
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').width * 1.3,
+    alignSelf: 'center',
+    top: Dimensions.get('window').height * 0.1,
+  },
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
