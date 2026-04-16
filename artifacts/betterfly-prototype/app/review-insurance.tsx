@@ -57,10 +57,19 @@ export default function ReviewInsuranceScreen() {
         <Text style={styles.title}>Let's look at what's already yours</Text>
 
         <View style={styles.lifeCard}>
-          <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
-          <View style={styles.lifeContent}>
-            <Text style={styles.lifeTitle}>Group Life Insurance</Text>
-            <Text style={styles.lifeSubtitle}>$50,000 coverage · included</Text>
+          <View style={styles.lifeIncludedBadge}>
+            <Text style={styles.lifeIncludedText}>Included</Text>
+          </View>
+          <View style={styles.lifeCardInner}>
+            <Image source={require('@/assets/images/policy-info-icon.png')} style={styles.lifeIcon} resizeMode="contain" />
+            <View style={styles.lifeContent}>
+              <Text style={styles.lifeTitle}>Group Life Insurance</Text>
+              <View style={styles.lifePriceRow}>
+                <Text style={styles.lifePriceLabel}>$50,000 coverage </Text>
+                <Text style={styles.lifeFree}>included</Text>
+              </View>
+              <Text style={styles.lifeDesc}>If something happens to you, your family receives $50,000. Already active, no action needed.</Text>
+            </View>
           </View>
         </View>
 
@@ -122,35 +131,74 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   lifeCard: {
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    padding: space['2xl'],
+    marginBottom: space['5xl'],
+  },
+  lifeCardInner: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: space['2xl'],
-    backgroundColor: Colors.alpha.white8,
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: Colors.alpha.white10,
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space['xl'],
-    marginBottom: space['5xl'],
   },
   lifeIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
   },
   lifeContent: {
     flex: 1,
-    gap: 2,
+    gap: space.sm,
   },
   lifeTitle: {
     fontFamily: fontFamily.bold,
     fontSize: fontSize.base,
     color: Colors.textInverse as string,
   },
-  lifeSubtitle: {
+  lifePriceRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+  },
+  lifePriceLabel: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
+    color: Colors.neutral[300],
+  },
+  lifeFree: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: '#A8E6CF',
+  },
+  lifeDesc: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
     color: Colors.neutral[400],
+  },
+  lifeIncludedBadge: {
+    position: 'absolute',
+    top: space['2xl'],
+    right: space['2xl'],
+    backgroundColor: 'rgba(255,255,255,0.85)',
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+    zIndex: 1,
+  },
+  lifeIncludedText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: '#1A3A1A',
+  },
+  lifeCheck: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#A8E6CF',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   sectionPrompt: {
     fontFamily: fontFamily.regular,
