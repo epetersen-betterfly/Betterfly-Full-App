@@ -60,7 +60,7 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
                   </View>
                 ) : tab.name === 'index' ? (
                   <Image
-                    source={require('@/assets/images/home-icon.jpg')}
+                    source={require('@/assets/images/home-icon.png')}
                     resizeMode="contain"
                     style={[
                       styles.homeIcon,
