@@ -8,6 +8,7 @@ const FLOW_SCREENS = [
   'value-prop',
   'staying-healthy',
   'biomarker-intro',
+  'marketplace-intro',
   'boring-stuff',
   'health-data-explain',
   'review-insurance',

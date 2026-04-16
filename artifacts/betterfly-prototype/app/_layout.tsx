@@ -44,6 +44,7 @@ function RootLayoutNav() {
       <Stack.Screen name="biomarker-intro" options={{ animation: "fade" }} />
       <Stack.Screen name="sanctuary" options={{ animation: "fade" }} />
       <Stack.Screen name="good-business" options={{ animation: "fade" }} />
+      <Stack.Screen name="marketplace-intro" options={{ animation: "fade" }} />
       <Stack.Screen name="boring-stuff" options={{ animation: "fade" }} />
       <Stack.Screen name="health-data-explain" options={{ animation: "fade" }} />
       <Stack.Screen name="review-insurance" options={{ animation: "fade" }} />
