@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React, { useState } from 'react';
-import { Image, Platform, Pressable, StyleSheet, Text, View, Modal } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View, Modal } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -15,6 +15,16 @@ export default function NotificationsPermissionScreen() {
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
   const [showDialog, setShowDialog] = useState(true);
+
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(30)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(fadeAnim, { toValue: 1, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      Animated.timing(slideAnim, { toValue: 0, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+    ]).start();
+  }, []);
 
   const handleDialogResponse = () => {
     setShowDialog(false);
@@ -33,13 +43,13 @@ export default function NotificationsPermissionScreen() {
         <ProgressBar screenName="notifications-permission" />
       </View>
 
-      <View style={styles.body}>
+      <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <Text style={styles.title}>Stay in the loop</Text>
         <Text style={styles.subtitle}>
           Get notified about your daily goals, insurance updates, rewards earned, and personalized health insights.
         </Text>
 
-      </View>
+      </Animated.View>
 
       <View style={styles.buddyContainer}>
         <Image
