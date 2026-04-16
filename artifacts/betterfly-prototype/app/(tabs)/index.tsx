@@ -61,8 +61,8 @@ function ProfileCard() {
         </View>
       </View>
 
-      <Text style={cardStyles.title}>Complete your profile</Text>
-      <Text style={cardStyles.subtitle}>You're already 45% complete</Text>
+      <Text style={cardStyles.title}>Assign Beneficiaries</Text>
+      <Text style={cardStyles.subtitle}>Takes about 2 minutes</Text>
 
       <View style={cardStyles.progressTrack}>
         <LinearGradient
