@@ -55,7 +55,7 @@ export default function WhatsNextScreen() {
 
           <View style={styles.card}>
             <View style={styles.checkItem}>
-              <Image source={require('@/assets/images/checklist-icon.png')} style={styles.checkIcon} />
+              <Image source={require('@/assets/images/betterfly-check-icon.png')} style={styles.checkIcon} />
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Add your beneficiaries</Text>
                 <Text style={styles.todoSub}>takes 2 minutes</Text>
@@ -63,7 +63,7 @@ export default function WhatsNextScreen() {
             </View>
 
             <View style={styles.checkItem}>
-              <Image source={require('@/assets/images/checklist-icon.png')} style={styles.checkIcon} />
+              <Image source={require('@/assets/images/betterfly-check-icon.png')} style={styles.checkIcon} />
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Explore your rewards</Text>
                 <Text style={styles.todoSub}>see what you can earn</Text>
@@ -71,7 +71,7 @@ export default function WhatsNextScreen() {
             </View>
 
             <View style={[styles.checkItem, { marginBottom: 0 }]}>
-              <Image source={require('@/assets/images/checklist-icon.png')} style={styles.checkIcon} />
+              <Image source={require('@/assets/images/betterfly-check-icon.png')} style={styles.checkIcon} />
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Check your coverage summary</Text>
                 <Text style={styles.todoSub}>in language you'll actually understand</Text>
