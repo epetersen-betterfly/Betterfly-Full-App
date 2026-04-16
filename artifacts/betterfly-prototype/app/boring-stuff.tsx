@@ -123,10 +123,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.lg,
     marginBottom: space['5xl'],
+    position: 'relative',
   },
   butterflyAbove: {
-    width: 100,
-    height: 100,
+    width: 70,
+    height: 70,
+    position: 'absolute',
+    top: -55,
+    right: 60,
+    zIndex: 2,
   },
   title: {
     fontFamily: fontFamily.display,
