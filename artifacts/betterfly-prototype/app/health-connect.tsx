@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React from 'react';
-import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ds/Button';
@@ -16,6 +16,16 @@ export default function HealthConnectScreen() {
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
 
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(30)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(fadeAnim, { toValue: 1, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      Animated.timing(slideAnim, { toValue: 0, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+    ]).start();
+  }, []);
+
   return (
     <View style={styles.container}>
       <LinearGradient
@@ -28,7 +38,7 @@ export default function HealthConnectScreen() {
         <ProgressBar screenName="health-connect" />
       </View>
 
-      <View style={styles.heroArea}>
+      <Animated.View style={[styles.heroArea, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <View style={styles.iconsRow}>
           <Image
             source={require('@/assets/images/apple-health-icon.png')}
@@ -46,7 +56,7 @@ export default function HealthConnectScreen() {
         <Text style={styles.subtitle}>
           Connect your wearable or health app and Betterfly automatically tracks your steps, workouts, and daily activity in the background.{'\n\n'}Betterfly starts turning your healthy habits into real rewards and better coverage.
         </Text>
-      </View>
+      </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable onPress={() => router.push('/notifications-permission')}>
