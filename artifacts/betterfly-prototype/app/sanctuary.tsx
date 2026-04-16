@@ -17,12 +17,6 @@ export default function SanctuaryScreen() {
 
   return (
     <View style={styles.container}>
-      <LinearGradient
-        colors={darkGradient.colors}
-        locations={darkGradient.locations}
-        style={StyleSheet.absoluteFill}
-      />
-
       <Image
         source={require('@/assets/images/confetti-butterflies-bg.png')}
         resizeMode="cover"
