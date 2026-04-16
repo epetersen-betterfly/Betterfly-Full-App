@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
+import ProgressBar from '@/components/ProgressBar';
 
 export default function WhatsNextScreen() {
   const insets = useSafeAreaInsets();
@@ -32,8 +33,12 @@ export default function WhatsNextScreen() {
         style={StyleSheet.absoluteFill}
       />
 
+      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
+        <ProgressBar screenName="whats-next" />
+      </View>
+
       <ScrollView
-        style={{ flex: 1, marginTop: topPad + space.md }}
+        style={{ flex: 1 }}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
@@ -87,6 +92,7 @@ export default function WhatsNextScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
+  topBar: { paddingHorizontal: space['4xl'] },
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'flex-end',

@@ -19,6 +19,7 @@ const FLOW_SCREENS = [
   'wearables-sync',
   'notifications-permission',
   'sanctuary',
+  'whats-next',
   'good-business',
 ];
 
