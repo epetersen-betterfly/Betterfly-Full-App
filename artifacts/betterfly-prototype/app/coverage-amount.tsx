@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     paddingHorizontal: space['4xl'],
-    paddingTop: space['4xl'],
+    paddingTop: 80,
   },
   tagBadge: {
     alignSelf: 'center',
