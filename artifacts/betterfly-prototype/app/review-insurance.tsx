@@ -62,7 +62,8 @@ export default function ReviewInsuranceScreen() {
             <View style={styles.lifeContent}>
               <Text style={styles.lifeTitle}>Group Life Insurance</Text>
               <View style={styles.lifePriceRow}>
-                <Text style={styles.lifePriceLabel}>$50,000 coverage </Text>
+                <Text style={styles.lifePriceBold}>$50,000</Text>
+                <Text style={styles.lifePriceLabel}> coverage </Text>
                 <Text style={styles.lifeFree}>included</Text>
               </View>
               <Text style={styles.lifeDesc}>If something happens to you, your family receives $50,000. Already active, no action needed.</Text>
@@ -147,6 +148,11 @@ const styles = StyleSheet.create({
   lifePriceRow: {
     flexDirection: 'row',
     alignItems: 'baseline',
+  },
+  lifePriceBold: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSize.sm,
+    color: Colors.textInverse as string,
   },
   lifePriceLabel: {
     fontFamily: fontFamily.regular,
