@@ -46,6 +46,11 @@ export default function BoringStuffScreen() {
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
+          <Image
+            source={require('@/assets/images/butterfly-large.png')}
+            resizeMode="contain"
+            style={styles.butterflyAbove}
+          />
           <Text style={styles.title}>
             Let's get the boring stuff out of the way.
           </Text>
@@ -118,6 +123,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.lg,
     marginBottom: space['5xl'],
+  },
+  butterflyAbove: {
+    width: 100,
+    height: 100,
   },
   title: {
     fontFamily: fontFamily.display,
