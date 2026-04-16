@@ -177,10 +177,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   sliderContainer: {
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: 'rgba(0,0,0,0.25)',
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.2)',
+    borderColor: 'rgba(255,255,255,0.08)',
     padding: space['3xl'],
     gap: space.lg,
   },
@@ -200,10 +200,10 @@ const styles = StyleSheet.create({
     color: Colors.neutral[400],
   },
   costCard: {
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: 'rgba(0,0,0,0.25)',
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.2)',
+    borderColor: 'rgba(255,255,255,0.08)',
     padding: space['3xl'],
   },
   costRow: {
