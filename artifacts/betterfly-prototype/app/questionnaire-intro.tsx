@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
-import { Animated, Dimensions, Easing, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -39,8 +39,8 @@ export default function QuestionnaireIntroScreen() {
       </View>
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-        <View style={styles.bubble}>
-          <Text style={styles.bubbleText}>
+        <View style={styles.speechBubble}>
+          <Text style={styles.speechText}>
             Ok, your insurance is all set up! We just have a few questions before we can send you on your way!
           </Text>
         </View>
@@ -48,10 +48,15 @@ export default function QuestionnaireIntroScreen() {
         <Image
           source={require('@/assets/images/buddy-waving.png')}
           resizeMode="contain"
-          style={styles.buddy}
-          pointerEvents="none"
+          style={styles.buddyImage}
         />
       </Animated.View>
+
+      <Image
+        source={require('@/assets/images/glow-ellipse-teal.png')}
+        resizeMode="cover"
+        style={styles.glowEllipse}
+      />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/questionnaire')}>
@@ -61,8 +66,6 @@ export default function QuestionnaireIntroScreen() {
     </View>
   );
 }
-
-const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
@@ -80,34 +83,44 @@ const styles = StyleSheet.create({
   },
   body: {
     flex: 1,
+    justifyContent: 'flex-end',
+    alignItems: 'center',
     paddingHorizontal: space['4xl'],
-    paddingTop: space['7xl'],
+    paddingBottom: 0,
+    marginTop: 40,
   },
-  bubble: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
-    borderRadius: 20,
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space.xl,
+  speechBubble: {
+    backgroundColor: Colors.alpha.white12,
+    borderRadius: radius.lg,
+    paddingHorizontal: space['3xl'],
+    paddingVertical: space['2xl'],
+    marginBottom: -190,
     alignSelf: 'flex-start',
-    maxWidth: '92%',
-    marginTop: space['5xl'],
+    zIndex: 2,
   },
-  bubbleText: {
+  speechText: {
     fontFamily: fontFamily.medium,
     fontSize: fontSize.base,
     lineHeight: 24,
-    color: Colors.textInverse as string,
+    color: Colors.neutral[200],
   },
-  buddy: {
+  buddyImage: {
+    width: 715,
+    height: 858,
+    alignSelf: 'flex-end',
+    marginRight: -140,
+    marginBottom: -280,
+  },
+  glowEllipse: {
     position: 'absolute',
-    width: SCREEN_W * 1.6,
-    height: SCREEN_W * 1.6,
-    right: -SCREEN_W * 0.55,
-    top: SCREEN_H * 0.12,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: 300,
+    opacity: 0.6,
   },
-  footer: { paddingHorizontal: space['4xl'] },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,
