@@ -40,10 +40,10 @@ function RootLayoutNav() {
       <Stack.Screen name="health-data-consent" />
       <Stack.Screen name="health-connect" options={{ animation: "fade" }} />
       <Stack.Screen name="notifications-permission" />
-      <Stack.Screen name="staying-healthy" />
-
-      <Stack.Screen name="sanctuary" />
-      <Stack.Screen name="good-business" />
+      <Stack.Screen name="staying-healthy" options={{ animation: "fade" }} />
+      <Stack.Screen name="biomarker-intro" options={{ animation: "fade" }} />
+      <Stack.Screen name="sanctuary" options={{ animation: "fade" }} />
+      <Stack.Screen name="good-business" options={{ animation: "fade" }} />
       <Stack.Screen name="boring-stuff" options={{ animation: "fade" }} />
       <Stack.Screen name="health-data-explain" options={{ animation: "fade" }} />
       <Stack.Screen name="review-insurance" options={{ animation: "fade" }} />
