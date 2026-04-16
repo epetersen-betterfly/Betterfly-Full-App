@@ -90,7 +90,7 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
                     source={require('@/assets/images/marketplace-icon.png')}
                     resizeMode="contain"
                     style={[
-                      styles.benefitsIcon,
+                      styles.marketplaceIcon,
                       { opacity: isActive ? 1 : 0.45 },
                     ]}
                   />
@@ -202,5 +202,10 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     marginVertical: -5,
+  },
+  marketplaceIcon: {
+    width: 26,
+    height: 26,
+    marginVertical: -2,
   },
 });
