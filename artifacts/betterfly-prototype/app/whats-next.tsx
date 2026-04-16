@@ -48,19 +48,28 @@ export default function WhatsNextScreen() {
           <Text style={styles.intro}>A few things to do when you're ready:</Text>
 
           <View style={styles.card}>
-            <View style={styles.todoItem}>
-              <Text style={styles.todoBold}>Add your beneficiaries</Text>
-              <Text style={styles.todoSub}>— takes 2 minutes</Text>
+            <View style={styles.checkItem}>
+              <View style={styles.checkbox} />
+              <View style={styles.checkTextWrap}>
+                <Text style={styles.todoBold}>Add your beneficiaries</Text>
+                <Text style={styles.todoSub}>takes 2 minutes</Text>
+              </View>
             </View>
 
-            <View style={styles.todoItem}>
-              <Text style={styles.todoBold}>Explore your rewards</Text>
-              <Text style={styles.todoSub}>— see what you can earn</Text>
+            <View style={styles.checkItem}>
+              <View style={styles.checkbox} />
+              <View style={styles.checkTextWrap}>
+                <Text style={styles.todoBold}>Explore your rewards</Text>
+                <Text style={styles.todoSub}>see what you can earn</Text>
+              </View>
             </View>
 
-            <View style={styles.todoItemLast}>
-              <Text style={styles.todoBold}>Check your coverage summary</Text>
-              <Text style={styles.todoSub}>— in language you'll actually understand</Text>
+            <View style={[styles.checkItem, { marginBottom: 0 }]}>
+              <View style={styles.checkbox} />
+              <View style={styles.checkTextWrap}>
+                <Text style={styles.todoBold}>Check your coverage summary</Text>
+                <Text style={styles.todoSub}>in language you'll actually understand</Text>
+              </View>
             </View>
           </View>
         </Animated.View>
@@ -117,26 +126,34 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: space['3xl'],
   },
-  todoItem: {
-    alignItems: 'center',
+  checkItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     marginBottom: space['3xl'],
   },
-  todoItemLast: {
-    alignItems: 'center',
+  checkbox: {
+    width: 22,
+    height: 22,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.4)',
+    marginTop: 2,
+    marginRight: space.lg,
+  },
+  checkTextWrap: {
+    flex: 1,
   },
   todoBold: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.textInverse as string,
-    textAlign: 'center',
   },
   todoSub: {
     fontFamily: fontFamily.regular,
-    fontSize: fontSize.base,
-    lineHeight: 24,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
     color: Colors.neutral[300],
-    textAlign: 'center',
   },
   footer: { paddingHorizontal: space['4xl'] },
   button: {
