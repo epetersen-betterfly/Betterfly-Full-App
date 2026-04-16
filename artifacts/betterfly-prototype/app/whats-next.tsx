@@ -58,15 +58,11 @@ export default function WhatsNextScreen() {
               <Text style={styles.todoSub}>— in language you'll actually understand</Text>
             </View>
           </View>
-
-          <Text style={styles.buddyText}>
-            Oh, and one more thing. Hi. I'm Buddy. I've kind of been here the whole time. I'm your guide to all things Betterfly — your coverage, your rewards, your health. Whenever you have a question, I'm one tap away.
-          </Text>
         </Animated.View>
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.replace('/(tabs)')}>
+        <Pressable style={styles.button} onPress={() => router.push('/good-business')}>
           <Text style={styles.buttonText}>Take me to Betterfly</Text>
         </Pressable>
       </View>
@@ -131,16 +127,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: Colors.neutral[300],
     textAlign: 'center',
-  },
-  buddyText: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
-    lineHeight: 22,
-    color: Colors.neutral[400],
-    textAlign: 'center',
-    fontStyle: 'italic',
-    marginTop: space['3xl'],
-    paddingHorizontal: space.md,
   },
   footer: { paddingHorizontal: space['4xl'] },
   button: {
