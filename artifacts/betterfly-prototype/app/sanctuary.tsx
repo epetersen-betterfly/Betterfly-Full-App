@@ -70,8 +70,9 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     paddingHorizontal: space['4xl'],
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
+    paddingBottom: space['5xl'],
   },
   topSection: {
     alignItems: 'center',
