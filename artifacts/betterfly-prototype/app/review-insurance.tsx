@@ -217,9 +217,9 @@ const styles = StyleSheet.create({
     gap: space['2xl'],
   },
   addonIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
   },
   addonContent: {
     flex: 1,
