@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -38,6 +38,11 @@ export default function MarketplaceIntroScreen() {
       </View>
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+        <Image
+          source={require('@/assets/images/marketplace-rewards.png')}
+          resizeMode="contain"
+          style={styles.heroImage}
+        />
         <Text style={styles.title}>And there's even more waiting for you.</Text>
 
         <Text style={styles.paragraph}>
@@ -69,6 +74,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: space['4xl'],
+  },
+  heroImage: {
+    width: '80%',
+    height: 220,
+    alignSelf: 'center',
+    marginBottom: space['3xl'],
   },
   title: {
     fontFamily: fontFamily.display,
