@@ -84,6 +84,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
     justifyContent: 'center',
     alignItems: 'center',
+    paddingTop: 60,
   },
   topSection: {
     alignItems: 'center',
