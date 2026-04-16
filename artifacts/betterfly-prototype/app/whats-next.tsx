@@ -147,6 +147,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     marginTop: 0,
     marginRight: space.lg,
+    opacity: 0.5,
   },
   checkTextWrap: {
     flex: 1,
