@@ -24,7 +24,7 @@ export default function SanctuaryScreen() {
       />
 
       <Image
-        source={require('@/assets/images/butterflies-glow-bg.png')}
+        source={require('@/assets/images/confetti-butterflies-bg.png')}
         resizeMode="cover"
         style={styles.glowBg}
         pointerEvents="none"
@@ -62,9 +62,9 @@ const styles = StyleSheet.create({
   glowBg: {
     position: 'absolute',
     width: Dimensions.get('window').width,
-    height: Dimensions.get('window').width * 1.3,
-    alignSelf: 'center',
-    top: Dimensions.get('window').height * 0.1,
+    height: Dimensions.get('window').height,
+    top: 0,
+    left: 0,
   },
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
