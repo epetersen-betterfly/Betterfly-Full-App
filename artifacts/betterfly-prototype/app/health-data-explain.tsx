@@ -1,8 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React, { useState } from 'react';
-import { Dimensions, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, Dimensions, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -18,6 +18,12 @@ export default function HealthDataExplainScreen() {
 
   const [authorized, setAuthorized] = useState(false);
 
+  const mascotFade = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(mascotFade, { toValue: 0.85, duration: 1000, delay: 300, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
+  }, []);
+
   return (
     <View style={styles.container}>
       <LinearGradient
@@ -26,7 +32,7 @@ export default function HealthDataExplainScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      <Image source={require('@/assets/images/health-data-mascot.png')} style={styles.mascotBg} resizeMode="contain" />
+      <Animated.Image source={require('@/assets/images/health-data-mascot.png')} style={[styles.mascotBg, { opacity: mascotFade }]} resizeMode="contain" />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <ProgressBar screenName="health-data-explain" />
@@ -79,7 +85,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     top: -Dimensions.get('window').width * 0.25,
     left: (Dimensions.get('window').width - Dimensions.get('window').width * 1.4) / 2,
-    opacity: 0.85,
     zIndex: 0,
   },
   title: {
