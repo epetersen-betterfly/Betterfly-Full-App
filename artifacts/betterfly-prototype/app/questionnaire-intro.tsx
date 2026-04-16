@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   speechText: {
-    fontFamily: fontFamily.medium,
+    fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[200],
