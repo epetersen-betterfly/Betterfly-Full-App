@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Betterfly Onboarding Prototype",
-    "slug": "betterfly-prototype",
+    "name": "Betterfly Demo",
+    "slug": "betterflydemo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "betterfly-prototype",
+    "scheme": "betterflydemo",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
@@ -14,11 +14,14 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": false
+      "supportsTablet": false,
+      "bundleIdentifier": "com.betterflydemo.app"
     },
-    "android": {},
+    "android": {
+      "package": "com.betterflydemo.app"
+    },
     "web": {
-      "favicon": "./assets/images/icon.png"
+      "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       [
