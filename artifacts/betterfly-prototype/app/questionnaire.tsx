@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
     marginBottom: space.sm,
   },
   bubblePrompt: {
-    fontFamily: fontFamily.semibold,
+    fontFamily: fontFamily.regular,
     fontSize: fontSize.lg,
     lineHeight: 24,
     color: Colors.textInverse as string,
