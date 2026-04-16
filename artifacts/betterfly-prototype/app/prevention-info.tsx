@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     paddingHorizontal: space['3xl'],
     paddingVertical: space['2xl'],
-    marginBottom: -160,
+    marginBottom: -190,
     alignSelf: 'flex-start',
     zIndex: 2,
   },
