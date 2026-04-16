@@ -40,18 +40,12 @@ export default function SanctuaryScreen() {
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <View style={styles.topSection}>
-          <View style={styles.glowWrap}>
-            <View style={styles.darkGlow}>
-              <View style={styles.glowInner} />
-              <View style={styles.glowOuter} />
-            </View>
-            <Image
-              source={require('@/assets/images/betterfly-icon.png')}
-              resizeMode="contain"
-              style={styles.butterflyIcon}
-            />
-            <Text style={styles.bigNumber}>296</Text>
-          </View>
+          <Image
+            source={require('@/assets/images/betterfly-icon.png')}
+            resizeMode="contain"
+            style={styles.butterflyIcon}
+          />
+          <Text style={styles.bigNumber}>296</Text>
           <Text style={styles.sinceText}>Since April 2026</Text>
         </View>
 
@@ -98,31 +92,6 @@ const styles = StyleSheet.create({
     height: 60,
     marginBottom: -5,
     zIndex: 2,
-  },
-  glowWrap: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  darkGlow: {
-    position: 'absolute',
-    width: 280,
-    height: 220,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  glowInner: {
-    position: 'absolute',
-    width: 160,
-    height: 130,
-    borderRadius: 80,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-  },
-  glowOuter: {
-    position: 'absolute',
-    width: 280,
-    height: 220,
-    borderRadius: 140,
-    backgroundColor: 'rgba(0,0,0,0.2)',
   },
   bigNumber: {
     fontFamily: fontFamily.display,
