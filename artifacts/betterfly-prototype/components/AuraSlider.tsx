@@ -97,6 +97,7 @@ const styles = StyleSheet.create({
     height: THUMB_SIZE + 8,
     justifyContent: 'center',
     position: 'relative',
+    paddingHorizontal: THUMB_SIZE / 2,
   },
   trackContainer: {
     height: TRACK_HEIGHT,
