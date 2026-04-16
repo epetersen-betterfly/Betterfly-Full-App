@@ -85,6 +85,15 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
                       { opacity: isActive ? 1 : 0.45 },
                     ]}
                   />
+                ) : tab.name === 'marketplace' ? (
+                  <Image
+                    source={require('@/assets/images/marketplace-icon.png')}
+                    resizeMode="contain"
+                    style={[
+                      styles.homeIcon,
+                      { opacity: isActive ? 1 : 0.45 },
+                    ]}
+                  />
                 ) : (
                   <Feather
                     name={tab.icon}
