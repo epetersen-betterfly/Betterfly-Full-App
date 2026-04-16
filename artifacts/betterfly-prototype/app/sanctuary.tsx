@@ -102,11 +102,11 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   butterflyImage: {
-    width: 80,
-    height: 80,
+    width: 50,
+    height: 50,
     position: 'absolute',
-    top: -60,
-    right: -10,
+    top: -40,
+    right: -5,
   },
   bottomSection: {
     alignItems: 'center',
