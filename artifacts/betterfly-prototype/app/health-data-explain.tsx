@@ -32,7 +32,7 @@ export default function HealthDataExplainScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      <Animated.Image source={require('@/assets/images/buddy-nav.png')} style={[styles.mascotBg, { opacity: mascotFade }]} resizeMode="contain" />
+      <Animated.Image source={require('@/assets/images/health-data-mascot.png')} style={[styles.mascotBg, { opacity: mascotFade }]} resizeMode="contain" />
 
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <ProgressBar screenName="health-data-explain" />
