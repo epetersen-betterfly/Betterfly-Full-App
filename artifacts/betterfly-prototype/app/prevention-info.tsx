@@ -38,8 +38,8 @@ export default function PreventionInfoScreen() {
       </View>
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+        <Text style={styles.title}>Oh, and one more thing.</Text>
         <View style={styles.speechBubble}>
-          <Text style={styles.speechHeading}>Oh, and one more thing.</Text>
           <Text style={styles.speechText}>
             I'm Buddy. I've been here the whole time. I'm your guide to all things Betterfly. I'll help you with your coverage, your rewards, and your health. Whenever you have a question, I'm one tap away.
           </Text>
@@ -76,6 +76,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
     paddingBottom: 0,
+  },
+  title: {
+    fontFamily: fontFamily.display,
+    fontSize: fontSize['5xl'],
+    lineHeight: 50,
+    color: Colors.textInverse as string,
+    textAlign: 'center',
+    marginBottom: space['3xl'],
   },
   speechBubble: {
     backgroundColor: Colors.alpha.white12,
