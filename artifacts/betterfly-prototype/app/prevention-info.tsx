@@ -41,7 +41,7 @@ export default function PreventionInfoScreen() {
         <View style={styles.speechBubble}>
           <Text style={styles.speechHeading}>Your insurance is all set up!</Text>
           <Text style={styles.speechText}>
-            We just have a few questions before{'\n'}we can send you on your way!
+            I'm Buddy. I've been here the whole time. I'm your guide to all things Betterfly. I'll help you with your coverage, your rewards, and your health. Whenever you have a question, I'm one tap away.
           </Text>
         </View>
 
@@ -60,7 +60,7 @@ export default function PreventionInfoScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.replace('/(tabs)')}>
-          <Text style={styles.buttonText}>Next</Text>
+          <Text style={styles.buttonText}>Take me to Betterfly</Text>
         </Pressable>
       </View>
     </View>
