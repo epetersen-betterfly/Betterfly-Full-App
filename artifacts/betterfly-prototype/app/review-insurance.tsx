@@ -217,8 +217,9 @@ const styles = StyleSheet.create({
     padding: space['2xl'],
   },
   addonCardSelected: {
-    backgroundColor: 'rgba(25,134,74,0.25)',
-    borderColor: 'rgba(25,134,74,0.4)',
+    backgroundColor: '#C8E64C',
+    borderColor: '#3B6DB5',
+    borderWidth: 2,
   },
   addonCardInner: {
     flexDirection: 'row',
@@ -240,7 +241,7 @@ const styles = StyleSheet.create({
     color: Colors.textInverse as string,
   },
   addonTitleSelected: {
-    color: Colors.textInverse as string,
+    color: '#1A3A1A',
   },
   addonDesc: {
     fontFamily: fontFamily.regular,
@@ -249,13 +250,13 @@ const styles = StyleSheet.create({
     color: Colors.neutral[400],
   },
   addonDescSelected: {
-    color: Colors.neutral[300],
+    color: '#2D5A2D',
   },
   addonCheck: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: '#A8E6CF',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(26,58,26,0.15)',
     alignItems: 'center',
     justifyContent: 'center',
   },
