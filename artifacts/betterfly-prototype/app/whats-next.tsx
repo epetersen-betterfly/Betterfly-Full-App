@@ -1,3 +1,4 @@
+import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
@@ -55,7 +56,9 @@ export default function WhatsNextScreen() {
 
           <View style={styles.card}>
             <View style={styles.checkItem}>
-              <Image source={require('@/assets/images/betterfly-check-icon.png')} style={styles.checkIcon} />
+              <View style={styles.checkbox}>
+                <Feather name="check" size={16} color={Colors.textInverse as string} />
+              </View>
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Add your beneficiaries</Text>
                 <Text style={styles.todoSub}>takes 2 minutes</Text>
@@ -63,7 +66,9 @@ export default function WhatsNextScreen() {
             </View>
 
             <View style={styles.checkItem}>
-              <Image source={require('@/assets/images/betterfly-check-icon.png')} style={styles.checkIcon} />
+              <View style={styles.checkbox}>
+                <Feather name="check" size={16} color={Colors.textInverse as string} />
+              </View>
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Explore your rewards</Text>
                 <Text style={styles.todoSub}>see what you can earn</Text>
@@ -71,7 +76,9 @@ export default function WhatsNextScreen() {
             </View>
 
             <View style={[styles.checkItem, { marginBottom: 0 }]}>
-              <Image source={require('@/assets/images/betterfly-check-icon.png')} style={styles.checkIcon} />
+              <View style={styles.checkbox}>
+                <Feather name="check" size={16} color={Colors.textInverse as string} />
+              </View>
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Check your coverage summary</Text>
                 <Text style={styles.todoSub}>in language you'll actually understand</Text>
@@ -148,6 +155,18 @@ const styles = StyleSheet.create({
     marginTop: 0,
     marginRight: space.lg,
     opacity: 0.5,
+  },
+  checkbox: {
+    width: 28,
+    height: 28,
+    borderRadius: 6,
+    backgroundColor: Colors.green[600],
+    borderWidth: 1.5,
+    borderColor: Colors.green[600],
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: space.lg,
+    marginTop: 2,
   },
   checkTextWrap: {
     flex: 1,
