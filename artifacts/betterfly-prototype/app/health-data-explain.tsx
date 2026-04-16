@@ -57,7 +57,7 @@ export default function HealthDataExplainScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={[styles.button, !authorized && styles.buttonDisabled]}
-          onPress={() => router.push('/review-insurance')}
+          onPress={() => router.push('/health-connect')}
           disabled={!authorized}
         >
           <Text style={[styles.buttonText, !authorized && styles.buttonTextDisabled]}>Continue</Text>

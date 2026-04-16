@@ -59,7 +59,7 @@ export default function PreventionInfoScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/health-connect')}>
+        <Pressable style={styles.button} onPress={() => router.push('/boring-stuff')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
       </View>
