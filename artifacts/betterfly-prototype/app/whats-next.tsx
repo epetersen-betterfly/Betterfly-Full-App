@@ -40,21 +40,23 @@ export default function WhatsNextScreen() {
         <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
           <Text style={styles.title}>That was easy.{'\n'}Here's what's next.</Text>
 
-          <Text style={styles.intro}>A few things to do when you're ready:</Text>
+          <View style={styles.card}>
+            <Text style={styles.intro}>A few things to do when you're ready:</Text>
 
-          <View style={styles.todoItem}>
-            <Text style={styles.todoBold}>Add your beneficiaries</Text>
-            <Text style={styles.todoSub}>— takes 2 minutes</Text>
-          </View>
+            <View style={styles.todoItem}>
+              <Text style={styles.todoBold}>Add your beneficiaries</Text>
+              <Text style={styles.todoSub}>— takes 2 minutes</Text>
+            </View>
 
-          <View style={styles.todoItem}>
-            <Text style={styles.todoBold}>Explore your rewards</Text>
-            <Text style={styles.todoSub}>— see what you can earn</Text>
-          </View>
+            <View style={styles.todoItem}>
+              <Text style={styles.todoBold}>Explore your rewards</Text>
+              <Text style={styles.todoSub}>— see what you can earn</Text>
+            </View>
 
-          <View style={styles.todoItem}>
-            <Text style={styles.todoBold}>Check your coverage summary</Text>
-            <Text style={styles.todoSub}>— in language you'll actually understand</Text>
+            <View style={styles.todoItemLast}>
+              <Text style={styles.todoBold}>Check your coverage summary</Text>
+              <Text style={styles.todoSub}>— in language you'll actually understand</Text>
+            </View>
           </View>
 
           <Text style={styles.buddyText}>
@@ -91,17 +93,28 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: space['5xl'],
   },
+  card: {
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    borderRadius: radius.lg,
+    paddingVertical: space['3xl'],
+    paddingHorizontal: space['3xl'],
+    width: '100%',
+    marginBottom: space.md,
+  },
   intro: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[300],
     textAlign: 'center',
-    marginBottom: space['4xl'],
+    marginBottom: space['3xl'],
   },
   todoItem: {
     alignItems: 'center',
     marginBottom: space['3xl'],
+  },
+  todoItemLast: {
+    alignItems: 'center',
   },
   todoBold: {
     fontFamily: fontFamily.semibold,
