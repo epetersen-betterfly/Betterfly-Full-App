@@ -1,4 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
+
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -139,13 +140,23 @@ export default function QuestionnaireScreen() {
           {q.options.map((opt, i) => {
             const isActive = selected === i;
             return (
-              <Pressable
-                key={opt.label}
-                onPress={() => setSelected(i)}
-                style={[styles.option, isActive && styles.optionActive]}
-              >
-                <Text style={styles.optionLabel}>{opt.label}</Text>
-                <Text style={styles.optionSub}>{opt.sub}</Text>
+              <Pressable key={opt.label} onPress={() => setSelected(i)}>
+                {isActive ? (
+                  <LinearGradient
+                    colors={['#7BC67E', '#C8E636']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    style={styles.option}
+                  >
+                    <Text style={styles.optionLabelActive}>{opt.label}</Text>
+                    <Text style={styles.optionSubActive}>{opt.sub}</Text>
+                  </LinearGradient>
+                ) : (
+                  <View style={styles.option}>
+                    <Text style={styles.optionLabel}>{opt.label}</Text>
+                    <Text style={styles.optionSub}>{opt.sub}</Text>
+                  </View>
+                )}
               </Pressable>
             );
           })}
@@ -239,10 +250,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['2xl'],
     paddingVertical: space.xl,
   },
-  optionActive: {
-    backgroundColor: 'rgba(25,134,74,0.25)',
-    borderColor: 'rgba(25,134,74,0.5)',
-  },
   optionLabel: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
@@ -253,6 +260,17 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
     color: Colors.neutral[300],
+  },
+  optionLabelActive: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: '#0E2E1B',
+    marginBottom: 2,
+  },
+  optionSubActive: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: 'rgba(14,46,27,0.75)',
   },
   footer: { paddingHorizontal: space['4xl'] },
   button: {
