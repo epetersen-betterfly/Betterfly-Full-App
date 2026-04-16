@@ -45,7 +45,10 @@ export default function SanctuaryScreen() {
             resizeMode="contain"
             style={styles.butterflyIcon}
           />
-          <Text style={styles.bigNumber}>296</Text>
+          <View style={styles.glowWrap}>
+            <View style={styles.darkGlow} />
+            <Text style={styles.bigNumber}>296</Text>
+          </View>
           <Text style={styles.sinceText}>Since April 2026</Text>
         </View>
 
@@ -91,6 +94,17 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     marginBottom: -10,
+  },
+  glowWrap: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  darkGlow: {
+    position: 'absolute',
+    width: 220,
+    height: 140,
+    borderRadius: 100,
+    backgroundColor: 'rgba(0,0,0,0.45)',
   },
   bigNumber: {
     fontFamily: fontFamily.display,
