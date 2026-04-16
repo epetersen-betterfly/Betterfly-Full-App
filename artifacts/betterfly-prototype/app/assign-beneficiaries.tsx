@@ -71,11 +71,9 @@ export default function AssignBeneficiariesScreen() {
           <View style={styles.list}>
             {DEPENDENTS.map((d) => (
               <View key={d.name} style={styles.card}>
-                <View style={styles.avatarWrap}>
+                <View style={styles.avatar}>
                   <View style={styles.avatarGlow} />
-                  <View style={styles.avatar}>
-                    <Text style={styles.avatarInitial}>{d.initial}</Text>
-                  </View>
+                  <Text style={styles.avatarInitial}>{d.initial}</Text>
                 </View>
                 <View style={styles.cardText}>
                   <Text style={styles.cardName}>{d.name}</Text>
@@ -171,58 +169,67 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: space['5xl'],
   },
-  list: { gap: space.lg },
+  list: { gap: space.xl },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.lg,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    gap: space['2xl'],
+    backgroundColor: 'rgba(0,0,0,0.28)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
-    borderRadius: 20,
+    borderColor: 'rgba(255,255,255,0.10)',
+    borderRadius: 28,
     paddingHorizontal: space['2xl'],
-    paddingVertical: space.lg,
+    paddingVertical: space.xl,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.35,
+    shadowRadius: 16,
+    elevation: 6,
   },
   avatarWrap: {
-    width: 56,
-    height: 56,
+    width: 64,
+    height: 64,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  avatar: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: '#14512E',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.18)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
   },
   avatarGlow: {
     position: 'absolute',
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: Colors.lime[400],
-    opacity: 0.35,
-  },
-  avatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: 70,
+    height: 70,
+    borderRadius: 35,
+    bottom: -10,
+    right: -10,
+    backgroundColor: '#7FE26B',
+    opacity: 0.85,
   },
   avatarInitial: {
     fontFamily: fontFamily.semibold,
-    fontSize: fontSize.lg,
+    fontSize: fontSize['xl'],
     color: Colors.textInverse as string,
+    zIndex: 2,
   },
   cardText: { flex: 1 },
   cardName: {
     fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
+    fontSize: fontSize.lg,
     color: Colors.textInverse as string,
   },
   cardRelation: {
     fontFamily: fontFamily.regular,
-    fontSize: fontSize.sm,
+    fontSize: fontSize.base,
     color: Colors.neutral[300],
-    marginTop: 2,
+    marginTop: 4,
   },
   addRow: {
     flexDirection: 'row',
