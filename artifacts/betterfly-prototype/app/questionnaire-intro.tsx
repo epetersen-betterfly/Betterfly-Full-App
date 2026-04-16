@@ -102,10 +102,10 @@ const styles = StyleSheet.create({
   },
   buddy: {
     position: 'absolute',
-    width: SCREEN_W * 0.85,
-    height: SCREEN_W * 0.85,
-    right: -SCREEN_W * 0.18,
-    top: SCREEN_H * 0.22,
+    width: SCREEN_W * 1.6,
+    height: SCREEN_W * 1.6,
+    right: -SCREEN_W * 0.55,
+    top: SCREEN_H * 0.12,
   },
   footer: { paddingHorizontal: space['4xl'] },
   button: {
