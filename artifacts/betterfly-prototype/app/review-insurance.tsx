@@ -16,7 +16,7 @@ const ADDON_OPTIONS = [
     id: 'accident',
     title: 'Accident Insurance',
     description: 'Covers unexpected injuries — hospital visits, broken bones, that kind of thing. Money goes straight to you.',
-    iconImage: require('@/assets/images/life-insurance-icon.png'),
+    iconImage: require('@/assets/images/accident-insurance-icon.png'),
     iconBg: ['#F5E6C8', '#E8C896'] as const,
   },
   {
