@@ -119,10 +119,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   lifeCard: {
-    backgroundColor: Colors.alpha.white8,
+    backgroundColor: 'rgba(255,255,255,0.15)',
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: Colors.alpha.white10,
+    borderColor: 'rgba(255,255,255,0.2)',
     padding: space['2xl'],
     marginBottom: space['5xl'],
   },
