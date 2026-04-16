@@ -126,13 +126,11 @@ export default function QuestionnaireScreen() {
             <Text style={styles.bubbleLabel}>Question {step + 1} of {total}</Text>
             <Text style={styles.bubblePrompt}>{q.prompt}</Text>
           </View>
-          <View style={styles.buddyWrap}>
-            <Image
-              source={require('@/assets/images/buddy-waving.png')}
-              resizeMode="contain"
-              style={styles.buddyImg}
-            />
-          </View>
+          <Image
+            source={require('@/assets/images/buddy-face.png')}
+            resizeMode="contain"
+            style={styles.buddyImg}
+          />
         </Animated.View>
 
         <View style={{ flex: 1 }} />
@@ -222,26 +220,14 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: Colors.textInverse as string,
   },
-  buddyWrap: {
+  buddyImg: {
     position: 'absolute',
-    right: -10,
+    right: -14,
     top: '50%',
-    marginTop: -32,
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: '#0E2E1B',
-    borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    shadowColor: '#7FE26B',
-    shadowOpacity: 0.5,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 0 },
+    marginTop: -36,
+    width: 72,
+    height: 72,
   },
-  buddyImg: { width: 52, height: 52 },
   options: {
     gap: space.md,
     marginTop: space['3xl'],
