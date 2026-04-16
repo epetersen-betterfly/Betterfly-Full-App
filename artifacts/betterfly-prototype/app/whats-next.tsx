@@ -55,7 +55,7 @@ export default function WhatsNextScreen() {
 
           <View style={styles.card}>
             <View style={styles.checkItem}>
-              <View style={styles.checkbox} />
+              <Image source={require('@/assets/images/checklist-icon.png')} style={styles.checkIcon} />
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Add your beneficiaries</Text>
                 <Text style={styles.todoSub}>takes 2 minutes</Text>
@@ -63,7 +63,7 @@ export default function WhatsNextScreen() {
             </View>
 
             <View style={styles.checkItem}>
-              <View style={styles.checkbox} />
+              <Image source={require('@/assets/images/checklist-icon.png')} style={styles.checkIcon} />
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Explore your rewards</Text>
                 <Text style={styles.todoSub}>see what you can earn</Text>
@@ -71,7 +71,7 @@ export default function WhatsNextScreen() {
             </View>
 
             <View style={[styles.checkItem, { marginBottom: 0 }]}>
-              <View style={styles.checkbox} />
+              <Image source={require('@/assets/images/checklist-icon.png')} style={styles.checkIcon} />
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Check your coverage summary</Text>
                 <Text style={styles.todoSub}>in language you'll actually understand</Text>
@@ -141,13 +141,11 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     marginBottom: space['3xl'],
   },
-  checkbox: {
-    width: 22,
-    height: 22,
-    borderRadius: 6,
-    borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.4)',
-    marginTop: 2,
+  checkIcon: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    marginTop: 0,
     marginRight: space.lg,
   },
   checkTextWrap: {
