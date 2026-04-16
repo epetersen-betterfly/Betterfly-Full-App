@@ -40,12 +40,14 @@ export default function SanctuaryScreen() {
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <View style={styles.topSection}>
-          <Image
-            source={require('@/assets/images/betterfly-icon.png')}
-            resizeMode="contain"
-            style={styles.butterflyIcon}
-          />
-          <Text style={styles.bigNumber}>296</Text>
+          <View style={styles.numberWrap}>
+            <Image
+              source={require('@/assets/images/betterfly-icon.png')}
+              resizeMode="contain"
+              style={styles.butterflyIcon}
+            />
+            <Text style={styles.bigNumber}>296</Text>
+          </View>
           <Text style={styles.sinceText}>Since April 2026</Text>
         </View>
 
@@ -87,10 +89,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: space['5xl'],
   },
+  numberWrap: {
+    position: 'relative',
+  },
   butterflyIcon: {
-    width: 60,
-    height: 60,
-    marginBottom: -5,
+    width: 50,
+    height: 50,
+    position: 'absolute',
+    top: -35,
+    right: -5,
     zIndex: 2,
   },
   bigNumber: {
