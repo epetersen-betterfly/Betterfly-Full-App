@@ -223,8 +223,7 @@ const styles = StyleSheet.create({
   buddyImg: {
     position: 'absolute',
     right: -14,
-    top: '50%',
-    marginTop: -36,
+    bottom: -14,
     width: 72,
     height: 72,
   },
