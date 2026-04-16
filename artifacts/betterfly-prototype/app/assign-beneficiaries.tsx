@@ -43,18 +43,6 @@ export default function AssignBeneficiariesScreen() {
           <View style={[styles.progressFill, { width: '25%' }]} />
         </View>
 
-        <View style={styles.buddyRow}>
-          <View style={styles.buddyAvatar}>
-            <Image
-              source={require('@/assets/images/buddy-nav.png')}
-              resizeMode="contain"
-              style={styles.buddyImg}
-            />
-          </View>
-          <View style={styles.bubble}>
-            <Text style={styles.bubbleText}>Let's activate your insurance!</Text>
-          </View>
-        </View>
       </View>
 
       <ScrollView
