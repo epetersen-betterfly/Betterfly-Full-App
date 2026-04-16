@@ -83,7 +83,7 @@ export default function WhatsNextScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/good-business')}>
-          <Text style={styles.buttonText}>Take me to Betterfly</Text>
+          <Text style={styles.buttonText}>Continue</Text>
         </Pressable>
       </View>
     </View>
