@@ -71,31 +71,21 @@ export default function ReviewInsuranceScreen() {
         </View>
 
         <Text style={styles.sectionPrompt}>
-          We recommend these add-ons.
+          Not all rainy days are created equal. We recommend these add-ons.
         </Text>
 
         <View style={styles.optionsStack}>
-          {ADDON_OPTIONS.map((opt) => {
-            const isSelected = selected.includes(opt.id);
-            return (
-              <Pressable key={opt.id} onPress={() => toggle(opt.id)}>
-                <View style={[styles.addonCard, isSelected && styles.addonCardSelected]}>
-                  <View style={styles.addonCardInner}>
-                    <Image source={opt.iconImage} style={styles.addonIcon} resizeMode="contain" />
-                    <View style={styles.addonContent}>
-                      <Text style={[styles.addonTitle, isSelected && styles.addonTitleSelected]}>{opt.title}</Text>
-                      <Text style={[styles.addonDesc, isSelected && styles.addonDescSelected]}>{opt.description}</Text>
-                    </View>
-                    {isSelected && (
-                      <View style={styles.addonCheck}>
-                        <Feather name="check" size={16} color="#1A3A1A" />
-                      </View>
-                    )}
+          {ADDON_OPTIONS.map((opt) => (
+              <View key={opt.id} style={styles.addonCard}>
+                <View style={styles.addonCardInner}>
+                  <Image source={opt.iconImage} style={styles.addonIcon} resizeMode="contain" />
+                  <View style={styles.addonContent}>
+                    <Text style={styles.addonTitle}>{opt.title}</Text>
+                    <Text style={styles.addonDesc}>{opt.description}</Text>
                   </View>
                 </View>
-              </Pressable>
-            );
-          })}
+              </View>
+          ))}
         </View>
       </ScrollView>
 
