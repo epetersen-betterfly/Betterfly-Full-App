@@ -76,7 +76,6 @@ export default function ReviewInsuranceScreen() {
                 <Text style={styles.lifePriceBold}>$50,000.</Text>
                 <Text style={styles.lifeFree}> Included at no cost to you.</Text>
               </View>
-              <Text style={styles.lifeDesc}>If something happens to you, your family receives $50,000.</Text>
             </View>
           </View>
         </View>
