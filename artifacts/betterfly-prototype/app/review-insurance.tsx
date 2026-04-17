@@ -79,7 +79,7 @@ export default function ReviewInsuranceScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/staying-healthy')}>
-          <Text style={styles.buttonText}>Continue</Text>
+          <Text style={styles.buttonText}>Got it</Text>
         </Pressable>
       </View>
     </View>
@@ -151,12 +151,14 @@ const styles = StyleSheet.create({
     color: Colors.textInverse as string,
     marginTop: space['3xl'],
     marginBottom: space.md,
+    textAlign: 'center',
   },
   descBody: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.alpha.white75,
+    textAlign: 'center',
   },
   lifeDesc: {
     fontFamily: fontFamily.regular,
