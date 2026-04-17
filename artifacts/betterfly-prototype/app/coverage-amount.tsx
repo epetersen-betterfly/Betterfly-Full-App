@@ -57,7 +57,6 @@ export default function CoverageAmountScreen() {
         </Text>
 
         <View style={styles.sliderSection}>
-          <Text style={styles.sliderLabel}>I want to protect my loved ones with:</Text>
 
           <View style={styles.sliderContainer}>
             <Text style={styles.sliderValue}>{formatK(amount)}</Text>
