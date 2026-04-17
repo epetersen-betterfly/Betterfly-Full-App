@@ -83,7 +83,7 @@ export default function InsuranceAddonsScreen() {
           <Text style={styles.expiresBadgeText}>Offer expires in 7 days!</Text>
         </View>
 
-        <Text style={styles.title}>Add Insurance boosts for less</Text>
+        <Text style={styles.title}>Life insurance covers the worst case. These cover the middle.</Text>
 
         <View style={styles.cardList}>
           {BOOST_OPTIONS.map((opt) => {
