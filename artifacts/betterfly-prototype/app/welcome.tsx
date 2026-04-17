@@ -86,7 +86,7 @@ export default function WelcomeScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
-          onPress={() => router.push('/value-prop')}
+          onPress={() => router.push('/boring-stuff')}
           accessibilityRole="button"
           accessibilityLabel="Get started"
         >
