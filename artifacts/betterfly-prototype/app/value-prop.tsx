@@ -42,7 +42,7 @@ export default function ValuePropScreen() {
         />
         <Animated.View style={{ opacity: textFade, transform: [{ translateY: textSlide }] }}>
           <Text style={styles.title}>
-            Here's how Betterfly works differently
+            The healthier you get, the better your coverage.
           </Text>
           <Text style={styles.body}>
 {"Most insurance waits for something to go wrong. We actually want you to stay healthy.\n\nThe healthier you get, the better your coverage — and the more we reward you for it. Like real rewards.* That's not a coincidence. That's the whole idea."}
