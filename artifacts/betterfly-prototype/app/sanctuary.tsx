@@ -53,7 +53,7 @@ export default function SanctuaryScreen() {
 
         <View style={styles.bottomSection}>
           <Text style={styles.subtitle}>
-            Connect your wearable or health app and Betterfly tracks everything automatically.
+            Connect your wearable or health app and Betterfly tracks everything automatically. No logging, no manual check-ins.
           </Text>
         </View>
       </Animated.View>
