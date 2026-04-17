@@ -44,7 +44,7 @@ export default function HealthDataExplainScreen() {
         />
         <Text style={styles.title}>Your health data makes this all work.</Text>
         <Text style={styles.subtitle}>
-          {"We know — \"health data\" sounds intense. But here's the truth: we use it to make Betterfly work for you. To personalize your experience, power your insights, and reward you for your healthy habits.\n\nWe never sell it. We never share it with your employer. HIPAA protected. Full stop."}
+          {"We use it to personalize your experience, power your insights, and reward your healthy habits.\n\nWhat we'll never do: sell it, share it with your employer, or use it against you."}
         </Text>
 
         <View style={styles.termsSection}>
