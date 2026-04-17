@@ -110,8 +110,10 @@ const styles = StyleSheet.create({
   sinceText: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
+    lineHeight: 22,
     color: Colors.neutral[400],
-    marginTop: space.sm,
+    marginTop: space.lg,
+    textAlign: 'center',
   },
   bottomSection: {
     alignItems: 'center',
