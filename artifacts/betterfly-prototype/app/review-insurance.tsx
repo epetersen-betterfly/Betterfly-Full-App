@@ -56,7 +56,7 @@ export default function ReviewInsuranceScreen() {
             <View style={styles.lifeContent}>
               <Text style={styles.lifeTitle}>Group Life Insurance</Text>
               <View style={styles.lifePriceRow}>
-                <Text style={styles.lifePriceBold}>$50,000.</Text>
+                <Text style={styles.lifePriceBold}>$50,000</Text>
               </View>
               <Text style={styles.lifeFree}>Included at no cost to you.</Text>
             </View>
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
   },
   lifePriceBold: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize['3xl'],
+    fontSize: fontSize.xl,
     color: Colors.textInverse as string,
   },
   lifePriceLabel: {
