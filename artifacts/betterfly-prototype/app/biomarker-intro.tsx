@@ -132,16 +132,17 @@ const styles = StyleSheet.create({
   },
   cardWrapper: {
     position: 'relative',
-    marginTop: 12,
+    marginTop: 14,
     marginBottom: space['4xl'],
   },
   freeBadgeAnchor: {
     position: 'absolute',
-    top: -12,
+    top: -14,
     left: 0,
     right: 0,
     alignItems: 'center',
-    zIndex: 2,
+    zIndex: 5,
+    elevation: 5,
   },
   freeBadge: {
     backgroundColor: Colors.green[500],
