@@ -81,7 +81,7 @@ export default function StayingHealthyScreen() {
             Now, let's talk about staying healthy.
           </Text>
           <Text style={styles.subtitle}>
-            Covering you for life's rainy days is just the start. We offer a free health check that tests 90+ biomarkers to give you a personalized plan that actually works.
+            We're here to give you tools to stay healthy in the first place — so you spend less time dealing with the stuff insurance is for.
           </Text>
         </Animated.View>
       </View>
