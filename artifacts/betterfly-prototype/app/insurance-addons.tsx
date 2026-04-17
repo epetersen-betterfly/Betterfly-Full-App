@@ -37,6 +37,7 @@ const BOOST_OPTIONS = [
     originalPrice: 12,
     iconBg: ['#E8C8F5', '#C896E8'] as const,
     iconImage: require('@/assets/images/dental-insurance-icon.png'),
+    description: "Because dental is healthcare — and it usually isn't covered like it is.",
   },
 ];
 
