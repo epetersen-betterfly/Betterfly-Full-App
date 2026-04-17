@@ -51,7 +51,7 @@ export default function CoverageAmountScreen() {
 
       <Animated.View style={[styles.content, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
 
-        <Text style={styles.title}>How much is enough?</Text>
+        <Text style={styles.title}>Is $50,000 enough?</Text>
         <Text style={styles.subtitle}>
           You already have $50,000 in life coverage. Let's make sure it's enough.
         </Text>
