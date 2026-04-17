@@ -47,9 +47,6 @@ export default function ValuePropScreen() {
           <Text style={styles.body}>
 {"Most benefits sit there until something goes wrong. Betterfly actually rewards you for staying healthy — with better coverage, real rewards and tools to stay healthy."}
           </Text>
-          <Text style={styles.footnote}>
-            *Betterfly users have earned over a quarter of a billion dollars in life insurance through their healthy habits
-          </Text>
         </Animated.View>
       </ScrollView>
 
