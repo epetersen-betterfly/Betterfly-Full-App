@@ -48,7 +48,7 @@ export default function WearablesSyncScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.title}>Connect your wearable</Text>
         <Text style={styles.subtitle}>
-          The more steps & healthy habits you track, the more Betterflies you earn!
+          The more you track, the more you earn.
         </Text>
 
         <Pressable style={styles.skipRow} onPress={() => router.push('/notifications-permission')}>
