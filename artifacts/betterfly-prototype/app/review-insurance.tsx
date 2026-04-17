@@ -73,9 +73,8 @@ export default function ReviewInsuranceScreen() {
             <View style={styles.lifeContent}>
               <Text style={styles.lifeTitle}>Group Life Insurance</Text>
               <View style={styles.lifePriceRow}>
-                <Text style={styles.lifePriceBold}>$50,000</Text>
-                <Text style={styles.lifePriceLabel}> coverage </Text>
-                <Text style={styles.lifeFree}>included</Text>
+                <Text style={styles.lifePriceBold}>$50,000.</Text>
+                <Text style={styles.lifeFree}> Included at no cost to you.</Text>
               </View>
               <Text style={styles.lifeDesc}>If something happens to you, your family receives $50,000.</Text>
             </View>
