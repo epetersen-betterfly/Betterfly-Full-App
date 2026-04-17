@@ -22,6 +22,16 @@ const BOOST_OPTIONS = [
     description: 'Break a bone? Stitches? The cash goes straight to you — not the hospital.',
   },
   {
+    id: 'cancer',
+    title: 'Critical Illness & Cancer',
+    price: 10,
+    originalPrice: 14,
+    iconBg: ['#F5C8C8', '#E89696'] as const,
+    iconImage: require('@/assets/images/critical-illness-icon.png'),
+    description: "A lump sum if you're ever diagnosed with something serious. For the expenses regular insurance won't touch.",
+    priceSuffix: ', on you',
+  },
+  {
     id: 'critical',
     title: 'Hospital Indemnity',
     price: 10,
@@ -113,7 +123,11 @@ export default function InsuranceAddonsScreen() {
                         <View style={styles.priceRow}>
                           <Text style={styles.priceLabelSelected}>As low as </Text>
                           <Text style={styles.priceSelected}>${opt.price}/month</Text>
-                          <Text style={styles.originalPriceSelected}> ${opt.originalPrice}</Text>
+                          {opt.priceSuffix ? (
+                            <Text style={styles.priceLabelSelected}>{opt.priceSuffix}</Text>
+                          ) : (
+                            <Text style={styles.originalPriceSelected}> ${opt.originalPrice}</Text>
+                          )}
                         </View>
                         {opt.description && (
                           <Text style={styles.cardDescSelected}>{opt.description}</Text>
@@ -133,7 +147,11 @@ export default function InsuranceAddonsScreen() {
                         <View style={styles.priceRow}>
                           <Text style={styles.priceLabel}>As low as </Text>
                           <Text style={styles.price}>${opt.price}/month</Text>
-                          <Text style={styles.originalPrice}> ${opt.originalPrice}</Text>
+                          {opt.priceSuffix ? (
+                            <Text style={styles.priceLabel}>{opt.priceSuffix}</Text>
+                          ) : (
+                            <Text style={styles.originalPrice}> ${opt.originalPrice}</Text>
+                          )}
                         </View>
                         {opt.description && (
                           <Text style={styles.cardDesc}>{opt.description}</Text>
