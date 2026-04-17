@@ -94,7 +94,7 @@ export default function CoverageAmountScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={styles.button}
-          onPress={() => router.push('/insurance-addons')}
+          onPress={() => router.push('/staying-healthy')}
         >
           <Text style={styles.buttonText}>This works for me</Text>
         </Pressable>

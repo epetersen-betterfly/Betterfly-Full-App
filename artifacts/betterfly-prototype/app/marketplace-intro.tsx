@@ -59,7 +59,7 @@ export default function MarketplaceIntroScreen() {
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/coverage-amount')}>
+        <Pressable style={styles.button} onPress={() => router.push('/insurance-addons')}>
           <Text style={styles.buttonText}>Nice</Text>
         </Pressable>
       </View>
