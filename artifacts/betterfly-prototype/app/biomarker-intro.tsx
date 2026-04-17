@@ -138,8 +138,6 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.bold,
     fontSize: fontSize.xs,
     color: '#1A3A1A',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
   },
   title: {
     fontFamily: fontFamily.display,
