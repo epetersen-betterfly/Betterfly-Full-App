@@ -76,6 +76,18 @@ export default function BiomarkerIntroScreen() {
           </Text>
         </Animated.View>
 
+        <Animated.View style={[styles.card, { opacity: cardFade, transform: [{ translateY: cardSlide }] }]}>
+          <Text style={styles.cardLabel}>Sample results</Text>
+          {BIOMARKERS.map((item, i) => (
+            <View key={i} style={[styles.markerRow, i < BIOMARKERS.length - 1 && styles.markerBorder]}>
+              <Text style={styles.markerName}>{item.label}</Text>
+              <Text style={styles.markerValue}>{item.value}</Text>
+            </View>
+          ))}
+          <View style={styles.moreRow}>
+            <Text style={styles.moreText}>+ 86 more biomarkers</Text>
+          </View>
+        </Animated.View>
       </View>
 
       <Image
