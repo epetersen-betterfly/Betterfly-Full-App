@@ -48,7 +48,7 @@ export default function SanctuaryScreen() {
             />
             <Text style={styles.bigNumber}>Meet Betterflies.</Text>
           </View>
-          <Text style={styles.sinceText}>Since April 2026</Text>
+          <Text style={styles.sinceText}>Every healthy habit you build earns you Betterflies. Points that turn into things that actually matter.</Text>
         </View>
 
         <View style={styles.bottomSection}>
