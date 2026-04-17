@@ -18,8 +18,8 @@ const FLOW_SCREENS = [
   'sanctuary',
   'wearables-sync',
   'notifications-permission',
-  'whats-next',
   'prevention-info',
+  'whats-next',
 ];
 
 interface ProgressBarProps {

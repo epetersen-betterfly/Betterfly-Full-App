@@ -28,7 +28,7 @@ export default function NotificationsPermissionScreen() {
 
   const handleDialogResponse = () => {
     setShowDialog(false);
-    router.push('/whats-next');
+    router.push('/prevention-info');
   };
 
   return (
