@@ -52,7 +52,7 @@ export default function InsuranceAddonsScreen() {
   };
 
   const handleNext = () => {
-    router.push('/health-data-explain');
+    router.push('/staying-healthy');
   };
 
   const fadeAnim = useRef(new Animated.Value(0)).current;

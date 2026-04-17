@@ -98,7 +98,7 @@ export default function CoverageAmountScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={styles.button}
-          onPress={() => router.push('/staying-healthy')}
+          onPress={() => router.push('/insurance-addons')}
         >
           <Text style={styles.buttonText}>{amount > 50000 ? 'Set my coverage' : '$50k is fine for now'}</Text>
         </Pressable>
