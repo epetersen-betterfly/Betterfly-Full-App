@@ -70,7 +70,7 @@ export default function BiomarkerIntroScreen() {
             <Text style={styles.freeBadgeText}>Included, already paid for.</Text>
           </View>
           <Text style={styles.title}>
-            90+ biomarkers.{'\n'}One blood test.
+            Most people pay hundreds for this. Yours is free.
           </Text>
           <Text style={styles.subtitle}>
             We test your blood for over 90 biomarkers to build a health plan that is actually personalized to you.
