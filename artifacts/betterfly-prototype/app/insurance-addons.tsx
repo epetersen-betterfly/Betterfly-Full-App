@@ -19,6 +19,7 @@ const BOOST_OPTIONS = [
     originalPrice: 12,
     iconBg: ['#F5E6C8', '#E8C896'] as const,
     iconImage: require('@/assets/images/life-insurance-icon.png'),
+    description: 'Break a bone? Stitches? The cash goes straight to you — not the hospital.',
   },
   {
     id: 'critical',
@@ -112,6 +113,9 @@ export default function InsuranceAddonsScreen() {
                           <Text style={styles.priceSelected}>${opt.price}/month</Text>
                           <Text style={styles.originalPriceSelected}> ${opt.originalPrice}</Text>
                         </View>
+                        {opt.description && (
+                          <Text style={styles.cardDescSelected}>{opt.description}</Text>
+                        )}
                       </View>
                       <View style={styles.checkCircle}>
                         <Feather name="check" size={16} color="#1A3A1A" />
@@ -129,6 +133,9 @@ export default function InsuranceAddonsScreen() {
                           <Text style={styles.price}>${opt.price}/month</Text>
                           <Text style={styles.originalPrice}> ${opt.originalPrice}</Text>
                         </View>
+                        {opt.description && (
+                          <Text style={styles.cardDesc}>{opt.description}</Text>
+                        )}
                       </View>
                     </View>
                   </View>
@@ -195,6 +202,20 @@ const styles = StyleSheet.create({
     color: Colors.alpha.white75,
     textAlign: 'center',
     marginBottom: space['4xl'],
+  },
+  cardDesc: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.alpha.white75,
+    marginTop: space.sm,
+  },
+  cardDescSelected: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: '#0E2E1B',
+    marginTop: space.sm,
   },
   cardList: { gap: space['2xl'] },
   card: {
