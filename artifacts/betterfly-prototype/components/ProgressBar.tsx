@@ -6,6 +6,7 @@ import Colors from '@/constants/colors';
 
 const FLOW_SCREENS = [
   'value-prop',
+  'solid-foundation',
   'staying-healthy',
   'biomarker-intro',
   'marketplace-intro',
