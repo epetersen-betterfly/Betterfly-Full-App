@@ -43,18 +43,14 @@ export default function MarketplaceIntroScreen() {
           resizeMode="contain"
           style={styles.heroImage}
         />
-        <Text style={styles.title}>And there's more waiting for you.</Text>
+        <Text style={styles.title}>And that's just what's included.</Text>
 
         <Text style={styles.paragraph}>
-          The Betterfly marketplace gives you exclusive access to preventive health services — at rates most people never get.
+          The Betterfly marketplace gives you exclusive access to preventive health services — at rates most people never get on their own.
         </Text>
 
         <Text style={styles.paragraph}>
           Nutrition. Mental wellness. Fitness. Labs. The things that keep you out of the doctor's office in the first place.
-        </Text>
-
-        <Text style={styles.paragraph}>
-          The more you invest in your health, the more Betterfly rewards you for it.
         </Text>
       </Animated.View>
 
