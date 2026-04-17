@@ -112,9 +112,6 @@ export default function InsuranceAddonsScreen() {
                           <Text style={styles.priceSelected}>${opt.price}/month</Text>
                           <Text style={styles.originalPriceSelected}> ${opt.originalPrice}</Text>
                         </View>
-                        <View style={styles.boostBadgeSelected}>
-                          <Text style={styles.boostTextSelected}>+1X Boost</Text>
-                        </View>
                       </View>
                       <View style={styles.checkCircle}>
                         <Feather name="check" size={16} color="#1A3A1A" />
@@ -131,9 +128,6 @@ export default function InsuranceAddonsScreen() {
                           <Text style={styles.priceLabel}>As low as </Text>
                           <Text style={styles.price}>${opt.price}/month</Text>
                           <Text style={styles.originalPrice}> ${opt.originalPrice}</Text>
-                        </View>
-                        <View style={styles.boostBadge}>
-                          <Text style={styles.boostText}>+1X Boost</Text>
                         </View>
                       </View>
                     </View>
