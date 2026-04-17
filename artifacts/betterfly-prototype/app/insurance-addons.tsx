@@ -28,6 +28,7 @@ const BOOST_OPTIONS = [
     originalPrice: 12,
     iconBg: ['#A8E6CF', '#56C6A0'] as const,
     iconImage: require('@/assets/images/hospital-indemnity-icon.png'),
+    description: "Cash per day if you're admitted. Because a hospital stay costs more than just the medical bills.",
   },
   {
     id: 'dental',
