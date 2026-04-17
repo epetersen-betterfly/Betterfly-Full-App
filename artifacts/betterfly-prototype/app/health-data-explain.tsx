@@ -63,7 +63,7 @@ export default function HealthDataExplainScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={styles.button}
-          onPress={() => router.push('/betterflies-collect')}
+          onPress={() => router.push('/health-connect')}
         >
           <Text style={styles.buttonText}>Sounds Good</Text>
         </Pressable>
