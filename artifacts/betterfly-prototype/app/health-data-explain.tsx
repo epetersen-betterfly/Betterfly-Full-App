@@ -45,7 +45,17 @@ export default function HealthDataExplainScreen() {
         </Text>
 
         <Pressable style={styles.trustSection} onPress={() => {}}>
-          <Text style={styles.trustMarks}>🔒 HIPAA   ·   SOC 2   ·   ISO 27001</Text>
+          <View style={styles.trustPillRow}>
+            <View style={styles.trustPill}>
+              <Text style={styles.trustPillText}>🔒 HIPAA</Text>
+            </View>
+            <View style={styles.trustPill}>
+              <Text style={styles.trustPillText}>SOC 2</Text>
+            </View>
+            <View style={styles.trustPill}>
+              <Text style={styles.trustPillText}>ISO 27001</Text>
+            </View>
+          </View>
           <Text style={styles.trustLink}>Tap to learn more about how we protect your data</Text>
         </Pressable>
       </ScrollView>
@@ -100,13 +110,26 @@ const styles = StyleSheet.create({
   },
   trustSection: {
     alignItems: 'center',
+    gap: space.lg,
+  },
+  trustPillRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
     gap: space.sm,
   },
-  trustMarks: {
+  trustPill: {
+    backgroundColor: Colors.alpha.white8,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    borderRadius: radius.full,
+    paddingHorizontal: space.xl,
+    paddingVertical: space.md,
+  },
+  trustPillText: {
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.sm,
     color: Colors.textInverse as string,
-    textAlign: 'center',
     letterSpacing: 0.5,
   },
   trustLink: {
