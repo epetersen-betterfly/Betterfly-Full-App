@@ -7,10 +7,10 @@ import Colors from '@/constants/colors';
 const FLOW_SCREENS = [
   'value-prop',
   'solid-foundation',
+  'review-insurance',
   'staying-healthy',
   'biomarker-intro',
   'marketplace-intro',
-  'review-insurance',
   'coverage-amount',
   'insurance-addons',
   'boring-stuff',

@@ -48,7 +48,7 @@ export default function SolidFoundationScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/staying-healthy')}>
+        <Pressable style={styles.button} onPress={() => router.push('/review-insurance')}>
           <Text style={styles.buttonText}>Show me</Text>
         </Pressable>
       </View>
