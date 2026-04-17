@@ -53,7 +53,7 @@ export default function CoverageAmountScreen() {
 
         <Text style={styles.title}>Is $50,000 enough?</Text>
         <Text style={styles.subtitle}>
-          You already have $50,000 in life coverage. Let's make sure it's enough.
+          Remember, your employer covered the first $50,000. If you want more peace of mind, you can increase it yourself — straight from your paycheck, no medical exam needed. You have 30 days to decide.
         </Text>
 
         <View style={styles.sliderSection}>
