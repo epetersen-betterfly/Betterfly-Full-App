@@ -11,23 +11,6 @@ import { space, radius } from '@/constants/spacing';
 
 import ProgressBar from '@/components/ProgressBar';
 
-const ADDON_OPTIONS = [
-  {
-    id: 'accident',
-    title: 'Accident Insurance',
-    description: 'Covers unexpected injuries — hospital visits, broken bones, that kind of thing. Money goes straight to you.',
-    iconImage: require('@/assets/images/accident-insurance-icon.png'),
-    iconBg: ['#F5E6C8', '#E8C896'] as const,
-  },
-  {
-    id: 'critical',
-    title: 'Critical Illness & Cancer Coverage',
-    description: 'A lump sum if you\'re ever diagnosed with something serious. Helps cover what regular insurance doesn\'t touch.',
-    iconImage: require('@/assets/images/critical-illness-icon.png'),
-    iconBg: ['#A8E6CF', '#56C6A0'] as const,
-  },
-];
-
 export default function ReviewInsuranceScreen() {
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
@@ -80,23 +63,6 @@ export default function ReviewInsuranceScreen() {
           </View>
         </View>
 
-        <Text style={styles.sectionPrompt}>
-          Not all rainy days are created equal. We recommend these add-ons.
-        </Text>
-
-        <View style={styles.optionsStack}>
-          {ADDON_OPTIONS.map((opt) => (
-              <View key={opt.id} style={styles.addonCard}>
-                <View style={styles.addonCardInner}>
-                  <Image source={opt.iconImage} style={styles.addonIcon} resizeMode="contain" />
-                  <View style={styles.addonContent}>
-                    <Text style={styles.addonTitle}>{opt.title}</Text>
-                    <Text style={styles.addonDesc}>{opt.description}</Text>
-                  </View>
-                </View>
-              </View>
-          ))}
-        </View>
       </ScrollView>
       </Animated.View>
 
