@@ -166,7 +166,7 @@ export default function InsuranceAddonsScreen() {
         </View>
 
         <Text style={styles.footerNote}>
-          You can finalize these later, but claim the offers you're interested now while they're still here!
+          You have 30 days to decide. Claim the offer now, no commitment yet.
         </Text>
       </ScrollView>
       </Animated.View>
