@@ -46,7 +46,7 @@ export default function SanctuaryScreen() {
               resizeMode="contain"
               style={styles.butterflyIcon}
             />
-            <Text style={styles.bigNumber}>Meet Betterflies.</Text>
+            <Text style={styles.title}>Meet Betterflies.</Text>
           </View>
           <Text style={styles.sinceText}>Every healthy habit you build earns you Betterflies. Points that turn into things that actually matter.</Text>
         </View>
