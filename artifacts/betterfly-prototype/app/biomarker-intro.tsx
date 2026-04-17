@@ -67,7 +67,7 @@ export default function BiomarkerIntroScreen() {
       <View style={styles.body}>
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
           <View style={styles.freeBadge}>
-            <Text style={styles.freeBadgeText}>Included. Already paid for.</Text>
+            <Text style={styles.freeBadgeText}>Included, already paid for.</Text>
           </View>
           <Text style={styles.title}>
             90+ biomarkers.{'\n'}One blood test.
