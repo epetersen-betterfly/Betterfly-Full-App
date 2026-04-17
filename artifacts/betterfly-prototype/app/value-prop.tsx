@@ -45,7 +45,7 @@ export default function ValuePropScreen() {
             The healthier you get, the better your coverage.
           </Text>
           <Text style={styles.body}>
-{"Most insurance waits for something to go wrong. We actually want you to stay healthy.\n\nThe healthier you get, the better your coverage — and the more we reward you for it. Like real rewards.* That's not a coincidence. That's the whole idea."}
+{"Most benefits sit there until something goes wrong. Betterfly actually rewards you for staying healthy — with better coverage, real rewards and tools to stay healthy."}
           </Text>
           <Text style={styles.footnote}>
             *Betterfly users have earned over a quarter of a billion dollars in life insurance through their healthy habits
