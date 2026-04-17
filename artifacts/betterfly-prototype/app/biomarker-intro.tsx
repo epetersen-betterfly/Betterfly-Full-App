@@ -64,22 +64,26 @@ export default function BiomarkerIntroScreen() {
       />
 
       <View style={styles.body}>
-        <Animated.View style={[styles.card, { opacity: cardFade, transform: [{ translateY: cardSlide }] }]}>
-          {BIOMARKERS.map((item, i) => (
-            <View key={i} style={[styles.markerRow, i < BIOMARKERS.length - 1 && styles.markerBorder]}>
-              <Text style={styles.markerName}>{item.label}</Text>
-              <Text style={styles.markerValue}>{item.value}</Text>
+        <View style={styles.cardWrapper}>
+          <View style={styles.freeBadgeAnchor} pointerEvents="none">
+            <View style={styles.freeBadge}>
+              <Text style={styles.freeBadgeText}>Included, already paid for.</Text>
             </View>
-          ))}
-          <View style={styles.moreRow}>
-            <Text style={styles.moreText}>+ 86 more biomarkers</Text>
           </View>
-        </Animated.View>
+          <Animated.View style={[styles.card, { opacity: cardFade, transform: [{ translateY: cardSlide }] }]}>
+            {BIOMARKERS.map((item, i) => (
+              <View key={i} style={[styles.markerRow, i < BIOMARKERS.length - 1 && styles.markerBorder]}>
+                <Text style={styles.markerName}>{item.label}</Text>
+                <Text style={styles.markerValue}>{item.value}</Text>
+              </View>
+            ))}
+            <View style={styles.moreRow}>
+              <Text style={styles.moreText}>+ 86 more biomarkers</Text>
+            </View>
+          </Animated.View>
+        </View>
 
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
-          <View style={styles.freeBadge}>
-            <Text style={styles.freeBadgeText}>Included, already paid for.</Text>
-          </View>
           <Text style={styles.title}>
             Most people pay hundreds for this. Yours is free.
           </Text>
@@ -125,6 +129,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.lg,
     marginBottom: space['4xl'],
+  },
+  cardWrapper: {
+    position: 'relative',
+    marginTop: 12,
+    marginBottom: space['4xl'],
+  },
+  freeBadgeAnchor: {
+    position: 'absolute',
+    top: -12,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    zIndex: 2,
   },
   freeBadge: {
     backgroundColor: Colors.green[500],
