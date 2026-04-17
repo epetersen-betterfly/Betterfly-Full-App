@@ -46,7 +46,7 @@ export default function SanctuaryScreen() {
               resizeMode="contain"
               style={styles.butterflyIcon}
             />
-            <Text style={styles.bigNumber}>296</Text>
+            <Text style={styles.bigNumber}>Meet Betterflies.</Text>
           </View>
           <Text style={styles.sinceText}>Since April 2026</Text>
         </View>
