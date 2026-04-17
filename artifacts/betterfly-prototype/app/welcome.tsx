@@ -78,7 +78,7 @@ export default function WelcomeScreen() {
 
       <Animated.View style={[styles.content, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
         <View style={styles.titleBlock}>
-          <Text style={styles.title}>{'Hi.'}{'\n'}{'We\'re Betterfly.'}</Text>
+          <Text style={styles.title}>{'Hi.'}</Text>
           <Text style={styles.subtitle}>{"You're probably here because your employer asked you to be. And you're probably expecting to forget this app exists until something goes wrong."}{'\n\n'}{"That's fair."}{'\n'}{"Most insurance works that way."}{'\n\n'}{"Betterfly works better."}</Text>
         </View>
       </Animated.View>
