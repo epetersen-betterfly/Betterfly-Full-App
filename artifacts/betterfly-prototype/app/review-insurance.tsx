@@ -63,6 +63,11 @@ export default function ReviewInsuranceScreen() {
           </View>
         </View>
 
+        <Text style={styles.descTitle}>What does $50k actually mean?</Text>
+        <Text style={styles.descBody}>
+          If something happened to you tomorrow, this money goes directly to whoever you choose — your partner, your kids, whoever you name. It covers bills and time to figure out next steps. It's not everything, but it's a real start.
+        </Text>
+
       </ScrollView>
       </Animated.View>
 
@@ -139,6 +144,19 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.sm,
     color: '#A8E6CF',
+  },
+  descTitle: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.lg,
+    color: Colors.textInverse as string,
+    marginTop: space['3xl'],
+    marginBottom: space.md,
+  },
+  descBody: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: 24,
+    color: Colors.alpha.white75,
   },
   lifeDesc: {
     fontFamily: fontFamily.regular,
