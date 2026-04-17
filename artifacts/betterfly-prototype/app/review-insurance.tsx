@@ -65,7 +65,7 @@ export default function ReviewInsuranceScreen() {
 
       <Animated.View style={{ flex: 1, opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.title}>Let's look at what's already yours</Text>
+        <Text style={styles.title}>Your employer already has your back.</Text>
 
         <View style={styles.lifeCard}>
           <View style={styles.lifeCardInner}>
