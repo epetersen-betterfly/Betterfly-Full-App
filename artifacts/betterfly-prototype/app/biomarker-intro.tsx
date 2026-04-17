@@ -100,7 +100,7 @@ export default function BiomarkerIntroScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={() => router.push('/marketplace-intro')}>
-          <Text style={styles.buttonText}>Next</Text>
+          <Text style={styles.buttonText}>Great</Text>
         </Pressable>
       </View>
     </View>
