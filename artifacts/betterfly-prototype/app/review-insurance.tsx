@@ -57,8 +57,8 @@ export default function ReviewInsuranceScreen() {
               <Text style={styles.lifeTitle}>Group Life Insurance</Text>
               <View style={styles.lifePriceRow}>
                 <Text style={styles.lifePriceBold}>$50,000.</Text>
-                <Text style={styles.lifeFree}> Included at no cost to you.</Text>
               </View>
+              <Text style={styles.lifeFree}>Included at no cost to you.</Text>
             </View>
           </View>
         </View>
