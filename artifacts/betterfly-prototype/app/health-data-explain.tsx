@@ -1,7 +1,6 @@
-import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Animated, Dimensions, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,8 +14,6 @@ export default function HealthDataExplainScreen() {
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
-
-  const [authorized, setAuthorized] = useState(false);
 
   const mascotFade = useRef(new Animated.Value(0)).current;
 
@@ -47,29 +44,18 @@ export default function HealthDataExplainScreen() {
           {"We use it to personalize your experience, power your insights, and reward your healthy habits.\n\nWhat we'll never do: sell it, share it with your employer, or use it against you."}
         </Text>
 
-        <View style={styles.termsSection}>
-          <Pressable style={[styles.checkRow, authorized && styles.checkRowActive]} onPress={() => setAuthorized(!authorized)}>
-            <View style={[styles.checkbox, authorized && styles.checkboxChecked]}>
-              {authorized && <Feather name="check" size={14} color={Colors.textInverse as string} />}
-            </View>
-            <Text style={styles.checkLabel}>I authorize Betterfly to collect and use my health data</Text>
-          </Pressable>
-        </View>
-
-        <View style={styles.linksSection}>
-          <Pressable onPress={() => {}}>
-            <Text style={styles.linkText}>Learn more about how we protect your data</Text>
-          </Pressable>
-        </View>
+        <Pressable style={styles.trustSection} onPress={() => {}}>
+          <Text style={styles.trustMarks}>🔒 HIPAA   ·   SOC 2   ·   ISO 27001</Text>
+          <Text style={styles.trustLink}>Tap to learn more about how we protect your data</Text>
+        </Pressable>
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
-          style={[styles.button, !authorized && styles.buttonDisabled]}
+          style={styles.button}
           onPress={() => router.push('/health-connect')}
-          disabled={!authorized}
         >
-          <Text style={[styles.buttonText, !authorized && styles.buttonTextDisabled]}>Continue</Text>
+          <Text style={styles.buttonText}>Sounds Good</Text>
         </Pressable>
       </View>
     </View>
@@ -112,55 +98,22 @@ const styles = StyleSheet.create({
     marginBottom: space['5xl'],
     textAlign: 'center',
   },
-  termsSection: {
-    gap: space.lg,
-  },
-  checkRow: {
-    flexDirection: 'row',
+  trustSection: {
     alignItems: 'center',
-    gap: space['2xl'],
-    backgroundColor: Colors.alpha.white8,
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: Colors.alpha.white10,
-    paddingHorizontal: space['2xl'],
-    paddingVertical: space['2xl'],
+    gap: space.sm,
   },
-  checkRowActive: {
-    backgroundColor: 'rgba(25,134,74,0.25)',
-    borderColor: 'rgba(25,134,74,0.4)',
-  },
-  checkbox: {
-    width: 28,
-    height: 28,
-    borderRadius: radius.sm,
-    borderWidth: 1.5,
-    borderColor: Colors.alpha.white30,
-    backgroundColor: Colors.alpha.white5,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkboxChecked: {
-    backgroundColor: Colors.green[600],
-    borderColor: Colors.green[600],
-  },
-  checkLabel: {
-    flex: 1,
-    fontFamily: fontFamily.medium,
-    fontSize: fontSize.base,
+  trustMarks: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
     color: Colors.textInverse as string,
+    textAlign: 'center',
+    letterSpacing: 0.5,
   },
-  linksSection: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: space.lg,
-    marginTop: space['3xl'],
-  },
-  linkText: {
+  trustLink: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.sm,
     color: Colors.neutral[300],
+    textAlign: 'center',
     textDecorationLine: 'underline',
   },
   footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
