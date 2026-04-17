@@ -15,11 +15,11 @@ const FLOW_SCREENS = [
   'marketplace-intro',
   'boring-stuff',
   'health-data-explain',
+  'sanctuary',
+  'meet-betterflies',
   'health-connect',
   'wearables-sync',
   'notifications-permission',
-  'sanctuary',
-  'meet-betterflies',
   'whats-next',
   'prevention-info',
 ];

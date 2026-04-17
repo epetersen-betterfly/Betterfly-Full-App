@@ -45,7 +45,7 @@ export default function MeetBetterfliesScreen() {
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/whats-next')}>
+        <Pressable style={styles.button} onPress={() => router.push('/health-connect')}>
           <Text style={styles.buttonText}>Got it</Text>
         </Pressable>
       </View>
