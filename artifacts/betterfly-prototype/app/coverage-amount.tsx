@@ -100,7 +100,7 @@ export default function CoverageAmountScreen() {
           style={styles.button}
           onPress={() => router.push('/staying-healthy')}
         >
-          <Text style={styles.buttonText}>This works for me</Text>
+          <Text style={styles.buttonText}>{amount > 50000 ? 'Set my coverage' : '$50k is fine for now'}</Text>
         </Pressable>
       </View>
     </View>
