@@ -52,9 +52,8 @@ export default function SanctuaryScreen() {
         </View>
 
         <View style={styles.bottomSection}>
-          <Text style={styles.title}>You've earned{'\n'}296 Betterflies</Text>
           <Text style={styles.subtitle}>
-            Earn Betterflies as you complete healthy habits and take care of yourself. Here's one Betterfly to start.
+            Connect your wearable or health app and Betterfly tracks everything automatically.
           </Text>
         </View>
       </Animated.View>
