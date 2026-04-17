@@ -55,6 +55,7 @@ export default function SanctuaryScreen() {
           <Text style={styles.subtitle}>
             Connect your wearable or health app and Betterfly tracks everything automatically. No logging, no manual check-ins.
           </Text>
+          <Text style={styles.bonusText}>Sync today and earn +100 Betterflies right now.</Text>
         </View>
       </Animated.View>
 
@@ -118,6 +119,12 @@ const styles = StyleSheet.create({
   bottomSection: {
     alignItems: 'center',
     gap: space['2xl'],
+  },
+  bonusText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: Colors.green[400] as string,
+    textAlign: 'center',
   },
   title: {
     fontFamily: fontFamily.display,
