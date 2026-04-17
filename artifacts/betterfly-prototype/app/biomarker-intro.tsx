@@ -64,18 +64,6 @@ export default function BiomarkerIntroScreen() {
       />
 
       <View style={styles.body}>
-        <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
-          <View style={styles.freeBadge}>
-            <Text style={styles.freeBadgeText}>Included, already paid for.</Text>
-          </View>
-          <Text style={styles.title}>
-            Most people pay hundreds for this. Yours is free.
-          </Text>
-          <Text style={styles.subtitle}>
-            90+ markers. Cholesterol, blood sugar, hormones, inflammation — all in plain language.{'\n\n'}This is how Betterfly starts working for you — fast. After setup, make sure to schedule your free comprehensive biomarker lab. This test helps you truly understand what's happening inside your body — and we'll help you connect the dots.
-          </Text>
-        </Animated.View>
-
         <Animated.View style={[styles.card, { opacity: cardFade, transform: [{ translateY: cardSlide }] }]}>
           <Text style={styles.cardLabel}>Sample results</Text>
           {BIOMARKERS.map((item, i) => (
@@ -87,6 +75,18 @@ export default function BiomarkerIntroScreen() {
           <View style={styles.moreRow}>
             <Text style={styles.moreText}>+ 86 more biomarkers</Text>
           </View>
+        </Animated.View>
+
+        <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
+          <View style={styles.freeBadge}>
+            <Text style={styles.freeBadgeText}>Included, already paid for.</Text>
+          </View>
+          <Text style={styles.title}>
+            Most people pay hundreds for this. Yours is free.
+          </Text>
+          <Text style={styles.subtitle}>
+            90+ markers. Cholesterol, blood sugar, hormones, inflammation — all in plain language.{'\n\n'}This is how Betterfly starts working for you — fast. After setup, make sure to schedule your free comprehensive biomarker lab. This test helps you truly understand what's happening inside your body — and we'll help you connect the dots.
+          </Text>
         </Animated.View>
       </View>
 
