@@ -73,7 +73,7 @@ export default function BiomarkerIntroScreen() {
             Most people pay hundreds for this. Yours is free.
           </Text>
           <Text style={styles.subtitle}>
-            We test your blood for over 90 biomarkers to build a health plan that is actually personalized to you.
+            90+ markers. Cholesterol, blood sugar, hormones, inflammation — all in plain language.{'\n\n'}This is how Betterfly starts working for you — fast. After setup, make sure to schedule your free comprehensive biomarker lab. This test helps you truly understand what's happening inside your body — and we'll help you connect the dots.
           </Text>
         </Animated.View>
 
