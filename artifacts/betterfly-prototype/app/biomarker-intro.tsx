@@ -12,7 +12,6 @@ import ProgressBar from '@/components/ProgressBar';
 const BIOMARKERS = [
   { label: 'Cholesterol', value: '186 mg/dL' },
   { label: 'Vitamin D', value: '32 ng/mL' },
-  { label: 'Hemoglobin A1c', value: '5.2%' },
   { label: 'Thyroid (TSH)', value: '2.1 mIU/L' },
 ];
 
