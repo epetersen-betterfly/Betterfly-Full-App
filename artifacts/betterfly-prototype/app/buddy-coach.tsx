@@ -52,7 +52,7 @@ export default function BuddyCoachScreen() {
       </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Button title="Continue" onPress={() => router.push('/health-connect')} />
+        <Button title="Continue" onPress={() => router.push('/wearables-sync')} />
       </View>
     </View>
   );

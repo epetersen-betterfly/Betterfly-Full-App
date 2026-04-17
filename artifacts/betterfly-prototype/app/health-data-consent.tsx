@@ -80,12 +80,12 @@ export default function HealthDataConsentScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable onPress={() => router.push('/health-connect')}>
+        <Pressable onPress={() => router.push('/wearables-sync')}>
           <Text style={styles.skipText}>No thanks</Text>
         </Pressable>
         <Pressable
           style={[styles.button, !agreed && styles.buttonDisabled]}
-          onPress={() => agreed && router.push('/health-connect')}
+          onPress={() => agreed && router.push('/wearables-sync')}
         >
           <Text style={[styles.buttonText, !agreed && styles.buttonTextDisabled]}>I authorize Betterfly</Text>
         </Pressable>

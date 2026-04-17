@@ -16,7 +16,6 @@ const FLOW_SCREENS = [
   'boring-stuff',
   'health-data-explain',
   'sanctuary',
-  'health-connect',
   'wearables-sync',
   'notifications-permission',
   'whats-next',

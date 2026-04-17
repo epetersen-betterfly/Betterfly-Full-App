@@ -60,7 +60,7 @@ export default function SanctuaryScreen() {
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/health-connect')}>
+        <Pressable style={styles.button} onPress={() => router.push('/wearables-sync')}>
           <Text style={styles.buttonText}>Connect my device</Text>
         </Pressable>
       </View>
