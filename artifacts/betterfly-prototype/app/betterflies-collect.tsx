@@ -32,15 +32,15 @@ export default function BetterfliesCollectScreen() {
         style={StyleSheet.absoluteFill}
       />
 
+      <Image
+        source={require('@/assets/images/betterflies-celebration.jpg')}
+        resizeMode="cover"
+        style={StyleSheet.absoluteFill}
+      />
+
       <Animated.View style={[styles.body, { paddingTop: topPad + space['5xl'], opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <Text style={styles.title}>You got 19{'\n'}Betterflies!</Text>
         <Text style={styles.subtitle}>See you next Monday for another chance to win.</Text>
-
-        <Image
-          source={require('@/assets/images/betterflies-celebration.jpg')}
-          resizeMode="contain"
-          style={styles.hero}
-        />
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
@@ -74,11 +74,6 @@ const styles = StyleSheet.create({
     color: Colors.neutral[300],
     textAlign: 'center',
     marginBottom: space['3xl'],
-  },
-  hero: {
-    flex: 1,
-    width: '100%',
-    maxHeight: 520,
   },
   footer: {
     paddingHorizontal: space['4xl'],
