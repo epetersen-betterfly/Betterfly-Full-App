@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
   },
   lifePriceBold: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize.sm,
+    fontSize: fontSize['3xl'],
     color: Colors.textInverse as string,
   },
   lifePriceLabel: {
