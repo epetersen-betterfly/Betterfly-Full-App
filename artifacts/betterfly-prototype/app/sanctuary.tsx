@@ -60,7 +60,7 @@ export default function SanctuaryScreen() {
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Pressable style={styles.button} onPress={() => router.push('/whats-next')}>
+        <Pressable style={styles.button} onPress={() => router.push('/meet-betterflies')}>
           <Text style={styles.buttonText}>Continue</Text>
         </Pressable>
       </View>
