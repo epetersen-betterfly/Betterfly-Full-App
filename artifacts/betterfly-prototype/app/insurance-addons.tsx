@@ -84,6 +84,9 @@ export default function InsuranceAddonsScreen() {
         </View>
 
         <Text style={styles.title}>Life insurance covers the worst case. These cover the middle.</Text>
+        <Text style={styles.subtitle}>
+          These come out of your paycheck — but at rates you can't get on your own. Think of it as your employer negotiating a better deal, and you deciding if it's worth it.
+        </Text>
 
         <View style={styles.cardList}>
           {BOOST_OPTIONS.map((opt) => {
@@ -188,6 +191,14 @@ const styles = StyleSheet.create({
     fontSize: fontSize['5xl'],
     lineHeight: 50,
     color: Colors.textInverse as string,
+    textAlign: 'center',
+    marginBottom: space.xl,
+  },
+  subtitle: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: 24,
+    color: Colors.alpha.white75,
     textAlign: 'center',
     marginBottom: space['4xl'],
   },
