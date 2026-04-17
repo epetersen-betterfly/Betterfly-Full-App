@@ -46,19 +46,6 @@ export default function WearablesSyncScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.speechRow}>
-          <View style={styles.buddyCircle}>
-            <Image
-              source={require('@/assets/images/buddy-nav.png')}
-              resizeMode="cover"
-              style={styles.buddyImg}
-            />
-          </View>
-          <View style={styles.speechBubble}>
-            <Text style={styles.speechText}>Connect a wearable if you have one!</Text>
-          </View>
-        </View>
-
         <Text style={styles.title}>Connect your wearable</Text>
         <Text style={styles.subtitle}>
           The more steps & healthy habits you track, the more Betterflies you earn!
