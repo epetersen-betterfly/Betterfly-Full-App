@@ -1,8 +1,10 @@
 import { router } from 'expo-router';
 import React from 'react';
-import { Image, Pressable, StyleSheet } from 'react-native';
+import { Dimensions, Image, Pressable, StyleSheet } from 'react-native';
 
 import Colors from '@/constants/colors';
+
+const { width, height } = Dimensions.get('window');
 
 export default function BetterfliesCollectScreen() {
   return (
@@ -10,7 +12,7 @@ export default function BetterfliesCollectScreen() {
       <Image
         source={require('@/assets/images/betterflies-celebration.jpg')}
         resizeMode="cover"
-        style={StyleSheet.absoluteFill}
+        style={styles.image}
       />
     </Pressable>
   );
@@ -18,4 +20,5 @@ export default function BetterfliesCollectScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
+  image: { position: 'absolute', top: 0, left: 0, width, height },
 });
