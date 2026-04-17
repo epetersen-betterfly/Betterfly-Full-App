@@ -73,6 +73,11 @@ export default function CoverageAmountScreen() {
                 <Text key={inc} style={styles.rangeText}>{formatK(inc)}</Text>
               ))}
             </View>
+            <Text style={styles.sliderHelper}>
+              That's roughly{' '}
+              <Text style={styles.sliderHelperBold}>{Math.round(amount / MONTHLY_EXPENSES)} months</Text>
+              {' '}of your family's expenses covered.
+            </Text>
           </View>
 
           <View style={styles.costCard}>
@@ -192,6 +197,18 @@ const styles = StyleSheet.create({
   sliderRange: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+  },
+  sliderHelper: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[300],
+    textAlign: 'center',
+    marginTop: space.lg,
+  },
+  sliderHelperBold: {
+    fontFamily: fontFamily.semibold,
+    color: Colors.textInverse as string,
   },
   rangeText: {
     fontFamily: fontFamily.regular,
