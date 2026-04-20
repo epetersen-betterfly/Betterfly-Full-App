@@ -51,6 +51,21 @@ export default function SanctuaryScreen() {
           <Text style={styles.sinceText}>Every healthy habit you build earns you Betterflies. Points that turn into things that actually matter.</Text>
         </View>
 
+        <View style={styles.benefitsList}>
+          <View style={styles.benefitRow}>
+            <Text style={styles.benefitEmoji}>🦋</Text>
+            <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better coverage</Text> (increased protection)</Text>
+          </View>
+          <View style={styles.benefitRow}>
+            <Text style={styles.benefitEmoji}>💸</Text>
+            <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better access</Text> (exclusive discounts)</Text>
+          </View>
+          <View style={styles.benefitRow}>
+            <Text style={styles.benefitEmoji}>🌱</Text>
+            <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better world</Text> (cost-free donations)</Text>
+          </View>
+        </View>
+
         <View style={styles.bottomSection}>
           <Text style={styles.subtitle}>
             Connect your wearable or health app and Betterfly tracks everything automatically. No logging, no manual check-ins.
@@ -115,6 +130,29 @@ const styles = StyleSheet.create({
     color: Colors.neutral[400],
     marginTop: space.lg,
     textAlign: 'center',
+  },
+  benefitsList: {
+    width: '100%',
+    gap: space.lg,
+    marginBottom: space['4xl'],
+  },
+  benefitRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.lg,
+  },
+  benefitEmoji: {
+    fontSize: 22,
+  },
+  benefitText: {
+    flex: 1,
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: 22,
+    color: Colors.textInverse as string,
+  },
+  benefitBold: {
+    fontFamily: fontFamily.semibold,
   },
   bottomSection: {
     alignItems: 'center',
