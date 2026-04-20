@@ -60,8 +60,7 @@ export default function WhatsNextScreen() {
                 <Feather name="check" size={16} color={Colors.textInverse as string} />
               </View>
               <View style={styles.checkTextWrap}>
-                <Text style={styles.todoBold}>Add your beneficiaries</Text>
-                <Text style={styles.todoSub}>takes 2 minutes</Text>
+                <Text style={styles.todoBold}>Add your beneficiaries — 2 min</Text>
               </View>
             </View>
 
@@ -70,8 +69,16 @@ export default function WhatsNextScreen() {
                 <Feather name="check" size={16} color={Colors.textInverse as string} />
               </View>
               <View style={styles.checkTextWrap}>
-                <Text style={styles.todoBold}>Explore your rewards</Text>
-                <Text style={styles.todoSub}>see what you can earn</Text>
+                <Text style={styles.todoBold}>Select your additional coverage</Text>
+              </View>
+            </View>
+
+            <View style={styles.checkItem}>
+              <View style={styles.checkbox}>
+                <Feather name="check" size={16} color={Colors.textInverse as string} />
+              </View>
+              <View style={styles.checkTextWrap}>
+                <Text style={styles.todoBold}>Schedule your free biomarker lab</Text>
               </View>
             </View>
 
@@ -80,8 +87,7 @@ export default function WhatsNextScreen() {
                 <Feather name="check" size={16} color={Colors.textInverse as string} />
               </View>
               <View style={styles.checkTextWrap}>
-                <Text style={styles.todoBold}>Check your coverage summary</Text>
-                <Text style={styles.todoSub}>in language you'll actually understand</Text>
+                <Text style={styles.todoBold}>Explore your rewards</Text>
               </View>
             </View>
           </View>
