@@ -41,7 +41,7 @@ export default function PreventionInfoScreen() {
         <Text style={styles.title}>Oh, and one more thing.</Text>
         <View style={styles.speechBubble}>
           <Text style={styles.speechText}>
-            Hi. I'm Buddy. I've kind of been here the whole time. I'm your guide to all things Betterfly — your coverage, your rewards, your health. Whenever you have a question, I'm one tap away.
+            Hi. I'm Buddy. I've kind of been here the whole time.{'\n\n'}I'm your guide to all things Betterfly — your coverage, your rewards, your health. I'll pop up with insights, tips, and nudges to help you get the most out of this. Think of me less as a FAQ and more as a coach who actually pays attention.
           </Text>
         </View>
 
