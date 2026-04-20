@@ -43,10 +43,10 @@ export default function WhatsNextScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Image
+        <Animated.Image
           source={require('@/assets/images/buddy-butterflies.png')}
           resizeMode="contain"
-          style={styles.bgBuddy}
+          style={[styles.bgBuddy, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}
           pointerEvents="none"
         />
         <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
