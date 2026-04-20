@@ -51,12 +51,12 @@ export default function SanctuaryScreen() {
           <Text style={styles.sinceText}>Every healthy habit you build earns you Betterflies. Points that turn into things that actually matter.</Text>
         </View>
 
-        <View style={styles.benefitsList}>
-          <View style={styles.benefitRow}>
+        <View style={styles.benefitsCard}>
+          <View style={[styles.benefitRow, styles.benefitBorder]}>
             <Text style={styles.benefitEmoji}>🦋</Text>
             <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better coverage</Text> (increased protection)</Text>
           </View>
-          <View style={styles.benefitRow}>
+          <View style={[styles.benefitRow, styles.benefitBorder]}>
             <Text style={styles.benefitEmoji}>💸</Text>
             <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better access</Text> (exclusive discounts)</Text>
           </View>
@@ -131,15 +131,24 @@ const styles = StyleSheet.create({
     marginTop: space.lg,
     textAlign: 'center',
   },
-  benefitsList: {
+  benefitsCard: {
     width: '100%',
-    gap: space.lg,
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    paddingHorizontal: space['3xl'],
     marginBottom: space['4xl'],
   },
   benefitRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.lg,
+    paddingVertical: space.xl,
+  },
+  benefitBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.alpha.white10,
   },
   benefitEmoji: {
     fontSize: 22,
