@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
     paddingBottom: 0,
-    marginTop: 40,
+    marginTop: 160,
   },
   title: {
     fontFamily: fontFamily.display,
