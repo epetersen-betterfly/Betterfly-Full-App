@@ -16,9 +16,15 @@ export default function HealthDataExplainScreen() {
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const mascotFade = useRef(new Animated.Value(0)).current;
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(30)).current;
 
   useEffect(() => {
     Animated.timing(mascotFade, { toValue: 0.85, duration: 1000, delay: 300, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
+    Animated.parallel([
+      Animated.timing(fadeAnim, { toValue: 1, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      Animated.timing(slideAnim, { toValue: 0, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+    ]).start();
   }, []);
 
   return (
@@ -34,30 +40,32 @@ export default function HealthDataExplainScreen() {
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <Image
-          source={require('@/assets/images/mission-status.png')}
-          resizeMode="contain"
-          style={styles.missionStatus}
-        />
-        <Text style={styles.title}>Your health data makes this all work.</Text>
-        <Text style={styles.subtitle}>
-          {"We use it to personalize your experience, power your insights, and reward your healthy habits.\n\nWhat we'll never do: sell it, share it with your employer, or use it against you."}
-        </Text>
+        <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
+          <Image
+            source={require('@/assets/images/mission-status.png')}
+            resizeMode="contain"
+            style={styles.missionStatus}
+          />
+          <Text style={styles.title}>Your health data makes this all work.</Text>
+          <Text style={styles.subtitle}>
+            {"We use it to personalize your experience, power your insights, and reward your healthy habits.\n\nWhat we'll never do: sell it, share it with your employer, or use it against you."}
+          </Text>
 
-        <Pressable style={styles.trustSection} onPress={() => {}}>
-          <View style={styles.trustPillRow}>
-            <View style={styles.trustPill}>
-              <Text style={styles.trustPillText}>🔒 HIPAA</Text>
+          <Pressable style={styles.trustSection} onPress={() => {}}>
+            <View style={styles.trustPillRow}>
+              <View style={styles.trustPill}>
+                <Text style={styles.trustPillText}>🔒 HIPAA</Text>
+              </View>
+              <View style={styles.trustPill}>
+                <Text style={styles.trustPillText}>SOC 2</Text>
+              </View>
+              <View style={styles.trustPill}>
+                <Text style={styles.trustPillText}>ISO 27001</Text>
+              </View>
             </View>
-            <View style={styles.trustPill}>
-              <Text style={styles.trustPillText}>SOC 2</Text>
-            </View>
-            <View style={styles.trustPill}>
-              <Text style={styles.trustPillText}>ISO 27001</Text>
-            </View>
-          </View>
-          <Text style={styles.trustLink}>Tap to learn more about how we protect your data</Text>
-        </Pressable>
+            <Text style={styles.trustLink}>Tap to learn more about how we protect your data</Text>
+          </Pressable>
+        </Animated.View>
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
