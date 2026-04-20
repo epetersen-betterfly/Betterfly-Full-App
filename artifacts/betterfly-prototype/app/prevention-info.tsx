@@ -39,17 +39,19 @@ export default function PreventionInfoScreen() {
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <Text style={styles.title}>Oh, and one more thing.</Text>
-        <View style={styles.speechBubble}>
-          <Text style={styles.speechText}>
-            Hi. I'm Buddy. I've kind of been here the whole time.{'\n\n'}I'm your guide to all things Betterfly — your coverage, your rewards, your health. I'll pop up with insights, tips, and nudges to help you get the most out of this. Think of me less as a FAQ and more as a coach who actually pays attention.
-          </Text>
-        </View>
+        <View style={styles.bottomGroup}>
+          <View style={styles.speechBubble}>
+            <Text style={styles.speechText}>
+              Hi. I'm Buddy. I've kind of been here the whole time.{'\n\n'}I'm your guide to all things Betterfly — your coverage, your rewards, your health. I'll pop up with insights, tips, and nudges to help you get the most out of this. Think of me less as a FAQ and more as a coach who actually pays attention.
+            </Text>
+          </View>
 
-        <Image
-          source={require('@/assets/images/buddy-waving.png')}
-          resizeMode="contain"
-          style={styles.buddyImage}
-        />
+          <Image
+            source={require('@/assets/images/buddy-waving.png')}
+            resizeMode="contain"
+            style={styles.buddyImage}
+          />
+        </View>
       </Animated.View>
 
       <Image
@@ -72,11 +74,15 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
-    justifyContent: 'flex-end',
+    justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
     paddingBottom: 0,
-    marginTop: 160,
+    paddingTop: 80,
+  },
+  bottomGroup: {
+    width: '100%',
+    alignItems: 'center',
   },
   title: {
     fontFamily: fontFamily.display,
