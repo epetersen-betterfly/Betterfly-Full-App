@@ -53,15 +53,12 @@ export default function SanctuaryScreen() {
 
         <View style={styles.benefitsCard}>
           <View style={[styles.benefitRow, styles.benefitBorder]}>
-            <Text style={styles.benefitEmoji}>🦋</Text>
             <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better coverage</Text> (increased protection)</Text>
           </View>
           <View style={[styles.benefitRow, styles.benefitBorder]}>
-            <Text style={styles.benefitEmoji}>💸</Text>
             <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better access</Text> (exclusive discounts)</Text>
           </View>
           <View style={styles.benefitRow}>
-            <Text style={styles.benefitEmoji}>🌱</Text>
             <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better world</Text> (cost-free donations)</Text>
           </View>
         </View>
