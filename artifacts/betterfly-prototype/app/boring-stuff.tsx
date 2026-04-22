@@ -41,7 +41,7 @@ export default function BoringStuffScreen() {
       />
       <Image
         source={require('@/assets/images/bg-boring-stuff.jpg')}
-        resizeMode="cover"
+        resizeMode="contain"
         style={StyleSheet.absoluteFill}
         pointerEvents="none"
       />
