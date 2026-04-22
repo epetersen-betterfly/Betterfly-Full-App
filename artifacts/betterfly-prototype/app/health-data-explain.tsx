@@ -41,11 +41,6 @@ export default function HealthDataExplainScreen() {
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
-          <Image
-            source={require('@/assets/images/mission-status.png')}
-            resizeMode="contain"
-            style={styles.missionStatus}
-          />
           <Text style={styles.title}>Your health data makes this all work.</Text>
           <Text style={styles.subtitle}>
             {"We use it to personalize your experience, power your insights, and reward your healthy habits.\n\nWhat we'll never do: sell it, share it with your employer, or use it against you."}
