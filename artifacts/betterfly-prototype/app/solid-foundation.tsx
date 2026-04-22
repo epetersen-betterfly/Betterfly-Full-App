@@ -16,16 +16,17 @@ export default function SolidFoundationScreen() {
   const topPad = isWeb ? 67 : Math.max(insets.top, 20);
   const bottomPad = isWeb ? 34 : Math.max(insets.bottom, 20);
 
+  const heroFade = useRef(new Animated.Value(0)).current;
+  const heroSlide = useRef(new Animated.Value(30)).current;
   const textFade = useRef(new Animated.Value(0)).current;
   const textSlide = useRef(new Animated.Value(30)).current;
 
   useEffect(() => {
-    Animated.sequence([
-      Animated.delay(300),
-      Animated.parallel([
-        Animated.timing(textFade, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-        Animated.timing(textSlide, { toValue: 0, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-      ]),
+    Animated.parallel([
+      Animated.timing(heroFade, { toValue: 1, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      Animated.timing(heroSlide, { toValue: 0, duration: 800, delay: 200, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      Animated.timing(textFade, { toValue: 1, duration: 800, delay: 400, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      Animated.timing(textSlide, { toValue: 0, duration: 800, delay: 400, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
     ]).start();
   }, []);
 
@@ -35,10 +36,10 @@ export default function SolidFoundationScreen() {
         <ProgressBar screenName="solid-foundation" />
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-        <FadeImage
+        <Animated.Image
           source={require('@/assets/images/meditating-buddy.png')}
           resizeMode="contain"
-          style={styles.heroImage}
+          style={[styles.heroImage, { opacity: heroFade, transform: [{ translateY: heroSlide }] }]}
         />
         <Animated.View style={{ opacity: textFade, transform: [{ translateY: textSlide }] }}>
           <Text style={styles.title}>It all starts with peace of mind.</Text>
@@ -68,9 +69,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['2xl'],
   },
   heroImage: {
-    width: Dimensions.get('window').width * 0.936,
-    height: Dimensions.get('window').width * 0.936,
-    marginBottom: -50,
+    width: Dimensions.get('window').width * 0.78,
+    height: Dimensions.get('window').width * 0.78,
+    marginBottom: -30,
   },
   title: {
     fontFamily: fontFamily.display,
