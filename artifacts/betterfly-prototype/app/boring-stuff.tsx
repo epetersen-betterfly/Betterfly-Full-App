@@ -39,6 +39,12 @@ export default function BoringStuffScreen() {
         locations={darkGradient.locations}
         style={StyleSheet.absoluteFill}
       />
+      <Image
+        source={require('@/assets/images/bg-boring-stuff.jpg')}
+        resizeMode="cover"
+        style={StyleSheet.absoluteFill}
+        pointerEvents="none"
+      />
 
       <View style={{ paddingTop: (isWeb ? 67 : insets.top) + space.md }} />
 
