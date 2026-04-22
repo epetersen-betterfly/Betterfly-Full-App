@@ -166,7 +166,7 @@ export default function InsuranceAddonsScreen() {
         </View>
 
         <Text style={styles.footerNote}>
-          You have 30 days to decide. Claim the offer now, no commitment yet.
+          You have 30 days to decide. No commitment yet — but locking in now means this rate is yours.
         </Text>
       </ScrollView>
       </Animated.View>
