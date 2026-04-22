@@ -79,7 +79,7 @@ export default function WelcomeScreen() {
       <Animated.View style={[styles.content, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
         <View style={styles.titleBlock}>
           <Text style={styles.title}>{'Hi.'}</Text>
-          <Text style={styles.subtitle}>{"You're probably here because your employer asked you to be — expecting to forget this app exists until something goes wrong."}{'\n\n'}{"Betterfly works better."}</Text>
+          <Text style={styles.subtitle}>{"You're probably here because your employer asked you to be — expecting to forget this app exists until something goes wrong."}{'\n\n'}<Text style={styles.subtitleEmphasis}>{"Betterfly works better."}</Text></Text>
         </View>
       </Animated.View>
 
@@ -137,6 +137,12 @@ const styles = StyleSheet.create({
     lineHeight: fontSize.base * 1.5,
     color: Colors.alpha.white55,
     textAlign: 'center',
+  },
+  subtitleEmphasis: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.lg,
+    lineHeight: fontSize.lg * 1.4,
+    color: Colors.textInverse as string,
   },
   footer: {
     paddingHorizontal: space['5xl'],
