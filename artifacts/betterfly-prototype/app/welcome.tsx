@@ -139,9 +139,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   subtitleEmphasis: {
-    fontFamily: fontFamily.semibold,
+    fontFamily: fontFamily.display,
     fontSize: fontSize['2xl'],
-    lineHeight: fontSize['2xl'] * 1.3,
+    lineHeight: fontSize['2xl'] * 1.1,
     color: Colors.textInverse as string,
   },
   footer: {
