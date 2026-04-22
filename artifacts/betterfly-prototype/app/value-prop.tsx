@@ -35,10 +35,10 @@ export default function ValuePropScreen() {
         <ProgressBar screenName="value-prop" />
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-        <Image
+        <Animated.Image
           source={require('@/assets/images/value-prop-shield.png')}
           resizeMode="contain"
-          style={styles.heroImage}
+          style={[styles.heroImage, { opacity: textFade, transform: [{ translateY: textSlide }] }]}
         />
         <Animated.View style={{ opacity: textFade, transform: [{ translateY: textSlide }] }}>
           <Text style={styles.title}>
