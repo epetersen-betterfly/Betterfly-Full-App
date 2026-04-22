@@ -41,8 +41,8 @@ export default function BoringStuffScreen() {
       />
       <Image
         source={require('@/assets/images/bg-boring-stuff.jpg')}
-        resizeMode="cover"
-        style={StyleSheet.absoluteFill}
+        resizeMode="contain"
+        style={styles.bgImage}
         pointerEvents="none"
       />
 
@@ -114,6 +114,14 @@ export default function BoringStuffScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
+  bgImage: {
+    position: 'absolute',
+    top: 0,
+    alignSelf: 'center',
+    width: '75%',
+    height: '60%',
+    opacity: 0.85,
+  },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
   scrollContent: {
