@@ -49,35 +49,6 @@ export default function SanctuaryScreen() {
         </View>
         <Text style={styles.subtitle}>Every healthy habit earns you Betterflies.</Text>
 
-        <View style={styles.card}>
-          <View style={styles.cardHeader}>
-            <Text style={styles.earnLabel}>Earn Betterflies</Text>
-            <View style={styles.pointsBadge}>
-              <Image
-                source={require('@/assets/images/betterfly-icon.png')}
-                resizeMode="contain"
-                style={styles.pointsIcon}
-              />
-              <Text style={styles.pointsText}>+100</Text>
-            </View>
-          </View>
-
-          <View style={styles.cardBody}>
-            <View style={styles.cardCopy}>
-              <Text style={styles.cardTitle}>Sync your device</Text>
-              <Text style={styles.cardMeta}>Takes 2 minutes</Text>
-              <Text style={styles.cardDescription}>
-                Your health data gives you a personalized experience and access to rewards.
-              </Text>
-            </View>
-            <Image
-              source={require('@/assets/images/betterfly-icon.png')}
-              resizeMode="contain"
-              style={styles.cardIllustration}
-            />
-          </View>
-        </View>
-
         <View style={styles.trustPills}>
           <View style={styles.trustPill}><Text style={styles.trustPillText}>HIPAA</Text></View>
           <View style={styles.trustPill}><Text style={styles.trustPillText}>SOC 2</Text></View>

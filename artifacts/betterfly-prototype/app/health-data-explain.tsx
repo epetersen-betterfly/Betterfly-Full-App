@@ -46,6 +46,34 @@ export default function HealthDataExplainScreen() {
             {"We use it to personalize your experience, power your insights, and reward your healthy habits.\n\nWhat we'll never do: sell it, share it with your employer, or use it against you."}
           </Text>
 
+          <View style={styles.earnCard}>
+            <View style={styles.earnHeader}>
+              <Text style={styles.earnLabel}>Earn Betterflies</Text>
+              <View style={styles.pointsBadge}>
+                <Image
+                  source={require('@/assets/images/betterfly-icon.png')}
+                  resizeMode="contain"
+                  style={styles.pointsIcon}
+                />
+                <Text style={styles.pointsText}>+100</Text>
+              </View>
+            </View>
+            <View style={styles.earnBody}>
+              <View style={styles.earnCopy}>
+                <Text style={styles.earnTitle}>Sync your device</Text>
+                <Text style={styles.earnMeta}>Takes 2 minutes</Text>
+                <Text style={styles.earnDescription}>
+                  Your health data gives you a personalized experience and access to rewards.
+                </Text>
+              </View>
+              <Image
+                source={require('@/assets/images/betterfly-icon.png')}
+                resizeMode="contain"
+                style={styles.earnIllustration}
+              />
+            </View>
+          </View>
+
           <Pressable style={styles.trustSection} onPress={() => {}}>
             <View style={styles.trustPillRow}>
               <View style={styles.trustPill}>
@@ -108,8 +136,67 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     lineHeight: 24,
     color: Colors.neutral[300],
-    marginBottom: space['5xl'],
+    marginBottom: space['3xl'],
     textAlign: 'center',
+  },
+  earnCard: {
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    padding: space['2xl'],
+    marginBottom: space['3xl'],
+  },
+  earnHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: space.lg,
+  },
+  earnLabel: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: '#C6F77E',
+  },
+  pointsBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.alpha.white12,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    gap: 4,
+  },
+  pointsIcon: { width: 16, height: 16 },
+  pointsText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: Colors.textInverse as string,
+  },
+  earnBody: { flexDirection: 'row', alignItems: 'center' },
+  earnCopy: { flex: 1 },
+  earnTitle: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.lg,
+    color: Colors.textInverse as string,
+    marginBottom: 2,
+  },
+  earnMeta: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+    marginBottom: space.md,
+  },
+  earnDescription: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[300],
+  },
+  earnIllustration: {
+    width: 80,
+    height: 80,
+    marginLeft: space.md,
   },
   trustSection: {
     alignItems: 'center',
