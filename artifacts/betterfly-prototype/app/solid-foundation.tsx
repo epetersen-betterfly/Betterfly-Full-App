@@ -42,7 +42,7 @@ export default function SolidFoundationScreen() {
         <Animated.View style={{ opacity: textFade, transform: [{ translateY: textSlide }] }}>
           <Text style={styles.title}>It all starts with peace of mind.</Text>
           <Text style={styles.body}>
-            Before rewards — you need coverage you actually understand. Let's walk through what you have.
+            Actually understanding what you're covered for is half the battle. Let's walk through it. No jargon, promise.
           </Text>
         </Animated.View>
       </ScrollView>
