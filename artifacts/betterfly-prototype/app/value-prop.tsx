@@ -45,7 +45,7 @@ export default function ValuePropScreen() {
             Okay. Now, here's what Betterfly actually does.
           </Text>
           <Text style={styles.body}>
-{"Most benefits sit there until something goes wrong. Betterfly actually rewards you for staying healthy — with better coverage, real rewards and tools to stay healthy."}
+{"While most benefits sit there until something goes wrong, we actually reward you for staying healthy — with better coverage, real rewards, and tools to stay healthy."}
           </Text>
         </Animated.View>
       </ScrollView>
