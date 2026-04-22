@@ -96,7 +96,7 @@ export default function InsuranceAddonsScreen() {
           <Text style={styles.expiresBadgeText}>Offer expires in 30 days!</Text>
         </View>
 
-        <Text style={styles.title}>Life insurance covers the worst case. These cover the middle.</Text>
+        <Text style={styles.title}>Life insurance doesn't cover everything.</Text>
         <Text style={styles.subtitle}>
           These come out of your paycheck — but at rates you can't get on your own. Think of it as your employer negotiating a better deal, and you deciding if it's worth it.
         </Text>
