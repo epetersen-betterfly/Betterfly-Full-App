@@ -140,8 +140,8 @@ const styles = StyleSheet.create({
   },
   subtitleEmphasis: {
     fontFamily: fontFamily.display,
-    fontSize: fontSize['2xl'],
-    lineHeight: fontSize['2xl'] * 1.1,
+    fontSize: fontSize['3xl'],
+    lineHeight: fontSize['3xl'] * 1.1,
     color: Colors.textInverse as string,
   },
   footer: {
