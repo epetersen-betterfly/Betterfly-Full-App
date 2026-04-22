@@ -64,32 +64,28 @@ export default function BiomarkerIntroScreen() {
       />
 
       <View style={styles.body}>
-        <View style={styles.cardWrapper}>
-          <View style={styles.freeBadgeAnchor} pointerEvents="none">
-            <View style={styles.freeBadge}>
-              <Text style={styles.freeBadgeText}>Included, already paid for.</Text>
-            </View>
-          </View>
-          <Animated.View style={[styles.card, { opacity: cardFade, transform: [{ translateY: cardSlide }] }]}>
-            {BIOMARKERS.map((item, i) => (
-              <View key={i} style={[styles.markerRow, i < BIOMARKERS.length - 1 && styles.markerBorder]}>
-                <Text style={styles.markerName}>{item.label}</Text>
-                <Text style={styles.markerValue}>{item.value}</Text>
-              </View>
-            ))}
-            <View style={styles.moreRow}>
-              <Text style={styles.moreText}>+ 86 more biomarkers</Text>
-            </View>
-          </Animated.View>
-        </View>
-
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
+          <View style={styles.preventionBadge}>
+            <Text style={styles.preventionBadgeText}>Prevention</Text>
+          </View>
           <Text style={styles.title}>
             Most people pay hundreds for this. Yours is free.
           </Text>
           <Text style={styles.subtitle}>
-            90+ markers. Cholesterol, blood sugar, hormones, inflammation — all in plain language.{'\n\n'}This is how Betterfly starts working for you — fast. After setup, make sure to schedule your free comprehensive biomarker lab. This test helps you truly understand what's happening inside your body — and we'll help you connect the dots.
+            90+ markers. Cholesterol, blood sugar, hormones, inflammation — all in plain language.
           </Text>
+        </Animated.View>
+
+        <Animated.View style={[styles.card, { opacity: cardFade, transform: [{ translateY: cardSlide }] }]}>
+          {BIOMARKERS.map((item, i) => (
+            <View key={i} style={[styles.markerRow, i < BIOMARKERS.length - 1 && styles.markerBorder]}>
+              <Text style={styles.markerName}>{item.label}</Text>
+              <Text style={styles.markerValue}>{item.value}</Text>
+            </View>
+          ))}
+          <View style={styles.moreRow}>
+            <Text style={styles.moreText}>+ 86 more biomarkers</Text>
+          </View>
         </Animated.View>
       </View>
 
@@ -124,36 +120,23 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: space['4xl'],
+    gap: space['4xl'],
   },
   titleBlock: {
     alignItems: 'center',
     gap: space.lg,
-    marginBottom: space['4xl'],
   },
-  cardWrapper: {
-    position: 'relative',
-    marginTop: 14,
-    marginBottom: space['4xl'],
-  },
-  freeBadgeAnchor: {
-    position: 'absolute',
-    top: -14,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    zIndex: 5,
-    elevation: 5,
-  },
-  freeBadge: {
-    backgroundColor: Colors.green[500],
+  preventionBadge: {
+    backgroundColor: Colors.alpha.white12,
     borderRadius: 999,
     paddingHorizontal: 14,
-    paddingVertical: 4,
+    paddingVertical: 5,
+    marginBottom: space.sm,
   },
-  freeBadgeText: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.xs,
-    color: '#1A3A1A',
+  preventionBadgeText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: Colors.green[300],
   },
   title: {
     fontFamily: fontFamily.display,
