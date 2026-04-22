@@ -51,7 +51,7 @@ export default function CoverageAmountScreen() {
 
       <Animated.View style={[styles.content, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
 
-        <Text style={styles.title}>Is $50,000 enough?</Text>
+        <Text style={styles.title}>So how much is enough?</Text>
         <Text style={styles.subtitle}>
           Remember, your employer covered the first $50,000. If you want more peace of mind, you can increase it yourself — straight from your paycheck, no medical exam needed. You have 30 days to decide.
         </Text>
