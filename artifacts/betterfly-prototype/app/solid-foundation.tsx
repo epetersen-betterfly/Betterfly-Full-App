@@ -40,7 +40,7 @@ export default function SolidFoundationScreen() {
           style={styles.heroImage}
         />
         <Animated.View style={{ opacity: textFade, transform: [{ translateY: textSlide }] }}>
-          <Text style={styles.title}>It starts with a solid foundation.</Text>
+          <Text style={styles.title}>It all starts with peace of mind.</Text>
           <Text style={styles.body}>
             Before rewards — you need coverage you actually understand. Let's walk through what you have.
           </Text>
