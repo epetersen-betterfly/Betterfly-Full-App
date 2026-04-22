@@ -40,9 +40,7 @@ export default function BoringStuffScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      <View style={[styles.topBar, { paddingTop: (isWeb ? 67 : insets.top) + space.md }]}>
-        <ProgressBar screenName="boring-stuff" />
-      </View>
+      <View style={{ paddingTop: (isWeb ? 67 : insets.top) + space.md }} />
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
@@ -114,7 +112,7 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   scrollContent: {
     paddingHorizontal: space['4xl'],
-    paddingTop: space['5xl'],
+    paddingTop: space['3xl'],
     paddingBottom: 40,
     flexGrow: 1,
     justifyContent: 'flex-end',
@@ -122,7 +120,7 @@ const styles = StyleSheet.create({
   titleBlock: {
     alignItems: 'center',
     gap: space.lg,
-    marginBottom: space['5xl'],
+    marginBottom: space['6xl'] || 64,
     position: 'relative',
   },
   butterflyAbove: {
