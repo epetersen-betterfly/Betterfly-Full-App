@@ -13,7 +13,6 @@ const FLOW_SCREENS = [
   'staying-healthy',
   'biomarker-intro',
   'marketplace-intro',
-  'boring-stuff',
   'health-data-explain',
   'sanctuary',
   'wearables-sync',
