@@ -98,7 +98,7 @@ export default function InsuranceAddonsScreen() {
 
         <Text style={styles.title}>Life insurance doesn't cover everything.</Text>
         <Text style={styles.subtitle}>
-          These come out of your paycheck — but at rates you can't get on your own. Think of it as your employer negotiating a better deal, and you deciding if it's worth it.
+          Here's a whole range of situations it doesn't touch. These plans are here for those rainy days. You pay for them, but at rates your employer negotiated for you. Win win.
         </Text>
 
         <View style={styles.cardList}>
