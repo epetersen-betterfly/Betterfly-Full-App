@@ -9,7 +9,7 @@ import { space, radius } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
 
 const BUTTERFLIES = [
-  { label: 'Body', source: require('@/assets/images/butterfly-lg-1.png') },
+  { label: 'Body', source: require('@/assets/images/butterfly-body-green.png') },
   { label: 'Mind', source: require('@/assets/images/butterfly-lg-2.png') },
   { label: 'Spirit', source: require('@/assets/images/butterfly-md-1.png') },
 ];
