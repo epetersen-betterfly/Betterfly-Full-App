@@ -39,7 +39,7 @@ export default function MarketplaceIntroScreen() {
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <Image
-          source={require('@/assets/images/marketplace-rewards.png')}
+          source={require('@/assets/images/marketplace-buddy.png')}
           resizeMode="contain"
           style={styles.heroImage}
         />
