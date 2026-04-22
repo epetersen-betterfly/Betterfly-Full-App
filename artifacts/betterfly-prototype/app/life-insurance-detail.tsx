@@ -1,3 +1,4 @@
+import FadeImage from '@/components/FadeImage';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
@@ -49,7 +50,7 @@ export default function LifeInsuranceDetailScreen() {
               Your family protection is active and growing with your habits.
             </Text>
           </View>
-          <Image source={require('@/assets/images/life-insurance-icon.png')} style={styles.heroCircle} resizeMode="contain" />
+          <FadeImage source={require('@/assets/images/life-insurance-icon.png')} style={styles.heroCircle} resizeMode="contain" />
         </View>
 
         <View style={styles.alertCard}>

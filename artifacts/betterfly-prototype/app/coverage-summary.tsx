@@ -1,3 +1,4 @@
+import FadeImage from '@/components/FadeImage';
 import { router } from 'expo-router';
 import React from 'react';
 import {
@@ -67,8 +68,8 @@ export default function CoverageSummaryScreen() {
 
   return (
     <View style={styles.container}>
-      <Image source={glowTop} style={styles.glowTop} resizeMode="contain" />
-      <Image source={glowBottom} style={styles.glowBottom} resizeMode="contain" />
+      <FadeImage source={glowTop} style={styles.glowTop} resizeMode="contain" />
+      <FadeImage source={glowBottom} style={styles.glowBottom} resizeMode="contain" />
 
       <ScrollView
         style={styles.scroll}
@@ -76,7 +77,7 @@ export default function CoverageSummaryScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.pillRow}>
-          <Image source={buddyMascot} style={styles.buddyIcon} resizeMode="contain" />
+          <FadeImage source={buddyMascot} style={styles.buddyIcon} resizeMode="contain" />
           <View style={styles.pill}>
             <Text style={styles.pillText}>Here's a summary of your coverage</Text>
           </View>
@@ -88,7 +89,7 @@ export default function CoverageSummaryScreen() {
             <Text style={styles.subtitle}>
               Here's a summary of your current insurance. You'll be able to earn additional coverage by earning{' '}
             </Text>
-            <Image source={butterflyInline} style={styles.butterflyInline} resizeMode="contain" />
+            <FadeImage source={butterflyInline} style={styles.butterflyInline} resizeMode="contain" />
             <Text style={styles.subtitle}> Betterflies or purchasing add-ons.</Text>
           </View>
         </View>

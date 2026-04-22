@@ -1,3 +1,4 @@
+import FadeImage from '@/components/FadeImage';
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
@@ -197,7 +198,7 @@ function BottomNavBar() {
         </View>
 
         <View style={navStyles.buddyBtn}>
-          <Image source={require('@/assets/images/buddy-nav.png')} resizeMode="cover" style={navStyles.buddyImage} />
+          <FadeImage source={require('@/assets/images/buddy-nav.png')} resizeMode="cover" style={navStyles.buddyImage} />
         </View>
       </View>
     </View>

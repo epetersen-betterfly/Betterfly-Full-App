@@ -1,3 +1,4 @@
+import FadeImage from '@/components/FadeImage';
 import { Feather, MaterialIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -105,7 +106,7 @@ export default function CommunityTabScreen() {
 
         <View style={styles.challengeCard}>
           <View style={styles.challengeBanner}>
-            <Image source={require('@/assets/images/5k-banner.png')} style={styles.bannerImage} resizeMode="contain" />
+            <FadeImage source={require('@/assets/images/5k-banner.png')} style={styles.bannerImage} resizeMode="contain" />
           </View>
           <View style={styles.challengeBody}>
             <Text style={styles.challengeTitle}>Sweater Weather 5K Stroll</Text>
@@ -148,22 +149,22 @@ export default function CommunityTabScreen() {
         {FEED_ITEMS.map((item, i) => (
           <View key={i} style={styles.feedCard}>
             <View style={styles.feedCardHeader}>
-              <Image source={{ uri: item.avatar }} style={styles.feedAvatar} />
+              <FadeImage source={{ uri: item.avatar }} style={styles.feedAvatar} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.feedName}>{item.name}</Text>
                 <Text style={styles.feedTime}>{item.time}</Text>
               </View>
               {item.icon === 'star' && (
-                <Image source={require('@/assets/images/star-icon.png')} style={styles.feedIcon} resizeMode="contain" />
+                <FadeImage source={require('@/assets/images/star-icon.png')} style={styles.feedIcon} resizeMode="contain" />
               )}
               {item.icon === 'mountain' && (
-                <Image source={require('@/assets/images/mountain-icon.png')} style={styles.feedIcon} resizeMode="contain" />
+                <FadeImage source={require('@/assets/images/mountain-icon.png')} style={styles.feedIcon} resizeMode="contain" />
               )}
               {item.icon === 'flame-pink' && (
-                <Image source={require('@/assets/images/flame-icon.png')} style={styles.feedIcon} resizeMode="contain" />
+                <FadeImage source={require('@/assets/images/flame-icon.png')} style={styles.feedIcon} resizeMode="contain" />
               )}
               {item.icon === 'check' && (
-                <Image source={require('@/assets/images/check-icon.png')} style={styles.feedIcon} resizeMode="contain" />
+                <FadeImage source={require('@/assets/images/check-icon.png')} style={styles.feedIcon} resizeMode="contain" />
               )}
             </View>
             <Text style={styles.feedAchievement}>{item.achievement}</Text>

@@ -1,3 +1,4 @@
+import FadeImage from '@/components/FadeImage';
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
@@ -117,7 +118,7 @@ export default function InsuranceAddonsScreen() {
                     style={styles.card}
                   >
                     <View style={styles.cardInner}>
-                      <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
+                      <FadeImage source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
                       <View style={styles.cardContent}>
                         <Text style={styles.cardTitleSelected}>{opt.title}</Text>
                         <View style={styles.priceRow}>
@@ -141,7 +142,7 @@ export default function InsuranceAddonsScreen() {
                 ) : (
                   <View style={styles.card}>
                     <View style={styles.cardInner}>
-                      <Image source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
+                      <FadeImage source={opt.iconImage} style={styles.iconImage} resizeMode="contain" />
                       <View style={styles.cardContent}>
                         <Text style={styles.cardTitle}>{opt.title}</Text>
                         <View style={styles.priceRow}>

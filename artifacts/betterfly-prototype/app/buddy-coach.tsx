@@ -1,3 +1,4 @@
+import FadeImage from '@/components/FadeImage';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
@@ -26,7 +27,7 @@ export default function BuddyCoachScreen() {
       <View style={styles.body}>
         <View style={styles.center}>
           <View style={styles.mascotContainer}>
-            <Image source={buddyMascot} style={styles.mascot} resizeMode="contain" />
+            <FadeImage source={buddyMascot} style={styles.mascot} resizeMode="contain" />
           </View>
 
           <Text style={styles.title}>Meet Buddy, Your Health Coach</Text>

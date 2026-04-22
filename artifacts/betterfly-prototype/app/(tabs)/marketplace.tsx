@@ -1,3 +1,4 @@
+import FadeImage from '@/components/FadeImage';
 import { Feather } from '@expo/vector-icons';
 import React from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -69,7 +70,7 @@ export default function MarketplaceTabScreen() {
                 <View style={styles.cardTopArea}>
                   <Feather name={item.icon as any} size={32} color={Colors.neutral[400]} />
                   <View style={styles.pointsBadge}>
-                    <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
+                    <FadeImage source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
                     <Text style={styles.pointsText}>{item.points}</Text>
                   </View>
                 </View>
@@ -95,7 +96,7 @@ export default function MarketplaceTabScreen() {
                 <View style={styles.cardTopArea}>
                   <Feather name={item.icon as any} size={32} color={Colors.neutral[400]} />
                   <View style={styles.pointsBadge}>
-                    <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
+                    <FadeImage source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
                     <Text style={styles.pointsText}>{item.points}</Text>
                   </View>
                 </View>
@@ -120,7 +121,7 @@ export default function MarketplaceTabScreen() {
                 <View style={styles.cardTopArea}>
                   <Feather name={item.icon as any} size={32} color={Colors.neutral[400]} />
                   <View style={styles.pointsBadge}>
-                    <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
+                    <FadeImage source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
                     <Text style={styles.pointsText}>{item.points}</Text>
                   </View>
                 </View>
@@ -144,7 +145,7 @@ export default function MarketplaceTabScreen() {
                 <View style={styles.cardTopArea}>
                   <Feather name={item.icon as any} size={32} color={Colors.neutral[400]} />
                   <View style={styles.pointsBadge}>
-                    <Image source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
+                    <FadeImage source={require('@/assets/images/butterfly-reward.png')} resizeMode="contain" style={styles.pointsIcon} />
                     <Text style={styles.pointsText}>{item.points}</Text>
                   </View>
                 </View>

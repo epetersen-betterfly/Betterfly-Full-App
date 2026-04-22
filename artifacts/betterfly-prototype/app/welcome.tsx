@@ -1,3 +1,4 @@
+import FadeImage from '@/components/FadeImage';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
 import {
@@ -44,7 +45,7 @@ function FloatingButterfly({ cfg }: { cfg: typeof ACCENTS[0] }) {
         transform: [{ rotate: `${cfg.rot}deg` }],
       }}
     >
-      <Image source={cfg.img} style={{ width: cfg.sz, height: cfg.sz }} resizeMode="contain" />
+      <FadeImage source={cfg.img} style={{ width: cfg.sz, height: cfg.sz }} resizeMode="contain" />
     </View>
   );
 }
@@ -69,7 +70,7 @@ export default function WelcomeScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.bgWrap}>
-        <Image source={bgButterflies} style={styles.bgImage} resizeMode="cover" />
+        <FadeImage source={bgButterflies} style={styles.bgImage} resizeMode="cover" />
       </View>
 
       {ACCENTS.map((cfg, i) => (
