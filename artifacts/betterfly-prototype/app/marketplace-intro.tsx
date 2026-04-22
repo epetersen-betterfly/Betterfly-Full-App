@@ -68,9 +68,9 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     paddingHorizontal: space['4xl'],
-    paddingTop: 120,
+    paddingTop: space['2xl'],
   },
   heroImage: {
     width: '80%',
