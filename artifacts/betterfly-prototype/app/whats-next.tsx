@@ -57,7 +57,7 @@ export default function WhatsNextScreen() {
           <View style={styles.card}>
             <View style={styles.checkItem}>
               <View style={styles.checkbox}>
-                <Feather name="check" size={16} color={Colors.textInverse as string} />
+                
               </View>
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Add your beneficiaries — 2 min</Text>
@@ -66,7 +66,7 @@ export default function WhatsNextScreen() {
 
             <View style={styles.checkItem}>
               <View style={styles.checkbox}>
-                <Feather name="check" size={16} color={Colors.textInverse as string} />
+                
               </View>
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Select your additional coverage</Text>
@@ -75,7 +75,7 @@ export default function WhatsNextScreen() {
 
             <View style={styles.checkItem}>
               <View style={styles.checkbox}>
-                <Feather name="check" size={16} color={Colors.textInverse as string} />
+                
               </View>
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Schedule your free biomarker lab</Text>
@@ -84,7 +84,7 @@ export default function WhatsNextScreen() {
 
             <View style={[styles.checkItem, { marginBottom: 0 }]}>
               <View style={styles.checkbox}>
-                <Feather name="check" size={16} color={Colors.textInverse as string} />
+                
               </View>
               <View style={styles.checkTextWrap}>
                 <Text style={styles.todoBold}>Explore your rewards</Text>
@@ -166,9 +166,9 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 6,
-    backgroundColor: Colors.green[600],
+    backgroundColor: 'transparent',
     borderWidth: 1.5,
-    borderColor: Colors.green[600],
+    borderColor: 'rgba(255,255,255,0.4)',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: space.lg,
