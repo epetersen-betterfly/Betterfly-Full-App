@@ -1,4 +1,5 @@
 import { View, Text, Pressable, ScrollView, Image, StyleSheet, Platform, Dimensions, Animated, Easing } from 'react-native';
+import FadeImage from '@/components/FadeImage';
 import { useRouter } from 'expo-router';
 import { useRef, useEffect } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -34,7 +35,7 @@ export default function SolidFoundationScreen() {
         <ProgressBar screenName="solid-foundation" />
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-        <Image
+        <FadeImage
           source={require('@/assets/images/meditating-buddy.png')}
           resizeMode="contain"
           style={styles.heroImage}
