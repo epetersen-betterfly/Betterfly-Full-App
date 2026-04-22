@@ -54,7 +54,7 @@ export default function HealthDataExplainScreen() {
           <Pressable style={styles.trustSection} onPress={() => {}}>
             <View style={styles.trustPillRow}>
               <View style={styles.trustPill}>
-                <Text style={styles.trustPillText}>🔒 HIPAA</Text>
+                <Text style={styles.trustPillText}>HIPAA</Text>
               </View>
               <View style={styles.trustPill}>
                 <Text style={styles.trustPillText}>SOC 2</Text>
