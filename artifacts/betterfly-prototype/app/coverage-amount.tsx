@@ -96,6 +96,7 @@ export default function CoverageAmountScreen() {
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
         <Pressable
           style={styles.button}
           onPress={() => router.push('/insurance-addons')}
@@ -268,6 +269,14 @@ const styles = StyleSheet.create({
   footer: {
     paddingHorizontal: space['4xl'],
     zIndex: 2,
+  },
+  footerNote: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[400],
+    textAlign: 'center',
+    marginBottom: space.lg,
   },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
