@@ -35,7 +35,7 @@ export default function SolidFoundationScreen() {
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <Image
-          source={require('@/assets/images/value-prop-shield.png')}
+          source={require('@/assets/images/meditating-buddy.png')}
           resizeMode="contain"
           style={styles.heroImage}
         />
