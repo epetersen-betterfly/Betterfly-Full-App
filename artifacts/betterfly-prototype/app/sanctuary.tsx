@@ -39,39 +39,64 @@ export default function SanctuaryScreen() {
       </View>
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-        <View style={styles.topSection}>
-          <View style={styles.numberWrap}>
+        <View style={styles.titleRow}>
+          <Text style={styles.title}>Meet Betterflies.</Text>
+          <Image
+            source={require('@/assets/images/betterfly-icon.png')}
+            resizeMode="contain"
+            style={styles.titleButterfly}
+          />
+        </View>
+        <Text style={styles.subtitle}>Every healthy habit earns you Betterflies.</Text>
+
+        <View style={styles.card}>
+          <View style={styles.cardHeader}>
+            <Text style={styles.earnLabel}>Earn Betterflies</Text>
+            <View style={styles.pointsBadge}>
+              <Image
+                source={require('@/assets/images/betterfly-icon.png')}
+                resizeMode="contain"
+                style={styles.pointsIcon}
+              />
+              <Text style={styles.pointsText}>+100</Text>
+            </View>
+          </View>
+
+          <View style={styles.cardBody}>
+            <View style={styles.cardCopy}>
+              <Text style={styles.cardTitle}>Sync your device</Text>
+              <Text style={styles.cardMeta}>Takes 2 minutes</Text>
+              <Text style={styles.cardDescription}>
+                Your health data gives you a personalized experience and access to rewards.
+              </Text>
+            </View>
             <Image
               source={require('@/assets/images/betterfly-icon.png')}
               resizeMode="contain"
-              style={styles.butterflyIcon}
+              style={styles.cardIllustration}
             />
-            <Text style={styles.title}>Meet Betterflies.</Text>
-          </View>
-          <Text style={styles.sinceText}>Every healthy habit you build earns you Betterflies. Points that turn into things that actually matter.</Text>
-        </View>
-
-        <View style={styles.benefitsCard}>
-          <View style={[styles.benefitRow, styles.benefitBorder]}>
-            <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better coverage</Text> (increased protection)</Text>
-          </View>
-          <View style={[styles.benefitRow, styles.benefitBorder]}>
-            <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better access</Text> (exclusive discounts)</Text>
-          </View>
-          <View style={styles.benefitRow}>
-            <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better world</Text> (cost-free donations)</Text>
           </View>
         </View>
 
-        <View style={styles.bottomSection}>
-          <Text style={styles.subtitle}>
-            Connect your wearable or health app and Betterfly tracks everything automatically. No logging, no manual check-ins.
-          </Text>
-          <Text style={styles.bonusText}>Sync today and earn +100 Betterflies right now.</Text>
+        <View style={styles.trustPills}>
+          <View style={styles.trustPill}><Text style={styles.trustPillText}>HIPAA</Text></View>
+          <View style={styles.trustPill}><Text style={styles.trustPillText}>SOC 2</Text></View>
+          <View style={styles.trustPill}><Text style={styles.trustPillText}>ISO 27001</Text></View>
         </View>
+
+        <Text style={styles.privacyText}>
+          We will never sell your data, share it with your employer, or use it against you.
+        </Text>
+
+        <Pressable onPress={() => {}}>
+          <Text style={styles.privacyLink}>Tap to learn more about how we protect your data</Text>
+        </Pressable>
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Pressable onPress={() => router.push('/wearables-sync')}>
+          <Text style={styles.skipText}>Skip, I'll do this later</Text>
+        </Pressable>
         <Pressable style={styles.button} onPress={() => router.push('/wearables-sync')}>
           <Text style={styles.buttonText}>Connect my device</Text>
         </Pressable>
@@ -94,97 +119,133 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     paddingHorizontal: space['4xl'],
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingTop: 60,
+    paddingTop: space['3xl'],
   },
-  topSection: {
-    alignItems: 'center',
-    marginBottom: space['5xl'],
-  },
-  numberWrap: {
-    position: 'relative',
-  },
-  butterflyIcon: {
-    width: 50,
-    height: 50,
-    position: 'absolute',
-    top: -35,
-    right: -5,
-    zIndex: 2,
-  },
-  bigNumber: {
-    fontFamily: fontFamily.display,
-    fontSize: 96,
-    lineHeight: 100,
-    color: Colors.textInverse as string,
-    textAlign: 'center',
-  },
-  sinceText: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.base,
-    lineHeight: 22,
-    color: Colors.neutral[400],
-    marginTop: space.lg,
-    textAlign: 'center',
-  },
-  benefitsCard: {
-    width: '100%',
-    backgroundColor: Colors.alpha.white8,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: Colors.alpha.white10,
-    paddingHorizontal: space['3xl'],
-    marginBottom: space['4xl'],
-  },
-  benefitRow: {
+  titleRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.lg,
-    paddingVertical: space.xl,
-  },
-  benefitBorder: {
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.alpha.white10,
-  },
-  benefitEmoji: {
-    fontSize: 22,
-  },
-  benefitText: {
-    flex: 1,
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.base,
-    lineHeight: 22,
-    color: Colors.textInverse as string,
-  },
-  benefitBold: {
-    fontFamily: fontFamily.semibold,
-  },
-  bottomSection: {
-    alignItems: 'center',
-    gap: space['2xl'],
-  },
-  bonusText: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
-    color: Colors.green[400] as string,
-    textAlign: 'center',
+    alignItems: 'flex-start',
   },
   title: {
     fontFamily: fontFamily.display,
     fontSize: fontSize['5xl'],
     lineHeight: 50,
     color: Colors.textInverse as string,
-    textAlign: 'center',
+  },
+  titleButterfly: {
+    width: 40,
+    height: 40,
+    marginLeft: space.sm,
+    marginTop: -4,
   },
   subtitle: {
     fontFamily: fontFamily.regular,
     fontSize: fontSize.base,
-    lineHeight: 24,
+    lineHeight: 22,
+    color: Colors.neutral[300],
+    marginTop: space.lg,
+    marginBottom: space['3xl'],
+  },
+  card: {
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    padding: space['2xl'],
+    marginBottom: space['3xl'],
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: space.lg,
+  },
+  earnLabel: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: Colors.lime?.[300] ?? '#C6F77E',
+  },
+  pointsBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.alpha.white12,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    gap: 4,
+  },
+  pointsIcon: { width: 16, height: 16 },
+  pointsText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: Colors.textInverse as string,
+  },
+  cardBody: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  cardCopy: { flex: 1 },
+  cardTitle: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.lg,
+    color: Colors.textInverse as string,
+    marginBottom: 2,
+  },
+  cardMeta: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+    marginBottom: space.md,
+  },
+  cardDescription: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[300],
+  },
+  cardIllustration: {
+    width: 80,
+    height: 80,
+    marginLeft: space.md,
+  },
+  trustPills: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: space.md,
+    marginBottom: space.xl,
+  },
+  trustPill: {
+    backgroundColor: Colors.alpha.white12,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+  },
+  trustPillText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    color: Colors.textInverse as string,
+  },
+  privacyText: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
     color: Colors.neutral[300],
     textAlign: 'center',
+    marginBottom: space.md,
   },
-  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
+  privacyLink: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[300],
+    textAlign: 'center',
+    textDecorationLine: 'underline',
+  },
+  footer: { paddingHorizontal: space['4xl'], gap: space.lg, zIndex: 2 },
+  skipText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: Colors.textInverse as string,
+    textAlign: 'center',
+  },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,
