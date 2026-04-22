@@ -42,7 +42,7 @@ export default function BoringStuffScreen() {
       <Image
         source={require('@/assets/images/bg-boring-stuff.png')}
         resizeMode="cover"
-        style={StyleSheet.absoluteFill}
+        style={[StyleSheet.absoluteFill, { opacity: 0.4 }]}
         pointerEvents="none"
       />
       <View style={{ paddingTop: (isWeb ? 67 : insets.top) + space.md }} />
