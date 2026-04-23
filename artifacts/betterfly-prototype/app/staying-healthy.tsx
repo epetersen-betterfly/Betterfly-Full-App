@@ -48,12 +48,6 @@ export default function StayingHealthyScreen() {
           style={styles.limeGlow}
           pointerEvents="none"
         />
-        <Image
-          source={require('@/assets/images/health-pills.png')}
-          resizeMode="contain"
-          style={styles.pillsImage}
-        />
-
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }], zIndex: 1 }]}>
           <Text style={styles.title}>
             Now, let's talk about staying healthy.
@@ -62,6 +56,13 @@ export default function StayingHealthyScreen() {
             Betterfly comes with everything you need to stay on top of your health — so you spend less time dealing with the stuff insurance is for.
           </Text>
         </Animated.View>
+
+        <Image
+          source={require('@/assets/images/health-pills.png')}
+          resizeMode="contain"
+          style={styles.pillsImage}
+          pointerEvents="none"
+        />
       </View>
 
       <Image
@@ -105,6 +106,7 @@ const styles = StyleSheet.create({
   pillsImage: {
     width: '100%',
     aspectRatio: 575 / 651,
+    marginTop: -180,
   },
   pillWrapper: {
     alignItems: 'center',
@@ -145,7 +147,6 @@ const styles = StyleSheet.create({
     color: Colors.neutral[300],
   },
   titleBlock: {
-    marginTop: space['2xl'],
     gap: space.lg,
   },
   title: {
