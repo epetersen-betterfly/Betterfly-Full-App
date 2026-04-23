@@ -1,12 +1,24 @@
+import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import React, { useEffect, useRef } from 'react';
-import { Animated, Dimensions, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Animated,
+  Dimensions,
+  Easing,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize, textStyles } from '@/constants/typography';
 import { space, radius, componentHeight } from '@/constants/spacing';
-import FadeImage from '@/components/FadeImage';
 
 export default function YoureInScreen() {
   const insets = useSafeAreaInsets();
@@ -18,6 +30,29 @@ export default function YoureInScreen() {
   const heroSlide = useRef(new Animated.Value(30)).current;
   const textFade = useRef(new Animated.Value(0)).current;
   const textSlide = useRef(new Animated.Value(30)).current;
+
+  const [firstName, setFirstName] = useState('Sarah');
+  const [lastName, setLastName] = useState('Johnson');
+  const [dob, setDob] = useState('04 / 12 / 1990');
+
+  const [editing, setEditing] = useState(false);
+  const [draftFirst, setDraftFirst] = useState(firstName);
+  const [draftLast, setDraftLast] = useState(lastName);
+  const [draftDob, setDraftDob] = useState(dob);
+
+  const openEdit = () => {
+    setDraftFirst(firstName);
+    setDraftLast(lastName);
+    setDraftDob(dob);
+    setEditing(true);
+  };
+
+  const saveEdit = () => {
+    setFirstName(draftFirst.trim() || firstName);
+    setLastName(draftLast.trim() || lastName);
+    setDob(draftDob.trim() || dob);
+    setEditing(false);
+  };
 
   useEffect(() => {
     Animated.parallel([
@@ -39,12 +74,16 @@ export default function YoureInScreen() {
       </View>
 
       <Animated.View style={[styles.bottom, { opacity: textFade, transform: [{ translateY: textSlide }], paddingBottom: bottomPad + space.lg + 60 }]}>
-        <Text style={styles.title}>You're in, Sarah</Text>
+        <Text style={styles.title}>You're in, {firstName}</Text>
 
-        <View style={styles.card}>
-          <Text style={styles.cardLabel}>SIGNED IN AS</Text>
-          <Text style={styles.cardValue}>Sarah Johnson · Acme Corp</Text>
-        </View>
+        <Pressable style={styles.card} onPress={openEdit} accessibilityRole="button" accessibilityLabel="Edit personal details">
+          <View style={{ flex: 1 }}>
+            <Text style={styles.cardLabel}>SIGNED IN AS</Text>
+            <Text style={styles.cardValue}>{firstName} {lastName} · Acme Corp</Text>
+            <Text style={styles.cardMeta}>DOB {dob}</Text>
+          </View>
+          <Feather name="edit-2" size={18} color={Colors.neutral[300]} />
+        </Pressable>
 
         <Pressable
           style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
@@ -55,19 +94,60 @@ export default function YoureInScreen() {
           <Text style={styles.solidBtnText}>Let's go</Text>
         </Pressable>
       </Animated.View>
+
+      <Modal visible={editing} transparent animationType="fade" onRequestClose={() => setEditing(false)}>
+        <Pressable style={styles.modalBackdrop} onPress={() => setEditing(false)}>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalCenter}>
+            <Pressable style={styles.modalSheet} onPress={(e) => e.stopPropagation?.()}>
+              <Text style={styles.modalTitle}>Edit your details</Text>
+
+              <Text style={styles.fieldLabel}>First name</Text>
+              <TextInput
+                value={draftFirst}
+                onChangeText={setDraftFirst}
+                style={styles.input}
+                placeholder="First name"
+                placeholderTextColor={Colors.neutral[500]}
+                autoCapitalize="words"
+              />
+
+              <Text style={styles.fieldLabel}>Last name</Text>
+              <TextInput
+                value={draftLast}
+                onChangeText={setDraftLast}
+                style={styles.input}
+                placeholder="Last name"
+                placeholderTextColor={Colors.neutral[500]}
+                autoCapitalize="words"
+              />
+
+              <Text style={styles.fieldLabel}>Date of birth</Text>
+              <TextInput
+                value={draftDob}
+                onChangeText={setDraftDob}
+                style={styles.input}
+                placeholder="MM / DD / YYYY"
+                placeholderTextColor={Colors.neutral[500]}
+              />
+
+              <View style={styles.modalActions}>
+                <Pressable style={styles.modalCancel} onPress={() => setEditing(false)}>
+                  <Text style={styles.modalCancelText}>Cancel</Text>
+                </Pressable>
+                <Pressable style={styles.modalSave} onPress={saveEdit}>
+                  <Text style={styles.modalSaveText}>Save</Text>
+                </Pressable>
+              </View>
+            </Pressable>
+          </KeyboardAvoidingView>
+        </Pressable>
+      </Modal>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
-  bg: {
-    position: 'absolute',
-    width: Dimensions.get('window').width,
-    height: Dimensions.get('window').height,
-    top: 0,
-    left: 0,
-  },
   heroWrap: {
     flex: 1,
     alignItems: 'center',
@@ -90,6 +170,8 @@ const styles = StyleSheet.create({
     marginBottom: space['2xl'],
   },
   card: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
     borderWidth: 1,
@@ -97,6 +179,7 @@ const styles = StyleSheet.create({
     paddingVertical: space.xl,
     paddingHorizontal: space['2xl'],
     marginBottom: space['2xl'],
+    gap: space.md,
   },
   cardLabel: {
     fontFamily: fontFamily.semibold,
@@ -109,6 +192,12 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.semibold,
     fontSize: fontSize.base,
     color: Colors.textInverse as string,
+  },
+  cardMeta: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[300],
+    marginTop: 2,
   },
   solidBtn: {
     height: componentHeight.md,
@@ -123,5 +212,74 @@ const styles = StyleSheet.create({
   },
   btnPressed: {
     opacity: 0.8,
+  },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.6)',
+  },
+  modalCenter: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: space['4xl'],
+  },
+  modalSheet: {
+    backgroundColor: Colors.surfaceInverse as string,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    padding: space['3xl'],
+  },
+  modalTitle: {
+    fontFamily: fontFamily.display,
+    fontSize: fontSize['2xl'],
+    color: Colors.textInverse as string,
+    marginBottom: space['2xl'],
+  },
+  fieldLabel: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.xs,
+    letterSpacing: 1,
+    color: Colors.neutral[400],
+    marginBottom: space.xs,
+    textTransform: 'uppercase',
+  },
+  input: {
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.md,
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    color: Colors.textInverse as string,
+    marginBottom: space.lg,
+  },
+  modalActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: space.md,
+    marginTop: space.md,
+  },
+  modalCancel: {
+    paddingVertical: space.md,
+    paddingHorizontal: space.xl,
+    borderRadius: radius.alert,
+  },
+  modalCancelText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: Colors.neutral[300],
+  },
+  modalSave: {
+    paddingVertical: space.md,
+    paddingHorizontal: space.xl,
+    borderRadius: radius.alert,
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+  },
+  modalSaveText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.base,
+    color: Colors.interactivePrimaryOnDefault as string,
   },
 });
