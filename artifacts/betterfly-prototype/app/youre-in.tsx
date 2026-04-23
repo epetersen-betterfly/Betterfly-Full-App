@@ -30,16 +30,9 @@ export default function YoureInScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: topPad }]}>
-      <FadeImage
-        source={require('@/assets/images/confetti-butterflies-bg.png')}
-        resizeMode="cover"
-        style={styles.bg}
-        pointerEvents="none"
-      />
-
       <View style={styles.heroWrap}>
         <Animated.Image
-          source={require('@/assets/images/buddy-waving.png')}
+          source={require('@/assets/images/youre-in-buddy.png')}
           resizeMode="contain"
           style={[styles.hero, { opacity: heroFade, transform: [{ translateY: heroSlide }] }]}
         />
