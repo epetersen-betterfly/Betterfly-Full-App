@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 40, paddingTop: 110, paddingHorizontal: space['4xl'] },
+  scrollContent: { paddingBottom: 40, paddingTop: 60, paddingHorizontal: space['4xl'] },
   title: {
     fontFamily: fontFamily.display,
     fontSize: fontSize['5xl'],
