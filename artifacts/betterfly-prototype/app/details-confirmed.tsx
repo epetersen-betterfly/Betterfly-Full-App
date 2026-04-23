@@ -94,8 +94,8 @@ const styles = StyleSheet.create({
     gap: space['2xl'],
   },
   heroWrap: {
-    width: 280,
-    height: 280,
+    width: 380,
+    height: 380,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: space.lg,
@@ -117,12 +117,12 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: space['4xl'], paddingTop: space.lg },
   solidBtn: {
-    height: componentHeight.lg,
-    borderRadius: radius.full,
-    backgroundColor: '#E8FBF1',
+    backgroundColor: Colors.interactivePrimaryDefault as string,
+    borderRadius: radius.alert,
+    paddingVertical: space['2xl'],
     alignItems: 'center',
     justifyContent: 'center',
   },
-  solidBtnText: { ...textStyles.labelLg, color: Colors.green[950] as string },
+  solidBtnText: { ...textStyles.labelLg, color: Colors.interactivePrimaryOnDefault as string },
   btnPressed: { opacity: 0.8 },
 });
