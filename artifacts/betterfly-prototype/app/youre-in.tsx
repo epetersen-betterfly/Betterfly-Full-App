@@ -180,6 +180,7 @@ const styles = StyleSheet.create({
   footer: {
     paddingHorizontal: space['4xl'],
     paddingTop: space.lg,
+    gap: space.md,
   },
   title: {
     fontFamily: fontFamily.display,
