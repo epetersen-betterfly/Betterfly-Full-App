@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     width: Dimensions.get('window').width,
-    aspectRatio: 786 / 1058,
+    aspectRatio: 786 / 956,
     overflow: 'hidden',
     zIndex: 0,
   },
