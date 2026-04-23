@@ -170,7 +170,7 @@ const alpha = {
 };
 
 const semantic = {
-  interactivePrimaryDefault: '#14543a',
+  interactivePrimaryDefault: '#0a3422',
   interactivePrimarySubtle: green[100],
   interactivePrimaryDisabled: neutral[400],
   interactivePrimaryOnDefault: '#FFFFFF',
