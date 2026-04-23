@@ -43,7 +43,7 @@ export default function HealthDataExplainScreen() {
         <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
           <Text style={styles.title}>Your health data makes this all work.</Text>
           <Text style={styles.subtitle}>
-            {"We use it to personalize your experience, power your insights, and reward your healthy habits.\n\nWhat we'll never do: sell it, share it with your employer, or use it against you."}
+            We use it to personalize your experience, power your insights, and reward your healthy habits. What we'll never do: sell it, share it with your employer, or use it against you.
           </Text>
 
           <View style={styles.earnCard}>
