@@ -145,8 +145,7 @@ const styles = StyleSheet.create({
     color: Colors.neutral[300],
   },
   titleBlock: {
-    marginTop: 'auto',
-    paddingBottom: space['4xl'],
+    marginTop: space['2xl'],
     gap: space.lg,
   },
   title: {
