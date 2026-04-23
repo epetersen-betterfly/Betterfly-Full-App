@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 40, flexGrow: 1, justifyContent: 'flex-end' },
+  scrollContent: { paddingHorizontal: space['4xl'], paddingTop: space['5xl'], paddingBottom: 120, flexGrow: 1, justifyContent: 'flex-end' },
   mascotBg: {
     position: 'absolute',
     width: Dimensions.get('window').width * 1.4,
