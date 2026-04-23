@@ -91,7 +91,7 @@ export default function WelcomeScreen() {
           accessibilityRole="button"
           accessibilityLabel="Get started"
         >
-          <Text style={styles.solidBtnText}>Let's go</Text>
+          <Text style={styles.solidBtnText}>Continue</Text>
         </Pressable>
       </View>
     </View>
