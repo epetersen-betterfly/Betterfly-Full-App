@@ -95,7 +95,7 @@ export default function YoureInScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
-          onPress={openEdit}
+          onPress={() => router.push('/signup')}
           accessibilityRole="button"
           accessibilityLabel="Not me"
           hitSlop={8}
