@@ -14,7 +14,7 @@ export default function NotificationsPermissionScreen() {
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
   const bottomPad = isWeb ? 34 : insets.bottom;
-  const [showDialog, setShowDialog] = useState(true);
+  const [showDialog, setShowDialog] = useState(false);
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(30)).current;
@@ -63,6 +63,12 @@ export default function NotificationsPermissionScreen() {
         resizeMode="cover"
         style={styles.glowEllipse}
       />
+
+      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Pressable style={styles.button} onPress={() => setShowDialog(true)}>
+          <Text style={styles.buttonText}>Next</Text>
+        </Pressable>
+      </View>
 
       <Modal visible={showDialog} transparent animationType="fade">
         <View style={styles.modalOverlay}>
