@@ -127,16 +127,19 @@ const styles = StyleSheet.create({
     gap: space.lg,
   },
   preventionBadge: {
+    alignSelf: 'center',
     backgroundColor: Colors.alpha.white12,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white20,
     borderRadius: 999,
-    paddingHorizontal: 14,
-    paddingVertical: 5,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
     marginBottom: space.sm,
   },
   preventionBadgeText: {
-    fontFamily: fontFamily.semibold,
+    fontFamily: fontFamily.medium,
     fontSize: fontSize.sm,
-    color: Colors.green[300],
+    color: Colors.neutral[300],
   },
   title: {
     fontFamily: fontFamily.display,
