@@ -149,7 +149,7 @@ export default function CoverageAmountScreen() {
             <Text style={styles.modalHint}>Comes straight out of your paycheck. You can change this anytime during the next 30 days.</Text>
             <View style={styles.modalActions}>
               <Button title="Go back" variant="ghost" onPress={() => setConfirmOpen(false)} />
-              <Button title="Confirm coverage" onPress={confirmCoverage} />
+              <Button title="Lock this rate for now" onPress={confirmCoverage} />
             </View>
           </View>
         </View>
