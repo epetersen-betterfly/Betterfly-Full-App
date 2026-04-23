@@ -115,19 +115,21 @@ export default function CoverageAmountScreen() {
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <LinearGradient
-          colors={['rgba(5,54,34,0)', 'rgba(5,54,34,0.85)', '#053622']}
-          locations={[0, 0.6, 1]}
-          style={styles.footerFade}
-          pointerEvents="none"
-        />
-        <Image
-          source={require('@/assets/images/glow-ellipse.png')}
-          style={styles.buttonGlow}
-          pointerEvents="none"
-        />
         {amount > 50000 && (
-          <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
+          <>
+            <LinearGradient
+              colors={['rgba(5,54,34,0)', 'rgba(5,54,34,0.85)', '#053622']}
+              locations={[0, 0.6, 1]}
+              style={styles.footerFade}
+              pointerEvents="none"
+            />
+            <Image
+              source={require('@/assets/images/glow-ellipse.png')}
+              style={styles.buttonGlow}
+              pointerEvents="none"
+            />
+            <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
+          </>
         )}
         <Pressable
           style={styles.button}
