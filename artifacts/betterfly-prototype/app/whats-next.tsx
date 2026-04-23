@@ -37,7 +37,7 @@ export default function WhatsNextScreen() {
       <View style={{ paddingTop: topPad + space.md }} />
 
       <Animated.Image
-        source={require('@/assets/images/buddy-butterflies.png')}
+        source={require('@/assets/images/whats-next-confirmation.png')}
         resizeMode="contain"
         style={[styles.bgBuddy, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}
         pointerEvents="none"
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     lineHeight: 50,
     color: Colors.textInverse as string,
     textAlign: 'center',
-    marginBottom: space.lg,
+    marginBottom: space.xs,
   },
   card: {
     backgroundColor: 'rgba(255,255,255,0.12)',
