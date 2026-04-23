@@ -91,8 +91,8 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     justifyContent: 'center',
-    paddingTop: 0,
-    paddingBottom: 80,
+    paddingTop: 60,
+    paddingBottom: 20,
     paddingHorizontal: space['4xl'],
   },
   limeGlow: {
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     gap: space.lg,
   },
   subtitleWrap: {
-    transform: [{ translateY: -180 }],
+    transform: [{ translateY: -120 }],
     zIndex: 2,
   },
   subtitleBlock: {
