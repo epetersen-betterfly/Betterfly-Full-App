@@ -200,8 +200,8 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   solidBtn: {
-    height: componentHeight.md,
-    borderRadius: radius.alert,
+    height: componentHeight.lg,
+    borderRadius: radius.full,
     backgroundColor: Colors.interactivePrimaryDefault as string,
     alignItems: 'center',
     justifyContent: 'center',
