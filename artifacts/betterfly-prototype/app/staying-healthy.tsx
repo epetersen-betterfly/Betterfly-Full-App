@@ -48,41 +48,11 @@ export default function StayingHealthyScreen() {
           style={styles.limeGlow}
           pointerEvents="none"
         />
-        <View style={styles.pillsWrap} pointerEvents="none">
-          <Image
-            source={require('@/assets/images/health-pills.png')}
-            resizeMode="cover"
-            style={styles.pillsImage}
-          />
-          <LinearGradient
-            colors={['#0a5c3a', 'rgba(10,92,58,0)']}
-            start={{ x: 0, y: 0.5 }}
-            end={{ x: 1, y: 0.5 }}
-            style={styles.fadeLeft}
-            pointerEvents="none"
-          />
-          <LinearGradient
-            colors={['rgba(10,92,58,0)', '#0a5c3a']}
-            start={{ x: 0, y: 0.5 }}
-            end={{ x: 1, y: 0.5 }}
-            style={styles.fadeRight}
-            pointerEvents="none"
-          />
-          <LinearGradient
-            colors={['#0a5c3a', 'rgba(10,92,58,0)']}
-            start={{ x: 0.5, y: 0 }}
-            end={{ x: 0.5, y: 1 }}
-            style={styles.fadeTop}
-            pointerEvents="none"
-          />
-          <LinearGradient
-            colors={['rgba(10,92,58,0)', '#0a5c3a']}
-            start={{ x: 0.5, y: 0 }}
-            end={{ x: 0.5, y: 1 }}
-            style={styles.fadeBottom}
-            pointerEvents="none"
-          />
-        </View>
+        <Image
+          source={require('@/assets/images/health-pills.png')}
+          resizeMode="contain"
+          style={styles.pillsImage}
+        />
 
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }], zIndex: 1 }]}>
           <Text style={styles.title}>
@@ -132,48 +102,9 @@ const styles = StyleSheet.create({
     gap: space.xl,
     marginBottom: space['4xl'],
   },
-  pillsWrap: {
-    position: 'absolute',
-    top: -80,
-    left: 0,
-    right: 0,
-    width: Dimensions.get('window').width,
-    aspectRatio: 786 / 956,
-    overflow: 'hidden',
-    zIndex: 0,
-  },
   pillsImage: {
-    width: '120%',
-    height: '100%',
-    marginLeft: '-10%',
-  },
-  fadeLeft: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    width: 80,
-  },
-  fadeRight: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    right: 0,
-    width: 80,
-  },
-  fadeTop: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 100,
-  },
-  fadeBottom: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 100,
+    width: '100%',
+    aspectRatio: 786 / 956,
   },
   pillWrapper: {
     alignItems: 'center',
