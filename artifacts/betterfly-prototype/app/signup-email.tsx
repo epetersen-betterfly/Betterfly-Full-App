@@ -59,7 +59,7 @@ export default function SignupEmailScreen() {
       return;
     }
     setError('');
-    router.push('/value-prop');
+    router.push({ pathname: '/signing-in', params: { email: email.trim() } });
   };
 
   return (
