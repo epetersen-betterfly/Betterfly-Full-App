@@ -97,7 +97,7 @@ function ProfileCard() {
         />
       </View>
 
-      <Pressable style={cardStyles.continueBtn} onPress={() => router.push('/signup')}>
+      <Pressable style={cardStyles.continueBtn} onPress={() => router.push('/review-insurance')}>
         <Text style={cardStyles.continueBtnText}>Next</Text>
         <Feather name="chevron-right" size={14} color={Colors.green[950]} />
       </Pressable>
