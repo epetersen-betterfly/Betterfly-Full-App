@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   },
   pillsImage: {
     width: '100%',
-    aspectRatio: 786 / 956,
+    aspectRatio: 786 / 684,
   },
   pillWrapper: {
     alignItems: 'center',
