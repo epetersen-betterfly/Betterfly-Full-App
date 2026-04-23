@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   },
   pillsImage: {
     width: Dimensions.get('window').width,
-    height: 320,
+    aspectRatio: 393 / 629,
     marginLeft: -space['4xl'],
     marginBottom: space['2xl'],
   },
