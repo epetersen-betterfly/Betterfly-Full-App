@@ -50,7 +50,7 @@ export default function WhatsNextScreen() {
         <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
           <Text style={styles.title}>That was easy.</Text>
 
-          <Text style={styles.intro}>A few things to do when you're ready:</Text>
+          <Text style={styles.intro}>Here's what's next when you're ready:</Text>
 
           <View style={styles.card}>
             <View style={styles.checkItem}>
