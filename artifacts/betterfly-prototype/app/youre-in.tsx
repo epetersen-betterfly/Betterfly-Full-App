@@ -65,6 +65,12 @@ export default function YoureInScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: topPad }]}>
+      <Animated.Image
+        source={require('@/assets/images/confetti-butterflies-bg.png')}
+        resizeMode="cover"
+        style={styles.glowBg}
+        pointerEvents="none"
+      />
       <View style={styles.heroWrap}>
         <Animated.Image
           source={require('@/assets/images/youre-in-buddy.png')}
@@ -148,6 +154,14 @@ export default function YoureInScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
+  glowBg: {
+    position: 'absolute',
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').height,
+    top: 0,
+    left: 0,
+    opacity: 0.6,
+  },
   heroWrap: {
     flex: 1,
     alignItems: 'center',
