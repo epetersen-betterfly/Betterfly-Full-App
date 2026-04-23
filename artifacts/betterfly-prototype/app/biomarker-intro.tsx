@@ -118,8 +118,8 @@ const styles = StyleSheet.create({
   },
   body: {
     flex: 1,
-    justifyContent: 'center',
     paddingHorizontal: space['4xl'],
+    paddingTop: space['5xl'],
     gap: space['4xl'],
   },
   titleBlock: {
