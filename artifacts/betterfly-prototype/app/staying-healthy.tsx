@@ -55,6 +55,9 @@ export default function StayingHealthyScreen() {
           pointerEvents="none"
         />
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }], zIndex: 1 }]}>
+          <View style={styles.expiresBadge}>
+            <Text style={styles.expiresBadgeText}>Prevention</Text>
+          </View>
           <Text style={styles.title}>
             Now, let's talk about staying healthy.
           </Text>
@@ -157,6 +160,21 @@ const styles = StyleSheet.create({
   },
   titleBlock: {
     gap: space.lg,
+    alignItems: 'center',
+  },
+  expiresBadge: {
+    alignSelf: 'center',
+    backgroundColor: Colors.alpha.white12,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white20,
+    borderRadius: 999,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+  },
+  expiresBadgeText: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[300],
   },
   subtitleWrap: {
     transform: [{ translateY: -120 }],
