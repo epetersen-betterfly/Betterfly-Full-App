@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Dimensions, Easing, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -115,6 +115,11 @@ export default function CoverageAmountScreen() {
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Image
+          source={require('@/assets/images/glow-ellipse.png')}
+          style={styles.buttonGlow}
+          pointerEvents="none"
+        />
         {amount > 50000 && (
           <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
         )}
@@ -327,6 +332,15 @@ const styles = StyleSheet.create({
     paddingTop: space['2xl'],
     backgroundColor: '#053622',
     zIndex: 2,
+    overflow: 'visible',
+  },
+  buttonGlow: {
+    position: 'absolute',
+    width: Dimensions.get('window').width * 3.2,
+    height: 800,
+    left: -Dimensions.get('window').width * 1.1,
+    bottom: -500,
+    opacity: 1,
   },
   footerNote: {
     fontFamily: fontFamily.regular,
