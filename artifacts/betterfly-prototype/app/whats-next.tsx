@@ -1,4 +1,5 @@
 import { Feather } from '@expo/vector-icons';
+import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
@@ -60,7 +61,7 @@ export default function WhatsNextScreen() {
 
           <Text style={styles.intro}>Here's what's next when you're ready:</Text>
 
-          <View style={styles.card}>
+          <BlurView intensity={40} tint="dark" style={styles.card}>
             <View style={styles.checkItem}>
               <View style={styles.checkbox}>
                 
@@ -96,7 +97,7 @@ export default function WhatsNextScreen() {
                 <Text style={styles.todoBold}>Explore your rewards</Text>
               </View>
             </View>
-          </View>
+          </BlurView>
         </Animated.View>
       </ScrollView>
 
@@ -140,7 +141,7 @@ const styles = StyleSheet.create({
     marginBottom: space.xs,
   },
   card: {
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: 'rgba(255,255,255,0.06)',
     borderRadius: 20,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.2)',
@@ -148,6 +149,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['3xl'],
     width: '100%',
     marginBottom: space.md,
+    overflow: 'hidden',
   },
   intro: {
     fontFamily: fontFamily.regular,
