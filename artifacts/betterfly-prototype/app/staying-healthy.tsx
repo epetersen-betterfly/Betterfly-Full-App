@@ -58,11 +58,14 @@ export default function StayingHealthyScreen() {
           <Text style={styles.title}>
             Now, let's talk about staying healthy.
           </Text>
-          <Text style={styles.subtitle}>
-            Betterfly comes with everything you need to stay on top of your health — so you spend less time dealing with the stuff insurance is for.
-          </Text>
         </Animated.View>
       </View>
+
+      <Animated.View style={[styles.subtitleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
+        <Text style={styles.subtitle}>
+          Betterfly comes with everything you need to stay on top of your health — so you spend less time dealing with the stuff insurance is for.
+        </Text>
+      </Animated.View>
 
       <Image
         source={require('@/assets/images/glow-ellipse-teal.png')}
@@ -152,6 +155,11 @@ const styles = StyleSheet.create({
   },
   titleBlock: {
     gap: space.lg,
+  },
+  subtitleBlock: {
+    paddingHorizontal: space['4xl'],
+    paddingBottom: space['2xl'],
+    zIndex: 2,
   },
   title: {
     fontFamily: fontFamily.display,
