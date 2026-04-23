@@ -39,11 +39,6 @@ export default function SanctuaryScreen() {
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-          <Image
-            source={require('@/assets/images/butterfly-body-green.png')}
-            resizeMode="contain"
-            style={styles.heroButterfly}
-          />
           <Text style={styles.title}>Meet Betterflies.</Text>
           <Text style={styles.subtitle}>
             Every healthy habit you build earns you Betterflies. Points that turn into things that actually matter.
