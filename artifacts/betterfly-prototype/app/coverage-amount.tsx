@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
   footer: {
     paddingHorizontal: space['4xl'],
     paddingTop: space['2xl'],
-    backgroundColor: Colors.green[900] as string,
+    backgroundColor: '#053622',
     zIndex: 2,
   },
   footerNote: {
