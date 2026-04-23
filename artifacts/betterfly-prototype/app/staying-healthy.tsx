@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     color: Colors.neutral[300],
   },
   titleBlock: {
-    gap: space.lg,
+    gap: space['3xl'],
     alignItems: 'center',
   },
   biomarkerPill: {
