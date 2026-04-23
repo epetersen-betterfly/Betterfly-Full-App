@@ -49,15 +49,31 @@ export default function SanctuaryScreen() {
             Every healthy habit you build earns you Betterflies. Points that turn into things that actually matter.
           </Text>
 
-          <View style={styles.benefitsCard}>
-            <View style={[styles.benefitRow, styles.benefitBorder]}>
-              <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better coverage</Text> (increased protection)</Text>
+          <View style={styles.earnCard}>
+            <View style={styles.earnHeader}>
+              <Text style={styles.earnLabel}>Earn Betterflies</Text>
+              <View style={styles.pointsBadge}>
+                <Image
+                  source={require('@/assets/images/betterfly-icon.png')}
+                  resizeMode="contain"
+                  style={styles.pointsIcon}
+                />
+                <Text style={styles.pointsText}>+100</Text>
+              </View>
             </View>
-            <View style={[styles.benefitRow, styles.benefitBorder]}>
-              <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better access</Text> (exclusive discounts)</Text>
-            </View>
-            <View style={styles.benefitRow}>
-              <Text style={styles.benefitText}><Text style={styles.benefitBold}>Better world</Text> (cost-free donations)</Text>
+            <View style={styles.earnBody}>
+              <View style={styles.earnCopy}>
+                <Text style={styles.earnTitle}>Sync your device</Text>
+                <Text style={styles.earnMeta}>Takes 2 minutes</Text>
+                <Text style={styles.earnDescription}>
+                  Your health data gives you a personalized experience and access to rewards.
+                </Text>
+              </View>
+              <Image
+                source={require('@/assets/images/betterfly-icon.png')}
+                resizeMode="contain"
+                style={styles.earnIllustration}
+              />
             </View>
           </View>
 
@@ -120,29 +136,64 @@ const styles = StyleSheet.create({
     marginBottom: space['3xl'],
     textAlign: 'center',
   },
-  benefitsCard: {
+  earnCard: {
     backgroundColor: Colors.alpha.white8,
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: Colors.alpha.white10,
-    paddingHorizontal: space['3xl'],
+    padding: space['2xl'],
     marginBottom: space['3xl'],
   },
-  benefitRow: {
-    paddingVertical: space.xl,
+  earnHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: space.lg,
   },
-  benefitBorder: {
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.alpha.white10,
+  earnLabel: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: '#C6F77E',
   },
-  benefitText: {
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.base,
-    lineHeight: 22,
+  pointsBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.alpha.white12,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    gap: 4,
+  },
+  pointsIcon: { width: 16, height: 16 },
+  pointsText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
     color: Colors.textInverse as string,
   },
-  benefitBold: {
+  earnBody: { flexDirection: 'row', alignItems: 'center' },
+  earnCopy: { flex: 1 },
+  earnTitle: {
     fontFamily: fontFamily.semibold,
+    fontSize: fontSize.lg,
+    color: Colors.textInverse as string,
+    marginBottom: 2,
+  },
+  earnMeta: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[400],
+    marginBottom: space.md,
+  },
+  earnDescription: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
+    color: Colors.neutral[300],
+  },
+  earnIllustration: {
+    width: 80,
+    height: 80,
+    marginLeft: space.md,
   },
   bottomText: {
     fontFamily: fontFamily.regular,

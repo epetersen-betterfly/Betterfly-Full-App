@@ -46,34 +46,6 @@ export default function HealthDataExplainScreen() {
             We use it to personalize your experience, power your insights, and reward your healthy habits. What we'll never do: sell it, share it with your employer, or use it against you.
           </Text>
 
-          <View style={styles.earnCard}>
-            <View style={styles.earnHeader}>
-              <Text style={styles.earnLabel}>Earn Betterflies</Text>
-              <View style={styles.pointsBadge}>
-                <Image
-                  source={require('@/assets/images/betterfly-icon.png')}
-                  resizeMode="contain"
-                  style={styles.pointsIcon}
-                />
-                <Text style={styles.pointsText}>+100</Text>
-              </View>
-            </View>
-            <View style={styles.earnBody}>
-              <View style={styles.earnCopy}>
-                <Text style={styles.earnTitle}>Sync your device</Text>
-                <Text style={styles.earnMeta}>Takes 2 minutes</Text>
-                <Text style={styles.earnDescription}>
-                  Your health data gives you a personalized experience and access to rewards.
-                </Text>
-              </View>
-              <Image
-                source={require('@/assets/images/betterfly-icon.png')}
-                resizeMode="contain"
-                style={styles.earnIllustration}
-              />
-            </View>
-          </View>
-
           <Pressable style={styles.trustSection} onPress={() => {}}>
             <View style={styles.trustPillRow}>
               <View style={styles.trustPill}>
