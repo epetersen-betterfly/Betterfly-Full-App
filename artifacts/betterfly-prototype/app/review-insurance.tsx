@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 40, paddingTop: space['5xl'], paddingHorizontal: space['4xl'] },
+  scrollContent: { paddingBottom: 40, paddingTop: space['7xl'], paddingHorizontal: space['4xl'] },
   expiresBadge: {
     alignSelf: 'center',
     backgroundColor: Colors.alpha.white12,
