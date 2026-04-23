@@ -11,14 +11,15 @@ import {
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
 import { fontFamily, fontSize, textStyles } from '@/constants/typography';
-import { space, radius, componentHeight } from '@/constants/spacing';
+import { space, radius, componentHeight, borderWidth, iconSize } from '@/constants/spacing';
+import { Input } from '@/components/ds/Input';
+import { Button } from '@/components/ds/Button';
 
 export default function YoureInScreen() {
   const insets = useSafeAreaInsets();
@@ -103,52 +104,42 @@ export default function YoureInScreen() {
         </Pressable>
       </View>
 
-      <Modal visible={editing} transparent animationType="fade" onRequestClose={() => setEditing(false)}>
-        <Pressable style={styles.modalBackdrop} onPress={() => setEditing(false)}>
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalCenter}>
-            <Pressable style={styles.modalSheet} onPress={(e) => e.stopPropagation?.()}>
-              <Text style={styles.modalTitle}>Edit your details</Text>
-
-              <Text style={styles.fieldLabel}>First name</Text>
-              <TextInput
-                value={draftFirst}
-                onChangeText={setDraftFirst}
-                style={styles.input}
-                placeholder="First name"
-                placeholderTextColor={Colors.neutral[500]}
-                autoCapitalize="words"
-              />
-
-              <Text style={styles.fieldLabel}>Last name</Text>
-              <TextInput
-                value={draftLast}
-                onChangeText={setDraftLast}
-                style={styles.input}
-                placeholder="Last name"
-                placeholderTextColor={Colors.neutral[500]}
-                autoCapitalize="words"
-              />
-
-              <Text style={styles.fieldLabel}>Date of birth</Text>
-              <TextInput
-                value={draftDob}
-                onChangeText={setDraftDob}
-                style={styles.input}
-                placeholder="MM / DD / YYYY"
-                placeholderTextColor={Colors.neutral[500]}
-              />
-
-              <View style={styles.modalActions}>
-                <Pressable style={styles.modalCancel} onPress={() => setEditing(false)}>
-                  <Text style={styles.modalCancelText}>Cancel</Text>
-                </Pressable>
-                <Pressable style={styles.modalSave} onPress={saveEdit}>
-                  <Text style={styles.modalSaveText}>Save</Text>
-                </Pressable>
-              </View>
-            </Pressable>
-          </KeyboardAvoidingView>
-        </Pressable>
+      <Modal visible={editing} transparent animationType="slide" statusBarTranslucent onRequestClose={() => setEditing(false)}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalRoot}>
+          <Pressable style={styles.modalBackdropFill} onPress={() => setEditing(false)} accessibilityLabel="Dismiss" />
+          <View style={[styles.modalCard, { paddingBottom: Math.max(bottomPad, space['3xl']) }]}>
+            <View style={styles.modalHandleRow}>
+              <Text style={[textStyles.h3, styles.modalTitle]}>Edit your details</Text>
+              <Pressable onPress={() => setEditing(false)} hitSlop={12} accessibilityLabel="Close">
+                <Feather name="x" size={iconSize.md} color={Colors.iconSecondary as string} />
+              </Pressable>
+            </View>
+            <Input
+              label="First name"
+              value={draftFirst}
+              onChangeText={setDraftFirst}
+              placeholder="First name"
+              autoCapitalize="words"
+            />
+            <Input
+              label="Last name"
+              value={draftLast}
+              onChangeText={setDraftLast}
+              placeholder="Last name"
+              autoCapitalize="words"
+            />
+            <Input
+              label="Date of birth"
+              value={draftDob}
+              onChangeText={setDraftDob}
+              placeholder="MM / DD / YYYY"
+            />
+            <View style={styles.modalActions}>
+              <Button title="Cancel" variant="ghost" onPress={() => setEditing(false)} />
+              <Button title="Save" onPress={saveEdit} />
+            </View>
+          </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -234,73 +225,25 @@ const styles = StyleSheet.create({
   btnPressed: {
     opacity: 0.8,
   },
-  modalBackdrop: {
+  modalRoot: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
-  },
-  modalCenter: {
-    flex: 1,
-    justifyContent: 'center',
-    paddingHorizontal: space['4xl'],
-  },
-  modalSheet: {
-    backgroundColor: Colors.surfaceInverse as string,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: Colors.alpha.white10,
-    padding: space['3xl'],
-  },
-  modalTitle: {
-    fontFamily: fontFamily.display,
-    fontSize: fontSize['2xl'],
-    color: Colors.textInverse as string,
-    marginBottom: space['2xl'],
-  },
-  fieldLabel: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.xs,
-    letterSpacing: 1,
-    color: Colors.neutral[400],
-    marginBottom: space.xs,
-    textTransform: 'uppercase',
-  },
-  input: {
-    backgroundColor: Colors.alpha.white8,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: Colors.alpha.white10,
-    paddingHorizontal: space.lg,
-    paddingVertical: space.md,
-    fontFamily: fontFamily.regular,
-    fontSize: fontSize.base,
-    color: Colors.textInverse as string,
-    marginBottom: space.lg,
-  },
-  modalActions: {
-    flexDirection: 'row',
     justifyContent: 'flex-end',
-    gap: space.md,
-    marginTop: space.md,
   },
-  modalCancel: {
-    paddingVertical: space.md,
-    paddingHorizontal: space.xl,
-    borderRadius: radius.alert,
+  modalBackdropFill: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: Colors.surfaceOverlay as string,
   },
-  modalCancelText: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
-    color: Colors.neutral[300],
+  modalCard: {
+    backgroundColor: Colors.surfaceRaised as string,
+    borderTopLeftRadius: radius.modal,
+    borderTopRightRadius: radius.modal,
+    paddingHorizontal: space['4xl'],
+    paddingTop: space['4xl'],
+    borderWidth: borderWidth.default,
+    borderColor: Colors.borderSubtle as string,
+    gap: space['2xl'],
   },
-  modalSave: {
-    paddingVertical: space.md,
-    paddingHorizontal: space.xl,
-    borderRadius: radius.alert,
-    backgroundColor: Colors.interactivePrimaryDefault as string,
-  },
-  modalSaveText: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
-    color: Colors.interactivePrimaryOnDefault as string,
-  },
+  modalHandleRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
+  modalTitle: { flex: 1, color: Colors.textPrimary as string, paddingRight: space['2xl'] },
+  modalActions: { gap: space.md, marginTop: space.md },
 });
