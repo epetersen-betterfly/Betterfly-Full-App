@@ -66,7 +66,8 @@ const styles = StyleSheet.create({
   heroWrap: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
+    marginTop: -40,
   },
   hero: {
     width: Dimensions.get('window').width,
