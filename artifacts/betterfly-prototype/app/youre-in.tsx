@@ -4,8 +4,8 @@ import { Animated, Dimensions, Easing, Platform, Pressable, StyleSheet, Text, Vi
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors from '@/constants/colors';
-import { fontFamily, fontSize } from '@/constants/typography';
-import { space, radius } from '@/constants/spacing';
+import { fontFamily, fontSize, textStyles } from '@/constants/typography';
+import { space, radius, componentHeight } from '@/constants/spacing';
 import FadeImage from '@/components/FadeImage';
 
 export default function YoureInScreen() {
@@ -46,8 +46,13 @@ export default function YoureInScreen() {
           <Text style={styles.cardValue}>Sarah Johnson · Acme Corp</Text>
         </View>
 
-        <Pressable style={styles.button} onPress={() => router.push('/welcome')}>
-          <Text style={styles.buttonText}>Let's go</Text>
+        <Pressable
+          style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
+          onPress={() => router.push('/welcome')}
+          accessibilityRole="button"
+          accessibilityLabel="Let's go"
+        >
+          <Text style={styles.solidBtnText}>Let's go</Text>
         </Pressable>
       </Animated.View>
     </View>
@@ -105,15 +110,18 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     color: Colors.textInverse as string,
   },
-  button: {
-    backgroundColor: Colors.interactivePrimaryDefault as string,
+  solidBtn: {
+    height: componentHeight.md,
     borderRadius: radius.alert,
-    paddingVertical: space['2xl'],
+    backgroundColor: Colors.interactivePrimaryDefault as string,
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  buttonText: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
+  solidBtnText: {
+    ...textStyles.labelLg,
     color: Colors.interactivePrimaryOnDefault as string,
+  },
+  btnPressed: {
+    opacity: 0.8,
   },
 });
