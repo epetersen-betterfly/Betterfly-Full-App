@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     width: '80%',
     height: 220,
     alignSelf: 'center',
-    marginBottom: space['3xl'],
+    marginBottom: space['7xl'],
   },
   title: {
     fontFamily: fontFamily.display,
