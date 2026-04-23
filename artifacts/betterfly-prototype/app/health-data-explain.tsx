@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     width: 140,
     height: 70,
     alignSelf: 'center',
-    marginBottom: space['4xl'],
+    marginBottom: space['5xl'],
   },
   title: {
     fontFamily: fontFamily.display,
