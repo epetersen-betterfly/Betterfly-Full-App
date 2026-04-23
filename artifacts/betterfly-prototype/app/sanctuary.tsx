@@ -69,6 +69,9 @@ export default function SanctuaryScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Pressable style={styles.skipButton} onPress={() => router.push('/notifications-permission')}>
+          <Text style={styles.skipButtonText}>Skip for now</Text>
+        </Pressable>
         <Pressable style={styles.button} onPress={() => router.push('/wearables-sync')}>
           <Text style={styles.buttonText}>Connect my device</Text>
         </Pressable>
@@ -155,7 +158,16 @@ const styles = StyleSheet.create({
     color: Colors.green[400] as string,
     textAlign: 'center',
   },
-  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2, gap: space.xs },
+  skipButton: {
+    paddingVertical: space.md,
+    alignItems: 'center',
+  },
+  skipButtonText: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.base,
+    color: Colors.neutral[300],
+  },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,
