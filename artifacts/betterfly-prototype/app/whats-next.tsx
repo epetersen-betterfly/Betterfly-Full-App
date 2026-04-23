@@ -35,13 +35,6 @@ export default function WhatsNextScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      <Image
-        source={require('@/assets/images/whats-next-butterflies-overlay.png')}
-        resizeMode="cover"
-        style={styles.butterfliesOverlay}
-        pointerEvents="none"
-      />
-
       <View style={{ paddingTop: topPad + space.md }} />
 
       <Animated.Image
