@@ -77,7 +77,7 @@ export default function YoureInScreen() {
       <Animated.Image
         source={require('@/assets/images/glow-ellipse.png')}
         resizeMode="contain"
-        style={[styles.buttonGlow, { bottom: bottomPad - 350 }]}
+        style={[styles.buttonGlow, { bottom: bottomPad - 500 }]}
         pointerEvents="none"
       />
       <Animated.View style={[styles.bottom, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
