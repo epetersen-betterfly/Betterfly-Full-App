@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   },
   lifeTitle: {
     fontFamily: fontFamily.bold,
-    fontSize: fontSize.xl,
+    fontSize: fontSize.lg,
     color: Colors.textInverse as string,
   },
   lifePriceRow: {
