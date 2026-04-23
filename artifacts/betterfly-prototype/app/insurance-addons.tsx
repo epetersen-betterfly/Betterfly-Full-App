@@ -172,12 +172,13 @@ export default function InsuranceAddonsScreen() {
       </ScrollView>
       </Animated.View>
 
-      <Image
-        source={require('@/assets/images/glow-ellipse-teal.png')}
-        resizeMode="cover"
-        style={styles.glowEllipse}
-        pointerEvents="none"
-      />
+      <View style={styles.glowEllipse} pointerEvents="none">
+        <Image
+          source={require('@/assets/images/glow-ellipse-teal.png')}
+          resizeMode="cover"
+          style={{ width: '100%', height: '100%' }}
+        />
+      </View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable style={styles.button} onPress={handleNext}>
