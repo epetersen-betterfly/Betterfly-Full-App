@@ -38,7 +38,7 @@ export default function YoureInScreen() {
         />
       </View>
 
-      <Animated.View style={[styles.bottom, { opacity: textFade, transform: [{ translateY: textSlide }], paddingBottom: bottomPad + space.lg + 140 }]}>
+      <Animated.View style={[styles.bottom, { opacity: textFade, transform: [{ translateY: textSlide }], paddingBottom: bottomPad + space.lg + 60 }]}>
         <Text style={styles.title}>You're in, Sarah</Text>
 
         <View style={styles.card}>
