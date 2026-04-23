@@ -48,11 +48,27 @@ export default function StayingHealthyScreen() {
           style={styles.limeGlow}
           pointerEvents="none"
         />
-        <Image
-          source={require('@/assets/images/health-pills.png')}
-          resizeMode="contain"
-          style={styles.pillsImage}
-        />
+        <View style={styles.pillsWrap} pointerEvents="none">
+          <Image
+            source={require('@/assets/images/health-pills.png')}
+            resizeMode="cover"
+            style={styles.pillsImage}
+          />
+          <LinearGradient
+            colors={['#0a5c3a', 'rgba(10,92,58,0)']}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={styles.fadeLeft}
+            pointerEvents="none"
+          />
+          <LinearGradient
+            colors={['rgba(10,92,58,0)', '#0a5c3a']}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={styles.fadeRight}
+            pointerEvents="none"
+          />
+        </View>
 
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
           <Text style={styles.title}>
@@ -102,11 +118,31 @@ const styles = StyleSheet.create({
     gap: space.xl,
     marginBottom: space['4xl'],
   },
-  pillsImage: {
+  pillsWrap: {
     width: Dimensions.get('window').width,
     aspectRatio: 393 / 629,
     marginLeft: -space['4xl'],
     marginBottom: space['2xl'],
+    overflow: 'hidden',
+  },
+  pillsImage: {
+    width: '120%',
+    height: '100%',
+    marginLeft: '-10%',
+  },
+  fadeLeft: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    width: 80,
+  },
+  fadeRight: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    right: 0,
+    width: 80,
   },
   pillWrapper: {
     alignItems: 'center',
