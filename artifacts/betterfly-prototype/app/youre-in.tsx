@@ -69,8 +69,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   hero: {
-    width: Dimensions.get('window').width * 0.8,
-    height: Dimensions.get('window').width * 0.9,
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').width * 1.46,
   },
   bottom: {
     paddingHorizontal: space['4xl'],
