@@ -76,7 +76,7 @@ export default function YoureInScreen() {
       <Animated.Image
         source={require('@/assets/images/glow-ellipse.png')}
         resizeMode="contain"
-        style={[styles.buttonGlow, { bottom: bottomPad - 120 }]}
+        style={[styles.buttonGlow, { bottom: bottomPad - 200 }]}
         pointerEvents="none"
       />
       <Animated.View style={[styles.bottom, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
@@ -158,11 +158,11 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   buttonGlow: {
     position: 'absolute',
-    width: Dimensions.get('window').width * 1.6,
-    height: 320,
-    left: -Dimensions.get('window').width * 0.3,
+    width: Dimensions.get('window').width * 2.2,
+    height: 520,
+    left: -Dimensions.get('window').width * 0.6,
     bottom: 0,
-    opacity: 0.7,
+    opacity: 0.9,
   },
   heroWrap: {
     flex: 1,
@@ -176,6 +176,7 @@ const styles = StyleSheet.create({
   },
   bottom: {
     paddingHorizontal: space['4xl'],
+    marginBottom: space['5xl'],
   },
   footer: {
     paddingHorizontal: space['4xl'],
