@@ -95,6 +95,15 @@ export default function YoureInScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
+          onPress={openEdit}
+          accessibilityRole="button"
+          accessibilityLabel="Not me"
+          hitSlop={8}
+          style={styles.notMeWrap}
+        >
+          <Text style={styles.notMeText}>Not me</Text>
+        </Pressable>
+        <Pressable
           style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
           onPress={() => router.push('/welcome')}
           accessibilityRole="button"
@@ -246,4 +255,11 @@ const styles = StyleSheet.create({
   modalHandleRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   modalTitle: { flex: 1, color: Colors.textPrimary as string, paddingRight: space['2xl'] },
   modalActions: { gap: space.md, marginTop: space.md },
+  notMeWrap: { alignSelf: 'center', paddingVertical: space.sm, marginBottom: space.xs },
+  notMeText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: fontSize.sm,
+    color: Colors.neutral[300],
+    textDecorationLine: 'underline',
+  },
 });
