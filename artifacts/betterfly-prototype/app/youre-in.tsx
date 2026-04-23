@@ -53,6 +53,7 @@ export default function YoureInScreen() {
     setLastName(draftLast.trim() || lastName);
     setDob(draftDob.trim() || dob);
     setEditing(false);
+    router.push('/details-confirmed');
   };
 
   useEffect(() => {
