@@ -39,14 +39,11 @@ export default function SanctuaryScreen() {
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-          <View style={styles.heroWrap}>
-            <View style={styles.heroGlow} pointerEvents="none" />
-            <Image
-              source={require('@/assets/images/butterfly-body-green.png')}
-              resizeMode="contain"
-              style={styles.heroButterfly}
-            />
-          </View>
+          <Image
+            source={require('@/assets/images/butterfly-body-green.png')}
+            resizeMode="contain"
+            style={styles.heroButterfly}
+          />
           <Text style={styles.title}>Meet Betterflies.</Text>
           <Text style={styles.subtitle}>
             Every healthy habit you build earns you Betterflies. Points that turn into things that actually matter.
@@ -117,27 +114,11 @@ const styles = StyleSheet.create({
     paddingTop: space['3xl'],
     paddingBottom: space['3xl'],
   },
-  heroWrap: {
-    alignSelf: 'center',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: space.xl,
-  },
-  heroGlow: {
-    position: 'absolute',
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    backgroundColor: Colors.green[400] as string,
-    opacity: 0.25,
-    shadowColor: Colors.green[400] as string,
-    shadowOpacity: 0.8,
-    shadowRadius: 60,
-    shadowOffset: { width: 0, height: 0 },
-  },
   heroButterfly: {
     width: 90,
     height: 90,
+    alignSelf: 'center',
+    marginBottom: space.xl,
   },
   title: {
     fontFamily: fontFamily.display,
