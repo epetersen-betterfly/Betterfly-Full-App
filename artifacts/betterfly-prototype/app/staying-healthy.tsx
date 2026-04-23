@@ -68,6 +68,20 @@ export default function StayingHealthyScreen() {
             style={styles.fadeRight}
             pointerEvents="none"
           />
+          <LinearGradient
+            colors={['#0a5c3a', 'rgba(10,92,58,0)']}
+            start={{ x: 0.5, y: 0 }}
+            end={{ x: 0.5, y: 1 }}
+            style={styles.fadeTop}
+            pointerEvents="none"
+          />
+          <LinearGradient
+            colors={['rgba(10,92,58,0)', '#0a5c3a']}
+            start={{ x: 0.5, y: 0 }}
+            end={{ x: 0.5, y: 1 }}
+            style={styles.fadeBottom}
+            pointerEvents="none"
+          />
         </View>
 
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
@@ -143,6 +157,20 @@ const styles = StyleSheet.create({
     bottom: 0,
     right: 0,
     width: 80,
+  },
+  fadeTop: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 100,
+  },
+  fadeBottom: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 100,
   },
   pillWrapper: {
     alignItems: 'center',
