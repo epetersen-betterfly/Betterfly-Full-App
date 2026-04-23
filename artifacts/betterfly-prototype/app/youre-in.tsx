@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'flex-start',
-    marginTop: -90,
+    marginTop: -40,
   },
   hero: {
     width: Dimensions.get('window').width,
