@@ -72,7 +72,7 @@ export default function BiomarkerIntroScreen() {
             Most people pay hundreds for this. Yours is free.
           </Text>
           <Text style={styles.subtitle}>
-            8+ markers — cholesterol, blood sugar, hormones, inflammation and more — all in plain language. Most people are just guessing about their health. This test changes that. After setup, make sure to schedule your free comprehensive lab. We'll help you connect the dots.
+            68+ biomarkers — cholesterol, blood sugar, hormones, inflammation and more. Most people are just guessing about their health. This test changes that. After setup, make sure to schedule your free comprehensive lab. We'll help you connect the dots.
           </Text>
         </Animated.View>
 
