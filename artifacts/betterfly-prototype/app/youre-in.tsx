@@ -255,11 +255,10 @@ const styles = StyleSheet.create({
   modalHandleRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   modalTitle: { flex: 1, color: Colors.textPrimary as string, paddingRight: space['2xl'] },
   modalActions: { gap: space.md, marginTop: space.md },
-  notMeWrap: { alignSelf: 'center', paddingVertical: space.sm, marginBottom: space.xs },
+  notMeWrap: { paddingVertical: space.md, alignItems: 'center' },
   notMeText: {
-    fontFamily: fontFamily.semibold,
-    fontSize: fontSize.sm,
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.base,
     color: Colors.neutral[300],
-    textDecorationLine: 'underline',
   },
 });
