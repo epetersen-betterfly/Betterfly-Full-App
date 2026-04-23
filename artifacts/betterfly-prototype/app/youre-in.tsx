@@ -79,7 +79,7 @@ export default function YoureInScreen() {
         style={[styles.buttonGlow, { bottom: bottomPad + 10 }]}
         pointerEvents="none"
       />
-      <Animated.View style={[styles.bottom, { opacity: textFade, transform: [{ translateY: textSlide }], paddingBottom: bottomPad + space.lg + 60 }]}>
+      <Animated.View style={[styles.bottom, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
         <Text style={styles.title}>You're in, {firstName}</Text>
 
         <Pressable style={styles.card} onPress={openEdit} accessibilityRole="button" accessibilityLabel="Edit personal details">
@@ -90,7 +90,9 @@ export default function YoureInScreen() {
           </View>
           <Feather name="edit-2" size={18} color={Colors.neutral[300]} />
         </Pressable>
+      </Animated.View>
 
+      <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
           onPress={() => router.push('/welcome')}
@@ -99,7 +101,7 @@ export default function YoureInScreen() {
         >
           <Text style={styles.solidBtnText}>Let's go</Text>
         </Pressable>
-      </Animated.View>
+      </View>
 
       <Modal visible={editing} transparent animationType="fade" onRequestClose={() => setEditing(false)}>
         <Pressable style={styles.modalBackdrop} onPress={() => setEditing(false)}>
@@ -174,6 +176,10 @@ const styles = StyleSheet.create({
   },
   bottom: {
     paddingHorizontal: space['4xl'],
+  },
+  footer: {
+    paddingHorizontal: space['4xl'],
+    paddingTop: space.lg,
   },
   title: {
     fontFamily: fontFamily.display,
