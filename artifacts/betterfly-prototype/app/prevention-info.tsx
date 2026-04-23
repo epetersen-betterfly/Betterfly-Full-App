@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     height: 858,
     alignSelf: 'flex-end',
     marginRight: -140,
-    marginBottom: -280,
+    marginBottom: -340,
   },
   glowEllipse: {
     position: 'absolute',
