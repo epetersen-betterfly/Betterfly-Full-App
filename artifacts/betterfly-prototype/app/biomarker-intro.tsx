@@ -83,9 +83,6 @@ export default function BiomarkerIntroScreen() {
               <Text style={styles.markerValue}>{item.value}</Text>
             </View>
           ))}
-          <View style={styles.moreRow}>
-            <Text style={styles.moreText}>+ 86 more biomarkers</Text>
-          </View>
         </Animated.View>
       </View>
 
