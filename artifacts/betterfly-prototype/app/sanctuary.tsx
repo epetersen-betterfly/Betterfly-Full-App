@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.alpha.white10,
     padding: space['2xl'],
-    marginBottom: space['3xl'],
+    marginBottom: space['5xl'],
   },
   earnHeader: {
     flexDirection: 'row',
