@@ -96,7 +96,7 @@ export default function YoureInScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={({ pressed }) => [styles.ghostBtn, pressed && styles.btnPressed]}
-          onPress={() => router.push('/signup')}
+          onPress={() => router.push('/signup-email')}
           accessibilityRole="button"
           accessibilityLabel="Not me"
         >
