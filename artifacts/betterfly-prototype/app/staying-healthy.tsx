@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   biomarkerPill: {
-    backgroundColor: 'rgba(10, 70, 50, 0.9)',
+    backgroundColor: 'rgba(10, 70, 50, 0.5)',
     borderWidth: 1,
     borderColor: Colors.alpha.white20,
     borderRadius: 999,
