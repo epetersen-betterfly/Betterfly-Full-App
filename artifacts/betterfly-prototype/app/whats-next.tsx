@@ -161,9 +161,9 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   checkbox: {
-    width: 28,
-    height: 28,
-    borderRadius: 6,
+    width: 20,
+    height: 20,
+    borderRadius: 4,
     backgroundColor: 'transparent',
     borderWidth: 1.5,
     borderColor: 'rgba(255,255,255,0.4)',
