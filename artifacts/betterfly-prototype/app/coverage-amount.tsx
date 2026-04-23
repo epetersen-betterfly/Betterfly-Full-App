@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -65,7 +65,8 @@ export default function CoverageAmountScreen() {
         <ProgressBar screenName="coverage-amount" />
       </View>
 
-      <Animated.View style={[styles.content, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+      <Animated.View style={[styles.contentWrap, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
         <Text style={styles.title}>So how much is enough?</Text>
         <Text style={styles.subtitle}>
@@ -111,6 +112,7 @@ export default function CoverageAmountScreen() {
           <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
 
         </View>
+      </ScrollView>
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
@@ -161,10 +163,12 @@ export default function CoverageAmountScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
+  contentWrap: { flex: 1 },
+  scroll: { flex: 1 },
   content: {
-    flex: 1,
     paddingHorizontal: space['4xl'],
     paddingTop: space['6xl'],
+    paddingBottom: space['4xl'],
   },
   tagBadge: {
     alignSelf: 'center',
