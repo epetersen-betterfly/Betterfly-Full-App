@@ -88,8 +88,7 @@ const styles = StyleSheet.create({
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
     flex: 1,
-    justifyContent: 'center',
-    paddingTop: 100,
+    paddingTop: space['2xl'],
     paddingHorizontal: space['4xl'],
   },
   limeGlow: {
