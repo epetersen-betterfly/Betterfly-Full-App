@@ -36,17 +36,18 @@ export default function WhatsNextScreen() {
 
       <View style={{ paddingTop: topPad + space.md }} />
 
+      <Animated.Image
+        source={require('@/assets/images/buddy-butterflies.png')}
+        resizeMode="contain"
+        style={[styles.bgBuddy, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}
+        pointerEvents="none"
+      />
+
       <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Animated.Image
-          source={require('@/assets/images/buddy-butterflies.png')}
-          resizeMode="contain"
-          style={[styles.bgBuddy, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}
-          pointerEvents="none"
-        />
         <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
           <Text style={styles.title}>That was easy.</Text>
 
@@ -177,8 +178,8 @@ const styles = StyleSheet.create({
   },
   todoBold: {
     fontFamily: fontFamily.semibold,
-    fontSize: fontSize.base,
-    lineHeight: 24,
+    fontSize: fontSize.sm,
+    lineHeight: 20,
     color: Colors.textInverse as string,
   },
   todoSub: {
