@@ -94,7 +94,7 @@ export default function InsuranceAddonsScreen() {
       <Animated.View style={{ flex: 1, opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.expiresBadge}>
-          <Text style={styles.expiresBadgeText}>Offer expires in 30 days!</Text>
+          <Text style={styles.expiresBadgeText}>Protection</Text>
         </View>
 
         <Text style={styles.title}>Life insurance doesn't cover everything.</Text>
