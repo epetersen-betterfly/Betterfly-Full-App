@@ -71,6 +71,7 @@ const styles = StyleSheet.create({
   heroImage: {
     width: Dimensions.get('window').width * 0.66,
     height: Dimensions.get('window').width * 0.66,
+    marginTop: -60,
     marginBottom: -30,
   },
   title: {
