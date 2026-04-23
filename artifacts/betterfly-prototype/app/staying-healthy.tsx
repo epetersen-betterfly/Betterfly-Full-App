@@ -107,6 +107,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 280,
     marginBottom: space['2xl'],
+    mixBlendMode: 'screen' as any,
   },
   pillsContainer: {
     alignItems: 'center',
