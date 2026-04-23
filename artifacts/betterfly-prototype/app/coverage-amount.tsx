@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
   },
   sliderValue: {
     fontFamily: fontFamily.display,
-    fontSize: fontSize['5xl'],
+    fontSize: fontSize['6xl'],
     color: Colors.textInverse as string,
     textAlign: 'center',
   },
