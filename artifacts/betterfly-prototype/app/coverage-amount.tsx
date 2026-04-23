@@ -92,11 +92,12 @@ export default function CoverageAmountScreen() {
             </View>
           </View>
 
+          <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
+
         </View>
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
-        <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
         <Pressable
           style={styles.button}
           onPress={() => router.push('/insurance-addons')}
@@ -114,7 +115,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     paddingHorizontal: space['4xl'],
-    paddingTop: space['2xl'],
+    paddingTop: space['6xl'],
   },
   tagBadge: {
     alignSelf: 'center',
