@@ -69,9 +69,6 @@ export default function CoverageAmountScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
         <Text style={styles.title}>So how much is enough?</Text>
-        <Text style={styles.subtitle}>
-          Remember, your employer covered the first $50,000. If you want more peace of mind, you can increase it yourself — straight from your paycheck, no medical exam needed. You have 30 days to decide.
-        </Text>
 
         <View style={styles.sliderSection}>
 
@@ -108,6 +105,10 @@ export default function CoverageAmountScreen() {
               <Text style={styles.costHighlight}>{monthlyCost > 0 ? `$${monthlyCost.toFixed(2)}/mo` : '$0'}</Text>
             </View>
           </View>
+
+          <Text style={styles.subtitle}>
+            Remember, your employer covered the first $50,000. If you want more peace of mind, you can increase it yourself — straight from your paycheck, no medical exam needed. You have 30 days to decide.
+          </Text>
 
           <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
 
