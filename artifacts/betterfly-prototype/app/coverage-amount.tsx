@@ -90,6 +90,11 @@ export default function CoverageAmountScreen() {
                 <Text key={inc} style={styles.rangeText}>{formatK(inc)}</Text>
               ))}
             </View>
+            <Text style={styles.sliderHelper}>
+              That's roughly{' '}
+              <Text style={styles.sliderHelperBold}>{Math.round(amount / MONTHLY_EXPENSES)} months</Text>
+              {' '}of your family's expenses covered.
+            </Text>
           </View>
 
           <View style={styles.costCard}>
@@ -103,12 +108,6 @@ export default function CoverageAmountScreen() {
               <Text style={styles.costHighlight}>{monthlyCost > 0 ? `$${monthlyCost.toFixed(2)}/mo` : '$0'}</Text>
             </View>
           </View>
-
-          <Text style={styles.sliderHelper}>
-            That's roughly{' '}
-            <Text style={styles.sliderHelperBold}>{Math.round(amount / MONTHLY_EXPENSES)} months</Text>
-            {' '}of your family's expenses covered.
-          </Text>
 
           <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
 
