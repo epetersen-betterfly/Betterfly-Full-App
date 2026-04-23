@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
   subtitleBlock: {
     paddingHorizontal: space['4xl'],
     paddingBottom: space['2xl'],
-    marginTop: -240,
+    marginTop: 0,
     zIndex: 2,
   },
   title: {
