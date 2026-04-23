@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     height: Dimensions.get('window').width * 1.4,
     left: -Dimensions.get('window').width * 0.2,
     alignSelf: 'center',
-    top: 80,
+    top: -40,
     opacity: 1,
   },
   title: {
