@@ -175,7 +175,8 @@ const styles = StyleSheet.create({
   },
   bottom: {
     paddingHorizontal: space['4xl'],
-    marginBottom: space['5xl'],
+    marginTop: space['4xl'],
+    marginBottom: space['3xl'],
   },
   footer: {
     paddingHorizontal: space['4xl'],
