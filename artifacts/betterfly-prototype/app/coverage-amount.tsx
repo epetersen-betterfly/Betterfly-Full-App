@@ -336,11 +336,11 @@ const styles = StyleSheet.create({
   },
   buttonGlow: {
     position: 'absolute',
-    width: Dimensions.get('window').width * 3.2,
-    height: 800,
-    left: -Dimensions.get('window').width * 1.1,
-    bottom: -500,
-    opacity: 1,
+    width: Dimensions.get('window').width * 1.4,
+    height: 280,
+    left: -Dimensions.get('window').width * 0.2,
+    bottom: -110,
+    opacity: 0.9,
   },
   footerNote: {
     fontFamily: fontFamily.regular,
