@@ -110,13 +110,14 @@ export default function CoverageAmountScreen() {
             Remember, your employer covered the first $50,000. If you want more peace of mind, you can increase it yourself — straight from your paycheck, no medical exam needed. You have 30 days to decide.
           </Text>
 
-          <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
-
         </View>
       </ScrollView>
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        {amount > 50000 && (
+          <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
+        )}
         <Pressable
           style={styles.button}
           onPress={handlePrimary}
