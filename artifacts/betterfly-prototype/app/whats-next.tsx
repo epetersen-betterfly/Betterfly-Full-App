@@ -93,6 +93,13 @@ export default function WhatsNextScreen() {
         </Animated.View>
       </ScrollView>
 
+      <Image
+        source={require('@/assets/images/whats-next-butterflies-overlay.png')}
+        resizeMode="cover"
+        style={styles.butterfliesOverlay}
+        pointerEvents="none"
+      />
+
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
         <Pressable style={styles.button} onPress={() => router.replace('/(tabs)')}>
@@ -203,4 +210,5 @@ const styles = StyleSheet.create({
     color: Colors.interactivePrimaryOnDefault as string,
   },
   footerGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  butterfliesOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%', zIndex: 10 },
 });
