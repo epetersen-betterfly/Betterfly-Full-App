@@ -185,6 +185,7 @@ const styles = StyleSheet.create({
   trustSection: {
     alignItems: 'center',
     gap: space['3xl'],
+    marginTop: space['5xl'],
   },
   trustPillRow: {
     flexDirection: 'row',
