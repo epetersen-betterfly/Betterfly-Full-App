@@ -48,7 +48,7 @@ export default function SignupEmailScreen() {
       return;
     }
     setError('');
-    router.push('/youre-in');
+    router.push('/value-prop');
   };
 
   return (
