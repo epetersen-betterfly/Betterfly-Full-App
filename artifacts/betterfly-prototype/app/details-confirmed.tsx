@@ -1,4 +1,3 @@
-import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
@@ -52,11 +51,15 @@ export default function DetailsConfirmedScreen() {
       />
 
       <Animated.View style={[styles.center, { opacity: fade, transform: [{ translateY: slide }] }]}>
-        <Animated.View style={[styles.checkCircle, { transform: [{ scale: checkScale }] }]}>
-          <Feather name="check" size={42} color={Colors.green[950] as string} />
+        <Animated.View style={[styles.heroWrap, { transform: [{ scale: checkScale }] }]}>
+          <Image
+            source={require('@/assets/images/confirmation-butterfly.png')}
+            resizeMode="contain"
+            style={styles.heroImg}
+          />
         </Animated.View>
         <Text style={styles.title}>Details confirmed</Text>
-        <Text style={styles.subtitle}>Your personal info has been updated. Let's keep going.</Text>
+        <Text style={styles.subtitle}>Your personal info has been updated and submitted to your plan administrator.</Text>
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
@@ -90,15 +93,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
     gap: space['2xl'],
   },
-  checkCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: '#E8FBF1',
+  heroWrap: {
+    width: 280,
+    height: 280,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: space.lg,
   },
+  heroImg: { width: '100%', height: '100%' },
   title: {
     fontFamily: fontFamily.display,
     fontSize: fontSize['4xl'],
