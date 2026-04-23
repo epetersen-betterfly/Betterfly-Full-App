@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     paddingHorizontal: space['4xl'],
-    paddingTop: space['5xl'],
+    paddingTop: space['7xl'],
     gap: space['4xl'],
   },
   titleBlock: {
