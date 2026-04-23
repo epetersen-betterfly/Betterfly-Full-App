@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: space['4xl'],
     paddingBottom: 0,
-    paddingTop: space['2xl'],
+    paddingTop: 80,
   },
   bottomGroup: {
     width: '100%',
