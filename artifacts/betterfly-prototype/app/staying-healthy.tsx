@@ -84,7 +84,7 @@ export default function StayingHealthyScreen() {
           />
         </View>
 
-        <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
+        <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }], zIndex: 1 }]}>
           <Text style={styles.title}>
             Now, let's talk about staying healthy.
           </Text>
@@ -133,11 +133,14 @@ const styles = StyleSheet.create({
     marginBottom: space['4xl'],
   },
   pillsWrap: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
     width: Dimensions.get('window').width,
-    aspectRatio: 393 / 629,
-    marginLeft: -space['4xl'],
-    marginBottom: space['2xl'],
     overflow: 'hidden',
+    zIndex: 0,
   },
   pillsImage: {
     width: '120%',
