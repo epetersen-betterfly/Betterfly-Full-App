@@ -71,9 +71,6 @@ export default function BiomarkerIntroScreen() {
           <Text style={styles.title}>
             Most people pay hundreds for this. Yours is free.
           </Text>
-          <Text style={styles.subtitle}>
-            68+ biomarkers — cholesterol, blood sugar, hormones, inflammation and more. Most people are just guessing about their health. This test changes that. After setup, make sure to schedule your free comprehensive lab. We'll help you connect the dots.
-          </Text>
         </Animated.View>
 
         <Animated.View style={[styles.card, { opacity: cardFade, transform: [{ translateY: cardSlide }] }]}>
@@ -84,6 +81,10 @@ export default function BiomarkerIntroScreen() {
             </View>
           ))}
         </Animated.View>
+
+        <Animated.Text style={[styles.subtitle, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
+          68+ biomarkers — cholesterol, blood sugar, hormones, inflammation and more. Most people are just guessing about their health. This test changes that. After setup, make sure to schedule your free comprehensive lab. We'll help you connect the dots.
+        </Animated.Text>
       </View>
 
       <Image
