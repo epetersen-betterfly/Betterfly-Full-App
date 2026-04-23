@@ -118,7 +118,7 @@ export default function CoverageAmountScreen() {
           style={styles.button}
           onPress={handlePrimary}
         >
-          <Text style={styles.buttonText}>{amount > 50000 ? 'Set my coverage' : '$50k is fine for now'}</Text>
+          <Text style={styles.buttonText}>{amount > 50000 ? 'Lock this rate for now' : '$50k is fine for now'}</Text>
         </Pressable>
       </View>
 
