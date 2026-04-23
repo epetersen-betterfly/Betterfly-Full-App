@@ -172,8 +172,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.alpha.white20,
     borderRadius: 999,
-    paddingHorizontal: 18,
-    paddingVertical: 10,
+    paddingHorizontal: 22,
+    paddingVertical: 18,
   },
   biomarkerPillText: {
     fontFamily: fontFamily.semibold,
