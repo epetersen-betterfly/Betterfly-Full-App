@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     color: Colors.neutral[300],
     marginTop: space.lg,
-    marginBottom: space['3xl'],
+    marginBottom: space['5xl'],
     textAlign: 'center',
   },
   earnCard: {
