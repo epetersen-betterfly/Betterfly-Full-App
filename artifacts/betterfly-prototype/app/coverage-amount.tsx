@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.08)',
     padding: space['3xl'],
-    gap: space.lg,
+    gap: space.xs,
   },
   sliderValue: {
     fontFamily: fontFamily.display,
