@@ -54,15 +54,34 @@ export default function StayingHealthyScreen() {
           style={styles.limeGlow}
           pointerEvents="none"
         />
-        <Image
-          source={require('@/assets/images/prevention-pills.png')}
-          resizeMode="contain"
-          style={styles.heroImage}
-        />
+        <View style={styles.pillsContainer}>
+          {PILLS.map((pill, i) => (
+            <View key={i} style={styles.pillWrapper}>
+              {pill.tag && (
+                <View style={styles.freeTag}>
+                  <Text style={styles.freeTagText}>{pill.tag}</Text>
+                </View>
+              )}
+              <View
+                style={[
+                  styles.pill,
+                  pill.faded && styles.pillFaded,
+                ]}
+              >
+                <Text style={[styles.pillText, pill.faded && styles.pillTextFaded]}>
+                  {pill.label}
+                </Text>
+              </View>
+            </View>
+          ))}
+        </View>
 
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
           <Text style={styles.title}>
-            Enhance your care with benefits and extended healthcare services
+            Now, let's talk about staying healthy.
+          </Text>
+          <Text style={styles.subtitle}>
+            Betterfly comes with everything you need to stay on top of your health — so you spend less time dealing with the stuff insurance is for.
           </Text>
         </Animated.View>
       </View>
@@ -99,12 +118,6 @@ const styles = StyleSheet.create({
     height: 600,
     opacity: 0.6,
     top: '5%',
-  },
-  heroImage: {
-    width: '100%',
-    height: 380,
-    marginBottom: space['3xl'],
-    mixBlendMode: 'screen' as any,
   },
   pillsContainer: {
     alignItems: 'center',
