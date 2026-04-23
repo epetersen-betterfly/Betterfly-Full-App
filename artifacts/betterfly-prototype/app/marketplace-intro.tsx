@@ -46,11 +46,7 @@ export default function MarketplaceIntroScreen() {
         <Text style={styles.title}>And there's even more you now have access to.</Text>
 
         <Text style={styles.paragraph}>
-          The Betterfly marketplace gives you exclusive access to preventive health services — at rates most people never get on their own.
-        </Text>
-
-        <Text style={styles.paragraph}>
-          Nutrition. Mental wellness. Fitness. Labs. The things that keep you out of the doctor's office in the first place.
+          The Betterfly marketplace gives you exclusive access to preventive health services — at rates most people never get on their own. Nutrition. Mental wellness. Fitness. Labs. The things that keep you out of the doctor's office in the first place.
         </Text>
       </Animated.View>
 
