@@ -34,6 +34,13 @@ export default function WhatsNextScreen() {
         style={StyleSheet.absoluteFill}
       />
 
+      <Image
+        source={require('@/assets/images/whats-next-butterflies-overlay.png')}
+        resizeMode="cover"
+        style={styles.butterfliesOverlay}
+        pointerEvents="none"
+      />
+
       <View style={{ paddingTop: topPad + space.md }} />
 
       <Animated.Image
@@ -92,13 +99,6 @@ export default function WhatsNextScreen() {
           </View>
         </Animated.View>
       </ScrollView>
-
-      <Image
-        source={require('@/assets/images/whats-next-butterflies-overlay.png')}
-        resizeMode="cover"
-        style={styles.butterfliesOverlay}
-        pointerEvents="none"
-      />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
@@ -210,5 +210,5 @@ const styles = StyleSheet.create({
     color: Colors.interactivePrimaryOnDefault as string,
   },
   footerGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
-  butterfliesOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%', zIndex: 10 },
+  butterfliesOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
 });
