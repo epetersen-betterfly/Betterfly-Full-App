@@ -134,11 +134,11 @@ const styles = StyleSheet.create({
   },
   pillsWrap: {
     position: 'absolute',
-    top: 0,
-    bottom: 0,
+    top: -80,
     left: 0,
     right: 0,
     width: Dimensions.get('window').width,
+    aspectRatio: 393 / 629,
     overflow: 'hidden',
     zIndex: 0,
   },
