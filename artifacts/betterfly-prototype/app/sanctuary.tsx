@@ -26,13 +26,6 @@ export default function SanctuaryScreen() {
 
   return (
     <View style={styles.container}>
-      <Image
-        source={require('@/assets/images/confetti-butterflies-bg.png')}
-        resizeMode="cover"
-        style={styles.glowBg}
-        pointerEvents="none"
-      />
-
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <ProgressBar screenName="sanctuary" />
       </View>
