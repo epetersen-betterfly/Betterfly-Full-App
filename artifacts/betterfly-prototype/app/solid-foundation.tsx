@@ -69,8 +69,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['2xl'],
   },
   heroImage: {
-    width: Dimensions.get('window').width * 0.78,
-    height: Dimensions.get('window').width * 0.78,
+    width: Dimensions.get('window').width * 0.66,
+    height: Dimensions.get('window').width * 0.66,
     marginBottom: -30,
   },
   title: {
