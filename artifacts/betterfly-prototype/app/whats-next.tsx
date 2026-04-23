@@ -48,7 +48,7 @@ export default function WhatsNextScreen() {
           pointerEvents="none"
         />
         <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-          <Text style={styles.title}>That was easy.{'\n'}Here's what's next.</Text>
+          <Text style={styles.title}>That was easy.</Text>
 
           <Text style={styles.intro}>A few things to do when you're ready:</Text>
 
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     width: Dimensions.get('window').width * 0.9,
     height: Dimensions.get('window').width * 0.9,
     alignSelf: 'center',
-    top: -160,
+    top: -100,
     opacity: 1,
   },
   title: {
