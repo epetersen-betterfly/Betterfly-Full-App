@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
     color: Colors.textInverse as string,
   },
   subtitleWrap: {
-    transform: [{ translateY: -120 }],
+    transform: [{ translateY: -80 }],
     zIndex: 2,
   },
   subtitleBlock: {
