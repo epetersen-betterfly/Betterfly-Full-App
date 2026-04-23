@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-start',
     paddingHorizontal: space['4xl'],
-    paddingTop: space['7xl'],
+    paddingTop: space['8xl'],
   },
   heroImage: {
     width: '80%',
