@@ -146,10 +146,10 @@ const styles = StyleSheet.create({
   solidBtn: {
     height: componentHeight.md,
     borderRadius: radius.alert,
-    backgroundColor: Colors.interactivePrimaryDefault as string,
+    backgroundColor: '#E8FBF1',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  solidBtnText: { ...textStyles.labelLg, color: Colors.interactivePrimaryOnDefault as string },
+  solidBtnText: { ...textStyles.labelLg, color: Colors.green[950] as string },
   btnPressed: { opacity: 0.8 },
 });

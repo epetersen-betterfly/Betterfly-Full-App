@@ -95,13 +95,12 @@ export default function YoureInScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
+          style={({ pressed }) => [styles.ghostBtn, pressed && styles.btnPressed]}
           onPress={() => router.push('/signup')}
           accessibilityRole="button"
           accessibilityLabel="Not me"
-          hitSlop={8}
-          style={styles.notMeWrap}
         >
-          <Text style={styles.notMeText}>Not me</Text>
+          <Text style={styles.ghostBtnText}>Not me</Text>
         </Pressable>
         <Pressable
           style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
@@ -220,16 +219,28 @@ const styles = StyleSheet.create({
     color: Colors.neutral[300],
     marginTop: 2,
   },
+  ghostBtn: {
+    height: componentHeight.lg,
+    borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white30,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ghostBtnText: {
+    ...textStyles.labelLg,
+    color: Colors.textInverse as string,
+  },
   solidBtn: {
     height: componentHeight.lg,
     borderRadius: radius.full,
-    backgroundColor: Colors.interactivePrimaryDefault as string,
+    backgroundColor: '#E8FBF1',
     alignItems: 'center',
     justifyContent: 'center',
   },
   solidBtnText: {
     ...textStyles.labelLg,
-    color: Colors.interactivePrimaryOnDefault as string,
+    color: Colors.green[950] as string,
   },
   btnPressed: {
     opacity: 0.8,
