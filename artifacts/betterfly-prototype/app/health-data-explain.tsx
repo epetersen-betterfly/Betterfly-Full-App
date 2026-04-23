@@ -101,8 +101,8 @@ const styles = StyleSheet.create({
     marginBottom: space.xl,
   },
   headerIcons: {
-    width: 220,
-    height: 110,
+    width: 140,
+    height: 70,
     alignSelf: 'center',
     marginBottom: space['2xl'],
   },
