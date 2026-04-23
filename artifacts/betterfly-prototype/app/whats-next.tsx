@@ -34,9 +34,7 @@ export default function WhatsNextScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
-        <ProgressBar screenName="whats-next" />
-      </View>
+      <View style={{ paddingTop: topPad + space.md }} />
 
       <ScrollView
         style={{ flex: 1 }}
