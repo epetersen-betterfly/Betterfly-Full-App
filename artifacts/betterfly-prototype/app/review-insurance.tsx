@@ -66,7 +66,7 @@ export default function ReviewInsuranceScreen() {
 
         <Text style={styles.descTitle}>What does $50k actually mean?</Text>
         <Text style={styles.descBody}>
-          If something happened to you tomorrow, this money goes directly to whoever you choose — your partner, your kids, whoever you name. It covers bills and time to figure out next steps.        </Text>
+          If something happened to you tomorrow, this money goes directly to whoever you choose — your partner, your kids, whoever you name.        </Text>
 
       </ScrollView>
       </Animated.View>
