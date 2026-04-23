@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useRef, useEffect } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View, Image, Animated, Easing } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, Image, Animated, Easing, Dimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -103,8 +103,9 @@ const styles = StyleSheet.create({
     marginBottom: space['4xl'],
   },
   pillsImage: {
-    width: '100%',
-    height: 280,
+    width: Dimensions.get('window').width,
+    height: 320,
+    marginLeft: -space['4xl'],
     marginBottom: space['2xl'],
   },
   pillWrapper: {
