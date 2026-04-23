@@ -117,8 +117,8 @@ const styles = StyleSheet.create({
   },
   bgBuddy: {
     position: 'absolute',
-    width: Dimensions.get('window').width * 0.9,
-    height: Dimensions.get('window').width * 0.9,
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').width,
     alignSelf: 'center',
     top: 80,
     opacity: 1,
