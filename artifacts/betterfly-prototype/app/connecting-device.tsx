@@ -180,8 +180,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   footer: {
-    paddingHorizontal: space['4xl'],
-  },
+    paddingHorizontal: space['4xl'], backgroundColor: '#14543a' },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.full,

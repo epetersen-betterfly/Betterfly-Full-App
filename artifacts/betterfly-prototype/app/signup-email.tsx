@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     color: Colors.borderError as string,
     marginTop: space.xs,
   },
-  footer: { paddingHorizontal: space['4xl'], paddingTop: space.lg },
+  footer: { paddingHorizontal: space['4xl'], paddingTop: space.lg, backgroundColor: '#14543a' },
   solidBtn: {
     height: componentHeight.lg,
     borderRadius: radius.full,

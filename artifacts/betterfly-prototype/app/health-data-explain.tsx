@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     textDecorationLine: 'underline',
   },
-  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2, backgroundColor: '#14543a' },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,

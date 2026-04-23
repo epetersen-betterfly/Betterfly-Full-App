@@ -233,8 +233,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
     alignItems: 'center',
     gap: space['2xl'],
-    zIndex: 2,
-  },
+    zIndex: 2, backgroundColor: '#14543a' },
   button: {
     width: '100%',
     backgroundColor: Colors.interactivePrimaryDefault as string,

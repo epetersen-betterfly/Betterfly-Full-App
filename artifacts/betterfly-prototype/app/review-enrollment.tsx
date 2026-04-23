@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     color: Colors.alpha.white55,
     flex: 1,
   },
-  footer: { paddingHorizontal: space['3xl'] },
+  footer: { paddingHorizontal: space['3xl'], backgroundColor: '#14543a' },
   submitBtn: {
     backgroundColor: '#FFFFFF',
     borderRadius: radius.full,

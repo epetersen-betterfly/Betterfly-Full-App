@@ -339,8 +339,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
     paddingTop: space['4xl'],
     zIndex: 2,
-    overflow: 'visible',
-  },
+    overflow: 'visible', backgroundColor: '#14543a' },
   footerFade: {
     position: 'absolute',
     left: 0,

@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
   },
   buddyIcon: { width: 40, height: 40, marginTop: -12, marginLeft: space['2xl'] },
   optionList: { gap: space['2xl'], marginBottom: space['3xl'] },
-  footer: { paddingHorizontal: space['3xl'] },
+  footer: { paddingHorizontal: space['3xl'], backgroundColor: '#14543a' },
   nextBtn: {
     backgroundColor: '#FFFFFF',
     borderRadius: radius.full,

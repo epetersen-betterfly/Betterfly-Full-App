@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     color: Colors.neutral[300],
   },
-  footer: { paddingHorizontal: space['4xl'] },
+  footer: { paddingHorizontal: space['4xl'], backgroundColor: '#14543a' },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,

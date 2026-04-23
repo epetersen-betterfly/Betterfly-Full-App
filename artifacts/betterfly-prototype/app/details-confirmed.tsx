@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: 320,
   },
-  footer: { paddingHorizontal: space['4xl'], paddingTop: space.lg },
+  footer: { paddingHorizontal: space['4xl'], paddingTop: space.lg, backgroundColor: '#14543a' },
   solidBtn: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,

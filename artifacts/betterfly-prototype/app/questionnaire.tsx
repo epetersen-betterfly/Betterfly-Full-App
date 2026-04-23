@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     color: 'rgba(14,46,27,0.75)',
   },
-  footer: { paddingHorizontal: space['4xl'], paddingTop: space['2xl'] },
+  footer: { paddingHorizontal: space['4xl'], paddingTop: space['2xl'], backgroundColor: '#14543a' },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,
