@@ -62,10 +62,7 @@ export default function StayingHealthyScreen() {
 
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
           <Text style={styles.title}>
-            Now, let's talk about staying healthy.
-          </Text>
-          <Text style={styles.subtitle}>
-            Betterfly comes with everything you need to stay on top of your health — so you spend less time dealing with the stuff insurance is for.
+            Enhance your care with benefits and extended healthcare services
           </Text>
         </Animated.View>
       </View>
@@ -105,8 +102,8 @@ const styles = StyleSheet.create({
   },
   heroImage: {
     width: '100%',
-    height: 280,
-    marginBottom: space['2xl'],
+    height: 380,
+    marginBottom: space['3xl'],
     mixBlendMode: 'screen' as any,
   },
   pillsContainer: {
