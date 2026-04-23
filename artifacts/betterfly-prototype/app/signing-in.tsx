@@ -34,7 +34,7 @@ export default function SigningInScreen() {
     ]).start();
 
     const t = setTimeout(() => {
-      router.replace('/value-prop');
+      router.replace('/youre-in');
     }, 2200);
     return () => clearTimeout(t);
   }, []);
