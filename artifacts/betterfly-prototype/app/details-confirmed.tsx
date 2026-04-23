@@ -94,11 +94,11 @@ const styles = StyleSheet.create({
     gap: space['2xl'],
   },
   heroWrap: {
-    width: 380,
-    height: 380,
+    width: 520,
+    height: 520,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: space.lg,
+    marginBottom: -160,
   },
   heroImg: { width: '100%', height: '100%' },
   title: {
