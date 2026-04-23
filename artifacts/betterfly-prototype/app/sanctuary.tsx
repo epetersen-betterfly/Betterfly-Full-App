@@ -96,8 +96,8 @@ const styles = StyleSheet.create({
     paddingBottom: space['3xl'],
   },
   heroButterfly: {
-    width: 180,
-    height: 180,
+    width: 130,
+    height: 130,
     alignSelf: 'center',
     marginBottom: space.xl,
   },
