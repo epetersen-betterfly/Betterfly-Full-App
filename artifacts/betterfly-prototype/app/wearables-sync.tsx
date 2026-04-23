@@ -51,11 +51,6 @@ export default function WearablesSyncScreen() {
           The more you track, the more you earn.
         </Text>
 
-        <Pressable style={styles.skipRow} onPress={() => router.push('/notifications-permission')}>
-          <Text style={styles.skipText}>Skip, I'll do this later</Text>
-          <Feather name="chevron-right" size={16} color={Colors.neutral[300]} />
-        </Pressable>
-
         <View style={styles.deviceList}>
           {wearables.map((device) => {
             const isSelected = selected === device.id;
