@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   },
   trustSection: {
     alignItems: 'center',
-    gap: space.lg,
+    gap: space['3xl'],
   },
   trustPillRow: {
     flexDirection: 'row',
