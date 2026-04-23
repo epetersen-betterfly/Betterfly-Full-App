@@ -1,8 +1,10 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  Animated,
+  Easing,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -31,6 +33,15 @@ export default function SignupEmailScreen() {
 
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
+
+  const fade = useRef(new Animated.Value(0)).current;
+  const slide = useRef(new Animated.Value(20)).current;
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(fade, { toValue: 1, duration: 700, delay: 100, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+      Animated.timing(slide, { toValue: 0, duration: 700, delay: 100, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
+    ]).start();
+  }, []);
 
   const validate = (value: string) => {
     const trimmed = value.trim().toLowerCase();
@@ -69,7 +80,7 @@ export default function SignupEmailScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.flex}
       >
-        <View style={styles.content}>
+        <Animated.View style={[styles.content, { opacity: fade, transform: [{ translateY: slide }] }]}>
           <Text style={styles.title}>What's your{'\n'}work email?</Text>
           <Text style={styles.subtitle}>
             We use it to find your employer's plan and connect your benefits.
@@ -89,7 +100,7 @@ export default function SignupEmailScreen() {
             />
             {!!error && <Text style={styles.errorText}>{error}</Text>}
           </View>
-        </View>
+        </Animated.View>
 
         <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
           <Pressable
