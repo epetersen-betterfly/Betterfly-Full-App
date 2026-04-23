@@ -1,9 +1,10 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
 import { Animated, Dimensions, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import Colors from '@/constants/colors';
+import Colors, { darkGradient } from '@/constants/colors';
 import { fontFamily, fontSize } from '@/constants/typography';
 import { space, radius } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
@@ -26,6 +27,12 @@ export default function SanctuaryScreen() {
 
   return (
     <View style={styles.container}>
+      <LinearGradient
+        colors={darkGradient.colors}
+        locations={darkGradient.locations}
+        style={StyleSheet.absoluteFill}
+      />
+
       <View style={[styles.topBar, { paddingTop: topPad + space.md }]}>
         <ProgressBar screenName="sanctuary" />
       </View>
