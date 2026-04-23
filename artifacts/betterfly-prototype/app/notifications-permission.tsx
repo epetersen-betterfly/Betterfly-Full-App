@@ -45,7 +45,9 @@ export default function NotificationsPermissionScreen() {
 
       <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <Text style={styles.title}>Stay in the loop</Text>
-
+        <Text style={styles.subtitle}>
+          We'll let you know when you earn Betterflies, when your coverage updates, and when something needs your attention.
+        </Text>
       </Animated.View>
 
       <View style={styles.buddyContainer}>
