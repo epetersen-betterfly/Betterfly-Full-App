@@ -158,11 +158,11 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   buttonGlow: {
     position: 'absolute',
-    width: Dimensions.get('window').width * 2.2,
-    height: 520,
-    left: -Dimensions.get('window').width * 0.6,
+    width: Dimensions.get('window').width * 3.2,
+    height: 800,
+    left: -Dimensions.get('window').width * 1.1,
     bottom: 0,
-    opacity: 0.9,
+    opacity: 1,
   },
   heroWrap: {
     flex: 1,
