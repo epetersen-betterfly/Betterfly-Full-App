@@ -1,14 +1,16 @@
+import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
-import { fontFamily, fontSize } from '@/constants/typography';
-import { space, radius } from '@/constants/spacing';
+import { fontFamily, fontSize, textStyles } from '@/constants/typography';
+import { space, radius, borderWidth, iconSize } from '@/constants/spacing';
 import ProgressBar from '@/components/ProgressBar';
 import AuraSlider from '@/components/AuraSlider';
+import { Button } from '@/components/ds/Button';
 
 const INCREMENTS = [50000, 100000, 200000, 500000];
 const MONTHLY_COSTS = [0, 8.50, 18.75, 42.00];
@@ -20,8 +22,22 @@ function formatK(val: number) {
 
 export default function CoverageAmountScreen() {
   const [sliderIndex, setSliderIndex] = useState(0);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const amount = INCREMENTS[sliderIndex];
   const monthlyCost = MONTHLY_COSTS[sliderIndex];
+
+  const handlePrimary = () => {
+    if (amount > 50000) {
+      setConfirmOpen(true);
+    } else {
+      router.push('/insurance-addons');
+    }
+  };
+
+  const confirmCoverage = () => {
+    setConfirmOpen(false);
+    router.push('/insurance-addons');
+  };
   const insets = useSafeAreaInsets();
   const isWeb = Platform.OS === 'web';
   const topPad = isWeb ? 67 : insets.top;
@@ -100,11 +116,44 @@ export default function CoverageAmountScreen() {
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
           style={styles.button}
-          onPress={() => router.push('/insurance-addons')}
+          onPress={handlePrimary}
         >
           <Text style={styles.buttonText}>{amount > 50000 ? 'Set my coverage' : '$50k is fine for now'}</Text>
         </Pressable>
       </View>
+
+      <Modal visible={confirmOpen} transparent animationType="slide" statusBarTranslucent onRequestClose={() => setConfirmOpen(false)}>
+        <View style={styles.modalRoot}>
+          <Pressable style={styles.modalBackdropFill} onPress={() => setConfirmOpen(false)} accessibilityLabel="Dismiss" />
+          <View style={[styles.modalCard, { paddingBottom: Math.max(bottomPad, space['3xl']) }]}>
+            <View style={styles.modalHandleRow}>
+              <Text style={[textStyles.h3, styles.modalTitle]}>Confirm your coverage</Text>
+              <Pressable onPress={() => setConfirmOpen(false)} hitSlop={12} accessibilityLabel="Close">
+                <Feather name="x" size={iconSize.md} color={Colors.iconSecondary as string} />
+              </Pressable>
+            </View>
+            <Text style={styles.modalLead}>
+              You're adding {formatK(amount - 50000)} of additional coverage on top of your employer-paid $50k.
+            </Text>
+            <View style={styles.modalSummary}>
+              <View style={styles.modalRow}>
+                <Text style={styles.modalRowLabel}>Total coverage</Text>
+                <Text style={styles.modalRowValue}>{formatK(amount)}</Text>
+              </View>
+              <View style={styles.modalRowDivider} />
+              <View style={styles.modalRow}>
+                <Text style={styles.modalRowLabel}>Monthly cost</Text>
+                <Text style={styles.modalRowHighlight}>${monthlyCost.toFixed(2)}/mo</Text>
+              </View>
+            </View>
+            <Text style={styles.modalHint}>Comes straight out of your paycheck. You can change this anytime during the next 30 days.</Text>
+            <View style={styles.modalActions}>
+              <Button title="Go back" variant="ghost" onPress={() => setConfirmOpen(false)} />
+              <Button title="Confirm coverage" onPress={confirmCoverage} />
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -290,4 +339,40 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     color: Colors.interactivePrimaryOnDefault as string,
   },
+  modalRoot: { flex: 1, justifyContent: 'flex-end' },
+  modalBackdropFill: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: Colors.surfaceOverlay as string,
+  },
+  modalCard: {
+    backgroundColor: Colors.surfaceRaised as string,
+    borderTopLeftRadius: radius.modal,
+    borderTopRightRadius: radius.modal,
+    paddingHorizontal: space['4xl'],
+    paddingTop: space['4xl'],
+    borderWidth: borderWidth.default,
+    borderColor: Colors.borderSubtle as string,
+    gap: space['2xl'],
+  },
+  modalHandleRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
+  modalTitle: { flex: 1, color: Colors.textPrimary as string, paddingRight: space['2xl'] },
+  modalLead: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSize.base,
+    lineHeight: 22,
+    color: Colors.textSecondary as string,
+  },
+  modalSummary: {
+    backgroundColor: Colors.surfaceDefault as string,
+    borderRadius: radius.md,
+    padding: space['2xl'],
+    gap: space.md,
+  },
+  modalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  modalRowLabel: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.textTertiary as string },
+  modalRowValue: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.textPrimary as string },
+  modalRowHighlight: { fontFamily: fontFamily.bold, fontSize: fontSize.base, color: Colors.green[700] as string },
+  modalRowDivider: { height: 1, backgroundColor: Colors.borderSubtle as string },
+  modalHint: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.textTertiary as string, lineHeight: 20 },
+  modalActions: { gap: space.md, marginTop: space.md },
 });
