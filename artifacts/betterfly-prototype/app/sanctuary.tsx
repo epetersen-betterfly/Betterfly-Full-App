@@ -49,7 +49,7 @@ export default function SanctuaryScreen() {
               <Text style={styles.earnLabel}>Earn Betterflies</Text>
               <View style={styles.pointsBadge}>
                 <Image
-                  source={require('@/assets/images/betterfly-icon.png')}
+                  source={require('@/assets/images/betterfly-pill-icon.png')}
                   resizeMode="contain"
                   style={styles.pointsIcon}
                 />
