@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -101,6 +101,7 @@ export default function ReviewEnrollmentScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
         <Pressable
           style={({ pressed }) => [styles.submitBtn, !authorized && styles.submitBtnDisabled, pressed && styles.btnPressed]}
           onPress={() => { if (authorized) router.push('/enrolled-confirm'); }}
@@ -179,7 +180,7 @@ const styles = StyleSheet.create({
     color: Colors.alpha.white55,
     flex: 1,
   },
-  footer: { paddingHorizontal: space['3xl'], backgroundColor: '#14543a' },
+  footer: { paddingHorizontal: space['3xl'] },
   submitBtn: {
     backgroundColor: '#FFFFFF',
     borderRadius: radius.full,
@@ -191,6 +192,7 @@ const styles = StyleSheet.create({
   submitBtnText: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.surfaceInverse as string },
   submitBtnTextDisabled: { color: Colors.alpha.white55 },
   btnPressed: { opacity: 0.8 },
+  footerGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
 });
 
 const stepStyles = StyleSheet.create({

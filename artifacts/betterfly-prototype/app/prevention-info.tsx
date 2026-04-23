@@ -61,6 +61,7 @@ export default function PreventionInfoScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
         <Pressable style={styles.button} onPress={() => router.push('/whats-next')}>
           <Text style={styles.buttonText}>Next</Text>
         </Pressable>
@@ -130,7 +131,7 @@ const styles = StyleSheet.create({
     height: 300,
     opacity: 0.6,
   },
-  footer: { paddingHorizontal: space['4xl'], zIndex: 2, backgroundColor: '#14543a' },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2 },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,
@@ -142,4 +143,5 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     color: Colors.interactivePrimaryOnDefault as string,
   },
+  footerGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
 });

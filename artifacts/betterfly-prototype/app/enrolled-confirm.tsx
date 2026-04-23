@@ -77,6 +77,7 @@ export default function EnrolledConfirmScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
         <Pressable
           style={({ pressed }) => [styles.returnBtn, pressed && styles.btnPressed]}
           onPress={() => router.replace('/(tabs)/benefits')}
@@ -173,7 +174,7 @@ const styles = StyleSheet.create({
     lineHeight: fontSize.sm * 1.5,
     color: Colors.alpha.white55,
   },
-  footer: { paddingHorizontal: space['3xl'], backgroundColor: '#14543a' },
+  footer: { paddingHorizontal: space['3xl'] },
   returnBtn: {
     backgroundColor: '#FFFFFF',
     borderRadius: radius.full,
@@ -187,6 +188,7 @@ const styles = StyleSheet.create({
     color: Colors.surfaceInverse as string,
   },
   btnPressed: { opacity: 0.8 },
+  footerGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
 });
 
 const stepStyles = StyleSheet.create({

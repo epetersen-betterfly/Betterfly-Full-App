@@ -115,6 +115,7 @@ export default function CoverageAmountScreen() {
       </Animated.View>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
         {amount > 50000 && (
           <>
             <LinearGradient
@@ -339,7 +340,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
     paddingTop: space['4xl'],
     zIndex: 2,
-    overflow: 'visible', backgroundColor: '#14543a' },
+    overflow: 'visible' },
   footerFade: {
     position: 'absolute',
     left: 0,
@@ -410,4 +411,5 @@ const styles = StyleSheet.create({
   modalRowDivider: { height: 1, backgroundColor: Colors.borderSubtle as string },
   modalHint: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.textTertiary as string, lineHeight: 20 },
   modalActions: { gap: space.md, marginTop: space.md },
+  footerGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
 });

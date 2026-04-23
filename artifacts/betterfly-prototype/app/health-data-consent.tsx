@@ -80,6 +80,7 @@ export default function HealthDataConsentScreen() {
       />
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
         <Pressable onPress={() => router.push('/wearables-sync')}>
           <Text style={styles.skipText}>No thanks</Text>
         </Pressable>
@@ -233,7 +234,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space['4xl'],
     alignItems: 'center',
     gap: space['2xl'],
-    zIndex: 2, backgroundColor: '#14543a' },
+    zIndex: 2 },
   button: {
     width: '100%',
     backgroundColor: Colors.interactivePrimaryDefault as string,
@@ -257,4 +258,5 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     color: Colors.neutral[300],
   },
+  footerGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
 });

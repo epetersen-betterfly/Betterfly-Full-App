@@ -123,6 +123,7 @@ export default function HealthCheckupScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
         <Pressable
           style={({ pressed }) => [styles.nextBtn, !selected && styles.nextBtnDisabled, pressed && styles.btnPressed]}
           onPress={() => { if (selected) router.push('/activity-level'); }}
@@ -227,7 +228,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   footer: {
-    paddingHorizontal: space['3xl'], backgroundColor: '#14543a' },
+    paddingHorizontal: space['3xl'] },
   nextBtn: {
     backgroundColor: '#FFFFFF',
     borderRadius: radius.full,
@@ -249,6 +250,7 @@ const styles = StyleSheet.create({
   btnPressed: {
     opacity: 0.8,
   },
+  footerGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
 });
 
 const stepStyles = StyleSheet.create({

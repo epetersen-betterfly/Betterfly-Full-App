@@ -77,6 +77,7 @@ export default function SanctuaryScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
         <Pressable style={styles.skipButton} onPress={() => router.push('/notifications-permission')}>
           <Text style={styles.skipButtonText}>Skip for now</Text>
         </Pressable>
@@ -201,7 +202,7 @@ const styles = StyleSheet.create({
     color: Colors.green[400] as string,
     textAlign: 'center',
   },
-  footer: { paddingHorizontal: space['4xl'], zIndex: 2, gap: space['2xl'], backgroundColor: '#14543a' },
+  footer: { paddingHorizontal: space['4xl'], zIndex: 2, gap: space['2xl'] },
   skipButton: {
     paddingVertical: space.md,
     alignItems: 'center',
@@ -222,4 +223,5 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     color: Colors.interactivePrimaryOnDefault as string,
   },
+  footerGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
 });

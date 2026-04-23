@@ -2,8 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  Animated,
+import { Animated,
   Easing,
   KeyboardAvoidingView,
   Platform,
@@ -11,8 +10,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  View,
-} from 'react-native';
+  View, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -103,6 +101,7 @@ export default function SignupEmailScreen() {
         </Animated.View>
 
         <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
+        <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
           <Pressable
             style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
             onPress={handleContinue}
@@ -160,7 +159,7 @@ const styles = StyleSheet.create({
     color: Colors.borderError as string,
     marginTop: space.xs,
   },
-  footer: { paddingHorizontal: space['4xl'], paddingTop: space.lg, backgroundColor: '#14543a' },
+  footer: { paddingHorizontal: space['4xl'], paddingTop: space.lg },
   solidBtn: {
     height: componentHeight.lg,
     borderRadius: radius.full,
@@ -170,4 +169,5 @@ const styles = StyleSheet.create({
   },
   solidBtnText: { ...textStyles.labelLg, color: Colors.interactivePrimaryOnDefault as string },
   btnPressed: { opacity: 0.8 },
+  footerGlow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
 });
