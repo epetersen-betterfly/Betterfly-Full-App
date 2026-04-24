@@ -35,10 +35,10 @@ export default function WhatsNextScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      <Image
+      <Animated.Image
         source={require('@/assets/images/whats-next-butterflies-overlay.png')}
         resizeMode="cover"
-        style={styles.butterfliesOverlay}
+        style={[styles.butterfliesOverlay, { opacity: fadeAnim }]}
         pointerEvents="none"
       />
 
