@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     lineHeight: 50,
     color: Colors.textInverse as string,
     textAlign: 'center',
-    marginBottom: space['5xl'],
+    marginBottom: space['2xl'],
   },
   paragraph: {
     fontFamily: fontFamily.regular,
