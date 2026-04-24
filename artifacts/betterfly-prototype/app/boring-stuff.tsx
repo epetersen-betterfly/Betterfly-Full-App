@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     marginBottom: space.md,
   },
   sectionLabelSpaced: {
-    marginTop: space['3xl'],
+    marginTop: space['5xl'],
   },
   termsSection: {
     gap: space.lg,
