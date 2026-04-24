@@ -89,7 +89,8 @@ const styles = StyleSheet.create({
     marginBottom: space.lg,
     lineHeight: 24,
   },
-  footer: { paddingHorizontal: space['2xl'], paddingTop: space['3xl'], button: {
+  footer: { paddingHorizontal: space['2xl'], paddingTop: space['3xl'] },
+  button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,
     paddingVertical: space['2xl'],

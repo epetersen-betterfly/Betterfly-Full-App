@@ -83,6 +83,7 @@ const styles = StyleSheet.create({
   footer: {
     paddingHorizontal: space['2xl'],
     paddingTop: space['3xl'],
+  },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,
