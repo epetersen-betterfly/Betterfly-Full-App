@@ -20,7 +20,7 @@ const TABS: TabItem[] = [
   { name: 'index', label: 'Home', icon: 'home', type: 'icon' },
   { name: 'benefits', label: 'Benefits', icon: 'shield', type: 'icon' },
   { name: 'community', label: 'Community', icon: 'users', type: 'icon' },
-  { name: 'marketplace', label: 'Marketplace', icon: 'heart', type: 'icon' },
+  { name: 'marketplace', label: 'Market', icon: 'heart', type: 'icon' },
 ];
 
 interface BottomTabBarProps {
