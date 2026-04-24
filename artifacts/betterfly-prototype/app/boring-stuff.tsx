@@ -96,7 +96,7 @@ export default function BoringStuffScreen() {
             <View style={[styles.checkbox, hipaaAgreed && styles.checkboxChecked]}>
               {hipaaAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
             </View>
-            <Text style={styles.checkLabel}>I acknowledge the HIPAA Notice</Text>
+            <Text style={styles.checkLabel}>I authorize Betterfly to use and disclose my health information as described in this HIPAA authorization for personalized health coaching.</Text>
           </Pressable>
         </View>
 
