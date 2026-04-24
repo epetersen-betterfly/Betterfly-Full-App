@@ -65,14 +65,14 @@ export default function BoringStuffScreen() {
 
         <Text style={styles.sectionLabel}>Terms and Conditions</Text>
         <View style={styles.termsSection}>
-          <Pressable style={[styles.checkRow, termsAgreed && styles.checkRowActive]} onPress={() => setTermsAgreed(!termsAgreed)}>
+          <Pressable style={[styles.checkCard, termsAgreed && styles.checkRowActive]} onPress={() => setTermsAgreed(!termsAgreed)}>
             <View style={[styles.checkbox, termsAgreed && styles.checkboxChecked]}>
               {termsAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
             </View>
             <Text style={styles.checkLabel}>I accept the Terms of Service</Text>
           </Pressable>
 
-          <Pressable style={[styles.checkRow, privacyAgreed && styles.checkRowActive]} onPress={() => setPrivacyAgreed(!privacyAgreed)}>
+          <Pressable style={[styles.checkCard, privacyAgreed && styles.checkRowActive]} onPress={() => setPrivacyAgreed(!privacyAgreed)}>
             <View style={[styles.checkbox, privacyAgreed && styles.checkboxChecked]}>
               {privacyAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
             </View>
