@@ -73,5 +73,5 @@ const styles = StyleSheet.create({
     marginTop: space['2xl'],
   },
   infoText: { flex: 1, fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 20, color: Colors.green[800] },
-  footer: { paddingHorizontal: space['4xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['4xl'] },
 });

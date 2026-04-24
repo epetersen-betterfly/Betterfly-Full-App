@@ -231,6 +231,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   footer: {
+    paddingTop: space['3xl'],
     paddingHorizontal: space['4xl'],
     alignItems: 'center',
     gap: space['2xl'],

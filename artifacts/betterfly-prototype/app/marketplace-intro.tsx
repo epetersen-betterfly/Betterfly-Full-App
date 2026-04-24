@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: space['3xl'],
   },
-  footer: { paddingHorizontal: space['4xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['4xl'] },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,
     borderRadius: radius.alert,

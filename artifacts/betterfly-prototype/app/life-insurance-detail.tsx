@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.base,
     color: Colors.textPrimary as string,
   },
-  footer: { paddingHorizontal: space['3xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['3xl'] },
   returnBtn: {
     backgroundColor: Colors.surfaceInverse as string,
     borderRadius: radius.full,

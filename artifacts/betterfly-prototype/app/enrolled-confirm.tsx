@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     lineHeight: fontSize.sm * 1.5,
     color: Colors.alpha.white55,
   },
-  footer: { paddingHorizontal: space['3xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['3xl'] },
   returnBtn: {
     backgroundColor: '#FFFFFF',
     borderRadius: radius.full,

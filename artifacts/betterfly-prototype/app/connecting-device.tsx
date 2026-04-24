@@ -181,6 +181,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   footer: {
+    paddingTop: space['3xl'],
     paddingHorizontal: space['4xl'] },
   button: {
     backgroundColor: Colors.interactivePrimaryDefault as string,

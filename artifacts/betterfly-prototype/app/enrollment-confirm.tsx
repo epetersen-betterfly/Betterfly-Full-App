@@ -84,5 +84,5 @@ const styles = StyleSheet.create({
   divider: { height: 1, backgroundColor: Colors.neutral[200] },
   noticeCard: { flexDirection: 'row', gap: space.lg, backgroundColor: Colors.amber[50], borderRadius: radius.md, padding: space['2xl'] },
   noticeText: { flex: 1, fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 20, color: Colors.amber[800] },
-  footer: { paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
 });

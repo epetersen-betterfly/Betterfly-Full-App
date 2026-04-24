@@ -93,5 +93,5 @@ const styles = StyleSheet.create({
   detailLabel: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.textSecondary },
   detailValue: { fontFamily: fontFamily.semibold, fontSize: fontSize.sm, color: Colors.textDefault },
   divider: { height: 1, backgroundColor: Colors.neutral[200] },
-  footer: { paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
 });

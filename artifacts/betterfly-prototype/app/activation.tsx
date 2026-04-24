@@ -72,5 +72,5 @@ const styles = StyleSheet.create({
   line: { width: 2, flex: 1, backgroundColor: Colors.neutral[200], marginVertical: 4 },
   stepRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   stepTitle: { fontFamily: fontFamily.medium, fontSize: fontSize.base, color: Colors.textDefault },
-  footer: { paddingBottom: space['5xl'] },
+  footer: { paddingTop: space['3xl'], paddingBottom: space['5xl'] },
 });

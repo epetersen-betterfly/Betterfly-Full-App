@@ -81,5 +81,5 @@ const styles = StyleSheet.create({
   cardTitle: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.textDefault, marginBottom: space.xs },
   bulletRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   bulletText: { flex: 1, fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 20, color: Colors.textSecondary },
-  footer: { paddingHorizontal: space['4xl'], paddingBottom: space['5xl'], gap: space.md },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['4xl'], paddingBottom: space['5xl'], gap: space.md },
 });

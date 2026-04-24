@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     color: Colors.alpha.white55,
     textAlign: 'center',
   },
-  footer: { paddingHorizontal: space['5xl'], gap: space.lg, zIndex: 10 },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['5xl'], gap: space.lg, zIndex: 10 },
   ghostBtn: {
     height: componentHeight.md,
     borderRadius: radius.alert,

@@ -255,6 +255,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   footer: {
+    paddingTop: space['3xl'],
     paddingHorizontal: space['3xl'] },
   continueBtn: {
     backgroundColor: '#FFFFFF',

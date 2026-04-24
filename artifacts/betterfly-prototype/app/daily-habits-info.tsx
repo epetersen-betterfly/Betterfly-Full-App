@@ -92,5 +92,5 @@ const styles = StyleSheet.create({
     paddingVertical: space.xs,
   },
   rewardText: { fontFamily: fontFamily.medium, fontSize: fontSize.xs, color: Colors.green[700] },
-  footer: { paddingHorizontal: space['4xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['4xl'] },
 });

@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     color: Colors.green[400] as string,
     textAlign: 'center',
   },
-  footer: { paddingHorizontal: space['4xl'], zIndex: 2, gap: space['2xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['4xl'], zIndex: 2, gap: space['2xl'] },
   skipButton: {
     paddingVertical: space.md,
     alignItems: 'center',

@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.base,
     padding: space['2xl'],
   },
-  footer: { paddingHorizontal: 0, gap: space.md },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: 0, gap: space.md },
   confirmBody: { flex: 1, justifyContent: 'space-between' },
   confirmCenter: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: space['2xl'], paddingHorizontal: space['4xl'] },
   checkCircle: {

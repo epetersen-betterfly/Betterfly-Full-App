@@ -288,6 +288,7 @@ const styles = StyleSheet.create({
     color: 'rgba(255,255,255,0.5)',
   },
   footer: {
+    paddingTop: space['3xl'],
     position: 'absolute',
     bottom: 0,
     left: 0,

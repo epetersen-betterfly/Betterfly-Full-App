@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     paddingHorizontal: space['4xl'],
-    paddingTop: space.lg,
+    paddingTop: space['3xl'],
     gap: space.md,
   },
   title: {

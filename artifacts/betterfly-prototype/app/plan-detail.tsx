@@ -64,5 +64,5 @@ const styles = StyleSheet.create({
   descText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 22, color: Colors.textSecondary },
   featureRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg, paddingVertical: space.md },
   featureText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.textDefault },
-  footer: { paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['4xl'], paddingBottom: space['5xl'] },
 });

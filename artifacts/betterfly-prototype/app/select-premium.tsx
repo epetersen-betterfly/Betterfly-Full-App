@@ -157,5 +157,5 @@ const styles = StyleSheet.create({
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between' },
   summaryLabel: { fontFamily: fontFamily.regular, fontSize: fontSize.base, color: Colors.textSecondary as string },
   summaryValue: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.textDefault as string },
-  footer: { paddingHorizontal: space['4xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['4xl'] },
 });

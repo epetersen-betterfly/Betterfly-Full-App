@@ -73,5 +73,5 @@ const styles = StyleSheet.create({
   infoBox: { gap: space['2xl'], paddingTop: space['2xl'] },
   infoRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   infoText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.textSecondary },
-  footer: { gap: space.lg, paddingBottom: space['5xl'] },
+  footer: { paddingTop: space['3xl'], gap: space.lg, paddingBottom: space['5xl'] },
 });

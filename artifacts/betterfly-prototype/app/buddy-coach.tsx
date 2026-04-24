@@ -79,5 +79,5 @@ const styles = StyleSheet.create({
   featureList: { gap: space['2xl'], marginTop: space['2xl'], alignSelf: 'stretch' },
   featureRow: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   featureText: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, lineHeight: 22, color: Colors.textSecondary as string },
-  footer: { paddingHorizontal: space['4xl'] },
+  footer: { paddingTop: space['3xl'], paddingHorizontal: space['4xl'] },
 });
