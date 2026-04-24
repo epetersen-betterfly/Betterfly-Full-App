@@ -164,7 +164,7 @@ export default function CoverageAmountScreen() {
                 <Text style={styles.modalRowHighlight}><Text style={styles.modalRowHighlightMuted}>starting at </Text>{`$${monthlyCost.toFixed(2)}/mo`}</Text>
               </View>
             </View>
-            <Text style={styles.modalHint}>Comes straight out of your paycheck. You can change this anytime during the next 30 days.</Text>
+            <Text style={styles.modalHint}>Comes straight out of your paycheck. You can activate this anytime during the next 30 days.</Text>
             <View style={styles.modalActions}>
               <Button title="Cancel" variant="ghost" onPress={() => setConfirmOpen(false)} />
               <Button title="Remind me to activate later" onPress={confirmCoverage} />
