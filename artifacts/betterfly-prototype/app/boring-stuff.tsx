@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   scrollContent: {
     paddingHorizontal: space['4xl'],
-    paddingTop: space['3xl'],
+    paddingTop: space['8xl'],
     paddingBottom: 40,
     flexGrow: 1,
     justifyContent: 'flex-end',
