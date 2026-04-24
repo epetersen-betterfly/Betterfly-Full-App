@@ -223,7 +223,8 @@ const styles = StyleSheet.create({
   checkLabel: {
     flex: 1,
     fontFamily: fontFamily.medium,
-    fontSize: fontSize.base,
+    fontSize: fontSize.sm,
+    lineHeight: 18,
     color: Colors.textInverse as string,
   },
   linksSection: {
