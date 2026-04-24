@@ -102,7 +102,7 @@ export default function CoverageAmountScreen() {
             <View style={styles.costDivider} />
             <View style={styles.costRow}>
               <Text style={styles.costLabel}>Monthly cost</Text>
-              <Text style={styles.costHighlight}>{monthlyCost > 0 ? `starting at $${monthlyCost.toFixed(2)}/mo` : '$0'}</Text>
+              <Text style={styles.costHighlight}>{monthlyCost > 0 ? <><Text style={styles.costHighlightMuted}>starting at </Text>{`$${monthlyCost.toFixed(2)}/mo`}</> : '$0'}</Text>
             </View>
           </View>
 
@@ -129,7 +129,7 @@ export default function CoverageAmountScreen() {
               style={styles.buttonGlow}
               pointerEvents="none"
             />
-            <Text style={styles.footerNote}>No commitment yet — but locking this in now means this rate is yours.</Text>
+            <Text style={styles.footerNote}>No commitment yet, but activating within 30 days means a lower monthly rate.</Text>
           </>
         )}
         <Pressable
@@ -317,6 +317,9 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.bold,
     fontSize: fontSize.base,
     color: Colors.green[400],
+  },
+  costHighlightMuted: {
+    color: '#FFFFFF',
   },
   dynamicCopyContainer: {
     alignItems: 'center',
