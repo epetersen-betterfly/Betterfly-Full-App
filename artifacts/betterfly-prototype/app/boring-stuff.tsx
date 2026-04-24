@@ -65,14 +65,14 @@ export default function BoringStuffScreen() {
 
         <Text style={styles.sectionLabel}>Terms and Conditions</Text>
         <View style={styles.termsSection}>
-          <Pressable style={[styles.checkCard, termsAgreed && styles.checkRowActive]} onPress={() => setTermsAgreed(!termsAgreed)}>
+          <Pressable style={[styles.checkRow, termsAgreed && styles.checkRowActive]} onPress={() => setTermsAgreed(!termsAgreed)}>
             <View style={[styles.checkbox, termsAgreed && styles.checkboxChecked]}>
               {termsAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
             </View>
             <Text style={styles.checkLabel}>I accept the Terms of Service</Text>
           </Pressable>
 
-          <Pressable style={[styles.checkCard, privacyAgreed && styles.checkRowActive]} onPress={() => setPrivacyAgreed(!privacyAgreed)}>
+          <Pressable style={[styles.checkRow, privacyAgreed && styles.checkRowActive]} onPress={() => setPrivacyAgreed(!privacyAgreed)}>
             <View style={[styles.checkbox, privacyAgreed && styles.checkboxChecked]}>
               {privacyAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
             </View>
@@ -97,12 +97,6 @@ export default function BoringStuffScreen() {
               {hipaaAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
             </View>
             <Text style={styles.checkLabel}>I authorize Betterfly to use and disclose my health information as described in this HIPAA authorization for personalized health coaching.</Text>
-          </Pressable>
-        </View>
-
-        <View style={styles.linksSection}>
-          <Pressable onPress={() => {}}>
-            <Text style={styles.linkText}>Notice of Privacy Practices</Text>
           </Pressable>
         </View>
 
