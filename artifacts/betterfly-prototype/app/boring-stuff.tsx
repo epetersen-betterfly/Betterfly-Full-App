@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   titleBlock: {
     alignItems: 'center',
     gap: space.lg,
-    marginBottom: space['6xl'] || 64,
+    marginBottom: space['3xl'],
     position: 'relative',
   },
   butterflyAbove: {
