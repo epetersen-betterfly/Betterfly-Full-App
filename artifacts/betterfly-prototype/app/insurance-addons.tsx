@@ -104,7 +104,7 @@ export default function InsuranceAddonsScreen() {
 
         <View style={styles.cardList}>
           {BOOST_OPTIONS.map((opt) => {
-            const isSelected = selected.includes(opt.id);
+            const isSelected = false;
             return (
               <Pressable
                 key={opt.id}
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: fontFamily.display,
     fontSize: fontSize['5xl'],
-    lineHeight: 50,
+    lineHeight: fontSize['5xl'] * 1.15,
     color: Colors.textInverse as string,
     textAlign: 'center',
     marginBottom: space.xl,
