@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -37,18 +37,20 @@ export default function MarketplaceIntroScreen() {
         <ProgressBar screenName="marketplace-intro" />
       </View>
 
-      <Animated.View style={[styles.body, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-        <Image
-          source={require('@/assets/images/marketplace-onboarding.png')}
-          resizeMode="contain"
-          style={styles.heroImage}
-        />
-        <Text style={styles.title}>And there's even more you now have access to.</Text>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+        <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
+          <Image
+            source={require('@/assets/images/marketplace-onboarding.png')}
+            resizeMode="contain"
+            style={styles.heroImage}
+          />
+          <Text style={styles.title}>And there's even more you now have access to.</Text>
 
-        <Text style={styles.paragraph}>
-          The Betterfly marketplace gives you exclusive access to preventive health services — at rates most people never get on their own. Nutrition. Mental wellness. Fitness. Labs. The things that keep you out of the doctor's office in the first place.
-        </Text>
-      </Animated.View>
+          <Text style={styles.paragraph}>
+            The Betterfly marketplace gives you exclusive access to preventive health services — at rates most people never get on their own. Nutrition. Mental wellness. Fitness. Labs. The things that keep you out of the doctor's office in the first place.
+          </Text>
+        </Animated.View>
+      </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Image source={require('@/assets/images/footer-glow.png')} resizeMode="cover" style={styles.footerGlow} pointerEvents="none" />
@@ -64,10 +66,9 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.surfaceInverse as string },
   topBar: { paddingHorizontal: space['4xl'] },
   body: {
-    flex: 1,
-    justifyContent: 'flex-start',
     paddingHorizontal: space['4xl'],
     paddingTop: space['6xl'],
+    paddingBottom: space['4xl'],
   },
   heroImage: {
     width: '80%',
