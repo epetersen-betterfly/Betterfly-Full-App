@@ -87,14 +87,6 @@ export default function SignupScreen() {
 
       <View style={[styles.footer, { paddingBottom: bottomPad + space.lg }]}>
         <Pressable
-          style={({ pressed }) => [styles.ghostBtn, pressed && styles.btnPressed]}
-          onPress={() => router.push('/value-prop')}
-          accessibilityRole="button"
-          accessibilityLabel="I already have an account"
-        >
-          <Text style={styles.ghostBtnText}>I already have an account</Text>
-        </Pressable>
-        <Pressable
           style={({ pressed }) => [styles.solidBtn, pressed && styles.btnPressed]}
           onPress={() => router.push('/signup-email')}
           accessibilityRole="button"
