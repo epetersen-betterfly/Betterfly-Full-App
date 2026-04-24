@@ -189,8 +189,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: '#17E871',
   },
   buddyImage: {
     width: 72,
