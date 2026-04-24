@@ -102,7 +102,7 @@ export default function CoverageAmountScreen() {
             <View style={styles.costDivider} />
             <View style={styles.costRow}>
               <Text style={styles.costLabel}>Monthly cost</Text>
-              <Text style={styles.costHighlight}>{monthlyCost > 0 ? `$${monthlyCost.toFixed(2)}/mo` : '$0'}</Text>
+              <Text style={styles.costHighlight}>{monthlyCost > 0 ? `starting at $${monthlyCost.toFixed(2)}/mo` : '$0'}</Text>
             </View>
           </View>
 
@@ -136,7 +136,7 @@ export default function CoverageAmountScreen() {
           style={styles.button}
           onPress={handlePrimary}
         >
-          <Text style={styles.buttonText}>{amount > 50000 ? 'Lock this rate for now' : '$50k is fine for now'}</Text>
+          <Text style={styles.buttonText}>{amount > 50000 ? 'Activate later' : '$50k is fine for now'}</Text>
         </Pressable>
       </View>
 
