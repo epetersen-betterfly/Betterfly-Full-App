@@ -100,6 +100,12 @@ export default function BoringStuffScreen() {
           </Pressable>
         </View>
 
+        <View style={styles.linksSection}>
+          <Pressable onPress={() => {}}>
+            <Text style={styles.linkText}>Notice of Privacy Practices</Text>
+          </Pressable>
+        </View>
+
       </ScrollView>
 
       <Image
