@@ -90,7 +90,7 @@ export default function BoringStuffScreen() {
           </Pressable>
         </View>
 
-        <Text style={[styles.sectionLabel, styles.sectionLabelSpaced]}>HIPAA</Text>
+        <Text style={[styles.sectionLabel, styles.sectionLabelSpaced]}>Notice of Privacy Practices</Text>
         <View style={styles.termsSection}>
           <Pressable style={[styles.checkRow, hipaaAgreed && styles.checkRowActive]} onPress={() => setHipaaAgreed(!hipaaAgreed)}>
             <View style={[styles.checkbox, hipaaAgreed && styles.checkboxChecked]}>
