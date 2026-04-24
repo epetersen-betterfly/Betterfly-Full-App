@@ -161,13 +161,13 @@ export default function CoverageAmountScreen() {
               <View style={styles.modalRowDivider} />
               <View style={styles.modalRow}>
                 <Text style={styles.modalRowLabel}>Monthly cost</Text>
-                <Text style={styles.modalRowHighlight}>${monthlyCost.toFixed(2)}/mo</Text>
+                <Text style={styles.modalRowHighlight}><Text style={styles.modalRowHighlightMuted}>starting at </Text>{`$${monthlyCost.toFixed(2)}/mo`}</Text>
               </View>
             </View>
             <Text style={styles.modalHint}>Comes straight out of your paycheck. You can change this anytime during the next 30 days.</Text>
             <View style={styles.modalActions}>
-              <Button title="Go back" variant="ghost" onPress={() => setConfirmOpen(false)} />
-              <Button title="Lock this rate for now" onPress={confirmCoverage} />
+              <Button title="Cancel" variant="ghost" onPress={() => setConfirmOpen(false)} />
+              <Button title="Remind me to activate later" onPress={confirmCoverage} />
             </View>
           </View>
         </View>
@@ -413,6 +413,7 @@ const styles = StyleSheet.create({
   modalRowLabel: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.textTertiary as string },
   modalRowValue: { fontFamily: fontFamily.semibold, fontSize: fontSize.base, color: Colors.textPrimary as string },
   modalRowHighlight: { fontFamily: fontFamily.bold, fontSize: fontSize.base, color: Colors.green[700] as string },
+  modalRowHighlightMuted: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.textTertiary as string },
   modalRowDivider: { height: 1, backgroundColor: Colors.borderSubtle as string },
   modalHint: { fontFamily: fontFamily.regular, fontSize: fontSize.sm, color: Colors.textTertiary as string, lineHeight: 20 },
   modalActions: { gap: space.md, marginTop: space.md },
