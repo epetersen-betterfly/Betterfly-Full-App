@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: fontFamily.display,
     fontSize: fontSize['5xl'],
-    lineHeight: fontSize['5xl'] * 1.15,
+    lineHeight: fontSize['5xl'] * 1.0,
     color: Colors.textInverse as string,
     textAlign: 'center',
     marginBottom: space.xl,
