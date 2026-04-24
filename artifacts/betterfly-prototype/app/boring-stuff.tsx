@@ -80,16 +80,6 @@ export default function BoringStuffScreen() {
           </Pressable>
         </View>
 
-        <Text style={[styles.sectionLabel, styles.sectionLabelSpaced]}>HIPAA</Text>
-        <View style={styles.termsSection}>
-          <Pressable style={[styles.checkRow, hipaaAgreed && styles.checkRowActive]} onPress={() => setHipaaAgreed(!hipaaAgreed)}>
-            <View style={[styles.checkbox, hipaaAgreed && styles.checkboxChecked]}>
-              {hipaaAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
-            </View>
-            <Text style={styles.checkLabel}>I acknowledge the HIPAA Notice</Text>
-          </Pressable>
-        </View>
-
         <View style={styles.linksSection}>
           <Pressable onPress={() => {}}>
             <Text style={styles.linkText}>Terms of Service</Text>
@@ -97,6 +87,16 @@ export default function BoringStuffScreen() {
           <Text style={styles.linkDot}>{'\u00B7'}</Text>
           <Pressable onPress={() => {}}>
             <Text style={styles.linkText}>Privacy Policy</Text>
+          </Pressable>
+        </View>
+
+        <Text style={[styles.sectionLabel, styles.sectionLabelSpaced]}>HIPAA</Text>
+        <View style={styles.termsSection}>
+          <Pressable style={[styles.checkRow, hipaaAgreed && styles.checkRowActive]} onPress={() => setHipaaAgreed(!hipaaAgreed)}>
+            <View style={[styles.checkbox, hipaaAgreed && styles.checkboxChecked]}>
+              {hipaaAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
+            </View>
+            <Text style={styles.checkLabel}>I acknowledge the HIPAA Notice</Text>
           </Pressable>
         </View>
 
