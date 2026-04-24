@@ -92,7 +92,7 @@ export default function BoringStuffScreen() {
 
         <Text style={[styles.sectionLabel, styles.sectionLabelSpaced]}>Notice of Privacy Practices</Text>
         <View style={styles.termsSection}>
-          <Pressable style={[styles.checkRow, hipaaAgreed && styles.checkRowActive]} onPress={() => setHipaaAgreed(!hipaaAgreed)}>
+          <Pressable style={[styles.checkCard, hipaaAgreed && styles.checkRowActive]} onPress={() => setHipaaAgreed(!hipaaAgreed)}>
             <View style={[styles.checkbox, hipaaAgreed && styles.checkboxChecked]}>
               {hipaaAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
             </View>
@@ -184,6 +184,17 @@ const styles = StyleSheet.create({
     borderColor: Colors.alpha.white10,
     paddingHorizontal: space['2xl'],
     paddingVertical: space['2xl'],
+  },
+  checkCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space['2xl'],
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space['3xl'],
   },
   checkRowActive: {
     backgroundColor: 'rgba(25,134,74,0.25)',
