@@ -145,7 +145,7 @@ export default function CoverageAmountScreen() {
           <Pressable style={styles.modalBackdropFill} onPress={() => setConfirmOpen(false)} accessibilityLabel="Dismiss" />
           <View style={[styles.modalCard, { paddingBottom: Math.max(bottomPad, space['3xl']) }]}>
             <View style={styles.modalHandleRow}>
-              <Text style={[textStyles.h3, styles.modalTitle]}>Confirm your coverage</Text>
+              <Text style={[textStyles.h3, styles.modalTitle]}>Additional coverage</Text>
               <Pressable onPress={() => setConfirmOpen(false)} hitSlop={12} accessibilityLabel="Close">
                 <Feather name="x" size={iconSize.md} color={Colors.iconSecondary as string} />
               </Pressable>
@@ -167,7 +167,7 @@ export default function CoverageAmountScreen() {
             <Text style={styles.modalHint}>Comes straight out of your paycheck. You can activate this anytime during the next 30 days.</Text>
             <View style={styles.modalActions}>
               <Button title="Cancel" variant="ghost" onPress={() => setConfirmOpen(false)} />
-              <Button title="Remind me to activate later" onPress={confirmCoverage} />
+              <Button title="Ok, activate later" onPress={confirmCoverage} />
             </View>
           </View>
         </View>
