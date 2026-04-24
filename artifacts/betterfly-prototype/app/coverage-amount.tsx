@@ -320,6 +320,7 @@ const styles = StyleSheet.create({
   },
   costHighlightMuted: {
     color: '#FFFFFF',
+    fontFamily: fontFamily.regular,
   },
   dynamicCopyContainer: {
     alignItems: 'center',
