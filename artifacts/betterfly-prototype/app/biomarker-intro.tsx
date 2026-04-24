@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useRef, useEffect } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View, Image, Animated, Easing } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, Image, Animated, Easing } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Colors, { darkGradient } from '@/constants/colors';
@@ -63,7 +63,7 @@ export default function BiomarkerIntroScreen() {
         pointerEvents="none"
       />
 
-      <View style={styles.body}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
         <Animated.View style={[styles.titleBlock, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
           <View style={styles.preventionBadge}>
             <Text style={styles.preventionBadgeText}>Prevention</Text>
@@ -85,7 +85,7 @@ export default function BiomarkerIntroScreen() {
         <Animated.Text style={[styles.subtitle, { opacity: textFade, transform: [{ translateY: textSlide }] }]}>
           68+ biomarkers — cholesterol, blood sugar, hormones, inflammation and more. Most people are just guessing about their health. This test changes that. After setup, make sure to schedule your free comprehensive lab. We'll help you connect the dots.
         </Animated.Text>
-      </View>
+      </ScrollView>
 
       <Image
         source={require('@/assets/images/glow-ellipse-teal.png')}
@@ -116,9 +116,9 @@ const styles = StyleSheet.create({
     top: '8%',
   },
   body: {
-    flex: 1,
     paddingHorizontal: space['4xl'],
     paddingTop: space['7xl'],
+    paddingBottom: space['4xl'],
     gap: space['4xl'],
   },
   titleBlock: {
