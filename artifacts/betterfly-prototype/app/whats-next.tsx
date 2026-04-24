@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.06)',
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.2)',
+    borderColor: 'rgba(255,255,255,0.1)',
     paddingVertical: space['3xl'],
     paddingHorizontal: space['3xl'],
     width: '100%',
