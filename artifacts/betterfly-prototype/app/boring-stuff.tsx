@@ -80,13 +80,14 @@ export default function BoringStuffScreen() {
           </Pressable>
         </View>
 
-        <View style={styles.linksSection}>
-          <Pressable onPress={() => {}}>
-            <Text style={styles.linkText}>Terms of Service</Text>
+        <View style={styles.linkCardsSection}>
+          <Pressable style={styles.linkCard} onPress={() => {}}>
+            <Text style={styles.linkCardText}>Terms of Service</Text>
+            <Feather name="chevron-right" size={18} color={Colors.neutral[300] as string} />
           </Pressable>
-          <Text style={styles.linkDot}>{'\u00B7'}</Text>
-          <Pressable onPress={() => {}}>
-            <Text style={styles.linkText}>Privacy Policy</Text>
+          <Pressable style={styles.linkCard} onPress={() => {}}>
+            <Text style={styles.linkCardText}>Privacy Policy</Text>
+            <Feather name="chevron-right" size={18} color={Colors.neutral[300] as string} />
           </Pressable>
         </View>
 
@@ -232,6 +233,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.lg,
     marginTop: space['3xl'],
+  },
+  linkCardsSection: {
+    gap: space.lg,
+    marginTop: space.lg,
+  },
+  linkCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: Colors.alpha.white8,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.alpha.white10,
+    paddingHorizontal: space['2xl'],
+    paddingVertical: space['2xl'],
+  },
+  linkCardText: {
+    fontFamily: fontFamily.medium,
+    fontSize: fontSize.base,
+    color: Colors.textInverse as string,
   },
   linkText: {
     fontFamily: fontFamily.regular,
