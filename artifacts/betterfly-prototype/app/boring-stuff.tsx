@@ -17,7 +17,8 @@ export default function BoringStuffScreen() {
 
   const [termsAgreed, setTermsAgreed] = useState(false);
   const [privacyAgreed, setPrivacyAgreed] = useState(false);
-  const allReady = termsAgreed && privacyAgreed;
+  const [hipaaAgreed, setHipaaAgreed] = useState(false);
+  const allReady = termsAgreed && privacyAgreed && hipaaAgreed;
 
   const textFade = useRef(new Animated.Value(0)).current;
   const textSlide = useRef(new Animated.Value(30)).current;
@@ -76,6 +77,16 @@ export default function BoringStuffScreen() {
               {privacyAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
             </View>
             <Text style={styles.checkLabel}>I accept the Privacy Policy</Text>
+          </Pressable>
+        </View>
+
+        <Text style={[styles.sectionLabel, styles.sectionLabelSpaced]}>HIPAA</Text>
+        <View style={styles.termsSection}>
+          <Pressable style={[styles.checkRow, hipaaAgreed && styles.checkRowActive]} onPress={() => setHipaaAgreed(!hipaaAgreed)}>
+            <View style={[styles.checkbox, hipaaAgreed && styles.checkboxChecked]}>
+              {hipaaAgreed && <Feather name="check" size={14} color={Colors.textInverse as string} />}
+            </View>
+            <Text style={styles.checkLabel}>I acknowledge the HIPAA Notice</Text>
           </Pressable>
         </View>
 
@@ -156,6 +167,9 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     color: Colors.neutral[400],
     marginBottom: space.md,
+  },
+  sectionLabelSpaced: {
+    marginTop: space['3xl'],
   },
   termsSection: {
     gap: space.lg,
