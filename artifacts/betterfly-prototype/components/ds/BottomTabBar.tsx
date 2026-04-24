@@ -101,7 +101,7 @@ export function BottomTabBar({ activeTab, onTabPress }: BottomTabBarProps) {
                     color={isActive ? (Colors.textInverse as string) : 'rgba(255,255,255,0.45)'}
                   />
                 )}
-                <Text style={[styles.label, isActive && styles.labelActive]}>
+                <Text style={[styles.label, isActive && styles.labelActive]} numberOfLines={1}>
                   {tab.label}
                 </Text>
               </Pressable>
